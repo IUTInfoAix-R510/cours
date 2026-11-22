@@ -83,7 +83,7 @@ Les trois erreurs vues en S6 (à remplir le jour même, à la main) :
 Rappels, sans les détailler (ils sont dans les issues et les guides) :
 - P6 écrit dans la base : le validateur ($jsonSchema et $expr, validationAction "error") est déclaré dans MongoDB, pas seulement en Java ; écritures et getMatchedCount dans le guide mongodb-java.md.
 - P7 : tester les outils avec le client JUnit fourni ou l'inspecteur MCP, et ne solliciter Copilot en mode agent qu'une fois les outils justes (ORACLE.md demande trois conversations réelles).
-- Le lot B des quêtes secondaires paraît au plus tard le vendredi 11/12 ; seules les quêtes déclarées dans quetes.yml sont évaluées.
+- Les deux lots de quêtes secondaires sont publiés depuis le lancement ; seules les quêtes déclarées dans quetes.yml sont évaluées.
 - Questions individuelles en S8 : tout ce que chacun a écrit ou relu, d'après l'historique arrêté le mercredi 16/12 au soir, peut lui être demandé, sans assistant IA. Une PR approuvée sans lecture se voit vite.
 - Rendu final le dimanche 3 janvier 2027 à 23 h 59 : dernier tag submit/… poussé avant cette heure, cinq rendus au plus.
 -->
