@@ -404,7 +404,7 @@ db.films.insertOne({ titre: "Le Dîner de cons", annee: 1998 })
 
 Ce sont les données de toute la séance : six films, dont un sans _id (généré) et sans durée : le schéma flexible l'accepte. Équivalent SQL : INSERT INTO films VALUES (…), une ligne ou plusieurs.
 
-Le résultat de insertMany est un objet insertedIds, indexé par la position, pas un tableau comme dans les anciennes présentations. Les résultats sont ceux de mongosh sur MongoDB 9.0.4 (l'ObjectId change à chaque exécution) ; le playground affiche les mêmes valeurs, présentées en JSON.
+Le résultat de insertMany est un objet insertedIds, indexé par la position, pas un tableau comme dans les anciennes présentations. Les résultats sont ceux de mongosh sur MongoDB 9.0.4 (l'ObjectId change à chaque exécution) ; le playground affiche les mêmes valeurs, avec les entiers sous la forme NumberInt('27'). À chaque exécution, il demande une confirmation : cliquer Yes, ou décocher mdb.confirmRunAll dans les paramètres utilisateur (le dépôt ne peut pas le faire).
 
 writeConcern règle surtout l'attente des répliques : sur notre serveur unique, on le laisse par défaut. ordered: false fait continuer insertMany après une erreur, un doublon par exemple ; le TP n'en a pas besoin.
 
