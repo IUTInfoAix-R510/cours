@@ -117,7 +117,7 @@ Projet, à ne pas détailler aujourd'hui : pile imposée (Java 25, Javalin, pilo
 
 Pas d'Atlas, pas de Compass, pas de compte MongoDB à créer. Les présentations officielles de MongoDB, en anglais, supposent Atlas : on n'en a pas besoin.
 
-L'énoncé en ligne donne le lien d'acceptation et les commandes de rendu, à copier telles quelles. Le TP s'ouvre le lundi 23 novembre à 8 h ; avant, la page affiche « This assignment is locked ». Ne jamais renommer son dépôt : Classroom 50 ne le retrouverait plus. Reprendre le même codespace d'une séance à l'autre (Code, Codespaces, le codespace existant), ne pas en recréer un.
+L'énoncé en ligne donne le lien d'acceptation et les commandes de rendu, à copier telles quelles. Le TP est ouvert depuis le dimanche 22 novembre par ce lien ; il apparaît dans la liste de Classroom 50 le lundi 23 à 8 h. Ne jamais renommer son dépôt : Classroom 50 ne le retrouverait plus. Reprendre le même codespace d'une séance à l'autre (Code, Codespaces, le codespace existant), ne pas en recréer un.
 
 L'IA : Copilot Chat, ou Claude Code et Codex avec son propre abonnement, dans le codespace : là, l'assistant voit l'énoncé, le playground et les données, et il est configuré en tuteur (il ne peut ni modifier les fichiers, ni rendre). À la première ouverture, Claude Code ou Codex demande de faire confiance au dossier : accepter, c'est ce qui lui fait lire cette configuration. Sur le site web, il n'a rien de tout cela. En S1, demander de l'aide sur la syntaxe et le playground ne pose aucun problème ; en S2, surtout pour les pipelines, aller le plus loin possible seul avant de demander. Dans le projet, l'usage de l'IA est documenté dans le dépôt de l'équipe.
 
@@ -1304,7 +1304,7 @@ sebastien.nedjar@univ-amu.fr · leila.SAKLI@univ-amu.fr
 
 <div class="bandeau" style="margin-top: 1.6rem; text-align: left; font-size: 0.95em;">
 
-🎯 **Dès maintenant**, en sortant : le premier rendu avec <code style="white-space: nowrap;">r510-rendre</code>, si ce n'est pas fait.
+🎯 **Dès maintenant** : le TP1 ; avant de partir, le premier rendu avec <code style="white-space: nowrap;">r510-rendre</code>.
 
 </div>
 
