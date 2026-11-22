@@ -918,11 +918,11 @@ Sans contrainte, Neo4j ne vérifie rien : un MERGE mal écrit crée un doublon e
 
 Neo4j Community n'a que l'unicité : existence (IS NOT NULL), type (IS :: STRING) et clé (IS NODE KEY) sont réservées à Enterprise. Exécuté : CREATE CONSTRAINT jeu_titre_existe FOR (j:Jeu) REQUIRE j.titre IS NOT NULL; échoue en 51N27 « Property existence constraint is not supported in community edition ».
 
-PROFILE, mesuré dans une base qui contient les données du TP et l'exemple d'essai (232 nœuds, comme celle de l'étudiant après npm run seed et le chargement de l'exemple) : 466, 14 et 3 db hits ; les deux premières lignes sans contrainte (avant de la créer, ou après DROP CONSTRAINT personne_nom). Le plan se lit de bas en haut. Le label divise déjà le travail ; l'index le réduit à presque rien : c'est aussi pour cela qu'on écrit toujours le label d'un nœud. La suite d'un motif suit les relations (diapo 5). Le plan complet est en annexe ; le tuteur sait lire un plan collé (skill lire-une-erreur).
+PROFILE, mesuré dans une base qui contient les données du TP et l'exemple d'essai (232 nœuds, comme celle de l'étudiant après r510-recharger et le chargement de l'exemple) : 466, 14 et 3 db hits ; les deux premières lignes sans contrainte (avant de la créer, ou après DROP CONSTRAINT personne_nom). Le plan se lit de bas en haut. Le label divise déjà le travail ; l'index le réduit à presque rien : c'est aussi pour cela qu'on écrit toujours le label d'un nœud. La suite d'un motif suit les relations (diapo 5). Le plan complet est en annexe ; le tuteur sait lire un plan collé (skill lire-une-erreur).
 
 Renvoi : exercice 8 (les développeurs ont une contrainte d'unicité sur pseudo), bonus 4.
 
-Remise en état : DROP CONSTRAINT personne_nom; (npm run seed supprime aussi les contraintes créées).
+Remise en état : DROP CONSTRAINT personne_nom; (r510-recharger supprime aussi les contraintes créées).
 -->
 
 ---
@@ -958,7 +958,7 @@ Première moitié de la réponse à la question directrice : une base qui range 
 </style>
 
 <div class="bandeau" style="font-size: 1em; padding: 0.45rem 1.2rem;">
-<a href="https://iutinfoaix-r510.github.io/tp4/">iutinfoaix-r510.github.io/tp4</a> : accepter le TP4, puis <code>npm run seed</code>
+<a href="https://iutinfoaix-r510.github.io/tp4/">iutinfoaix-r510.github.io/tp4</a> : accepter le TP4, puis <code>r510-recharger</code>
 </div>
 
 <div class="g2" style="margin-top: 0.7rem; font-size: 0.72em; grid-template-columns: 1fr 1.1fr; align-items: stretch;">
@@ -1007,7 +1007,7 @@ L'extension : Ctrl+Entrée exécute la requête sous le curseur ; Ctrl+Alt+Entr�
 
 Minutage de la séance : premier temps du point cours, 23 min ; mise en place et exemple d'essai, 10 min ; parties 1 à 4 (ex. 1 à 8), 1 h 30 ; second temps (9 min 15) puis partie 5 (ex. 9 et 10), 45 min ; partie 6 (ex. 11 et 12) puis la clôture (4 min 30, comprise dans ces 35 min), 35 min ; premier rendu, 5 min. Total : 3 h 28, il reste environ 30 minutes de marge. Les bonus prolongent en autonomie (le bonus 12, en Java, prépare le module graphe du projet).
 
-Trois rendus au plus : fin de séance 5, un rendu intermédiaire facultatif, puis le rendu final au plus tard le dimanche 20 décembre 2026 à 23 h 59. r510-rendre lance npm run check, puis rend ; r510-sauver sauvegarde sans noter. Base abîmée : npm run seed vide la base et recharge les données (puis relancer l'exemple d'essai).
+Trois rendus au plus : fin de séance 5, un rendu intermédiaire facultatif, puis le rendu final au plus tard le dimanche 20 décembre 2026 à 23 h 59. r510-rendre lance r510-verifier, puis rend ; r510-sauver sauvegarde sans noter. Base abîmée : r510-recharger vide la base et recharge les données (puis relancer l'exemple d'essai).
 -->
 
 ---
@@ -1659,5 +1659,5 @@ driver.executableQuery(
 <!--
 Exécuté le 13/11/2026 avec le pilote Java de Neo4j du TP4 (graphe-java, compilé avec ./mvnw -q compile dans une copie temporaire), Java 25, contre une base Neo4j 2026.10.1 avec l'exemple d'essai : les quatre appels, dans l'ordre, ont affiché [Archipel, Comète], [], [Archipel, Comète], [Archipel, Comète, Marée haute, Sortilège]. Avec la concaténation, la valeur piégée ferme la chaîne et ajoute « OR true » : le filtre ne filtre plus, la requête renvoie les jeux de tout le monde. Une valeur piégée pourrait aussi bien écrire ou supprimer.
 
-Dans graphe-java, RequetesGraphe donne deux exemples sur les paquets (nombreDePaquets, dependancesDirectes) ; le bonus 12 demande la méthode mainteneurs. Les tests se lancent par ./mvnw -q test, après npm run seed. Un Driver est lourd à créer et sûr à partager : un seul pour toute l'application, fermé à la fin (try-with-resources), comme dans Connexion.
+Dans graphe-java, RequetesGraphe donne deux exemples sur les paquets (nombreDePaquets, dependancesDirectes) ; le bonus 12 demande la méthode mainteneurs. Les tests se lancent par ./mvnw -q test, après r510-recharger. Un Driver est lourd à créer et sûr à partager : un seul pour toute l'application, fermé à la fin (try-with-resources), comme dans Connexion.
 -->

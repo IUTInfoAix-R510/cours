@@ -1037,7 +1037,7 @@ Le besoin, à l'écran : depuis le début de la partie, le meilleur plan lit aut
 
 Plans obtenus sur MongoDB 9.0.4 avec le seul index { annee: 1, titre: 1, duree: 1 } : avec { _id: 0, titre: 1, duree: 1 }, PROJECTION_COVERED ← IXSCAN, totalKeysExamined 2, totalDocsExamined 0 ; avec { titre: 1, duree: 1 }, PROJECTION_SIMPLE ← FETCH ← IXSCAN, totalDocsExamined 2. Sans projection du tout, FETCH ← IXSCAN. Le code s'exécute tel quel, points-virgules compris (sans le « ; » après explain, mongosh lit la ligne suivante comme un accès à une propriété) : mongosh affiche [ 'PROJECTION_COVERED', 0 ].
 
-Le correcteur automatique lit le profileur de MongoDB : il voit le plan réellement exécuté. Le bon résultat obtenu sans l'index demandé vaut 0 aux exercices 11 et 12. Exercice 11 : index utilisé, pas de SORT, documents lus = renvoyés. Exercice 12 : index utilisé, pas de SORT, totalDocsExamined à 0. La grille « bon ou mauvais signe » est en annexe. Ctrl+Alt+R exécuterait tout le playground et créerait tous les index d'un coup ; npm run seed remet la base à zéro.
+Le correcteur automatique lit le profileur de MongoDB : il voit le plan réellement exécuté. Le bon résultat obtenu sans l'index demandé vaut 0 aux exercices 11 et 12. Exercice 11 : index utilisé, pas de SORT, documents lus = renvoyés. Exercice 12 : index utilisé, pas de SORT, totalDocsExamined à 0. La grille « bon ou mauvais signe » est en annexe. Ctrl+Alt+R exécuterait tout le playground et créerait tous les index d'un coup ; r510-recharger remet la base à zéro.
 -->
 
 ---
@@ -1093,7 +1093,7 @@ Fin du premier temps : enchaîner sur les deux diapos « À vous », puis lancer
 </style>
 
 <div class="bandeau" style="font-size: 1em; padding: 0.45rem 1.2rem;">
-<a href="https://iutinfoaix-r510.github.io/tp2/">iutinfoaix-r510.github.io/tp2</a> : accepter le TP2, puis <code>npm run seed</code>
+<a href="https://iutinfoaix-r510.github.io/tp2/">iutinfoaix-r510.github.io/tp2</a> : accepter le TP2, puis <code>r510-recharger</code>
 </div>
 
 <div class="g2" style="margin-top: 0.9rem; font-size: 0.78em; grid-template-columns: 1.1fr 1fr; align-items: stretch;">
@@ -1126,7 +1126,7 @@ Partie 6, Java et Javalin (1 h à 1 h 15). Quatre bonus, hors barème.
 
 <div class="carte orange">
 <b class="t">Base abîmée ?</b>
-<code>npm run seed</code> vide la base <code>tp2</code> et recharge les données.
+<code>r510-recharger</code> vide la base <code>tp2</code> et recharge les données.
 </div>
 
 </div>
@@ -1157,7 +1157,7 @@ Lancer ./mvnw -q compile dès la mise en place : le premier lancement téléchar
 <div class="carte vert">
 <b class="t">📋 faire-le-point</b>
 
-Lit avec vous la sortie de `npm run check`, et vous laisse choisir la suite.
+Lit avec vous la sortie de <code style="white-space: nowrap;">r510-verifier</code>, et vous laisse choisir la suite.
 
 « Fais le point. »
 
@@ -1366,7 +1366,7 @@ Dérouler les six messages : trois à l'aller (traits pleins), trois au retour (
 
 Vérifié sur MongoDB 9.0.4, avec mongodb-driver-sync 5.14.0 et Javalin 7.2.4 (les versions de requetes-java/pom.xml) : la route config.routes.get("/api/annees/{annee}/films", ctx -> ctx.json(requetes.filmsDeLAnnee(Integer.parseInt(ctx.pathParam("annee"))))) renvoie exactement le JSON affiché.
 
-Dans le TP : 3 méthodes à écrire dans RequetesRestaurants.java (exercices 15 à 17) et 1 route dans ApiRestaurants.java (exercice 18), vérifiées par le correcteur automatique (npm run check). Le projet part d'un squelette Java, Javalin et MongoDB : cette partie en est la première prise en main.
+Dans le TP : 3 méthodes à écrire dans RequetesRestaurants.java (exercices 15 à 17) et 1 route dans ApiRestaurants.java (exercice 18), vérifiées par le correcteur automatique (r510-verifier). Le projet part d'un squelette Java, Javalin et MongoDB : cette partie en est la première prise en main.
 -->
 
 ---

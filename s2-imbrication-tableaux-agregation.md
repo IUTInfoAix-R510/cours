@@ -891,7 +891,7 @@ Dans <code>essais.mongodb.js</code>, base <code>demo</code> ou collection <code>
 
 <div class="carte orange">
 <b class="t">Base abîmée ?</b>
-<code>npm run seed -- --avant N</code> la répare.
+<code>r510-recharger --avant N</code> la répare.
 </div>
 
 </div>
@@ -902,7 +902,7 @@ Dans <code>essais.mongodb.js</code>, base <code>demo</code> ou collection <code>
 
 Fin du premier temps (15 min 50 de diapos, plus les 8 minutes des questions de modélisation et cette minute : 24 min 50).
 
-Rappeler les trois rendus du TP1 : fin de séance 1, fin de séance 2, rendu final au plus tard le dimanche 6 décembre 2026 à 23 h 59. r510-rendre lance npm run check, puis rend ; trois rendus au plus pour tout le TP1. r510-sauver sauvegarde, il ne note pas : seul r510-rendre, qui pose le tag submit/…, déclenche la correction.
+Rappeler les trois rendus du TP1 : fin de séance 1, fin de séance 2, rendu final au plus tard le dimanche 6 décembre 2026 à 23 h 59. r510-rendre lance r510-verifier, puis rend ; trois rendus au plus pour tout le TP1. r510-sauver sauvegarde, il ne note pas : seul r510-rendre, qui pose le tag submit/…, déclenche la correction.
 
 Le minutage suppose le premier temps du point cours déjà fait (25 min). Reste : partie 5 (7 exercices), 55 min ; partie 6 (6 exercices, plus difficiles), 1 h ; le second temps du point cours (13 min) puis la partie 7 (5 exercices), 1 h 15 ; le rendu, 10 min. Le total fait 3 h 45 : il reste un quart d'heure de marge. En cas de retard, faire le deuxième rendu quand même, les exercices manquants iront au rendu final.
 
@@ -1390,7 +1390,7 @@ Le contraste avec la séance 1, sur les films (rechargés) : dans find, l'ordre 
 
 Sur les capteurs : l'ordre des groupes de $group a changé d'une exécution à l'autre ; { $sort: { moyenne: -1 } } le fixe : Salon, Cuisine, Chambre. Même convention 1 / -1 que sort() dans find : ORDER BY … ASC, DESC ; plusieurs clés départagent les ex aequo ({ moyenne: -1, piece: 1 }).
 
-Lien avec le TP : un exercice qui impose un tri et qui reçoit les bons documents dans le mauvais ordre ne rapporte que la moitié des points (🟡 dans npm run check). Renvoi : ex. 41 (« Les 3 plus gros emprunteurs »).
+Lien avec le TP : un exercice qui impose un tri et qui reçoit les bons documents dans le mauvais ordre ne rapporte que la moitié des points (🟡 dans r510-verifier). Renvoi : ex. 41 (« Les 3 plus gros emprunteurs »).
 -->
 
 ---

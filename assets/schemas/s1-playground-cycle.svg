@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 464" font-family="sans-serif" role="img" aria-labelledby="t">
-  <title id="t">Le travail dans le playground. D'abord Connect, « MongoDB du Codespace », à refaire à chaque réouverture. Puis une boucle : écrire la réponse, use('tp1') compris ; la sélectionner, puis Ctrl+Alt+S ; lire le panneau, qui montre la dernière instruction ; corriger, puis relancer. Quand le résultat est juste : npm run check, score indicatif, sans toucher à la base tp1 ; puis, en fin de partie, r510-sauver "feat(partieN): …".</title>
+  <title id="t">Le travail dans le playground. D'abord Connect, « MongoDB du Codespace », à refaire à chaque réouverture. Puis une boucle : écrire la réponse, use('tp1') compris ; la sélectionner, puis Ctrl+Alt+S ; lire le panneau, qui montre la dernière instruction ; corriger, puis relancer. Quand le résultat est juste : r510-verifier, score indicatif, sans toucher à la base tp1 ; puis, en fin de partie, r510-sauver "feat(partieN): …".</title>
   <defs>
     <marker id="fl" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
@@ -41,7 +41,7 @@
 
   <!-- vérifier, puis sauver -->
   <rect x="10" y="316" width="500" height="58" rx="10" fill="#f0f4f8" stroke="#8e44ad" stroke-width="2.5"/>
-  <text x="260" y="341" font-size="19" fill="#333" text-anchor="middle"><tspan font-family="monospace" font-weight="bold">npm run check</tspan> : score indicatif</text>
+  <text x="260" y="341" font-size="19" fill="#333" text-anchor="middle"><tspan font-family="monospace" font-weight="bold">r510-verifier</tspan> : score indicatif</text>
   <text x="260" y="365" font-size="18" fill="#555" text-anchor="middle">la base tp1 n'est pas touchée</text>
 
   <rect x="10" y="404" width="500" height="58" rx="10" fill="#e6f4ee" stroke="#00684a" stroke-width="2.5"/>

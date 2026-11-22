@@ -184,7 +184,7 @@ Et la fiche s'ouvre **20 000 fois par jour**, pour des avis qui changent quelque
 
 L'accroche : le problème du TP, avant toute notion. Un constat, pas une réponse : ce qui changerait avec un index, ou en rangeant les avis autrement, est l'objet de la prédiction (diapo 8) et de la mesure (diapo 9). 20 000 ouvertures par jour : c'est le chiffre de l'énoncé (partie 3 et tableau de l'exercice 10).
 
-Mesuré sur MongoDB 9.0.4, sur les données du TP chargées par npm run seed : 981 documents examinés et un parcours de collection (collectionScans: 1) sans index ; c'est la taille de la collection avis. Le nombre d'avis d'une station n'est pas donné : c'est une valeur de l'exercice 1.
+Mesuré sur MongoDB 9.0.4, sur les données du TP chargées par r510-recharger : 981 documents examinés et un parcours de collection (collectionScans: 1) sans index ; c'est la taille de la collection avis. Le nombre d'avis d'une station n'est pas donné : c'est une valeur de l'exercice 1.
 
 Transition : pour savoir qui doit payer ce coût, on change de méthode de conception.
 -->
@@ -860,7 +860,7 @@ Première moitié de la réponse à la question directrice : combien de document
 </style>
 
 <div class="bandeau" style="font-size: 1em; padding: 0.45rem 1.2rem;">
-<a href="https://iutinfoaix-r510.github.io/tp3/">iutinfoaix-r510.github.io/tp3</a> : accepter le TP3, puis <code>npm run seed</code>
+<a href="https://iutinfoaix-r510.github.io/tp3/">iutinfoaix-r510.github.io/tp3</a> : accepter le TP3, puis <code>r510-recharger</code>
 </div>
 
 <div class="g2" style="margin-top: 0.9rem; font-size: 0.78em; grid-template-columns: 1.1fr 1fr; align-items: stretch;">
@@ -888,7 +888,7 @@ dimanche 13 décembre 2026, 23&nbsp;h&nbsp;59
 
 <div class="carte orange">
 <b class="t">Base abîmée ?</b>
-<code>npm run seed</code>, puis rechargez les podcasts.
+<code>r510-recharger</code>, puis rechargez les podcasts.
 </div>
 
 </div>
@@ -901,9 +901,9 @@ Fin du premier temps : 20 min de diapos, cette diapo et la suivante comprises.
 
 Minutage de la séance : premier temps du point cours, 20 min ; mise en place, 10 min ; parties 1 à 3 (ex. 1 à 4), 50 min ; second temps (11 min) puis partie 4 (ex. 5 et 6), 45 min ; partie 5 (ex. 7 à 9), 35 min ; troisième temps (4 min) puis partie 6 (ex. 10 et 11), 35 min ; partie 7 (ex. 12) et le premier rendu, 20 min. Total : 3 h 35, il reste environ 25 minutes de marge. Les bonus prolongent en autonomie (la route Javalin est le bonus 8).
 
-Trois rendus au plus : fin de séance 4, un rendu intermédiaire facultatif, puis le rendu final au plus tard le dimanche 13 décembre 2026 à 23 h 59. r510-rendre lance npm run check, puis rend ; r510-sauver sauvegarde sans noter. La mise en place comprend ./mvnw -q compile dans requetes-java/ (une à deux minutes au premier lancement). Les exercices portent sur les vélos, dans le playground ; les essais, sur les podcasts, dans essais.mongodb.js. Le minutage est indicatif, sur une séance de 4 h.
+Trois rendus au plus : fin de séance 4, un rendu intermédiaire facultatif, puis le rendu final au plus tard le dimanche 13 décembre 2026 à 23 h 59. r510-rendre lance r510-verifier, puis rend ; r510-sauver sauvegarde sans noter. La mise en place comprend ./mvnw -q compile dans requetes-java/ (une à deux minutes au premier lancement). Les exercices portent sur les vélos, dans le playground ; les essais, sur les podcasts, dans essais.mongodb.js. Le minutage est indicatif, sur une séance de 4 h.
 
-Rappeler : chaque réponse s'exécute seule, ligne use('tp3') comprise, par Ctrl+Alt+S ; jamais Ctrl+Alt+R, qui rejouerait toutes les écritures. Une écriture exécutée deux fois fausse la base de l'étudiant, pas sa note : npm run seed la remet à zéro.
+Rappeler : chaque réponse s'exécute seule, ligne use('tp3') comprise, par Ctrl+Alt+S ; jamais Ctrl+Alt+R, qui rejouerait toutes les écritures. Une écriture exécutée deux fois fausse la base de l'étudiant, pas sa note : r510-recharger la remet à zéro.
 -->
 
 ---
@@ -937,7 +937,7 @@ Bonus 7 : justifier un modèle en dix lignes. Le tuteur vous **interroge** sur v
 </div>
 </div>
 
-<div class="box" style="margin-top: 0.8rem; font-size: 0.76em;">🧪 Les podcasts se chargent par le bloc de l'énoncé, dans <code>essais.mongodb.js</code> ; relancez-le après chaque <code>npm run seed</code>. <b>Jamais d'essai sous un <code style="white-space: nowrap;">// Votre réponse :</code>.</b></div>
+<div class="box" style="margin-top: 0.8rem; font-size: 0.76em;">🧪 Les podcasts se chargent par le bloc de l'énoncé, dans <code>essais.mongodb.js</code> ; relancez-le après chaque <code style="white-space: nowrap;">r510-recharger</code>. <b>Jamais d'essai sous un <code style="white-space: nowrap;">// Votre réponse :</code>.</b></div>
 
 <!--
 (30 s)

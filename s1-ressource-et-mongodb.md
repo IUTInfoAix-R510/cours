@@ -105,7 +105,7 @@ Projet, à ne pas détailler aujourd'hui : pile imposée (Java 25, Javalin, pilo
 
 ## Environnement, rendu et IA
 
-<img src="assets/schemas/s1-rendu.svg" alt="Classroom 50 crée un dépôt GitHub privé r510-tp1-login, à ne jamais renommer, qu'on ouvre dans un codespace (MongoDB 9.0.4, mongosh, VS Code, machine 2 cœurs, à arrêter en fin de séance). r510-sauver fait commit et push sans noter le travail ; r510-rendre lance npm run check, puis fait commit, push et pose un tag submit/… qui lance le correcteur automatique ; 2 à 5 minutes plus tard, le score apparaît dans la Release, et aussi dans Classroom 50" style="display: block; margin: 0 auto; height: 345px;">
+<img src="assets/schemas/s1-rendu.svg" alt="Classroom 50 crée un dépôt GitHub privé r510-tp1-login, à ne jamais renommer, qu'on ouvre dans un codespace (MongoDB 9.0.4, mongosh, VS Code, machine 2 cœurs, à arrêter en fin de séance). r510-sauver fait commit et push sans noter le travail ; r510-rendre lance r510-verifier, puis fait commit, push et pose un tag submit/… qui lance le correcteur automatique ; 2 à 5 minutes plus tard, le score apparaît dans la Release, et aussi dans Classroom 50" style="display: block; margin: 0 auto; height: 345px;">
 
 <div class="g2" style="margin-top: 0.4rem; font-size: 0.76em; align-items: stretch;">
 <div class="carte orange"><b class="t">📅 TP1 : trois rendus au plus</b>En fin de S1, en fin de S2, puis le rendu final, au plus tard le <b>dimanche 6/12, 23 h 59</b>.</div>
@@ -336,7 +336,7 @@ db.employes.find(…)    // dernière instruction :
 
 </div>
 <div>
-<img src="assets/schemas/s1-playground-cycle.svg" alt="Le travail dans le playground. D'abord Connect, « MongoDB du Codespace », à refaire à chaque réouverture. Puis une boucle : écrire la réponse, use('tp1') compris ; la sélectionner, puis Ctrl+Alt+S ; lire le panneau, qui montre la dernière instruction ; corriger, puis relancer. Quand le résultat est juste : npm run check, score indicatif, sans toucher à la base tp1 ; puis, en fin de partie, r510-sauver &quot;feat(partieN): …&quot;." style="display: block; width: 100%;">
+<img src="assets/schemas/s1-playground-cycle.svg" alt="Le travail dans le playground. D'abord Connect, « MongoDB du Codespace », à refaire à chaque réouverture. Puis une boucle : écrire la réponse, use('tp1') compris ; la sélectionner, puis Ctrl+Alt+S ; lire le panneau, qui montre la dernière instruction ; corriger, puis relancer. Quand le résultat est juste : r510-verifier, score indicatif, sans toucher à la base tp1 ; puis, en fin de partie, r510-sauver &quot;feat(partieN): …&quot;." style="display: block; width: 100%;">
 </div>
 </div>
 
@@ -353,7 +353,7 @@ Sans connexion, le playground affiche « Please connect to a database before run
 
 Le correcteur automatique note la dernière instruction de chaque zone de réponse pour un exercice de lecture, et l'état de la collection pour un exercice de modification.
 
-mongosh 2.14.1 est aussi disponible dans le terminal : mongosh tp1. npm run seed -- --avant N remet la base dans l'état attendu juste avant l'exercice N.
+mongosh 2.14.1 est aussi disponible dans le terminal : mongosh tp1. r510-recharger --avant N remet la base dans l'état attendu juste avant l'exercice N.
 -->
 
 ---
@@ -518,7 +518,7 @@ Résultats obtenus sur MongoDB 9.0.4. Types relevés avec $type sur MongoDB 9.0.
 
 MongoDB stocke les documents en BSON, un format binaire qui a plus de types que JSON : entiers, décimaux, dates, ObjectId. Un filtre compare la valeur et le type : la chaîne "2001" ne trouve aucun des films, dont l'année est un entier.
 
-_id est la clé primaire : unique dans la collection, et MongoDB le crée s'il manque. Dans le TP, les _id sont des chaînes choisies ("E01") : les résultats sont les mêmes d'une base à l'autre. Exécuter deux fois une insertion avec le même _id donne cette erreur E11000. Dans le TP, npm run seed -- --avant N répare la base.
+_id est la clé primaire : unique dans la collection, et MongoDB le crée s'il manque. Dans le TP, les _id sont des chaînes choisies ("E01") : les résultats sont les mêmes d'une base à l'autre. Exécuter deux fois une insertion avec le même _id donne cette erreur E11000. Dans le TP, r510-recharger --avant N répare la base.
 
 Renvoi : exercices 1 et 2 (les tips de l'énoncé redisent ces deux pièges).
 -->
@@ -973,7 +973,7 @@ db.films.findOne({ _id: "F03" }, { _id: 0, langue: 1, diffusions: 1, prix: 1 })
 
 Résultat obtenu sur MongoDB 9.0.4, après les six exécutions (les trois lignes, deux fois). La seconde exécution du $set a renvoyé matchedCount: 1, modifiedCount: 0.
 
-D'où le conseil de l'énoncé : éviter Ctrl+Alt+R dès qu'on a écrit des mises à jour, et réparer avec npm run seed -- --avant N si un $inc est passé deux fois. Le même Ctrl+Alt+R rejoue aussi les insertions : erreur E11000 sur les _id déjà présents.
+D'où le conseil de l'énoncé : éviter Ctrl+Alt+R dès qu'on a écrit des mises à jour, et réparer avec r510-recharger --avant N si un $inc est passé deux fois. Le même Ctrl+Alt+R rejoue aussi les insertions : erreur E11000 sur les _id déjà présents.
 
 C'est aussi ce que vérifie le correcteur automatique sur l'exercice 20 : il l'exécute deux fois de suite. Transition : comment créer un document s'il manque, et rester idempotent ?
 -->
@@ -1119,7 +1119,7 @@ db.films.countDocuments()
 
 <img src="assets/schemas/s1-delete-portee.svg" alt="Trois suppressions sur la collection films. deleteMany avec le filtre { annee: { $lt: 2000 } } supprime trois documents, Totoro, La Haine et Le Dîner de cons ; les trois autres films restent. deleteMany({}) vide la collection, qui existe toujours. drop() supprime la collection, qui n'existe plus." style="display: block; width: 100%; margin: 0.5rem auto 0.3rem;">
 
-<div class="alerte" style="font-size: 0.74em;">Aucune confirmation demandée. Dans le codespace, <code>npm run seed -- --avant N</code> répare.</div>
+<div class="alerte" style="font-size: 0.74em;">Aucune confirmation demandée. Dans le codespace, <code>r510-recharger --avant N</code> répare.</div>
 
 <!--
 (45 s)
@@ -1130,7 +1130,7 @@ C'est DELETE FROM films WHERE … : même filtre que find, mêmes opérateurs, m
 
 Lire le schéma de gauche à droite : trois suppressions de portée croissante. Un filtre supprime les documents qui y correspondent, deleteMany({}) vide la collection, drop() supprime la collection elle-même.
 
-En production, sans npm run seed, seule une sauvegarde permettrait de récupérer des documents supprimés. remove() est déprécié : on écrit deleteOne ou deleteMany. Pour essayer drop(), le faire sur la collection brouillon, jamais sur employes.
+En production, sans r510-recharger, seule une sauvegarde permettrait de récupérer des documents supprimés. remove() est déprécié : on écrit deleteOne ou deleteMany. Pour essayer drop(), le faire sur la collection brouillon, jamais sur employes.
 
 Renvois : exercices 23 à 25.
 -->
@@ -1190,7 +1190,7 @@ Le bandeau conclut la question directrice et ouvre la S2 : documents imbriqués,
 </style>
 
 <div class="bandeau" style="font-size: 1em; padding: 0.45rem 1.2rem;">
-<a href="https://iutinfoaix-r510.github.io/tp1/">iutinfoaix-r510.github.io/tp1</a> : accepter le TP1, puis <code>npm run seed</code>
+<a href="https://iutinfoaix-r510.github.io/tp1/">iutinfoaix-r510.github.io/tp1</a> : accepter le TP1, puis <code>r510-recharger</code>
 </div>
 
 <div class="g2" style="margin-top: 0.9rem; font-size: 0.8em; grid-template-columns: 1.1fr 1fr; align-items: stretch;">
@@ -1220,12 +1220,12 @@ Parties 1 à 4 : 25 exercices, 100 des 208 points du TP1, qui compte pour 16 % d
 
 <div class="carte vert">
 <b class="t">Le rendu</b>
-<code>r510-rendre</code> lance <code>npm run check</code>, puis rend. Trois rendus au plus pour tout le TP1.
+<code>r510-rendre</code> lance <code>r510-verifier</code>, puis rend. Trois rendus au plus pour tout le TP1.
 </div>
 
 <div class="carte orange">
 <b class="t">Base abîmée ?</b>
-<code>npm run seed -- --avant N</code> la répare.
+<code>r510-recharger --avant N</code> la répare.
 </div>
 
 </div>
@@ -1238,7 +1238,7 @@ Durée du point cours : 28 min 10 s au total (somme des durées notées en tête
 
 Rappeler les trois rendus du TP1 : fin de séance 1, fin de séance 2, rendu final au plus tard le dimanche 6 décembre 2026 à 23 h 59.
 
-Les quatre vérifications de l'énoncé : r510-mongo status, npm run seed, mongosh tp1 --quiet --eval 'db.employes.countDocuments()' qui doit afficher 12, puis npm run check qui finit sur 0/208.
+Les quatre vérifications de l'énoncé : r510-mongo status, r510-recharger, mongosh tp1 --quiet --eval 'db.employes.countDocuments()' qui doit afficher 12, puis r510-verifier qui finit sur 0/208.
 
 Partie 1 très guidée (exemples A à C), partie 2 : la boucle écrire, exécuter, lire, corriger.
 
