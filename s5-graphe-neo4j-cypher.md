@@ -183,7 +183,7 @@ Deux requêtes, ou une seule grâce au titre **recopié** dans chaque emprunt. L
 <!--
 (50 s)
 
-Rappeler le modèle du TP1 : les exemplaires embarqués dans le livre, les emprunts dans le membre avec le titre recopié, parrain_id comme référence vers un autre membre. Ce sont les questions de modélisation 4 et 5 de la séance 2 (et le bonus 6 du TP1 pour Q5).
+Rappeler le modèle du TP1 : les exemplaires embarqués dans le livre, les emprunts dans le membre avec le titre recopié, parrain_id comme référence vers un autre membre. Ce sont les questions de modélisation 4 et 5 de la séance 2 (et le bonus 4 du TP1 pour Q5).
 
 La différence entre les deux compte pour la suite : Q5 a une longueur fixe (un livre, ses lecteurs, leurs livres), on saura l'écrire dès la partie 2 ; Q4 a une longueur inconnue, il faudra la partie 5.
 

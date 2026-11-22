@@ -82,7 +82,7 @@ Les exemples portent sur deux jeux de données, pas sur ceux du TP : les films d
 
 Lire la question directrice : elle donne les trois temps de la séance, dans l'ordre des parties 5, 6 et 7. On y répond dans les deux diapos « À retenir ».
 
-Les objectifs reprennent les niveaux « Analyser » (ex. 26 à 38) et « Créer » (ex. 39 à 43) de l'énoncé.
+Les objectifs reprennent les niveaux « Analyser » (ex. 41 à 59) et « Créer » (ex. 60 à 67) de l'énoncé.
 
 « Déjà vu » : tout ce qui sert ce matin a été vu en séance 1 sur les films ; on garde les mêmes films, qui vont s'enrichir. $push et $pull ont été vus sur des tableaux de valeurs (prix, genres) : ils reviennent en partie 6 sur un tableau de documents.
 -->
@@ -230,7 +230,7 @@ Comment atteindre un champ rangé **dans** un document imbriqué ou **dans** un 
 <!--
 (10 s)
 
-Même titre que la partie 5 de l'énoncé du TP1 (ex. 26 à 32).
+Même titre que la partie 5 de l'énoncé du TP1 (ex. 41 à 50).
 -->
 
 ---
@@ -376,7 +376,7 @@ Lire le schéma : en vert, un chemin dans un document imbriqué ; en orange, un 
 
 L'erreur vient de JavaScript, avant même d'atteindre le serveur : sans guillemets, realisation.nom est lu comme un accès à une propriété, pas comme une clé. Elle se produit à l'identique dans mongosh et dans le playground (message obtenu dans mongosh 2.x avec MongoDB 9.0.4).
 
-Renvoi : ex. 27 et 29 de la partie 5 (un chemin, parfois sur trois niveaux).
+Renvoi : ex. 42 et 44 de la partie 5 (un chemin, parfois sur trois niveaux).
 -->
 
 ---
@@ -548,7 +548,7 @@ Comment changer **un** champ, **un** élément précis, et que coûte une donné
 <!--
 (10 s)
 
-Même titre que la partie 6 de l'énoncé du TP1 (ex. 33 à 38).
+Même titre que la partie 6 de l'énoncé du TP1 (ex. 51 à 59).
 -->
 
 ---
@@ -579,7 +579,7 @@ Les deux mises à jour ont été exécutées sur MongoDB 9.0.4, chacune sur les 
 
 Habitude à prendre au TP : relire le document modifié.
 
-Renvoi : ex. 33 (un champ d'un document imbriqué, dans plusieurs documents).
+Renvoi : ex. 51 (un champ d'un document imbriqué, dans plusieurs documents).
 -->
 
 ---
@@ -612,7 +612,7 @@ Le $pull avec une condition surprend : il ne retire pas « le » premier éléme
 
 $push n'est pas idempotent : exécuté deux fois, il ajoute deux fois la séance (à l'inverse d'un $set, qui laisse le même document à la deuxième exécution). Encore une raison d'éviter Ctrl+Alt+R sur tout le playground.
 
-Renvoi : ex. 35 et 36.
+Renvoi : ex. 53 et 54.
 -->
 
 ---
@@ -670,9 +670,9 @@ Le $ positionnel vaut la position que le filtre a trouvée : ici 0. Le $inc est 
 
 Exécutées sur MongoDB 9.0.4, après le $push et le $pull de la diapo précédente : chacune renvoie matchedCount: 1, modifiedCount: 1. Tableau relu après l'indice 2 : [ { salle: 1, date: ISODate('2026-11-29T00:00:00.000Z'), libres: 40, evenement: 'ciné-débat' }, { salle: 3, date: ISODate('2026-11-30T00:00:00.000Z'), libres: 50 }, { libres: -2 } ]. Avec $ (sans l'essai par l'indice), la séance du 29 passe de 40 à 38 places libres.
 
-$ ne vise que le premier élément trouvé. Pour viser tous les éléments qui vérifient une condition, il existe $[<identifiant>] avec arrayFilters (bonus 4) : https://www.mongodb.com/docs/manual/reference/operator/update/positional-filtered/
+$ ne vise que le premier élément trouvé. Pour viser tous les éléments qui vérifient une condition, il existe $[<identifiant>] avec arrayFilters (exercices 57 et 58) : https://www.mongodb.com/docs/manual/reference/operator/update/positional-filtered/
 
-Renvoi : ex. 34 (« Vous ne connaissez pas la position de l'exemplaire dans le tableau »).
+Renvoi : ex. 52 (« Vous ne connaissez pas la position de l'exemplaire dans le tableau »).
 -->
 
 ---
@@ -775,7 +775,7 @@ Le piège de la partie 5, côté écriture, et plus grave : en lecture, on obten
 
 Sorties obtenues sur MongoDB 9.0.4, sur les films rechargés avant chaque essai ; le tableau de gauche résume seances relu avec findOne après la mise à jour de la diapo précédente : [ { salle: 2, date: ISODate('2026-11-27T00:00:00.000Z'), libres: 0 }, { salle: 2, date: ISODate('2026-11-28T00:00:00.000Z'), libres: 12 }, { salle: 1, date: ISODate('2026-11-29T00:00:00.000Z'), libres: 40, evenement: 'ciné-débat' } ]. Avec $elemMatch, le tableau relu vaut [ { salle: 1, date: ISODate('2026-11-27T00:00:00.000Z'), libres: 0 }, { salle: 2, date: ISODate('2026-11-28T00:00:00.000Z'), libres: 12 }, { salle: 2, date: ISODate('2026-11-29T00:00:00.000Z'), libres: 40 } ].
 
-Règle à retenir : deux conditions sur le même élément, c'est $elemMatch, en lecture comme en écriture. Renvoi : ex. 37 et 38 (TIP de l'ex. 38 : « Relisez la note sur $elemMatch de la partie 5 »). Ne pas en dire plus sur ces exercices.
+Règle à retenir : deux conditions sur le même élément, c'est $elemMatch, en lecture comme en écriture. Renvoi : ex. 55 et 56 (TIP de l'ex. 56 : « Relisez la note sur $elemMatch de la partie 5 »). Ne pas en dire plus sur ces exercices.
 -->
 
 ---
@@ -802,7 +802,7 @@ Règle à retenir : deux conditions sur le même élément, c'est $elemMatch, en
 
 Retour à l'emprunt écrit deux fois (diapo « Un emprunt écrit deux fois ») : c'est maintenant qu'on voit ce qu'il coûte. À gauche, la mise à jour de la diapo précédente : deux modifications du même document, appliquées ensemble ou pas du tout. À droite, l'emprunt : deux documents, deux collections, deux instructions ; une panne entre les deux laisse un exemplaire sorti sans emprunt chez le membre.
 
-C'est l'encadré « Deux documents, deux écritures » de la partie 6 : la réponse aux exercices 37 et 38 contient deux instructions, une par collection, et le correcteur automatique compare l'état des deux collections. Ne pas en dire plus sur ces exercices.
+C'est l'encadré « Deux documents, deux écritures » de la partie 6 : la réponse aux exercices 55 et 56 contient deux instructions, une par collection, et le correcteur automatique compare l'état des deux collections. Ne pas en dire plus sur ces exercices.
 
 C'est aussi la réponse à la deuxième moitié de la question de modélisation 3, qu'on peut reprendre ici.
 -->
@@ -869,7 +869,7 @@ Première moitié de la réponse à la question directrice : interroger et modif
 3. Point cours, puis partie 7, agréger : **1 h 15**
 4. **Deuxième rendu** : `r510-rendre`, **10 min**
 
-<p style="font-size: 0.85em; margin: 0;">Minutage indicatif. À la fin de chaque partie, le quiz de l'énoncé, dans votre assistant : « Fais-moi un quiz sur… ».</p>
+<p style="font-size: 0.85em; margin: 0;">Minutage indicatif : les exercices difficiles qui ferment chaque partie peuvent se finir avant le 6/12. À la fin de chaque partie, le quiz de l'énoncé, dans votre assistant : « Fais-moi un quiz sur… ».</p>
 
 <div class="carte orange">
 <b class="t">📅 Rendu final du TP1</b>
@@ -881,7 +881,7 @@ dimanche 6 décembre 2026, 23&nbsp;h&nbsp;59
 
 <div class="carte vert">
 <b class="t">Les points</b>
-Parties 5 à 7 : 18 exercices, 108 des 208 points du TP1, qui compte pour 16 % de la note.
+Parties 5 à 7 : 27 exercices, 162 des 322 points du TP1, qui compte pour 16 % de la note.
 </div>
 
 <div class="carte vert">
@@ -923,7 +923,7 @@ Comment tirer une **statistique** de documents qui rangent leurs mesures dans un
 <!--
 (10 s)
 
-Début du second temps : à projeter quand la majorité du groupe attaque la partie 7. Diapos 23 à 36, 12 min 40. Même titre que la partie 7 de l'énoncé du TP1 (ex. 39 à 43).
+Début du second temps : à projeter quand la majorité du groupe attaque la partie 7. Diapos 23 à 36, 12 min 40. Même titre que la partie 7 de l'énoncé du TP1 (ex. 60 à 67).
 -->
 
 ---
@@ -1108,7 +1108,7 @@ Le remède : un document par mesure. Le schéma montre C1 (champs piece, etage e
 
 Un document dont le tableau est vide ou absent disparaît à cette étape : voir l'annexe (preserveNullAndEmptyArrays).
 
-Renvoi : ex. 39, 42 et 43 (« il faut d'abord un document par couple... »).
+Renvoi : ex. 60, 63 et 64 (« il faut d'abord un document par couple... »).
 -->
 
 ---
@@ -1201,7 +1201,7 @@ Sorties obtenues sur MongoDB 9.0.4 (étapes $match { type: "temperature" } et $u
 
 C'est le WHERE et le HAVING du SQL : même étape $match, deux places, deux sens. Cette variante ne fait pas partie du pipeline final : la question des capteurs porte sur toutes les pièces.
 
-Renvoi : ex. 43 (« le seuil porte sur les groupes »). Ne pas en dire plus.
+Renvoi : ex. 64 (« le seuil porte sur les groupes »). Ne pas en dire plus.
 -->
 
 ---
@@ -1253,7 +1253,7 @@ Le besoin : afficher aussi l'étage de chaque pièce. Le réflexe, écrire etage
 
 Sortie obtenue sur MongoDB 9.0.4, après $match et $unwind (ordre des groupes quelconque).
 
-Renvoi : ex. 43 (« gardez son nom avec un accumulateur »). Ne pas en dire plus.
+Renvoi : ex. 64 (« gardez son nom avec un accumulateur »). Ne pas en dire plus.
 -->
 
 ---
@@ -1339,7 +1339,7 @@ Sortie obtenue sur MongoDB 9.0.4.
 
 $size exige un tableau : sur un document sans champ mesures, le pipeline s'arrête (« The argument to $size must be an array, but was of type: missing », vérifié en ajoutant un capteur sans mesures). Écarter d'abord ces documents avec un $match. $size en requête (dans find) et en expression : voir l'annexe.
 
-Renvoi : ex. 40 et 41 (« Ici, pas besoin de $group : chaque livre porte ses avis »). Ne pas en dire plus.
+Renvoi : ex. 61 et 62 (« Ici, pas besoin de $group : chaque livre porte ses avis »). Ne pas en dire plus.
 -->
 
 ---
@@ -1390,7 +1390,7 @@ Le contraste avec la séance 1, sur les films (rechargés) : dans find, l'ordre 
 
 Sur les capteurs : l'ordre des groupes de $group a changé d'une exécution à l'autre ; { $sort: { moyenne: -1 } } le fixe : Salon, Cuisine, Chambre. Même convention 1 / -1 que sort() dans find : ORDER BY … ASC, DESC ; plusieurs clés départagent les ex aequo ({ moyenne: -1, piece: 1 }).
 
-Lien avec le TP : un exercice qui impose un tri et qui reçoit les bons documents dans le mauvais ordre ne rapporte que la moitié des points (🟡 dans r510-verifier). Renvoi : ex. 41 (« Les 3 plus gros emprunteurs »).
+Lien avec le TP : un exercice qui impose un tri et qui reçoit les bons documents dans le mauvais ordre ne rapporte que la moitié des points (🟡 dans r510-verifier). Renvoi : ex. 62 (« Les 3 plus gros emprunteurs »).
 -->
 
 ---
@@ -1645,7 +1645,7 @@ Rappeler les deux pièges : un tableau écrit dans le filtre demande une égalit
 <tr><td><code>&#36;pull</code> · <code>&#36;pullAll</code></td><td>retire selon une condition · retire ces valeurs</td></tr>
 <tr><td><code>&#36;pop: 1</code> · <code>&#36;pop: -1</code></td><td>retire le dernier · le premier élément</td></tr>
 <tr><td><code>"tab.&#36;"</code> · <code>"tab.1"</code></td><td>l'élément trouvé par le filtre · l'élément d'indice 1</td></tr>
-<tr><td><code>"tab.&#36;[]"</code> · <code>"tab.&#36;[x]"</code></td><td>tous les éléments · ceux retenus par <code>arrayFilters</code> (bonus 4)</td></tr>
+<tr><td><code>"tab.&#36;[]"</code> · <code>"tab.&#36;[x]"</code></td><td>tous les éléments · ceux retenus par <code>arrayFilters</code> (exercices 57 et 58)</td></tr>
 </table></div>
 <div class="carte violet"><b class="t">Agréger : dans un pipeline</b>
 <table>
@@ -1660,7 +1660,7 @@ Rappeler les deux pièges : un tableau écrit dans le filtre demande une égalit
 <!--
 Diapo de référence.
 
-$push ajoute même si la valeur est déjà là ; $addToSet non. $pull retire selon une condition écrite comme un filtre ; $pullAll retire une liste de valeurs exactes. "tab.$" modifie l'élément trouvé par le filtre ; "tab.$[]" tous les éléments ; "tab.$[x]" ceux qui vérifient la condition de arrayFilters (bonus 4 du TP1).
+$push ajoute même si la valeur est déjà là ; $addToSet non. $pull retire selon une condition écrite comme un filtre ; $pullAll retire une liste de valeurs exactes. "tab.$" modifie l'élément trouvé par le filtre ; "tab.$[]" tous les éléments ; "tab.$[x]" ceux qui vérifient la condition de arrayFilters (exercices 57 et 58 du TP1).
 -->
 
 ---

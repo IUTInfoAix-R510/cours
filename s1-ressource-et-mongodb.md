@@ -158,7 +158,7 @@ En une phrase pour le syllabus : justificatif d'absence sous 48 h, défaillance 
 <!--
 (45 s)
 
-Les quatre objectifs reprennent les niveaux « Comprendre » et « Appliquer » de l'énoncé du TP1 (exemples A à C, exercices 1 à 25).
+Les quatre objectifs reprennent les niveaux « Comprendre » et « Appliquer » de l'énoncé du TP1 (exemples A à C, exercices 1 à 40).
 
 Le pont avec SQL revient à chaque partie : ce qui se transpose, et l'endroit où l'analogie casse (un champ peut manquer, un tableau se teste sans jointure, une mise à jour se rejoue ou non).
 
@@ -370,7 +370,7 @@ Comment ranger les films dans une collection ?
 <!--
 (10 s)
 
-Même titre que la partie 1 de l'énoncé du TP1 (exemples A à C, exercices 1 et 2).
+Même titre que la partie 1 de l'énoncé du TP1 (exemples A à C, exercices 1 à 4).
 -->
 
 ---
@@ -537,9 +537,9 @@ Quel film projeter au ciné-club ? La question s'affine, un opérateur à la foi
 <!--
 (10 s)
 
-Même titre que la partie 2 de l'énoncé du TP1 (exercices 3 à 14). Une seule question, celle du ciné-club, reprise dans chaque titre : chaque contrainte de plus fait naître un opérateur, après un essai avec ce qu'on sait déjà.
+Même titre que la partie 2 de l'énoncé du TP1 (exercices 5 à 23). Une seule question, celle du ciné-club, reprise dans chaque titre : chaque contrainte de plus fait naître un opérateur, après un essai avec ce qu'on sait déjà.
 
-Les contraintes ne s'additionnent pas toutes dans un même filtre, volontairement : une égalité sur un champ et une borne sur un autre, c'est la forme d'un exercice du TP (le 5). On ne la montre pas.
+Les contraintes ne s'additionnent pas toutes dans un même filtre, volontairement : une égalité sur un champ et une borne sur un autre, c'est la forme d'un exercice du TP (le 7). On ne la montre pas.
 -->
 
 ---
@@ -680,7 +680,7 @@ Un opérateur de comparaison ($lt, $gt…) ignore un document sans le champ. $ne
 
 Piège à signaler, vérifié sur MongoDB 9.0.4 : le filtre { duree: null } trouve aussi le Dîner de cons, parce qu'il trouve à la fois les champs à null et les champs absents. Pour l'absence seule, c'est $exists: false.
 
-Renvoi : exercice 11 (on teste la présence d'un champ, pas sa valeur), et exercice 25 en partie 4.
+Renvoi : exercice 13 (on teste la présence d'un champ, pas sa valeur), et exercice 38 en partie 4.
 -->
 
 ---
@@ -717,7 +717,7 @@ Le réflexe, pour deux genres : écrire les deux dans un tableau. Raté : un tab
 
 $nin, vérifié sur MongoDB 9.0.4 : { genres: { $nin: ["animation"] } } renvoie La Haine, les Glaneurs, Amélie et le Dîner de cons, qui n'a pas de genres. En SQL, NULL NOT IN (…) n'est jamais vrai.
 
-Renvois : exercices 12 et 13.
+Renvois : exercices 14 et 15.
 -->
 
 ---
@@ -762,7 +762,7 @@ Résultats obtenus sur MongoDB 9.0.4, y compris ceux du tableau.
 
 Le premier essai, avec ce qu'on sait : l'égalité porte sur le titre entier, « Le » ne trouve rien. Le second : /^Le/ trouve aussi « Les Glaneurs ». Un motif ne s'arrête pas au mot : il faut dire ce qui suit (ici, l'espace).
 
-^ ancre au début, $ à la fin ; sans ancre, le motif peut être n'importe où dans la chaîne. L'autre écriture, vérifiée sur MongoDB 9.0.4 : { titre: { $regex: "^le ", $options: "i" } } trouve les mêmes deux films que /^le /i. L'énoncé (exercice 14) donne un tableau de motifs ; le tuteur sait approfondir les expressions régulières (« J'aimerais en savoir plus sur les expressions régulières »).
+^ ancre au début, $ à la fin ; sans ancre, le motif peut être n'importe où dans la chaîne. L'autre écriture, vérifiée sur MongoDB 9.0.4 : { titre: { $regex: "^le ", $options: "i" } } trouve les mêmes deux films que /^le /i. L'énoncé (exercice 16) donne un tableau de motifs ; le tuteur sait approfondir les expressions régulières (« J'aimerais en savoir plus sur les expressions régulières »).
 -->
 
 ---
@@ -804,7 +804,7 @@ Les 3 films depuis 2000 : Chihiro, les Glaneurs, Amélie. distinct("genres") dé
 
 count() et find().count(), qu'on trouve dans de vieux exemples, sont dépréciés. On écrit countDocuments().
 
-Renvois : exercices 7 à 10.
+Renvois : exercices 9 à 12.
 -->
 
 ---
@@ -821,7 +821,7 @@ Comment changer un film sans le réécrire, et sans rien casser si on rejoue ?
 <!--
 (10 s)
 
-Même titre que la partie 3 de l'énoncé du TP1 (exercices 15 à 22).
+Même titre que la partie 3 de l'énoncé du TP1 (exercices 24 à 35).
 -->
 
 ---
@@ -922,7 +922,7 @@ L'encadré reprend le fil des diapos « De SQL à MongoDB » et « Le film sans 
 
 $addToSet, non demandé dans le TP1 : il ajoute un élément au tableau seulement s'il n'y est pas déjà.
 
-Renvois : exercices 15 à 19, 21 et 22.
+Renvois : exercices 24 à 28, 30 et 31.
 -->
 
 ---
@@ -975,7 +975,7 @@ Résultat obtenu sur MongoDB 9.0.4, après les six exécutions (les trois lignes
 
 D'où le conseil de l'énoncé : éviter Ctrl+Alt+R dès qu'on a écrit des mises à jour, et réparer avec r510-recharger --avant N si un $inc est passé deux fois. Le même Ctrl+Alt+R rejoue aussi les insertions : erreur E11000 sur les _id déjà présents.
 
-C'est aussi ce que vérifie le correcteur automatique sur l'exercice 20 : il l'exécute deux fois de suite. Transition : comment créer un document s'il manque, et rester idempotent ?
+C'est aussi ce que vérifie le correcteur automatique sur l'exercice 29 : il l'exécute deux fois de suite. Transition : comment créer un document s'il manque, et rester idempotent ?
 -->
 
 ---
@@ -1050,7 +1050,7 @@ Sur un capteur déjà installé, la même forme ne touche pas à ce qui n'est é
 
 L'ordre des champs du document créé (type avant piece) vient du filtre : MongoDB l'a construit ainsi, on le recopie tel quel.
 
-Le correcteur automatique exécute l'exercice 20 deux fois de suite, et aussi sur une base où le document existe déjà avec d'autres valeurs : seul le champ visé par la consigne doit changer. L'idée reviendra en S4 (bucket alimenté par upsert) et en S5 (MERGE de Cypher).
+Le correcteur automatique exécute l'exercice 29 deux fois de suite, et aussi sur une base où le document existe déjà avec d'autres valeurs : seul le champ visé par la consigne doit changer. L'idée reviendra en S4 (bucket alimenté par upsert) et en S5 (MERGE de Cypher).
 
 L'upsert s'écrit avec updateOne et l'option { upsert: true }. update(), qu'on voit dans de vieux exemples, est déprécié.
 -->
@@ -1069,7 +1069,7 @@ Comment retirer des films, et seulement ceux-là ?
 <!--
 (10 s)
 
-Même titre que la partie 4 de l'énoncé du TP1 (exercices 23 à 25).
+Même titre que la partie 4 de l'énoncé du TP1 (exercices 36 à 40).
 -->
 
 ---
@@ -1132,7 +1132,7 @@ Lire le schéma de gauche à droite : trois suppressions de portée croissante. 
 
 En production, sans r510-recharger, seule une sauvegarde permettrait de récupérer des documents supprimés. remove() est déprécié : on écrit deleteOne ou deleteMany. Pour essayer drop(), le faire sur la collection brouillon, jamais sur employes.
 
-Renvois : exercices 23 à 25.
+Renvois : exercices 36 à 38.
 -->
 
 ---
@@ -1200,10 +1200,10 @@ Le bandeau conclut la question directrice et ouvre la S2 : documents imbriqués,
 2. Partie 1, premiers documents : **25 min**
 3. Partie 2, lire : **1 h 10**
 4. Partie 3, modifier : **55 min**
-5. Partie 4, supprimer : **20 min**
+5. Partie 4, supprimer : **25 min**
 6. **Premier rendu** : `r510-rendre`, **10 min**
 
-<p style="font-size: 0.85em; margin: 0;">Minutage indicatif, sur une séance de 4 h.</p>
+<p style="font-size: 0.85em; margin: 0;">Minutage indicatif. Chaque partie finit par des exercices difficiles : au besoin, finissez-les avant la séance 2.</p>
 
 <div class="carte orange">
 <b class="t">📅 Rendu final du TP1</b>
@@ -1215,7 +1215,7 @@ dimanche 6 décembre 2026, 23&nbsp;h&nbsp;59
 
 <div class="carte vert">
 <b class="t">Les points</b>
-Parties 1 à 4 : 25 exercices, 100 des 208 points du TP1, qui compte pour 16 % de la note.
+Parties 1 à 4 : 40 exercices, 160 des 322 points du TP1, qui compte pour 16 % de la note.
 </div>
 
 <div class="carte vert">
@@ -1238,11 +1238,11 @@ Durée du point cours : 28 min 10 s au total (somme des durées notées en tête
 
 Rappeler les trois rendus du TP1 : fin de séance 1, fin de séance 2, rendu final au plus tard le dimanche 6 décembre 2026 à 23 h 59.
 
-Les quatre vérifications de l'énoncé : r510-mongo status, r510-recharger, mongosh tp1 --quiet --eval 'db.employes.countDocuments()' qui doit afficher 12, puis r510-verifier qui finit sur 0/208.
+Les quatre vérifications de l'énoncé : r510-mongo status, r510-recharger, mongosh tp1 --quiet --eval 'db.employes.countDocuments()' qui doit afficher 12, puis r510-verifier qui finit sur 0/322.
 
 Partie 1 très guidée (exemples A à C), partie 2 : la boucle écrire, exécuter, lire, corriger.
 
-Minutage : point cours, 28 min ; mise en place, 20 min ; partie 1 (2 exercices et 3 exemples guidés), 25 min ; partie 2 (12 exercices), 1 h 10 ; partie 3 (8 exercices), 55 min ; partie 4 (3 exercices), 20 min ; rendu, 10 min. Le total fait 28 + 20 + 25 + 70 + 55 + 20 + 10 = 3 h 48 : il reste un peu plus de dix minutes de marge. Si le groupe a besoin d'un rappel au début de la partie 3 ou 4, revenir sur la prédiction de la partie concernée (diapos 27 et 32) plutôt que de reprojeter toute la partie.
+Minutage : point cours, 28 min ; mise en place, 20 min ; partie 1 (4 exercices et 3 exemples guidés), 25 min ; partie 2 (19 exercices), 1 h 10 ; partie 3 (12 exercices), 55 min ; partie 4 (5 exercices), 25 min ; rendu, 10 min. Le total fait 28 + 20 + 25 + 70 + 55 + 25 + 10 = 3 h 53. Les exercices difficiles qui ferment chaque partie (3, 4, 17 à 23, 32 à 35, 39, 40) occupent les rapides ; les autres les finissent avant la séance 2. Si le groupe a besoin d'un rappel au début de la partie 3 ou 4, revenir sur la prédiction de la partie concernée (diapos 27 et 32) plutôt que de reprojeter toute la partie.
 -->
 
 ---
