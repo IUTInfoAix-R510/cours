@@ -32,14 +32,14 @@ Séance 1 · TP1, parties 1 à 4 · semaine du 23 novembre 2026
 <!--
 (20 s)
 
-Point cours d'environ 28 minutes, en un seul temps, en début de séance (somme des durées notées en tête de chaque diapo) :
+Point cours d'environ 29 minutes, en un seul temps, en début de séance (somme des durées notées en tête de chaque diapo) :
 - la ressource, diapos 2 à 4 : 3 min ;
 - objectifs, puis « Du relationnel au document » (diapos 5 à 10) : 4 min 40 ;
 - le playground (diapo 11) : 1 min 45 ;
-- parties 1 à 4 (diapos 12 à 33) : 16 min 15 (partie 1 : 2 min 55 ; partie 2 : 6 min 10 ; partie 3 : 5 min 55 ; partie 4 : 1 min 15), dont une prédiction par partie (diapos 14, 19, 27 et 32) ;
-- « À retenir » (34), les deux diapos « À vous » (35 et 36), puis « Des questions ? » (37) : 2 min 10.
+- parties 1 à 4 (diapos 12 à 34) : 17 min 15 (partie 1 : 2 min 55 ; partie 2 : 7 min 10 ; partie 3 : 5 min 55 ; partie 4 : 1 min 15), dont une prédiction par partie (diapos 14, 19, 28 et 33) ;
+- « À retenir » (35), les deux diapos « À vous » (36 et 37), puis « Des questions ? » (38) : 2 min 10.
 
-Total : 28 min 10, titre compris (37 diapos projetées).
+Total : 29 min 10, titre compris (38 diapos projetées).
 
 La question directrice est posée ici, reprise en sous-titre de chaque intercalaire et conclue dans « À retenir ».
 
@@ -809,6 +809,43 @@ Renvois : exercices 9 à 12.
 
 ---
 
+## Le programme du ciné-club, deux films par page : la page 2 ?
+
+<style scoped>
+pre { font-size: 0.7em; }
+</style>
+
+```js
+db.films.find({}, { _id: 0, titre: 1 }).sort({ titre: 1 }).skip(2).limit(2)
+// [ { titre: 'Le Dîner de cons' }, { titre: 'Le Voyage de Chihiro' } ]
+db.films.find({}, { _id: 0, titre: 1 }).sort({ titre: 1 }).limit(2).skip(2)
+// [ { titre: 'Le Dîner de cons' }, { titre: 'Le Voyage de Chihiro' } ]
+```
+
+<div class="g3" style="font-size: 0.76em; margin-top: 0.5rem; align-items: stretch;">
+<div class="carte"><b class="t"><code>skip(n)</code></b>Saute les n premiers documents : <code>OFFSET n</code> en SQL.</div>
+<div class="carte"><b class="t">Toujours le même ordre</b>Le serveur trie, puis saute, puis limite, quel que soit l'ordre d'écriture.</div>
+<div class="carte orange"><b class="t"><code>limit</code> compte après le saut</b>Page 2 : <code>skip(2).limit(2)</code>, pas <code>limit(4)</code>. Les films sautés ne comptent pas.</div>
+</div>
+
+<!--
+(1 min)
+
+La question du ciné-club : le site affiche le programme par ordre alphabétique, deux films par page ; que montre la page 2 ?
+
+Résultats obtenus sur MongoDB 9.0.4, avec les six films du script de rechargement. Le tri complet par titre : Amélie Poulain, La Haine, Le Dîner de cons, Le Voyage de Chihiro, Les Glaneurs et la Glaneuse, Mon voisin Totoro. La page 2 est donc le troisième et le quatrième. En SQL : ORDER BY titre LIMIT 2 OFFSET 2.
+
+Avant d'afficher la diapo, depuis la précédente, demander ce que donne .limit(2).skip(2) : la page 2, une page vide, ou autre chose ? Beaucoup lisent les méthodes de gauche à droite : on garderait deux films, puis on en sauterait deux, donc un résultat vide. Or le résultat est le même : comme pour sort et limit, avec find, le serveur applique toujours le saut avant la limite. limit compte donc les documents qui restent après le saut, jamais ceux qu'on a sautés. En S2, dans un pipeline, l'ordre des étapes comptera : on y reviendra avec $sort et $limit.
+
+Piège fréquent au TP1 : compter dans limit les documents qu'on vient de sauter.
+
+Documentation : cursor.skip() et cursor.limit() dans le manuel MongoDB (liens dans l'énoncé du TP1, partie 2).
+
+Renvoi : exercice 17.
+-->
+
+---
+
 <!-- header: Partie 3 · modifier -->
 
 <!-- _class: lead -->
@@ -1151,7 +1188,7 @@ Un film entier dans un document, lu sans jointure. `_id` unique ; les types comp
 <div class="carte">
 <b class="t">Lire</b>
 
-`find(filtre, projection)` ; un opérateur `$…` à la place de la valeur ; sur un tableau, un élément suffit ; `sort`, `limit`, `countDocuments`, `distinct`.
+`find(filtre, projection)` ; un opérateur `$…` à la place de la valeur ; sur un tableau, un élément suffit ; `sort`, `skip`, `limit`, `countDocuments`, `distinct`.
 
 </div>
 <div class="carte">
@@ -1234,7 +1271,7 @@ Parties 1 à 4 : 40 exercices, 160 des 322 points du TP1, qui compte pour 16 % d
 <!--
 (45 s)
 
-Durée du point cours : 28 min 10 s au total (somme des durées notées en tête de chaque diapo, de la diapo de titre à « Des questions ? »), en un seul temps, avant le travail.
+Durée du point cours : 29 min 10 s au total (somme des durées notées en tête de chaque diapo, de la diapo de titre à « Des questions ? »), en un seul temps, avant le travail.
 
 Rappeler les trois rendus du TP1 : fin de séance 1, fin de séance 2, rendu final au plus tard le dimanche 6 décembre 2026 à 23 h 59.
 
@@ -1242,7 +1279,7 @@ Les quatre vérifications de l'énoncé : r510-mongo status, r510-recharger, mon
 
 Partie 1 très guidée (exemples A à C), partie 2 : la boucle écrire, exécuter, lire, corriger.
 
-Minutage : point cours, 28 min ; mise en place, 20 min ; partie 1 (4 exercices et 3 exemples guidés), 25 min ; partie 2 (19 exercices), 1 h 10 ; partie 3 (12 exercices), 55 min ; partie 4 (5 exercices), 25 min ; rendu, 10 min. Le total fait 28 + 20 + 25 + 70 + 55 + 25 + 10 = 3 h 53. Les exercices difficiles qui ferment chaque partie (3, 4, 17 à 23, 32 à 35, 39, 40) occupent les rapides ; les autres les finissent avant la séance 2. Si le groupe a besoin d'un rappel au début de la partie 3 ou 4, revenir sur la prédiction de la partie concernée (diapos 27 et 32) plutôt que de reprojeter toute la partie.
+Minutage : point cours, 29 min ; mise en place, 20 min ; partie 1 (4 exercices et 3 exemples guidés), 25 min ; partie 2 (19 exercices), 1 h 10 ; partie 3 (12 exercices), 55 min ; partie 4 (5 exercices), 25 min ; rendu, 10 min. Le total fait 29 + 20 + 25 + 70 + 55 + 25 + 10 = 3 h 54. Les exercices difficiles qui ferment chaque partie (3, 4, 17 à 23, 32 à 35, 39, 40) occupent les rapides ; les autres les finissent avant la séance 2. Si le groupe a besoin d'un rappel au début de la partie 3 ou 4, revenir sur la prédiction de la partie concernée (diapos 28 et 33) plutôt que de reprojeter toute la partie.
 -->
 
 ---
