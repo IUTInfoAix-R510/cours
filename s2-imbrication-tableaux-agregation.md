@@ -40,7 +40,7 @@ Le fil du premier temps est la grille de la diapo 7 : quatre cibles (un champ d'
 
 Second temps, quand la majorité du groupe attaque la partie 7 : diapos 25 à 38, 12 min 40, plus 10 s pour « Des questions ? » (diapo 39).
 
-Le cours seul dure 30 min 40 (somme des durées notées en tête de chaque diapo, « À vous » et « Des questions ? » compris), pour 39 diapos projetées. Si le temps manque : les diapos 12 et 15 (projeter) et 36 (le pipeline complet et le SQL) se lisent vite, l'énoncé les reprend ; l'annexe (après les Crédits, 6 diapos, dont le pipeline document par document) n'est pas projetée.
+Le cours seul dure 30 min 40 (somme des durées notées en tête de chaque diapo, « À vous » et « Des questions ? » compris), pour 39 diapos projetées. Si le temps manque : les diapos 12 et 15 (projeter) et 35 (variante B, une moyenne par capteur) se lisent vite, l'énoncé les reprend ; l'annexe (après les Crédits, 6 diapos, dont le pipeline document par document) n'est pas projetée.
 
 Les exemples portent sur deux jeux de données, pas sur ceux du TP : les films de la séance 1, enrichis d'un document imbriqué (realisation) et d'un tableau de documents (seances), et cinq capteurs. Tout a été exécuté sur MongoDB 9.0.4, et les résultats affichés sont ceux obtenus. Le script qui recharge chaque jeu est dans les notes de la diapo qui le présente (diapos 9 et 26). Pour rejouer en direct, le coller dans essais.mongodb.js : les démos tournent dans une base à part, demo (use('demo')), que le correcteur automatique ne lit pas, et chaque script commence par vider sa collection : on peut le relancer avant chaque essai.
 -->
@@ -1024,7 +1024,9 @@ Comment tirer une **statistique** de documents qui rangent leurs mesures dans un
 <!--
 (10 s)
 
-Début du second temps : à projeter quand la majorité du groupe attaque la partie 7. Diapos 23 à 36, 12 min 40. Même titre que la partie 7 de l'énoncé du TP1 (ex. 60 à 67).
+Début du second temps : à projeter quand la majorité du groupe attaque la partie 7. Diapos 25 à 38, 12 min 40. Même titre que la partie 7 de l'énoncé du TP1 (ex. 60 à 67).
+
+Le fil du second temps : une seule question (la température moyenne de chaque pièce, triée), à laquelle le pipeline répond une étape à la fois (diapos 27 à 33). Chaque diapo de cette ligne porte une étiquette « Étape N » avec le nombre de documents qui entrent et qui sortent : 5 → 4 → 9 → 3 → 3 → 3. Viennent ensuite trois variantes de la question, sur les mêmes capteurs (diapos 34 à 36) : filtrer les groupes, une moyenne par capteur, les deux mesures les plus chaudes.
 -->
 
 ---
@@ -1091,6 +1093,8 @@ Montrer la démarche en direct : on écrit l'étape 1, on sélectionne, Ctrl+Alt
 
 ---
 
+<p class="etiquette">⚙️ Étape 1 · filtrer · 5 → 4 documents</p>
+
 ## `find` sait filtrer, pas calculer : le pipeline
 
 <img src="assets/schemas/s2-pipeline-principe.svg" alt="Dans le serveur MongoDB, les documents d'une collection traversent des étapes successives : étape 1, filtrer, il en reste moins ; étape 2, découper, il y en a plus ; étape 3, regrouper, il en reste deux, le résultat. Chaque étape reçoit les documents de la précédente et en produit de nouveaux." style="display:block; width:88%; margin:0.2em auto 0;">
@@ -1126,6 +1130,8 @@ mongosh accepte une étape isolée, aggregate({ $match: ... }), mais la document
 -->
 
 ---
+
+<p class="etiquette">⚙️ Étape 2 · regrouper tout de suite ? · 4 → ? documents</p>
 
 ## Regrouper tout de suite par pièce ?
 
@@ -1164,6 +1170,8 @@ Le $ en tête d'une chaîne désigne la valeur d'un champ du document courant : 
 -->
 
 ---
+
+<p class="etiquette">⚙️ Étape 2 · découper · 4 → 9 documents</p>
 
 ## `moyenne: null` : il faut un document par mesure
 
@@ -1214,6 +1222,8 @@ Renvoi : ex. 60, 63 et 64 (« il faut d'abord un document par couple... »).
 
 ---
 
+<p class="etiquette">⚙️ Étape 3 · regrouper · 9 → 3 documents</p>
+
 ## `$group` : un document par pièce
 
 <div class="cols" style="grid-template-columns: 1.15fr 1fr; align-items: center;">
@@ -1242,7 +1252,7 @@ Renvoi : ex. 60, 63 et 64 (« il faut d'abord un document par couple... »).
 </div>
 </div>
 
-<img src="assets/schemas/s2-group.svg" alt="$group : les 9 documents issus de $unwind sont rangés par pièce. Salon reçoit 19.5, 21, 22.5 et 20 ; Cuisine 18 et 23 ; Chambre 17, 17.5 et 18. Chaque groupe donne un document : Salon moyenne 20.75, nb 4 ; Cuisine moyenne 20.5, nb 2 ; Chambre moyenne 17.5, nb 3." style="display: block; margin: 0.5em auto 0; width: 100%;">
+<img src="assets/schemas/s2-group.svg" alt="$group : les 9 documents issus de $unwind sont rangés par pièce. Salon reçoit 19.5, 21, 22.5 et 20 ; Cuisine 18 et 23 ; Chambre 17, 17.5 et 18. Chaque groupe donne un document : Salon moyenne 20.75, nb 4 ; Cuisine moyenne 20.5, nb 2 ; Chambre moyenne 17.5, nb 3." style="display: block; margin: 0.3em auto 0; width: 90%;">
 
 <!--
 (1 min 15)
@@ -1256,56 +1266,7 @@ Le tableau des accumulateurs et de leur équivalent SQL est dans l'énoncé, par
 
 ---
 
-## Seulement les pièces à 20 °C ou plus ?
-
-<div class="cols">
-<div class="dense">
-
-**Avant `$group` : `moyenne` n'existe pas**
-
-```js
-  // $match, $unwind, puis :
-  { $match: { moyenne: { $gte: 20 } } },
-  { $group: { _id: "$piece",
-      moyenne: { $avg: "$mesures.v" },
-      nb: { $sum: 1 } } }
-// []
-```
-
-</div>
-<div class="dense">
-
-**Après `$group` : il filtre les groupes**
-
-```js
-  // $match, $unwind, $group, puis :
-  { $match: { moyenne: { $gte: 20 } } }
-// [ { _id: 'Cuisine', moyenne: 20.5, nb: 2 },
-//   { _id: 'Salon', moyenne: 20.75, nb: 4 } ]
-```
-
-</div>
-</div>
-
-<div class="box" style="margin-top: 1rem; font-size: 0.85em;">
-
-Un second `$match`, **après** `$group`, filtre sur un champ que `$group` a produit : c'est le `HAVING` du SQL.
-
-</div>
-
-<!--
-(1 min)
-
-Le besoin : on ne veut plus que les pièces dont la moyenne atteint 20 °C. Le réflexe : un $match, placé comme d'habitude en tête, avant le $group. Il ne renvoie rien : avant le $group, les documents sont des mesures, et aucun n'a de champ moyenne. Le filtre doit venir après l'étape qui produit le champ. La Chambre (17.5) est écartée.
-
-Sorties obtenues sur MongoDB 9.0.4 (étapes $match { type: "temperature" } et $unwind en tête, non recopiées ; ordre des groupes quelconque).
-
-C'est le WHERE et le HAVING du SQL : même étape $match, deux places, deux sens. Cette variante ne fait pas partie du pipeline final : la question des capteurs porte sur toutes les pièces.
-
-Renvoi : ex. 64 (« le seuil porte sur les groupes »). Ne pas en dire plus.
--->
-
----
+<p class="etiquette">⚙️ Étape 3 · regrouper, suite · 9 → 3 documents</p>
 
 ## Afficher l'étage : un champ de `$group` est un accumulateur
 
@@ -1359,6 +1320,8 @@ Renvoi : ex. 64 (« gardez son nom avec un accumulateur »). Ne pas en dire plus
 
 ---
 
+<p class="etiquette">⚙️ Étape 4 · mettre en forme · 3 → 3 documents</p>
+
 ## Le résultat s'appelle `_id` : renommer et arrondir
 
 <p class="petit" style="margin: 0 0 0.2rem;">Après <code>&#36;group</code>, la pièce s'appelle <code>_id</code> et la moyenne du Salon vaut 20.75 : on veut <code>piece</code>, et une décimale.</p>
@@ -1394,6 +1357,122 @@ Sortie obtenue sur MongoDB 9.0.4 (trois documents, dans un ordre quelconque ; le
 -->
 
 ---
+
+<p class="etiquette">⚙️ Étape 5 · trier · 3 → 3 documents</p>
+
+## `$sort` : le pipeline complet, et son équivalent SQL
+
+<div class="cols-62" style="align-items: center;">
+<div class="dense">
+
+```js
+db.capteurs.aggregate([
+  { $match: { type: "temperature" } },     // WHERE
+  { $unwind: "$mesures" },                 // JOIN mesures
+  { $group: { _id: "$piece",               // GROUP BY
+      etage: { $first: "$etage" },
+      moyenne: { $avg: "$mesures.v" },
+      nb: { $sum: 1 } } },
+  { $project: { _id: 0, piece: "$_id",     // SELECT
+      etage: "$etage", nb: "$nb",
+      moyenne: { $round: ["$moyenne", 1] } } },
+  { $sort: { moyenne: -1 } }               // ORDER BY
+])
+// [ { piece: 'Salon', etage: 0, nb: 4, moyenne: 20.8 },
+//   { piece: 'Cuisine', etage: 0, nb: 2, moyenne: 20.5 },
+//   { piece: 'Chambre', etage: 1, nb: 3, moyenne: 17.5 } ]
+```
+
+</div>
+<div style="font-size: 0.85em;">
+
+| SQL | Étape |
+|---|---|
+| `WHERE` | `$match` |
+| une ligne par mesure | `$unwind` |
+| `GROUP BY` | `$group` |
+| `HAVING` | `$match` après |
+| `SELECT` | `$project` |
+| `ORDER BY` | `$sort` |
+| `LIMIT` | `$limit` |
+
+</div>
+</div>
+
+<p class="petit centre" style="margin-top: 0.4rem;"><code>&#36;sort</code> : même convention que <code>sort()</code> de <code>find</code> ; sans lui, l'ordre des groupes est quelconque.<br>Nombre de documents, de la collection au résultat : <b>5 → 4 → 9 → 3 → 3 → 3</b>.</p>
+
+<!--
+(1 min)
+
+Dernière étape : l'ordre des groupes de $group change d'une exécution à l'autre ; { $sort: { moyenne: -1 } } le fixe : Salon, Cuisine, Chambre. Même convention 1 / -1 que sort() dans find : ORDER BY … ASC, DESC ; plusieurs clés départagent les ex aequo ({ moyenne: -1, piece: 1 }).
+
+Le pipeline est complet : c'est lui qui répond à la question de la diapo « Cinq capteurs ». Lire le code avec la colonne SQL : c'est le repère des étudiants qui viennent du relationnel. L'analogie casse à deux endroits : $unwind n'a pas d'équivalent direct (dans un schéma relationnel, les mesures seraient dans une table à part, et la jointure donnerait une ligne par mesure) ; et l'ordre des étapes est celui qu'on écrit, alors qu'en SQL l'ordre des clauses est fixé. $first n'a pas d'équivalent non plus : en SQL, on écrirait GROUP BY piece, etage.
+
+Résultat obtenu sur MongoDB 9.0.4, recopié sous le pipeline. La ligne du bas se lit avec les étapes : la collection a 5 documents, $match en retire (4), $unwind en crée (9, un par mesure), $group les rassemble (3, un par pièce), $project et $sort changent leur forme et leur ordre, pas leur nombre. C'est la question à se poser avant chaque étape : combien de documents entrent, et de quelle forme ? Le schéma « document par document » est en annexe.
+
+Lien avec le TP : un exercice qui impose un tri et qui reçoit les bons documents dans le mauvais ordre ne rapporte que la moitié des points (🟡 dans r510-verifier).
+
+Transition : deux lignes du tableau, HAVING et LIMIT, ne sont pas dans ce pipeline. Ce sont deux des trois variantes qui suivent, chacune une autre question sur les mêmes capteurs.
+
+Pour la pagination d'une API (projet), $skip: n saute les n premiers documents : $sort, puis $skip, puis $limit.
+-->
+
+---
+
+<p class="etiquette">🔀 Variante A · filtrer les groupes</p>
+
+## Seulement les pièces à 20 °C ou plus ?
+
+<div class="cols">
+<div class="dense">
+
+**Avant `$group` : `moyenne` n'existe pas**
+
+```js
+  // $match, $unwind, puis :
+  { $match: { moyenne: { $gte: 20 } } },
+  { $group: { _id: "$piece",
+      moyenne: { $avg: "$mesures.v" },
+      nb: { $sum: 1 } } }
+// []
+```
+
+</div>
+<div class="dense">
+
+**Après `$group` : il filtre les groupes**
+
+```js
+  // $match, $unwind, $group, puis :
+  { $match: { moyenne: { $gte: 20 } } }
+// [ { _id: 'Cuisine', moyenne: 20.5, nb: 2 },
+//   { _id: 'Salon', moyenne: 20.75, nb: 4 } ]
+```
+
+</div>
+</div>
+
+<div class="box" style="margin-top: 1rem; font-size: 0.85em;">
+
+Un second `$match`, **après** `$group`, filtre sur un champ que `$group` a produit : c'est le `HAVING` du SQL.
+
+</div>
+
+<!--
+(1 min)
+
+Le besoin : on ne veut plus que les pièces dont la moyenne atteint 20 °C. Le réflexe : un $match, placé comme d'habitude en tête, avant le $group. Il ne renvoie rien : avant le $group, les documents sont des mesures, et aucun n'a de champ moyenne. Le filtre doit venir après l'étape qui produit le champ. La Chambre (17.5) est écartée.
+
+Sorties obtenues sur MongoDB 9.0.4 (étapes $match { type: "temperature" } et $unwind en tête, non recopiées ; ordre des groupes quelconque).
+
+C'est le WHERE et le HAVING du SQL : même étape $match, deux places, deux sens. Cette variante ne fait pas partie du pipeline final : la question des capteurs porte sur toutes les pièces.
+
+Renvoi : ex. 64 (« le seuil porte sur les groupes »). Ne pas en dire plus.
+-->
+
+---
+
+<p class="etiquette">🔀 Variante B · une moyenne par capteur</p>
 
 ## Par document ou par groupe ?
 
@@ -1445,106 +1524,59 @@ Renvoi : ex. 61 et 62 (« Ici, pas besoin de $group : chaque livre porte ses avi
 
 ---
 
+<p class="etiquette">🔀 Variante C · les deux mesures les plus chaudes</p>
+
 ## `$sort` et `$limit` : l'ordre des étapes compte
+
+<p class="petit" style="margin: 0 0 0.3rem;">Après <code>&#36;match</code> et <code>&#36;unwind</code> (9 mesures) :</p>
 
 <div class="cols">
 <div class="dense">
 
-**Séance 1 : `find` trie toujours, puis limite**
+**`$limit` avant `$sort`**
 
 ```js
-db.films.find({}, { _id: 0, titre: 1, duree: 1 })
-  .limit(2).sort({ duree: -1 })
-// [ { titre: 'Le Voyage de Chihiro', duree: 125 },
-//   { titre: 'Amélie Poulain', duree: 122 } ]
-```
-
-**Pipeline : `$limit` avant `$sort`**
-
-```js
-db.films.aggregate([ { $limit: 2 },
-  { $sort: { duree: -1 } },
-  { $project: { _id: 0, titre: 1, duree: 1 } } ])
-// [ { titre: 'Le Voyage de Chihiro', duree: 125 },
-//   { titre: 'Mon voisin Totoro', duree: 86 } ]
+  { $limit: 2 },
+  { $sort: { "mesures.v": -1 } },
+  { $project: { _id: 0, piece: 1, v: "$mesures.v" } }
+// [ { piece: 'Salon', v: 21 },
+//   { piece: 'Salon', v: 19.5 } ]
 ```
 
 </div>
-<div class="petit">
+<div class="dense">
 
-- Sans `$sort`, l'ordre des documents **n'est pas garanti** : un résultat trié demande un `$sort` explicite.
-- `$limit: n` coupe le flux **dans l'ordre où il le reçoit** : il se place **après** `$sort`.
+**`$sort` avant `$limit`**
+
+```js
+  { $sort: { "mesures.v": -1 } },
+  { $limit: 2 },
+  { $project: { _id: 0, piece: 1, v: "$mesures.v" } }
+// [ { piece: 'Cuisine', v: 23 },
+//   { piece: 'Salon', v: 22.5 } ]
+```
 
 </div>
 </div>
+
+<p class="petit" style="margin-top: 0.5rem;"><code>&#36;limit: n</code> coupe le flux <b>dans l'ordre où il le reçoit</b> : à gauche, les deux premières mesures du capteur C1. Pour « les n plus… », il se place <b>après</b> <code>&#36;sort</code>.</p>
 
 <div class="warn" style="margin-top: 0.8rem;">
 
-`find` trie toujours avant de limiter ; un pipeline exécute ses étapes **dans l'ordre écrit**.
+En séance 1, `find` triait toujours avant de limiter, quel que soit l'ordre de `.sort()` et `.limit()`. Un pipeline exécute ses étapes **dans l'ordre écrit**.
 
 </div>
 
 <!--
-(1 min 15)
+(1 min)
 
-Le contraste avec la séance 1, sur les films (rechargés) : dans find, l'ordre d'appel de .limit() et .sort() ne compte pas, le serveur trie toujours avant de limiter. Dans un pipeline, chaque étape traite ce qu'elle reçoit : $limit: 2 garde les deux premiers films de la collection (Chihiro, Totoro), puis $sort ne trie que ces deux-là. Amélie Poulain (122 min) manque. Sorties obtenues sur MongoDB 9.0.4 ; avec $sort puis $limit, le pipeline rend bien Chihiro et Amélie Poulain.
+Troisième question sur les mêmes capteurs : les deux mesures de température les plus chaudes de la journée. On repart de $match et $unwind (9 documents, une mesure chacun). Avec $limit en premier, le pipeline garde les deux premières mesures du flux, celles de C1 à 8 h et à 12 h, puis ne trie que ces deux-là : la Cuisine (23) manque. Avec $sort puis $limit, on obtient la bonne réponse.
 
-Sur les capteurs : l'ordre des groupes de $group a changé d'une exécution à l'autre ; { $sort: { moyenne: -1 } } le fixe : Salon, Cuisine, Chambre. Même convention 1 / -1 que sort() dans find : ORDER BY … ASC, DESC ; plusieurs clés départagent les ex aequo ({ moyenne: -1, piece: 1 }).
+Sorties obtenues sur MongoDB 9.0.4, sur les capteurs rechargés (le $unwind suit l'ordre de la collection et celui des tableaux).
 
-Lien avec le TP : un exercice qui impose un tri et qui reçoit les bons documents dans le mauvais ordre ne rapporte que la moitié des points (🟡 dans r510-verifier). Renvoi : ex. 62 (« Les 3 plus gros emprunteurs »).
--->
+Le contraste avec la séance 1 : dans find, l'ordre d'appel de .limit() et .sort() ne compte pas, le serveur trie toujours avant de limiter.
 
----
-
-## Le pipeline complet, et son équivalent SQL
-
-<div class="cols-62" style="align-items: center;">
-<div class="dense">
-
-```js
-db.capteurs.aggregate([
-  { $match: { type: "temperature" } },     // WHERE
-  { $unwind: "$mesures" },                 // JOIN mesures
-  { $group: { _id: "$piece",               // GROUP BY
-      etage: { $first: "$etage" },
-      moyenne: { $avg: "$mesures.v" },
-      nb: { $sum: 1 } } },
-  { $project: { _id: 0, piece: "$_id",     // SELECT
-      etage: "$etage", nb: "$nb",
-      moyenne: { $round: ["$moyenne", 1] } } },
-  { $sort: { moyenne: -1 } }               // ORDER BY
-])
-// [ { piece: 'Salon', etage: 0, nb: 4, moyenne: 20.8 },
-//   { piece: 'Cuisine', etage: 0, nb: 2, moyenne: 20.5 },
-//   { piece: 'Chambre', etage: 1, nb: 3, moyenne: 17.5 } ]
-```
-
-</div>
-<div style="font-size: 0.85em;">
-
-| SQL | Étape |
-|---|---|
-| `WHERE` | `$match` |
-| une ligne par mesure | `$unwind` |
-| `GROUP BY` | `$group` |
-| `HAVING` | `$match` après |
-| `SELECT` | `$project` |
-| `ORDER BY` | `$sort` |
-| `LIMIT` | `$limit` |
-
-</div>
-</div>
-
-<p class="centre" style="margin-top: 0.4rem;">Nombre de documents, de la collection au résultat : <b>5 → 4 → 9 → 3 → 3 → 3</b>.</p>
-
-<!--
-(45 s)
-
-La synthèse arrive à la fin, une fois chaque étape construite : c'est le pipeline qui répond à la question de la diapo « Cinq capteurs ». Lire le code avec la colonne SQL : c'est le repère des étudiants qui viennent du relationnel. L'analogie casse à deux endroits : $unwind n'a pas d'équivalent direct (dans un schéma relationnel, les mesures seraient dans une table à part, et la jointure donnerait une ligne par mesure) ; et l'ordre des étapes est celui qu'on écrit, alors qu'en SQL l'ordre des clauses est fixé. $first n'a pas d'équivalent non plus : en SQL, on écrirait GROUP BY piece, etage.
-
-Résultat obtenu sur MongoDB 9.0.4, recopié sous le pipeline. La ligne du bas se lit avec les étapes : la collection a 5 documents, $match en retire (4), $unwind en crée (9, un par mesure), $group les rassemble (3, un par pièce), $project et $sort changent leur forme et leur ordre, pas leur nombre. C'est la question à se poser avant chaque étape : combien de documents entrent, et de quelle forme ? Le schéma « document par document » est en annexe.
-
-Pour la pagination d'une API (projet), $skip: n saute les n premiers documents : $sort, puis $skip, puis $limit.
+Renvoi : ex. 62 (« Les 3 plus gros emprunteurs »).
 -->
 
 ---
@@ -1596,20 +1628,20 @@ Le playground propose pour chaque exercice de la partie 7 un squelette commenté
 
 <div class="g2" style="font-size: 0.8em; align-items: stretch;">
 <div class="carte vert">
-<b class="t">Le pipeline</b>
+<b class="t">⚙️ Le pipeline, étape par étape</b>
 
-- Une suite d'étapes ; chacune reçoit les documents de la précédente.
-- Avant chaque étape : **quelle forme** a le document qui entre ?
+- Avant chaque étape : **combien** de documents entrent, de **quelle forme** ?
 - `$unwind` : un document par élément, avant un `$group` sur les éléments.
-- L'ordre des étapes est celui qu'on écrit : `$match` tôt, `$sort` avant `$limit`.
+- `$group` : un document par valeur de `_id` ; les autres champs sont des accumulateurs (`$sum`, `$avg`, `$first`).
+- `$project` change la forme, `$sort` l'ordre.
 
 </div>
 <div class="carte">
-<b class="t">Par document ou par groupe</b>
+<b class="t">🔀 Les variantes</b>
 
-- `$group` : un document par valeur de `_id` ; les autres champs sont des accumulateurs (`$sum`, `$avg`, `$first`).
-- `$match` après `$group` : `HAVING`.
-- Dans `$project`, `$size` et `$avg` calculent sur le tableau **d'un** document.
+- `$match` après `$group` : il filtre les groupes, c'est le `HAVING`.
+- Dans `$project`, `$avg` et `$size` calculent sur le tableau **d'un** document, sans `$unwind`.
+- L'ordre écrit est l'ordre exécuté : `$match` tôt, `$sort` avant `$limit`.
 
 </div>
 </div>
