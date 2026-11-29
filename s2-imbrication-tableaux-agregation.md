@@ -30,7 +30,7 @@ Séance 2 · TP1, parties 5 à 7 · semaine du 23 novembre 2026
 <!--
 (Hors minutage : plan des temps du point cours.)
 
-Question directrice de la séance : « Tout un livre tient dans un document : comment l'interroger, le modifier, puis en tirer des statistiques ? »
+Question directrice de la séance : « Tout un livre tient dans un document : comment l'interroger, le modifier, puis l'agréger ? »
 
 Le point cours se fait en deux temps, comme le prévoit l'énoncé (questions de modélisation avant la partie 5, second temps avant la partie 7).
 
@@ -38,9 +38,9 @@ Premier temps, en début de séance, 16 min 50 de diapos : diapos 2 à 6 (object
 
 Le fil du premier temps est la grille de la diapo 7 : quatre cibles (un champ d'un document imbriqué, un élément quelconque d'un tableau, un élément précis, deux documents), interrogées en partie 5 puis modifiées en partie 6, dans le même ordre. Chaque diapo des parties 5 et 6 porte son numéro de cible ; « À retenir » est la grille remplie.
 
-Second temps, quand la majorité du groupe attaque la partie 7 : diapos 25 à 41, 15 min 20, plus 10 s pour « Des questions ? » (diapo 42).
+Second temps, quand la majorité du groupe attaque la partie 7 : diapos 25 à 41, 15 min 30, plus 10 s pour « Des questions ? » (diapo 42).
 
-Le cours seul dure 33 min 20 (somme des durées notées en tête de chaque diapo, « À vous » et « Des questions ? » compris), pour 42 diapos projetées. Si le temps manque : les diapos 12 et 15 (projeter) et 38 (variante B, une moyenne par capteur) se lisent vite, l'énoncé les reprend ; l'annexe (après les Crédits, 6 diapos, dont le pipeline document par document) n'est pas projetée.
+Le cours seul dure 33 min 30 (somme des durées notées en tête de chaque diapo, « À vous » et « Des questions ? » compris), pour 42 diapos projetées. Si le temps manque : les diapos 12 et 15 (projeter) et 38 (variante B, une moyenne par capteur) se lisent vite, l'énoncé les reprend ; l'annexe (après les Crédits, 6 diapos, dont le pipeline document par document) n'est pas projetée.
 
 Les exemples portent sur deux jeux de données, pas sur ceux du TP : les films de la séance 1, enrichis d'un document imbriqué (realisation) et d'un tableau de documents (seances), et cinq capteurs. Tout a été exécuté sur MongoDB 9.0.4, et les résultats affichés sont ceux obtenus. Le script qui recharge chaque jeu est dans les notes de la diapo qui le présente (diapos 9 et 26). Pour rejouer en direct, le coller dans essais.mongodb.js : les démos tournent dans une base à part, demo (use('demo')), que le correcteur automatique ne lit pas, et chaque script commence par vider sa collection : on peut le relancer avant chaque essai.
 -->
@@ -53,7 +53,7 @@ Les exemples portent sur deux jeux de données, pas sur ceux du TP : les films d
 
 <div class="bandeau" style="font-size: 0.9em;">
 
-❓ Comment l'**interroger**, le **modifier**, puis en tirer des **statistiques** ?
+❓ Comment l'**interroger**, le **modifier**, puis l'**agréger** ?
 
 </div>
 
@@ -942,7 +942,7 @@ On range ensemble ce qui se lit ensemble : on l'atteint par **chemins**, on le m
 <!--
 (45 s)
 
-La grille de la diapo « Une question pour les parties 5 et 6 », remplie. Première moitié de la réponse à la question directrice : interroger et modifier un livre entier. La seconde moitié (en tirer des statistiques) est l'objet du second temps.
+La grille de la diapo « Une question pour les parties 5 et 6 », remplie. Première moitié de la réponse à la question directrice : interroger et modifier un livre entier. La seconde moitié (l'agréger) est l'objet du second temps.
 
 Faire relire une ligne à voix haute, en demandant à la salle l'exemple de la médiathèque correspondant (le tome de la série, un exemplaire quelconque, l'exemplaire L06-1, l'emprunt) : c'est la transition vers le travail.
 -->
@@ -1019,12 +1019,12 @@ Les assistants du codespace sont configurés en tuteurs : ils expliquent une not
 
 # Reprise : partie 7 - ⚙️ Premiers pipelines d'agrégation
 
-Comment tirer une **statistique** de documents qui rangent leurs mesures dans un tableau ?
+Comment calculer une **moyenne** sur des mesures rangées dans un tableau ?
 
 <!--
 (10 s)
 
-Début du second temps : à projeter quand la majorité du groupe attaque la partie 7. Diapos 25 à 41, 15 min 20. Même titre que la partie 7 de l'énoncé du TP1 (ex. 60 à 67).
+Début du second temps : à projeter quand la majorité du groupe attaque la partie 7. Diapos 25 à 41, 15 min 30. Même titre que la partie 7 de l'énoncé du TP1 (ex. 60 à 67).
 
 Le fil du second temps : une seule question (la température moyenne de chaque pièce, triée), à laquelle le pipeline répond une étape à la fois (diapos 27 à 36). Chaque diapo de cette ligne porte une étiquette « Étape N » avec le nombre de documents qui entrent et qui sortent : 5 → 4 → 9 → 3 → 3 → 3. Viennent ensuite trois variantes de la question, sur les mêmes capteurs (diapos 37 à 39) : filtrer les groupes, une moyenne par capteur, les deux mesures les plus chaudes.
 -->
@@ -1865,11 +1865,11 @@ Renvoi : ex. 62 (« Les 3 plus gros emprunteurs »).
 
 ---
 
-## Écrire un pipeline sans se tromper
+## Un résultat faux, sans erreur : que vérifier ?
 
 <style scoped>
-table { display: table; width: 100%; font-size: 0.74em; margin: 0.8rem 0 0; }
-td:nth-child(1) code, td:nth-child(2) code { white-space: nowrap; }
+table { display: table; width: 100%; font-size: 0.78em; margin: 0.8rem 0 0; }
+td:nth-child(1) { white-space: nowrap; }
 </style>
 
 <div class="box" style="font-size: 0.85em; margin-top: 0;">
@@ -1878,68 +1878,78 @@ td:nth-child(1) code, td:nth-child(2) code { white-space: nowrap; }
 
 </div>
 
-| Au lieu de | Écrire | Pourquoi |
+| Ce qu'on voit | Ce qu'il faut vérifier | Vu |
 |---|---|---|
-| `aggregate({ $match: … })` | `aggregate([ { $match: … } ])` | le pipeline est un **tableau**, même d'une seule étape |
-| `{ $projection: … }` | `{ $project: … }` | `$projection` n'existe pas |
-| `{ $project: { $piece: 1 } }` | `{ $project: { piece: 1 } }` | le `$` va dans la **valeur**, jamais dans la clé |
-| `{ $match: { piece: "$piece" } }` | un filtre, comme dans `find` | dans `$match`, `"$piece"` est une simple chaîne |
+| `moyenne: null` | le tableau n'a pas été découpé : il manque `$unwind` | étape 2 |
+| `[]` | un `$match` sur un champ qui n'existe pas encore, placé avant `$group` | variante A |
+| pas les bons documents | `$limit` placé avant `$sort` | variante C |
+| `[]` | `"$piece"` dans un `$match` : une chaîne, pas la valeur du champ | `$expr`, TP2 |
 
 <div class="warn" style="margin-top: 0.8rem;">
 
-🤖 **Pour le correcteur automatique** : la réponse se **termine** par <code style="white-space: nowrap">db.&lt;collection&gt;.aggregate([...])</code> (ou `.toArray()`). Un `find` ou un calcul placé après vaut 0.
+🤖 **Pour le correcteur automatique** : la réponse se **termine** par le pipeline, et elle s'arrête à la **première erreur**. Une ancienne ligne fausse laissée au-dessus de la bonne vaut 0.
 
 </div>
 
 <!--
 (1 min)
 
-Les messages d'erreur ont été obtenus sur MongoDB 9.0.4 :
-- $projection : « Unrecognized pipeline stage name: '$projection' » ;
-- $piece en clé : « Invalid $project :: caused by :: Consider using $getField or $setField for a field path with '.' or '$'. :: caused by :: FieldPath field names may not start with '$', given '$piece'. » ;
-- { $match: { piece: "$piece" } } ne lève aucune erreur : il compare piece à la chaîne "$piece" et ne renvoie aucun document. Comparer deux champs d'un même document demande $expr, vu au TP2.
+Les quatre erreurs du tableau ne lèvent aucune erreur : MongoDB renvoie un résultat faux, ou vide. Ce sont celles qui coûtent du temps. Chaque ligne renvoie à une diapo de la séquence : moyenne: null (étape 2, $unwind manquant), variante A ($match avant $group : aucun document n'a encore de champ moyenne), variante C ($limit avant $sort). La dernière : { $match: { piece: "$piece" } } compare piece à la chaîne "$piece" et ne renvoie aucun document (vérifié sur MongoDB 9.0.4). Comparer deux champs d'un même document demande $expr, vu au TP2.
 
-La méthode « une étape à la fois » répond à l'erreur la plus fréquente, celle de la diapo « moyenne: null » : se tromper sur la forme du document qui entre dans l'étape.
+La méthode « une étape à la fois » répond à toutes : on regarde la forme et le nombre des documents qui sortent de chaque étape, avant d'écrire la suivante. C'est aussi la démarche de la skill deboguer-ma-requete du tuteur.
 
-Le playground propose pour chaque exercice de la partie 7 un squelette commenté, à compléter étape par étape. Un squelette aggregate([]) resté vide sous la réponse est ignoré par le correcteur automatique (il note la dernière instruction utile). En revanche, une réponse qui se termine par un find ou par un calcul en JavaScript après le pipeline vaut 0, avec l'un de ces messages : « Cet exercice demande un pipeline d'agrégation (aggregate) » ou « Terminez la réponse par le pipeline lui-même, db.….aggregate([...]) : un calcul en JavaScript après le pipeline vaut 0 ».
+Les fautes de frappe, elles, sont signalées par MongoDB, avec un message (obtenus sur MongoDB 9.0.4) :
+- { $projection: … } : « Unrecognized pipeline stage name: '$projection' » ;
+- { $project: { $piece: 1 } }, le $ dans la clé : « Invalid $project :: caused by :: … FieldPath field names may not start with '$', given '$piece'. » ;
+- aggregate({ $match: … }) sans crochets : mongosh l'accepte pour une étape seule, mais la documentation et les pilotes (Java au TP2 et au projet) passent toujours un tableau.
+
+Le correcteur automatique exécute toute la réponse, de haut en bas, et s'arrête à la première erreur : une ancienne ligne fausse gardée au-dessus de la bonne fait échouer l'exercice (règle ajoutée aux énoncés le 28/11, après le piège de l'exercice 52 du TP1). Le playground propose pour chaque exercice de la partie 7 un squelette commenté, à compléter étape par étape. Un squelette aggregate([]) resté vide sous la réponse est ignoré par le correcteur automatique (il note la dernière instruction utile). En revanche, une réponse qui se termine par un find ou par un calcul en JavaScript après le pipeline vaut 0, avec l'un de ces messages : « Cet exercice demande un pipeline d'agrégation (aggregate) » ou « Terminez la réponse par le pipeline lui-même, db.….aggregate([...]) : un calcul en JavaScript après le pipeline vaut 0 ».
 -->
 
 ---
 
 <!-- header: Séance 2 · second temps -->
 
-## À retenir : tirer des statistiques
+## À retenir : le pipeline d'agrégation
 
-<div class="g2" style="font-size: 0.8em; align-items: stretch;">
-<div class="carte vert">
-<b class="t">⚙️ Le pipeline, étape par étape</b>
+<style scoped>
+table { display: table; width: 100%; font-size: 0.74em; margin: 0; }
+table th, table td { padding: 0.3em 0.7em; }
+td:nth-child(1), td:nth-child(3) { white-space: nowrap; }
+</style>
 
-- Avant chaque étape : **combien** de documents entrent, de **quelle forme** ?
-- `$unwind` : un document par élément, avant un `$group` sur les éléments.
-- `$group` : un document par valeur de `_id` ; les autres champs sont des accumulateurs (`$sum`, `$avg`, `$first`).
-- `$project` change la forme, `$sort` l'ordre.
+| Étape | Ce qu'elle fait | Documents | En SQL |
+|---|---|---|---|
+| `$match` | garde les documents qui passent le filtre | moins | `WHERE`, ou `HAVING` |
+| `$unwind` | un document par élément d'un tableau | plus | une jointure |
+| `$group` | un document par valeur de `_id`, avec des accumulateurs | moins | `GROUP BY` |
+| `$project` | garde, renomme, calcule des champs | autant | `SELECT` |
+| `$sort` | range les documents | autant | `ORDER BY` |
+| `$limit` | garde les n premiers, dans l'ordre reçu | moins | `LIMIT` |
+
+<div class="g2" style="margin-top: 0.6rem; align-items: stretch;">
+<div class="box">
+
+Avant chaque étape : **combien** de documents entrent, de **quelle forme** ?
 
 </div>
-<div class="carte">
-<b class="t">🔀 Les variantes</b>
+<div class="warn">
 
-- `$match` après `$group` : il filtre les groupes, c'est le `HAVING`.
-- Dans `$project`, `$avg` et `$size` calculent sur le tableau **d'un** document, sans `$unwind`.
-- L'ordre écrit est l'ordre exécuté : `$match` tôt, `$sort` avant `$limit`.
+L'ordre écrit est l'ordre exécuté : `$unwind` avant `$group`, `$sort` avant `$limit`.
 
 </div>
 </div>
 
-<div class="bandeau" style="margin-top: 1rem; font-size: 0.85em;">
+<div class="bandeau" style="margin-top: 0.6rem; font-size: 0.82em;">
 
-Tout un livre tient dans un document : on l'interroge par **chemins**, on le modifie **élément par élément**, on en tire des statistiques **étape par étape**.
+Tout un livre tient dans un document : on l'interroge par **chemins**, on le modifie **élément par élément**, et un pipeline agrège les documents **étape par étape**.
 
 </div>
 
 <!--
-(30 s)
+(40 s)
 
-Fin de la réponse à la question directrice. Les pipelines reviennent au TP2 ($lookup, fenêtres, index), et le Bucket des capteurs au TP3.
+Fin de la réponse à la question directrice. Le tableau reprend les six étapes vues, avec ce que chacune fait au nombre de documents et son équivalent SQL ; les deux règles du bas résument les pièges (moyenne: null, variante A, variante C). Les pipelines reviennent au TP2 ($lookup, fenêtres, index), et le Bucket des capteurs au TP3.
 -->
 
 ---
