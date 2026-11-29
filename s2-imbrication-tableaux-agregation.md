@@ -38,9 +38,9 @@ Premier temps, en début de séance, 16 min 50 de diapos : diapos 2 à 6 (object
 
 Le fil du premier temps est la grille de la diapo 7 : quatre cibles (un champ d'un document imbriqué, un élément quelconque d'un tableau, un élément précis, deux documents), interrogées en partie 5 puis modifiées en partie 6, dans le même ordre. Chaque diapo des parties 5 et 6 porte son numéro de cible ; « À retenir » est la grille remplie.
 
-Second temps, quand la majorité du groupe attaque la partie 7 : diapos 25 à 39, 13 min 55, plus 10 s pour « Des questions ? » (diapo 40).
+Second temps, quand la majorité du groupe attaque la partie 7 : diapos 25 à 40, 14 min 40, plus 10 s pour « Des questions ? » (diapo 41).
 
-Le cours seul dure 31 min 55 (somme des durées notées en tête de chaque diapo, « À vous » et « Des questions ? » compris), pour 40 diapos projetées. Si le temps manque : les diapos 12 et 15 (projeter) et 36 (variante B, une moyenne par capteur) se lisent vite, l'énoncé les reprend ; l'annexe (après les Crédits, 6 diapos, dont le pipeline document par document) n'est pas projetée.
+Le cours seul dure 32 min 40 (somme des durées notées en tête de chaque diapo, « À vous » et « Des questions ? » compris), pour 41 diapos projetées. Si le temps manque : les diapos 12 et 15 (projeter) et 37 (variante B, une moyenne par capteur) se lisent vite, l'énoncé les reprend ; l'annexe (après les Crédits, 6 diapos, dont le pipeline document par document) n'est pas projetée.
 
 Les exemples portent sur deux jeux de données, pas sur ceux du TP : les films de la séance 1, enrichis d'un document imbriqué (realisation) et d'un tableau de documents (seances), et cinq capteurs. Tout a été exécuté sur MongoDB 9.0.4, et les résultats affichés sont ceux obtenus. Le script qui recharge chaque jeu est dans les notes de la diapo qui le présente (diapos 9 et 26). Pour rejouer en direct, le coller dans essais.mongodb.js : les démos tournent dans une base à part, demo (use('demo')), que le correcteur automatique ne lit pas, et chaque script commence par vider sa collection : on peut le relancer avant chaque essai.
 -->
@@ -1024,9 +1024,9 @@ Comment tirer une **statistique** de documents qui rangent leurs mesures dans un
 <!--
 (10 s)
 
-Début du second temps : à projeter quand la majorité du groupe attaque la partie 7. Diapos 25 à 39, 13 min 55. Même titre que la partie 7 de l'énoncé du TP1 (ex. 60 à 67).
+Début du second temps : à projeter quand la majorité du groupe attaque la partie 7. Diapos 25 à 40, 14 min 40. Même titre que la partie 7 de l'énoncé du TP1 (ex. 60 à 67).
 
-Le fil du second temps : une seule question (la température moyenne de chaque pièce, triée), à laquelle le pipeline répond une étape à la fois (diapos 27 à 34). Chaque diapo de cette ligne porte une étiquette « Étape N » avec le nombre de documents qui entrent et qui sortent : 5 → 4 → 9 → 3 → 3 → 3. Viennent ensuite trois variantes de la question, sur les mêmes capteurs (diapos 35 à 37) : filtrer les groupes, une moyenne par capteur, les deux mesures les plus chaudes.
+Le fil du second temps : une seule question (la température moyenne de chaque pièce, triée), à laquelle le pipeline répond une étape à la fois (diapos 27 à 35). Chaque diapo de cette ligne porte une étiquette « Étape N » avec le nombre de documents qui entrent et qui sortent : 5 → 4 → 9 → 3 → 3 → 3. Viennent ensuite trois variantes de la question, sur les mêmes capteurs (diapos 36 à 38) : filtrer les groupes, une moyenne par capteur, les deux mesures les plus chaudes.
 -->
 
 ---
@@ -1178,7 +1178,7 @@ Avant la moyenne, le regroupement le plus simple : combien de capteurs de tempé
 
 Dérouler les trois temps sur les capteurs : le $match a gardé C1, C3, C4 et C5 ; $group les range par valeur de piece (C2, l'humidité, est déjà écarté), compte les documents de chaque groupe, et rend un document par pièce, avec le nom de la pièce dans _id. Résultat obtenu sur MongoDB 9.0.4 ; l'ordre des groupes change d'une exécution à l'autre (Chambre, Salon, Cuisine, puis Cuisine, Salon, Chambre) : on le fixera avec $sort.
 
-Le $ en tête d'une chaîne désigne la valeur d'un champ du document entrant : vu en partie 5, dans la projection de find. Hors de _id, chaque champ de $group est un accumulateur : $sum, $avg, $min, $max, $first.
+Le $ en tête d'une chaîne désigne la valeur d'un champ du document entrant : vu en partie 5, dans la projection de find. Hors de _id, chaque champ de $group est un accumulateur : $sum, $avg, $min, $max, $first. Avec _id: null, un seul groupe pour tous les documents.
 -->
 
 ---
@@ -1238,11 +1238,11 @@ Réponses fréquentes à la prédiction : 20.75, le GROUP BY du SQL, (19.5 + 21 
 
 ---
 
-<p class="etiquette">⚙️ Étape 2 · découper · 4 → 9 documents</p>
+<p class="etiquette">⚙️ Étape 2 · regrouper, suite · 4 → 3 documents</p>
 
-## `moyenne: null` : il faut un document par mesure
+## `moyenne: null` : `$avg` n'a reçu aucun nombre
 
-<div class="cols" style="grid-template-columns: 1fr 1.5fr; align-items: center;">
+<div class="cols" style="grid-template-columns: 1fr 1fr; align-items: stretch;">
 <div class="dense">
 
 ```js
@@ -1252,35 +1252,88 @@ Réponses fréquentes à la prédiction : 20.75, le GROUP BY du SQL, (19.5 + 21 
 //   { _id: 'Cuisine', moyenne: null } ]
 ```
 
+</div>
+<div class="warn" style="margin: 0.3em 0;">
+
+**Aucune erreur, un résultat faux** : `$avg` ignore ce qui n'est pas un nombre.
+
+</div>
+</div>
+
+<div class="g2" style="margin-top: 0.7rem; align-items: stretch; font-size: 0.86em;">
+<div class="carte rouge">
+<b class="t">Ce que reçoit <code>&#36;avg</code> pour le Salon</b>
+
+- C1 : `"$mesures.v"` vaut `[19.5, 21, 22.5]`
+- C4 : `"$mesures.v"` vaut `[20]`
+
+**2 tableaux**, aucun nombre : `moyenne: null`.
+
+</div>
+<div class="carte vert">
+<b class="t">Ce qu'il lui faudrait</b>
+
+- `19.5`, `21`, `22.5` pour C1
+- `20` pour C4
+
+**4 nombres**, un par mesure : `moyenne: 20.75`.
+
+</div>
+</div>
+
+<div class="bandeau" style="margin-top: 0.7rem; font-size: 0.85em;">
+
+Pour que `$avg` reçoive les mesures une à une, il faut **un document par mesure**.
+
+</div>
+
+<!--
+(1 min)
+
+Réponse à la prédiction, sortie réelle sur MongoDB 9.0.4 : trois groupes, mais moyenne: null. Le tableau dit pourquoi : "$mesures.v" désigne, pour chaque document, le tableau des valeurs v de ses mesures (vérifié par un $project sur 9.0.4 : C1 [19.5, 21, 22.5], C4 [20]). Dans $group, $avg calcule sur les valeurs qu'il reçoit, une par document du groupe, et ignore celles qui ne sont pas des nombres. Aucun nombre : null.
+
+Pas d'erreur, un résultat faux : c'est l'erreur la plus fréquente en agrégation, une mauvaise idée de la forme du document qui entre dans l'étape. Ne pas encore montrer $unwind : la diapo suivante lui est consacrée.
+-->
+
+---
+
+<p class="etiquette">⚙️ Étape 2 · découper · 4 → 9 documents</p>
+
+## `$unwind` : un document par élément du tableau
+
+<div class="cols" style="grid-template-columns: 0.68fr 1.32fr; align-items: center;">
+<div>
+
 ```js
 db.capteurs.aggregate([
-  { $match: { type: "temperature" } },
+  { $match: {
+      type: "temperature" } },
   { $unwind: "$mesures" }
 ])
 // 9 documents : 3 + 2 + 1 + 3
 ```
 
+<div class="petit">
+
+- **Un document par élément** ; les autres champs sont recopiés, `_id` compris.
+- Dans chaque document, `"$mesures.v"` vaut **un seul nombre** (19.5), plus un tableau.
+- Le Salon : **4 documents**, 4 nombres.
+- En SQL : une jointure, une ligne par mesure.
+
+</div>
+
 </div>
 <div>
 
-<img src="assets/schemas/s2-unwind.svg" alt="$unwind : le document C1, dont le tableau mesures contient 3 éléments, devient 3 documents de même _id C1, chacun avec une seule mesure dans le champ mesures : h 8 v 19.5, h 12 v 21, h 18 v 22.5. Un document par élément." style="display: block; width: 100%; margin: 0 auto;">
+<img src="assets/schemas/s2-unwind.svg" alt="$unwind sur les deux capteurs de température du Salon. Avant : 2 documents. C1 a un tableau mesures de 3 éléments (h 8 v 19.5, h 12 v 21, h 18 v 22.5) ; C4 un tableau d'un élément (h 8 v 20). Après $unwind : 4 documents, un par élément. Chacun garde _id et piece, et son champ mesures contient une seule mesure. &quot;$mesures.v&quot; vaut alors un nombre : 19.5, 21 et 22.5 pour les trois documents C1, 20 pour le document C4." style="display: block; width: 100%; margin: 0 auto;">
 
 </div>
-</div>
-
-<div class="petit" style="margin-top: 0.4rem;">
-
-- Pour un capteur, `"$mesures.v"` est un **tableau** de valeurs ; `$avg` dans `$group` l'ignore.
-- `$unwind` fait **un document par élément** ; les autres champs sont recopiés, avec le même `_id`. Après lui, `mesures` est un document : `"$mesures.v"` est **un nombre**.
-
 </div>
 
 <!--
-(1 min 30)
+(1 min 15)
 
-Sortie réelle sur MongoDB 9.0.4 : trois groupes, mais moyenne: null. Dans $group, $avg calcule sur les documents du groupe et ignore les valeurs qui ne sont pas des nombres ; or "$mesures.v" vaut, pour C1, le tableau [19.5, 21, 22.5]. Aucun nombre : null. Pas d'erreur, un résultat faux : c'est l'erreur la plus fréquente en agrégation, une mauvaise idée de la forme du document qui entre dans l'étape.
-
-Le remède : un document par mesure. Le schéma montre C1 (champs piece, etage et type omis) ; en tout, 9 documents pour les 4 capteurs. Le même _id apparaît plusieurs fois, ce qui est normal à l'intérieur d'un pipeline. Équivalent SQL : la jointure capteurs JOIN mesures, une ligne par mesure.
+La solution : un document par mesure. Le schéma reprend les deux documents du Salon de la diapo précédente (champs etage et type omis) ; vérifié sur MongoDB 9.0.4 : 3 documents d'_id C1, avec mesures { h: 8, v: 19.5 }, { h: 12, v: 21 }, { h: 18, v: 22.5 } ; en tout, 9 documents pour les 4 capteurs ; pour le Salon, les valeurs 19.5, 21, 22.5 (C1) et 20 (C4). Le même _id apparaît plusieurs fois, ce qui est normal à l'intérieur d'un pipeline. Équivalent SQL : la jointure capteurs JOIN mesures, une ligne par mesure.
 
 Un document dont le tableau est vide ou absent disparaît à cette étape : voir l'annexe (preserveNullAndEmptyArrays).
 
@@ -1291,7 +1344,7 @@ Renvoi : ex. 60, 63 et 64 (« il faut d'abord un document par couple... »).
 
 <p class="etiquette">⚙️ Étape 3 · regrouper · 9 → 3 documents</p>
 
-## `$group` : un document par pièce
+## Après `$unwind`, `$group` donne la bonne moyenne
 
 <div class="cols" style="grid-template-columns: 1.15fr 1fr; align-items: center;">
 <div class="dense">
@@ -1310,11 +1363,9 @@ Renvoi : ex. 60, 63 et 64 (« il faut d'abord un document par couple... »).
 </div>
 <div class="petit">
 
-- Un document par valeur de `_id`, la clé.
-- `$sum: 1` compte les documents : `COUNT(*)`.
-- `$avg`, `$min`, `$max`, `$sum: "$x"`.
-- `_id: null` : un seul groupe pour tout.
-- Les groupes sortent dans un ordre **quelconque**.
+- Le Salon reçoit **4 documents**, donc 4 nombres : (19.5 + 21 + 22.5 + 20) / 4 = **20.75**.
+- Le même `$sum: 1` compte maintenant les **mesures** : `nb: 4` pour le Salon, contre `nb_capteurs: 2` avant `$unwind`.
+- Les groupes sortent toujours dans un ordre **quelconque**.
 
 </div>
 </div>
@@ -1324,7 +1375,7 @@ Renvoi : ex. 60, 63 et 64 (« il faut d'abord un document par couple... »).
 <!--
 (1 min 15)
 
-Après $match et $unwind (étapes inchangées, non recopiées). Un groupe = un document en sortie, avec la clé dans _id. Le Salon a 4 mesures : 3 du capteur C1 et 1 du capteur C4, soit (19.5 + 21 + 22.5 + 20) / 4 = 20.75. Le capteur d'humidité C2 a été écarté par le $match. Les documents d'entrée du schéma sont abrégés (champs h, etage et type omis).
+Après $match et $unwind (étapes inchangées, non recopiées). La fin du piège : c'est le $group de la diapo « Et la température moyenne de chaque pièce ? », qui reçoit maintenant des mesures. Le Salon a 4 mesures : 3 du capteur C1 et 1 du capteur C4, soit (19.5 + 21 + 22.5 + 20) / 4 = 20.75. C'est la valeur de la carte verte de la diapo « moyenne: null ». Le même $sum: 1 donnait 2 pour le Salon avant $unwind (nb_capteurs, diapo « Regrouper par pièce ») : ce qu'il compte dépend des documents qui entrent. Le capteur d'humidité C2 a été écarté par le $match. Les documents d'entrée du schéma sont abrégés (champs h, etage et type omis).
 
 Sortie obtenue sur MongoDB 9.0.4 ; l'ordre des groupes change d'une exécution à l'autre (on y revient avec $sort).
 
