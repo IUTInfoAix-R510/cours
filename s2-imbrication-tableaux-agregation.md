@@ -1131,9 +1131,9 @@ mongosh accepte une étape isolée, aggregate({ $match: ... }), mais la document
 
 ---
 
-<p class="etiquette">⚙️ Étape 2 · regrouper tout de suite ? · 4 → ? documents</p>
+<p class="etiquette">⚙️ Étape 2 · regrouper ? · 4 → ? documents</p>
 
-## Regrouper tout de suite par pièce ?
+## Regrouper par pièce avec `$group`
 
 <div class="dense">
 
