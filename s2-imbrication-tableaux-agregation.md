@@ -1095,7 +1095,7 @@ Montrer la démarche en direct : on écrit l'étape 1, on sélectionne, Ctrl+Alt
 
 <p class="etiquette">⚙️ Étape 1 · filtrer · 5 → 4 documents</p>
 
-## `find` sait filtrer, pas calculer : le pipeline
+## Un pipeline enchaîne des étapes
 
 <img src="assets/schemas/s2-pipeline-principe.svg" alt="Dans le serveur MongoDB, les documents d'une collection traversent des étapes successives : étape 1, filtrer, il en reste moins ; étape 2, découper, il y en a plus ; étape 3, regrouper, il en reste deux, le résultat. Chaque étape reçoit les documents de la précédente et en produit de nouveaux." style="display:block; width:88%; margin:0.2em auto 0;">
 
@@ -1112,7 +1112,7 @@ db.capteurs.aggregate([                // un TABLEAU d'étapes
 </div>
 <div class="petit">
 
-`find` rend des documents, pas une moyenne. Un **pipeline** enchaîne des étapes, comme `grep | sort | head`. `$match` filtre comme `find`.
+Chaque étape lit les documents produits par la précédente, comme `grep | sort | head`. `$match` filtre comme `find`.
 
 </div>
 </div>
