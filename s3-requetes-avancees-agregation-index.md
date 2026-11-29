@@ -36,20 +36,20 @@ Séance 3 · TP2 · semaine du 30 novembre 2026
 Question directrice de la séance, posée ici, reprise en sous-titre de chaque intercalaire et conclue dans les deux « À retenir ». Ses trois morceaux suivent le TP : quelles questions (parties 1 à 3), y répondre vite (partie 4), le servir (partie 6, en Java). La partie 5 (« où ? ») ajoute une question de plus au tableau de bord.
 
 Le point cours se fait en deux temps (somme des durées notées en tête de chaque diapo) :
-- premier temps, en début de séance, 36 min 5 en tout : ouverture (diapos 1 et 2), rattrapage du pipeline de la séance 2 (diapos 3 à 16, 12 min 40), puis les données, la grille du tableau de bord, les parties 1 à 4 et « À retenir » (diapos 17 à 43, 20 min 45), et les deux diapos « À vous » (44 et 45) ;
-- second temps, quand la majorité du groupe attaque la partie 5 : diapos 46 à 56 (géospatial, Java et Javalin, « À retenir », « Des questions ? ») en 7 min 30. Les diapos Java servent aussi de référence pour la partie 6, faite en autonomie.
+- premier temps, en début de séance, 37 min 20 en tout : ouverture (diapos 1 et 2), rattrapage du pipeline de la séance 2 (diapos 3 à 17, 13 min 55), puis les données, la grille du tableau de bord, les parties 1 à 4 et « À retenir » (diapos 18 à 44, 20 min 45), et les deux diapos « À vous » (45 et 46) ;
+- second temps, quand la majorité du groupe attaque la partie 5 : diapos 47 à 57 (géospatial, Java et Javalin, « À retenir », « Des questions ? ») en 7 min 30. Les diapos Java servent aussi de référence pour la partie 6, faite en autonomie.
 
-Si le temps manque : les diapos 13 (variante B, une moyenne par capteur), 17 (les restaurants, décrits dans l'énoncé) et 40 (le schéma de l'index composé, que la règle ESR reprend) se lisent vite.
+Si le temps manque : les diapos 14 (variante B, une moyenne par capteur), 18 (les restaurants, décrits dans l'énoncé) et 41 (le schéma de l'index composé, que la règle ESR reprend) se lisent vite.
 
-Le rattrapage est le second temps de la séance 2, qui n'a pas pu être fait : ses diapos sont celles du support S2 (diapos 25 à 38), reprises telles quelles sur les capteurs, avec leurs renvois aux exercices 60 à 67 du TP1. Il installe la lecture qui sert ensuite toute la séance : avant chaque étape, combien de documents entrent, combien sortent, de quelle forme.
+Le rattrapage est le second temps de la séance 2, qui n'a pas pu être fait : ses diapos sont celles du support S2 (diapos 25 à 39), reprises telles quelles sur les capteurs, avec leurs renvois aux exercices 60 à 67 du TP1. Il installe la lecture qui sert ensuite toute la séance : avant chaque étape, combien de documents entrent, combien sortent, de quelle forme.
 
-Le fil du premier temps est la grille de la diapo 19 : onze questions du tableau de bord, chacune résolue par une étape nouvelle. Chaque diapo des parties 1 à 4 porte une étiquette « 🎯 Question N », avec le nombre de documents qui entrent et qui sortent ; « À retenir » (diapo 43) est la grille remplie.
+Le fil du premier temps est la grille de la diapo 20 : onze questions du tableau de bord, chacune résolue par une étape nouvelle. Chaque diapo des parties 1 à 4 porte une étiquette « 🎯 Question N », avec le nombre de documents qui entrent et qui sortent ; « À retenir » (diapo 44) est la grille remplie.
 
-Une prédiction par partie (diapo question, puis diapo réponse) : diapos 6-7 au rattrapage, 23-24, 27-28, 32-33, 38-39, puis 48-49 et 53-54 au second temps.
+Une prédiction par partie (diapo question, puis diapo réponse) : diapos 7-8 au rattrapage, 24-25, 28-29, 33-34, 39-40, puis 49-50 et 54-55 au second temps.
 
 L'annexe, après les Crédits, n'est pas projetée : champs et documents, rangs ($denseRank), fenêtre en image, index et lecture d'un plan, comptage par $cond, règles secondaires de $bucket, lecture d'un $facet, pilote Java, paramètres et statuts d'une route, types BSON. $merge (bonus 4 du TP2) et $jsonSchema (TP3) sont enseignés au point cours S4 : ils ne sont plus dans ce support.
 
-Les exemples portent sur les capteurs de la séance 2 (rattrapage, base demo) puis sur les films de l'énoncé (collections films et realisateurs, base tp2), jamais sur les exercices ; seules la diapo des données et celle d'explain() montrent les restaurants, comme l'énoncé. Tout a été exécuté sur MongoDB 9.0.4 et les résultats affichés sont ceux obtenus. Le script des capteurs est dans les notes de la diapo 4, celui des films dans les notes de la diapo 18.
+Les exemples portent sur les capteurs de la séance 2 (rattrapage, base demo) puis sur les films de l'énoncé (collections films et realisateurs, base tp2), jamais sur les exercices ; seules la diapo des données et celle d'explain() montrent les restaurants, comme l'énoncé. Tout a été exécuté sur MongoDB 9.0.4 et les résultats affichés sont ceux obtenus. Le script des capteurs est dans les notes de la diapo 4, celui des films dans les notes de la diapo 19.
 -->
 
 ---
@@ -110,9 +110,9 @@ Comment tirer une **statistique** de documents qui rangent leurs mesures dans un
 <!--
 (10 s)
 
-Le second temps de la séance 2, qui n'a pas pu être fait : diapos 3 à 16, 12 min 40, reprises du support S2 (diapos 25 à 38). C'est la partie 7 de l'énoncé du TP1 (ex. 60 à 67), à rendre au plus tard le dimanche 6 décembre ; c'est aussi le socle de toute la séance 3.
+Le second temps de la séance 2, qui n'a pas pu être fait : diapos 3 à 17, 13 min 55, reprises du support S2 (diapos 25 à 39). C'est la partie 7 de l'énoncé du TP1 (ex. 60 à 67), à rendre au plus tard le dimanche 6 décembre ; c'est aussi le socle de toute la séance 3.
 
-Le fil : une seule question (la température moyenne de chaque pièce, triée), à laquelle le pipeline répond une étape à la fois (diapos 5 à 11). Chaque diapo de cette ligne porte une étiquette « Étape N » avec le nombre de documents qui entrent et qui sortent : 5 → 4 → 9 → 3 → 3 → 3. Viennent ensuite trois variantes de la question, sur les mêmes capteurs (diapos 12 à 14) : filtrer les groupes, une moyenne par capteur, les deux mesures les plus chaudes. La suite de la séance garde ce compte « N → M documents » sur chaque nouvelle étape.
+Le fil : une seule question (la température moyenne de chaque pièce, triée), à laquelle le pipeline répond une étape à la fois (diapos 5 à 12). Chaque diapo de cette ligne porte une étiquette « Étape N » avec le nombre de documents qui entrent et qui sortent : 5 → 4 → 9 → 3 → 3 → 3. Viennent ensuite trois variantes de la question, sur les mêmes capteurs (diapos 13 à 15) : filtrer les groupes, une moyenne par capteur, les deux mesures les plus chaudes. La suite de la séance garde ce compte « N → M documents » sur chaque nouvelle étape.
 -->
 
 ---
@@ -217,42 +217,109 @@ mongosh accepte une étape isolée, aggregate({ $match: ... }), mais la document
 
 ---
 
-<p class="etiquette">⚙️ Étape 2 · regrouper ? · 4 → ? documents</p>
+<p class="etiquette">⚙️ Étape 2 · regrouper · 4 → 3 documents</p>
 
 ## Regrouper par pièce avec `$group`
+
+<div class="cols" style="grid-template-columns: 1fr 1.15fr; align-items: stretch;">
+<div class="dense">
+
+```js
+db.capteurs.aggregate([
+  { $match: { type: "temperature" } },
+  { $group: {
+      _id: "$piece",            // la clé
+      nb_capteurs: { $sum: 1 }  // un accumulateur
+  } }
+])
+// [ { _id: 'Chambre', nb_capteurs: 1 },
+//   { _id: 'Salon', nb_capteurs: 2 },
+//   { _id: 'Cuisine', nb_capteurs: 1 } ]
+```
+
+<p class="petit" style="margin: 0.5rem 0 0.2rem;">En SQL :</p>
+
+```sql
+SELECT piece, COUNT(*) AS nb_capteurs
+FROM capteurs
+WHERE type = 'temperature'
+GROUP BY piece;
+```
+
+</div>
+<div class="carte vert" style="font-size: 0.86em; margin-top: 0.3em; margin-bottom: 0.3em;">
+<b class="t">Ce que fait <code>&#36;group</code>, en trois temps</b>
+
+1. Il **range** les documents qui entrent selon la valeur de `_id`, ici `"$piece"` : C1 et C4 dans Salon, C3 dans Cuisine, C5 dans Chambre.
+2. Pour chaque groupe, il **calcule** les autres champs avec un **accumulateur** : `$sum: 1` ajoute 1 par document.
+3. Il **rend un document par groupe**, la clé dans `_id`, dans un ordre quelconque.
+
+</div>
+</div>
+
+<!--
+(1 min)
+
+Avant la moyenne, le regroupement le plus simple : combien de capteurs de température dans chaque pièce ? Il présente $group sur un calcul qui marche ; le piège de la moyenne vient à la diapo suivante.
+
+Dérouler les trois temps sur les capteurs : le $match a gardé C1, C3, C4 et C5 ; $group les range par valeur de piece (C2, l'humidité, est déjà écarté), compte les documents de chaque groupe, et rend un document par pièce, avec le nom de la pièce dans _id. Résultat obtenu sur MongoDB 9.0.4 ; l'ordre des groupes change d'une exécution à l'autre (Chambre, Salon, Cuisine, puis Cuisine, Salon, Chambre) : on le fixera avec $sort.
+
+Le $ en tête d'une chaîne désigne la valeur d'un champ du document entrant : vu en séance 2 (partie 5), dans la projection de find. Hors de _id, chaque champ de $group est un accumulateur : $sum, $avg, $min, $max, $first.
+-->
+
+---
+
+<p class="etiquette">⚙️ Étape 2 · regrouper, suite · 4 → 3 documents</p>
+
+## Et la température moyenne de chaque pièce ?
 
 <div class="dense">
 
 ```js
 db.capteurs.aggregate([
   { $match: { type: "temperature" } },
-  { $group: { _id: "$piece",                       // un groupe par pièce
+  { $group: { _id: "$piece",
               moyenne: { $avg: "$mesures.v" } } }  // la moyenne des valeurs
 ])
 ```
 
 </div>
 
-<div class="g2" style="margin-top: 0.8rem; font-size: 0.82em; align-items: stretch;">
-<div class="box">
+<p class="petit" style="margin: 0.4rem 0 0.2rem;">Le groupe Salon reçoit ces <b>2 documents</b> :</p>
 
-❓ **À vous de prédire** : combien de documents sortent, et que vaut `moyenne` pour le Salon ?
-
-</div>
+<div class="cols" style="grid-template-columns: 1.15fr 1fr; align-items: stretch;">
 <div>
 
-- `"$piece"` : **la valeur** du champ `piece`, comme `"$realisation.pays"` en séance 2.
-- `$avg` : un **accumulateur**, calculé sur les documents du groupe.
+```js
+{ _id: "C1", piece: "Salon",
+  mesures: [ { h: 8, v: 19.5 },
+             { h: 12, v: 21 },
+             { h: 18, v: 22.5 } ] }
+{ _id: "C4", piece: "Salon",
+  mesures: [ { h: 8, v: 20 } ] }
+```
 
 </div>
+<div class="carte" style="font-size: 0.82em; margin: 0.3em 0;">
+<b class="t">Ce que reçoit <code>&#36;avg</code></b>
+
+**Une valeur par document** du groupe, celle de `"$mesures.v"`. Que vaut-elle pour C1 ?
+
+</div>
+</div>
+
+<div class="box" style="margin-top: 0.6rem;">
+
+❓ **À vous de prédire** : que vaut `moyenne` pour le Salon ?
+
 </div>
 
 <!--
-(30 s)
+(45 s)
 
-Prédiction du rattrapage. Les étudiants qui viennent du SQL répondent souvent « 3 documents, et 20.75 pour le Salon » : c'est le GROUP BY qu'ils connaissent. Le nombre est juste ; la moyenne, non.
+Prédiction du rattrapage. Faire lire les deux documents du Salon (C2, l'humidité, a été écarté par le $match) : $avg reçoit une valeur par document du groupe, celle de "$mesures.v", soit deux valeurs pour le Salon, pas quatre. Laisser la salle répondre à la question de la carte, sans la trancher : pour C1, "$mesures.v" est le tableau [19.5, 21, 22.5], pas un nombre.
 
-Le $ en tête d'une chaîne désigne la valeur d'un champ du document courant : vu en séance 2 (partie 5), dans la projection de find.
+Réponses fréquentes à la prédiction : 20.75, le GROUP BY du SQL, (19.5 + 21 + 22.5 + 20) / 4 ; ou 20.5, la moyenne de 21 (C1) et de 20 (C4). La réponse, null, est à la diapo suivante : ne pas la donner.
 -->
 
 ---
@@ -793,7 +860,7 @@ table { display: table; width: 100%; font-size: 0.74em; }
 
 La même collection films qu'en S1 et S2, troisième état : plate en S1, imbriquée en S2 (realisation: { nom, pays }), référencée en S3 (realisateur: "Miyazaki", et le pays dans realisateurs). Ce sont aussi les films d'entraînement de l'énoncé et des skills du tuteur (approfondir-une-notion, quiz-thematique) ; Totoro n'y est pas. Chaque film a un _id ObjectId généré, que les diapos masquent.
 
-Les notes sont rangées de la plus ancienne à la plus récente (presse, puis public). Les dates ne servent qu'à la diapo 30 (« la tendance ») ; le bloc de l'énoncé, sans dates, suffit pour toutes les autres, et leurs résultats sont identiques.
+Les notes sont rangées de la plus ancienne à la plus récente (presse, puis public). Les dates ne servent qu'à la diapo 31 (« la tendance ») ; le bloc de l'énoncé, sans dates, suffit pour toutes les autres, et leurs résultats sont identiques.
 
 Script à coller dans essais.mongodb.js pour rejouer toutes les diapos (il vide d'abord les deux collections) :
 
@@ -948,7 +1015,7 @@ Le coût : $expr se calcule document par document et profite rarement d'un index
 
 <p class="etiquette">🎯 Question 2 · fiches mal saisies · 6 → ? documents</p>
 
-## ❓ Deux films mal saisis : que trouve chaque filtre ?
+## Deux films mal saisis : que trouve chaque filtre ?
 
 <div class="dense">
 
@@ -1009,7 +1076,7 @@ Un schéma libre accepte un champ manquant ici, un `null` là, un nombre en text
 
 Réponses obtenues sur MongoDB 9.0.4 avec les deux films ajoutés : 2, 1, 1 ; le find renvoie les 4 films de l'énoncé et « Film sans durée », pas « Film inconnu » : $gte ne compare que des valeurs de même famille de types (ici les nombres). { annee: { $type: "string" } } ne trouve que « Film inconnu ». La liste des noms de types ($type: "int", "double", "date"...) est en annexe.
 
-Penser à recharger les films (script de la diapo 18) avant la suite.
+Penser à recharger les films (script de la diapo 19) avant la suite.
 
 C'est l'exercice 3 : une consigne qui dit « enregistré à null (le champ existe et vaut null) » appelle une seule de ces écritures.
 -->
@@ -1081,7 +1148,7 @@ $avg et $size calculent sur le tableau d'un document, comme dans le $project de 
 
 <p class="etiquette">🎯 Question 4 · chaque source · 4 → 5 → 5 documents</p>
 
-## ❓ Après un `$group`, où est passée la source ?
+## Après un `$group`, où est passée la source ?
 
 <p class="petit" style="margin-bottom: 0.2rem;">Pour chaque source (presse, public) : combien d'années de sortie notées, et la meilleure moyenne ? D'abord un <code>&#36;group</code> dont l'<code>_id</code> est un <b>document à deux champs</b> :</p>
 
@@ -1500,7 +1567,7 @@ Le mécanisme, dessiné sur les films (COLLSCAN contre IXSCAN puis FETCH), est e
 
 <p class="etiquette">🎯 Question 11 · lus contre renvoyés</p>
 
-## ❓ Une condition que l'index ne connaît pas
+## Une condition que l'index ne connaît pas
 
 ```js
 db.films.createIndex({ annee: 1 })
@@ -1682,7 +1749,7 @@ Le tableau de bord : des questions écrites **étape par étape**, et un index *
 <!--
 (50 s)
 
-La grille de la diapo 19, remplie : une ligne par question, avec l'étape qui y répond et le nombre de documents qui entrent et qui sortent. Faire relire la colonne « Documents » : elle dit ce que fait chaque étape (filtrer, ajouter un champ, regrouper, résumer). Seule la question 11 se lit autrement : documents lus contre documents renvoyés.
+La grille de la diapo 20, remplie : une ligne par question, avec l'étape qui y répond et le nombre de documents qui entrent et qui sortent. Faire relire la colonne « Documents » : elle dit ce que fait chaque étape (filtrer, ajouter un champ, regrouper, résumer). Seule la question 11 se lit autrement : documents lus contre documents renvoyés.
 
 Première moitié de la réponse à la question directrice : quelles questions poser (parties 1 à 3), comment y répondre vite (partie 4). Le troisième morceau, le servir, est l'objet du second temps (partie 6), avec la partie 5 (« où ? »).
 
@@ -1743,11 +1810,11 @@ Partie 6, Java et Javalin (1 h à 1 h 15). Quatre bonus, hors barème.
 <!--
 (50 s)
 
-Fin du premier temps : diapos 1 à 43 en 34 min 45 (dont le rattrapage, 12 min 40), plus les deux diapos « À vous » (50 s + 30 s), soit 36 min 5. Second temps (diapos 46 à 56) : 7 min 30.
+Fin du premier temps : diapos 1 à 44 en 36 min (dont le rattrapage, 13 min 55), plus les deux diapos « À vous » (50 s + 30 s), soit 37 min 20. Second temps (diapos 47 à 57) : 7 min 30.
 
 Trois rendus au plus : fin de séance 3, un rendu intermédiaire facultatif, puis le rendu final au plus tard le dimanche 13 décembre 2026 à 23 h 59. r510-sauver sauvegarde sans noter ; seul r510-rendre déclenche la correction.
 
-Le minutage suppose le premier temps du point cours déjà fait (36 min 5, rattrapage compris) : 15 + 50 + 35 + 30 + 30 + 10 = 2 h 50 de travail, plus le point cours ; il reste un peu plus d'une demi-heure de marge sur les 4 heures. La partie 6 (exercices 15 à 18) se termine en autonomie ; les diapos 51 à 54 et l'annexe servent de référence. Le bonus 4 ($merge) sera vu au point cours S4.
+Le minutage suppose le premier temps du point cours déjà fait (37 min 20, rattrapage compris) : 15 + 50 + 35 + 30 + 30 + 10 = 2 h 50 de travail, plus le point cours ; il reste un peu plus d'une demi-heure de marge sur les 4 heures. La partie 6 (exercices 15 à 18) se termine en autonomie ; les diapos 52 à 55 et l'annexe servent de référence. Le bonus 4 ($merge) sera vu au point cours S4.
 
 Lancer ./mvnw -q compile dès la mise en place : le premier lancement télécharge Maven et les dépendances (une à deux minutes).
 -->
@@ -1834,7 +1901,7 @@ Une question de plus au tableau de bord : **où** ?
 <!--
 (10 s)
 
-Début du second temps : à projeter quand la majorité du groupe attaque la partie 5. Diapos 46 à 56, 7 min 30. Même titre que la partie 5 de l'énoncé (ex. 13 et 14).
+Début du second temps : à projeter quand la majorité du groupe attaque la partie 5. Diapos 47 à 57, 7 min 30. Même titre que la partie 5 de l'énoncé (ex. 13 et 14).
 -->
 
 ---

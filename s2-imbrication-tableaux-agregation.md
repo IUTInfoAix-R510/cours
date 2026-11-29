@@ -38,9 +38,9 @@ Premier temps, en début de séance, 16 min 50 de diapos : diapos 2 à 6 (object
 
 Le fil du premier temps est la grille de la diapo 7 : quatre cibles (un champ d'un document imbriqué, un élément quelconque d'un tableau, un élément précis, deux documents), interrogées en partie 5 puis modifiées en partie 6, dans le même ordre. Chaque diapo des parties 5 et 6 porte son numéro de cible ; « À retenir » est la grille remplie.
 
-Second temps, quand la majorité du groupe attaque la partie 7 : diapos 25 à 38, 12 min 40, plus 10 s pour « Des questions ? » (diapo 39).
+Second temps, quand la majorité du groupe attaque la partie 7 : diapos 25 à 39, 13 min 55, plus 10 s pour « Des questions ? » (diapo 40).
 
-Le cours seul dure 30 min 40 (somme des durées notées en tête de chaque diapo, « À vous » et « Des questions ? » compris), pour 39 diapos projetées. Si le temps manque : les diapos 12 et 15 (projeter) et 35 (variante B, une moyenne par capteur) se lisent vite, l'énoncé les reprend ; l'annexe (après les Crédits, 6 diapos, dont le pipeline document par document) n'est pas projetée.
+Le cours seul dure 31 min 55 (somme des durées notées en tête de chaque diapo, « À vous » et « Des questions ? » compris), pour 40 diapos projetées. Si le temps manque : les diapos 12 et 15 (projeter) et 36 (variante B, une moyenne par capteur) se lisent vite, l'énoncé les reprend ; l'annexe (après les Crédits, 6 diapos, dont le pipeline document par document) n'est pas projetée.
 
 Les exemples portent sur deux jeux de données, pas sur ceux du TP : les films de la séance 1, enrichis d'un document imbriqué (realisation) et d'un tableau de documents (seances), et cinq capteurs. Tout a été exécuté sur MongoDB 9.0.4, et les résultats affichés sont ceux obtenus. Le script qui recharge chaque jeu est dans les notes de la diapo qui le présente (diapos 9 et 26). Pour rejouer en direct, le coller dans essais.mongodb.js : les démos tournent dans une base à part, demo (use('demo')), que le correcteur automatique ne lit pas, et chaque script commence par vider sa collection : on peut le relancer avant chaque essai.
 -->
@@ -1024,9 +1024,9 @@ Comment tirer une **statistique** de documents qui rangent leurs mesures dans un
 <!--
 (10 s)
 
-Début du second temps : à projeter quand la majorité du groupe attaque la partie 7. Diapos 25 à 38, 12 min 40. Même titre que la partie 7 de l'énoncé du TP1 (ex. 60 à 67).
+Début du second temps : à projeter quand la majorité du groupe attaque la partie 7. Diapos 25 à 39, 13 min 55. Même titre que la partie 7 de l'énoncé du TP1 (ex. 60 à 67).
 
-Le fil du second temps : une seule question (la température moyenne de chaque pièce, triée), à laquelle le pipeline répond une étape à la fois (diapos 27 à 33). Chaque diapo de cette ligne porte une étiquette « Étape N » avec le nombre de documents qui entrent et qui sortent : 5 → 4 → 9 → 3 → 3 → 3. Viennent ensuite trois variantes de la question, sur les mêmes capteurs (diapos 34 à 36) : filtrer les groupes, une moyenne par capteur, les deux mesures les plus chaudes.
+Le fil du second temps : une seule question (la température moyenne de chaque pièce, triée), à laquelle le pipeline répond une étape à la fois (diapos 27 à 34). Chaque diapo de cette ligne porte une étiquette « Étape N » avec le nombre de documents qui entrent et qui sortent : 5 → 4 → 9 → 3 → 3 → 3. Viennent ensuite trois variantes de la question, sur les mêmes capteurs (diapos 35 à 37) : filtrer les groupes, une moyenne par capteur, les deux mesures les plus chaudes.
 -->
 
 ---
@@ -1131,42 +1131,109 @@ mongosh accepte une étape isolée, aggregate({ $match: ... }), mais la document
 
 ---
 
-<p class="etiquette">⚙️ Étape 2 · regrouper ? · 4 → ? documents</p>
+<p class="etiquette">⚙️ Étape 2 · regrouper · 4 → 3 documents</p>
 
 ## Regrouper par pièce avec `$group`
+
+<div class="cols" style="grid-template-columns: 1fr 1.15fr; align-items: stretch;">
+<div class="dense">
+
+```js
+db.capteurs.aggregate([
+  { $match: { type: "temperature" } },
+  { $group: {
+      _id: "$piece",            // la clé
+      nb_capteurs: { $sum: 1 }  // un accumulateur
+  } }
+])
+// [ { _id: 'Chambre', nb_capteurs: 1 },
+//   { _id: 'Salon', nb_capteurs: 2 },
+//   { _id: 'Cuisine', nb_capteurs: 1 } ]
+```
+
+<p class="petit" style="margin: 0.5rem 0 0.2rem;">En SQL :</p>
+
+```sql
+SELECT piece, COUNT(*) AS nb_capteurs
+FROM capteurs
+WHERE type = 'temperature'
+GROUP BY piece;
+```
+
+</div>
+<div class="carte vert" style="font-size: 0.86em; margin-top: 0.3em; margin-bottom: 0.3em;">
+<b class="t">Ce que fait <code>&#36;group</code>, en trois temps</b>
+
+1. Il **range** les documents qui entrent selon la valeur de `_id`, ici `"$piece"` : C1 et C4 dans Salon, C3 dans Cuisine, C5 dans Chambre.
+2. Pour chaque groupe, il **calcule** les autres champs avec un **accumulateur** : `$sum: 1` ajoute 1 par document.
+3. Il **rend un document par groupe**, la clé dans `_id`, dans un ordre quelconque.
+
+</div>
+</div>
+
+<!--
+(1 min)
+
+Avant la moyenne, le regroupement le plus simple : combien de capteurs de température dans chaque pièce ? Il présente $group sur un calcul qui marche ; le piège de la moyenne vient à la diapo suivante.
+
+Dérouler les trois temps sur les capteurs : le $match a gardé C1, C3, C4 et C5 ; $group les range par valeur de piece (C2, l'humidité, est déjà écarté), compte les documents de chaque groupe, et rend un document par pièce, avec le nom de la pièce dans _id. Résultat obtenu sur MongoDB 9.0.4 ; l'ordre des groupes change d'une exécution à l'autre (Chambre, Salon, Cuisine, puis Cuisine, Salon, Chambre) : on le fixera avec $sort.
+
+Le $ en tête d'une chaîne désigne la valeur d'un champ du document entrant : vu en partie 5, dans la projection de find. Hors de _id, chaque champ de $group est un accumulateur : $sum, $avg, $min, $max, $first.
+-->
+
+---
+
+<p class="etiquette">⚙️ Étape 2 · regrouper, suite · 4 → 3 documents</p>
+
+## Et la température moyenne de chaque pièce ?
 
 <div class="dense">
 
 ```js
 db.capteurs.aggregate([
   { $match: { type: "temperature" } },
-  { $group: { _id: "$piece",                       // un groupe par pièce
+  { $group: { _id: "$piece",
               moyenne: { $avg: "$mesures.v" } } }  // la moyenne des valeurs
 ])
 ```
 
 </div>
 
-<div class="g2" style="margin-top: 0.8rem; font-size: 0.82em; align-items: stretch;">
-<div class="box">
+<p class="petit" style="margin: 0.4rem 0 0.2rem;">Le groupe Salon reçoit ces <b>2 documents</b> :</p>
 
-❓ **À vous de prédire** : combien de documents sortent, et que vaut `moyenne` pour le Salon ?
-
-</div>
+<div class="cols" style="grid-template-columns: 1.15fr 1fr; align-items: stretch;">
 <div>
 
-- `"$piece"` : **la valeur** du champ `piece`, comme `"$realisation.pays"` en partie 5.
-- `$avg` : un **accumulateur**, calculé sur les documents du groupe.
+```js
+{ _id: "C1", piece: "Salon",
+  mesures: [ { h: 8, v: 19.5 },
+             { h: 12, v: 21 },
+             { h: 18, v: 22.5 } ] }
+{ _id: "C4", piece: "Salon",
+  mesures: [ { h: 8, v: 20 } ] }
+```
 
 </div>
+<div class="carte" style="font-size: 0.82em; margin: 0.3em 0;">
+<b class="t">Ce que reçoit <code>&#36;avg</code></b>
+
+**Une valeur par document** du groupe, celle de `"$mesures.v"`. Que vaut-elle pour C1 ?
+
+</div>
+</div>
+
+<div class="box" style="margin-top: 0.6rem;">
+
+❓ **À vous de prédire** : que vaut `moyenne` pour le Salon ?
+
 </div>
 
 <!--
-(30 s)
+(45 s)
 
-Prédiction de la partie 7. Les étudiants qui viennent du SQL répondent souvent « 3 documents, et 20.75 pour le Salon » : c'est le GROUP BY qu'ils connaissent. Le nombre est juste ; la moyenne, non.
+Prédiction de la partie 7. Faire lire les deux documents du Salon (C2, l'humidité, a été écarté par le $match) : $avg reçoit une valeur par document du groupe, celle de "$mesures.v", soit deux valeurs pour le Salon, pas quatre. Laisser la salle répondre à la question de la carte, sans la trancher : pour C1, "$mesures.v" est le tableau [19.5, 21, 22.5], pas un nombre.
 
-Le $ en tête d'une chaîne désigne la valeur d'un champ du document courant : vu en partie 5 dans la projection de find.
+Réponses fréquentes à la prédiction : 20.75, le GROUP BY du SQL, (19.5 + 21 + 22.5 + 20) / 4 ; ou 20.5, la moyenne de 21 (C1) et de 20 (C4). La réponse, null, est à la diapo suivante : ne pas la donner.
 -->
 
 ---
