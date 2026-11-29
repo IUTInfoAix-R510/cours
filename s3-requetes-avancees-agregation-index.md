@@ -36,14 +36,20 @@ Séance 3 · TP2 · semaine du 30 novembre 2026
 Question directrice de la séance, posée ici, reprise en sous-titre de chaque intercalaire et conclue dans les deux « À retenir ». Ses trois morceaux suivent le TP : quelles questions (parties 1 à 3), y répondre vite (partie 4), le servir (partie 6, en Java). La partie 5 (« où ? ») ajoute une question de plus au tableau de bord.
 
 Le point cours se fait en deux temps (somme des durées notées en tête de chaque diapo) :
-- premier temps, en début de séance : diapos 1 à 31 (ouverture, parties 1 à 4, « À retenir ») en 23 min 40, puis les deux diapos « À vous » (32 et 33) en 1 min 20 : 25 min ;
-- second temps, quand la majorité du groupe attaque la partie 5 : diapos 34 à 44 (géospatial, Java et Javalin, « À retenir », « Des questions ? ») en 7 min 30. Les diapos Java servent aussi de référence pour la partie 6, faite en autonomie.
+- premier temps, en début de séance, 36 min 5 en tout : ouverture (diapos 1 et 2), rattrapage du pipeline de la séance 2 (diapos 3 à 16, 12 min 40), puis les données, la grille du tableau de bord, les parties 1 à 4 et « À retenir » (diapos 17 à 43, 20 min 45), et les deux diapos « À vous » (44 et 45) ;
+- second temps, quand la majorité du groupe attaque la partie 5 : diapos 46 à 56 (géospatial, Java et Javalin, « À retenir », « Des questions ? ») en 7 min 30. Les diapos Java servent aussi de référence pour la partie 6, faite en autonomie.
 
-Une prédiction par partie (diapo question, puis diapo réponse) : diapos 8-9, 14-15, 19-20, 26-27, puis 36-37 et 41-42 au second temps.
+Si le temps manque : les diapos 13 (variante B, une moyenne par capteur), 17 (les restaurants, décrits dans l'énoncé) et 40 (le schéma de l'index composé, que la règle ESR reprend) se lisent vite.
 
-L'annexe, après les Crédits, n'est pas projetée : rangs ($denseRank), fenêtre en image, index et lecture d'un plan, règles secondaires de $bucket, lecture d'un $facet, pilote Java, paramètres et statuts d'une route, types BSON. $merge (bonus 4 du TP2) et $jsonSchema (TP3) sont enseignés au point cours S4 : ils ne sont plus dans ce support.
+Le rattrapage est le second temps de la séance 2, qui n'a pas pu être fait : ses diapos sont celles du support S2 (diapos 25 à 38), reprises telles quelles sur les capteurs, avec leurs renvois aux exercices 60 à 67 du TP1. Il installe la lecture qui sert ensuite toute la séance : avant chaque étape, combien de documents entrent, combien sortent, de quelle forme.
 
-Les exemples portent sur les films de l'énoncé (collections films et realisateurs, base tp2), jamais sur les exercices ; seules la diapo des données et celle d'explain() montrent les restaurants, comme l'énoncé. Tout a été exécuté sur MongoDB 9.0.4 et les résultats affichés sont ceux obtenus. Le script des films est dans les notes de la diapo 4.
+Le fil du premier temps est la grille de la diapo 19 : onze questions du tableau de bord, chacune résolue par une étape nouvelle. Chaque diapo des parties 1 à 4 porte une étiquette « 🎯 Question N », avec le nombre de documents qui entrent et qui sortent ; « À retenir » (diapo 43) est la grille remplie.
+
+Une prédiction par partie (diapo question, puis diapo réponse) : diapos 6-7 au rattrapage, 23-24, 27-28, 32-33, 38-39, puis 48-49 et 53-54 au second temps.
+
+L'annexe, après les Crédits, n'est pas projetée : champs et documents, rangs ($denseRank), fenêtre en image, index et lecture d'un plan, comptage par $cond, règles secondaires de $bucket, lecture d'un $facet, pilote Java, paramètres et statuts d'une route, types BSON. $merge (bonus 4 du TP2) et $jsonSchema (TP3) sont enseignés au point cours S4 : ils ne sont plus dans ce support.
+
+Les exemples portent sur les capteurs de la séance 2 (rattrapage, base demo) puis sur les films de l'énoncé (collections films et realisateurs, base tp2), jamais sur les exercices ; seules la diapo des données et celle d'explain() montrent les restaurants, comme l'énoncé. Tout a été exécuté sur MongoDB 9.0.4 et les résultats affichés sont ceux obtenus. Le script des capteurs est dans les notes de la diapo 4, celui des films dans les notes de la diapo 18.
 -->
 
 ---
@@ -58,22 +64,22 @@ Les exemples portent sur les films de l'énoncé (collections films et realisate
 
 </div>
 
-<div class="g2" style="margin-top: 0.9rem; font-size: 0.76em; align-items: stretch;">
+<div class="g2" style="margin-top: 0.9rem; font-size: 0.74em; align-items: stretch;">
 <div class="carte vert">
 <b class="t">🎯 À la fin de la séance, vous saurez</b>
 
-1. **filtrer** en comparant deux valeurs d'un document, sur des données sales (partie 1) ;
-2. **calculer** sans perdre les documents : champs ajoutés, rangs, tendances (partie 2) ;
-3. **joindre**, répartir en tranches, résumer en une requête (partie 3) ;
-4. **mesurer** une requête et choisir son index (partie 4), puis la **servir** en Java (partie 6).
+1. **construire** un pipeline une étape à la fois (partie 7 du TP1) ;
+2. **filtrer** en comparant deux valeurs d'un document, sur des données sales (partie 1) ;
+3. **calculer** sans perdre les documents : champs ajoutés, rangs, tendances (partie 2) ;
+4. **joindre**, répartir en tranches, résumer en une requête (partie 3) ;
+5. **mesurer** une requête et choisir son index (partie 4), puis la **servir** en Java (partie 6).
 
 </div>
 <div class="carte">
 <b class="t">Déjà vu au TP1 (séances 1 et 2)</b>
 
-- le pipeline : `$match`, `$unwind`, `$group`, `$project`, `$sort` ;
-- `$avg` et `$size` sur le tableau d'un document ;
-- `$elemMatch` : deux conditions sur **un même** élément ;
+- `find` : filtre, projection, tri ;
+- `$elemMatch` : deux conditions, **un même** élément ;
 - embarquer ou référencer ;
 - les films : Chihiro, les Glaneurs, La Haine, Amélie.
 
@@ -85,7 +91,657 @@ Les exemples portent sur les films de l'énoncé (collections films et realisate
 
 Lire la question directrice : elle donne l'ordre de la séance. Le tableau de bord n'est pas un exercice : c'est le fil des exemples (les films d'une cinémathèque) ; le TP fait la même chose sur les restaurants de New York.
 
-Les objectifs reprennent les « Objectif » des parties de l'énoncé. « Déjà vu » : tout vient du TP1. En S2, $avg et $size calculaient sur le tableau d'un capteur, dans un $project. $elemMatch revient tel quel à l'exercice 1 : sur les films, { "notes.source": "public", "notes.note": 5 } en trouve 2, $elemMatch 0 (énoncé, partie 1).
+Le pipeline d'agrégation (partie 7 du TP1) n'a pas pu être présenté en séance 2 : on commence par lui (objectif 1), tel qu'il était prévu, sur les capteurs. Le reste de la séance ajoute des étapes à ce pipeline, et chacune se lit de la même façon : combien de documents entrent, combien sortent, de quelle forme.
+
+Les objectifs 2 à 5 reprennent les « Objectif » des parties de l'énoncé. $elemMatch revient tel quel à l'exercice 1 : sur les films, { "notes.source": "public", "notes.note": 5 } en trouve 2, $elemMatch 0 (énoncé, partie 1).
+-->
+
+---
+
+<!-- header: Le pipeline -->
+
+<!-- _class: lead -->
+<!-- _header: "" -->
+
+# ⚙️ Premiers pipelines d'agrégation
+
+Comment tirer une **statistique** de documents qui rangent leurs mesures dans un tableau ?
+
+<!--
+(10 s)
+
+Le second temps de la séance 2, qui n'a pas pu être fait : diapos 3 à 16, 12 min 40, reprises du support S2 (diapos 25 à 38). C'est la partie 7 de l'énoncé du TP1 (ex. 60 à 67), à rendre au plus tard le dimanche 6 décembre ; c'est aussi le socle de toute la séance 3.
+
+Le fil : une seule question (la température moyenne de chaque pièce, triée), à laquelle le pipeline répond une étape à la fois (diapos 5 à 11). Chaque diapo de cette ligne porte une étiquette « Étape N » avec le nombre de documents qui entrent et qui sortent : 5 → 4 → 9 → 3 → 3 → 3. Viennent ensuite trois variantes de la question, sur les mêmes capteurs (diapos 12 à 14) : filtrer les groupes, une moyenne par capteur, les deux mesures les plus chaudes. La suite de la séance garde ce compte « N → M documents » sur chaque nouvelle étape.
+-->
+
+---
+
+## Cinq capteurs, une journée, une question
+
+<div class="dense">
+
+```js
+{ _id: "C1", piece: "Salon",   etage: 0, type: "temperature",
+  mesures: [ { h: 8, v: 19.5 }, { h: 12, v: 21 }, { h: 18, v: 22.5 } ] }
+{ _id: "C2", piece: "Salon",   etage: 0, type: "humidite",    mesures: [ … ] }
+{ _id: "C3", piece: "Cuisine", etage: 0, type: "temperature",
+  mesures: [ { h: 8, v: 18 }, { h: 12, v: 23 } ] }
+{ _id: "C4", piece: "Salon",   etage: 0, type: "temperature", mesures: [ { h: 8, v: 20 } ] }
+{ _id: "C5", piece: "Chambre", etage: 1, type: "temperature",
+  mesures: [ { h: 8, v: 17 }, { h: 12, v: 17.5 }, { h: 18, v: 18 } ] }
+```
+
+</div>
+
+<div class="cols" style="align-items: stretch;">
+<div class="petit">
+
+- Séance 1 : la **dernière** mesure ; ici, **une journée**, embarquée.
+- → TP3 : un document par capteur **et par jour** (Bucket).
+
+</div>
+<div class="box">
+
+❓ Quelle est la **température moyenne de chaque pièce**, de la plus chaude à la plus froide ?
+
+</div>
+</div>
+
+<!--
+(1 min)
+
+Les capteurs de la séance 1 (upsert), avec un étage, et une journée de mesures au lieu de la seule dernière (champ derniere). Le capteur du garage, créé par l'upsert de la séance 1, n'est pas repris. C2 mesure l'humidité (ses deux mesures, 55 et 48, sont abrégées à l'écran : le script ci-dessous les donne) ; le Salon a deux capteurs de température (C1 et C4).
+
+Une journée de mesures par capteur : le nombre de mesures par document est borné, d'où l'embarquement (ligne 1 du tableau des critères ; « toutes les mesures d'un capteur », sans limite, se référenceraient). Pour garder plusieurs jours, on ferait un document par capteur et par jour, avec la date dans le document (et dans l'_id, par exemple "C1-2026-11-23") : c'est le pattern Bucket du TP3. Ici, une seule journée, d'où l'_id du capteur.
+
+Lire la question avant le code : c'est elle qui dictera les étapes.
+
+Pour rejouer (essais.mongodb.js) :
+
+use('demo');
+db.capteurs.deleteMany({});
+db.capteurs.insertMany([
+  { _id: "C1", piece: "Salon", etage: 0, type: "temperature",
+    mesures: [ { h: 8, v: 19.5 }, { h: 12, v: 21 }, { h: 18, v: 22.5 } ] },
+  { _id: "C2", piece: "Salon", etage: 0, type: "humidite",
+    mesures: [ { h: 8, v: 55 }, { h: 18, v: 48 } ] },
+  { _id: "C3", piece: "Cuisine", etage: 0, type: "temperature",
+    mesures: [ { h: 8, v: 18 }, { h: 12, v: 23 } ] },
+  { _id: "C4", piece: "Salon", etage: 0, type: "temperature",
+    mesures: [ { h: 8, v: 20 } ] },
+  { _id: "C5", piece: "Chambre", etage: 1, type: "temperature",
+    mesures: [ { h: 8, v: 17 }, { h: 12, v: 17.5 }, { h: 18, v: 18 } ] }
+]);
+
+Montrer la démarche en direct : on écrit l'étape 1, on sélectionne, Ctrl+Alt+S, on regarde ; on ajoute l'étape suivante, on réexécute, on regarde. Tous les résultats des diapos suivantes ont été obtenus ainsi sur MongoDB 9.0.4.
+-->
+
+---
+
+<p class="etiquette">⚙️ Étape 1 · filtrer · 5 → 4 documents</p>
+
+## Un pipeline enchaîne des étapes
+
+<img src="assets/schemas/s2-pipeline-principe.svg" alt="Dans le serveur MongoDB, les documents d'une collection traversent des étapes successives : étape 1, filtrer, il en reste moins ; étape 2, découper, il y en a plus ; étape 3, regrouper, il en reste deux, le résultat. Chaque étape reçoit les documents de la précédente et en produit de nouveaux." style="display:block; width:88%; margin:0.2em auto 0;">
+
+<div class="cols-62" style="margin-top: 0.4rem; align-items: center;">
+<div class="dense">
+
+```js
+db.capteurs.aggregate([                // un TABLEAU d'étapes
+  { $match: { type: "temperature" } }  // étape 1 : filtrer
+])
+// 4 documents : C1, C3, C4, C5
+```
+
+</div>
+<div class="petit">
+
+Chaque étape lit les documents produits par la précédente, comme `grep | sort | head`. `$match` filtre comme `find`.
+
+</div>
+</div>
+
+<!--
+(1 min)
+
+Le besoin : find({ type: "temperature" }) rend bien les 4 capteurs utiles, mais pas une moyenne par pièce. Il faudrait rapatrier toutes les mesures dans l'application et calculer en JavaScript. Le pipeline fait ce calcul dans le serveur, et seul le résultat revient.
+
+Le parallèle avec le shell : chaque commande lit la sortie de la précédente ; une étape d'agrégation lit les documents produits par l'étape d'avant. Le schéma ne nomme que la première étape : les suivantes, marquées d'un point d'interrogation, se construisent dans les diapos qui suivent, à partir de ce qui échoue.
+
+$match prend un filtre écrit comme celui de find, avec les mêmes opérateurs ($gt, $in…). Il se place le plus tôt possible : les étapes suivantes traitent moins de documents, et un $match en tête peut utiliser un index (TP2). C'est le WHERE du SQL.
+
+mongosh accepte une étape isolée, aggregate({ $match: ... }), mais la documentation et les pilotes, dont le pilote Java du TP2 et du projet, passent toujours un tableau : prendre dès maintenant l'habitude de aggregate([ ... ]).
+-->
+
+---
+
+<p class="etiquette">⚙️ Étape 2 · regrouper tout de suite ? · 4 → ? documents</p>
+
+## Regrouper tout de suite par pièce ?
+
+<div class="dense">
+
+```js
+db.capteurs.aggregate([
+  { $match: { type: "temperature" } },
+  { $group: { _id: "$piece",                       // un groupe par pièce
+              moyenne: { $avg: "$mesures.v" } } }  // la moyenne des valeurs
+])
+```
+
+</div>
+
+<div class="g2" style="margin-top: 0.8rem; font-size: 0.82em; align-items: stretch;">
+<div class="box">
+
+❓ **À vous de prédire** : combien de documents sortent, et que vaut `moyenne` pour le Salon ?
+
+</div>
+<div>
+
+- `"$piece"` : **la valeur** du champ `piece`, comme `"$realisation.pays"` en séance 2.
+- `$avg` : un **accumulateur**, calculé sur les documents du groupe.
+
+</div>
+</div>
+
+<!--
+(30 s)
+
+Prédiction du rattrapage. Les étudiants qui viennent du SQL répondent souvent « 3 documents, et 20.75 pour le Salon » : c'est le GROUP BY qu'ils connaissent. Le nombre est juste ; la moyenne, non.
+
+Le $ en tête d'une chaîne désigne la valeur d'un champ du document courant : vu en séance 2 (partie 5), dans la projection de find.
+-->
+
+---
+
+<p class="etiquette">⚙️ Étape 2 · découper · 4 → 9 documents</p>
+
+## `moyenne: null` : il faut un document par mesure
+
+<div class="cols" style="grid-template-columns: 1fr 1.5fr; align-items: center;">
+<div class="dense">
+
+```js
+// étapes $match, $group :
+// [ { _id: 'Chambre', moyenne: null },
+//   { _id: 'Salon', moyenne: null },
+//   { _id: 'Cuisine', moyenne: null } ]
+```
+
+```js
+db.capteurs.aggregate([
+  { $match: { type: "temperature" } },
+  { $unwind: "$mesures" }
+])
+// 9 documents : 3 + 2 + 1 + 3
+```
+
+</div>
+<div>
+
+<img src="assets/schemas/s2-unwind.svg" alt="$unwind : le document C1, dont le tableau mesures contient 3 éléments, devient 3 documents de même _id C1, chacun avec une seule mesure dans le champ mesures : h 8 v 19.5, h 12 v 21, h 18 v 22.5. Un document par élément." style="display: block; width: 100%; margin: 0 auto;">
+
+</div>
+</div>
+
+<div class="petit" style="margin-top: 0.4rem;">
+
+- Pour un capteur, `"$mesures.v"` est un **tableau** de valeurs ; `$avg` dans `$group` l'ignore.
+- `$unwind` fait **un document par élément** ; les autres champs sont recopiés, avec le même `_id`. Après lui, `mesures` est un document : `"$mesures.v"` est **un nombre**.
+
+</div>
+
+<!--
+(1 min 30)
+
+Sortie réelle sur MongoDB 9.0.4 : trois groupes, mais moyenne: null. Dans $group, $avg calcule sur les documents du groupe et ignore les valeurs qui ne sont pas des nombres ; or "$mesures.v" vaut, pour C1, le tableau [19.5, 21, 22.5]. Aucun nombre : null. Pas d'erreur, un résultat faux : c'est l'erreur la plus fréquente en agrégation, une mauvaise idée de la forme du document qui entre dans l'étape.
+
+Le remède : un document par mesure. Le schéma montre C1 (champs piece, etage et type omis) ; en tout, 9 documents pour les 4 capteurs. Le même _id apparaît plusieurs fois, ce qui est normal à l'intérieur d'un pipeline. Équivalent SQL : la jointure capteurs JOIN mesures, une ligne par mesure.
+
+Un document dont le tableau est vide ou absent disparaît à cette étape : on y revient en partie 3, avec $lookup (preserveNullAndEmptyArrays).
+
+Renvoi au TP1 : ex. 60, 63 et 64 (« il faut d'abord un document par couple... »).
+-->
+
+---
+
+<p class="etiquette">⚙️ Étape 3 · regrouper · 9 → 3 documents</p>
+
+## `$group` : un document par pièce
+
+<div class="cols" style="grid-template-columns: 1.15fr 1fr; align-items: center;">
+<div class="dense">
+
+```js
+  { $group: {
+      _id: "$piece",           // la clé
+      moyenne: { $avg: "$mesures.v" },
+      nb: { $sum: 1 }
+  } }
+// [ { _id: 'Cuisine', moyenne: 20.5, nb: 2 },
+//   { _id: 'Salon', moyenne: 20.75, nb: 4 },
+//   { _id: 'Chambre', moyenne: 17.5, nb: 3 } ]
+```
+
+</div>
+<div class="petit">
+
+- Un document par valeur de `_id`, la clé.
+- `$sum: 1` compte les documents : `COUNT(*)`.
+- `$avg`, `$min`, `$max`, `$sum: "$x"`.
+- `_id: null` : un seul groupe pour tout.
+- Les groupes sortent dans un ordre **quelconque**.
+
+</div>
+</div>
+
+<img src="assets/schemas/s2-group.svg" alt="$group : les 9 documents issus de $unwind sont rangés par pièce. Salon reçoit 19.5, 21, 22.5 et 20 ; Cuisine 18 et 23 ; Chambre 17, 17.5 et 18. Chaque groupe donne un document : Salon moyenne 20.75, nb 4 ; Cuisine moyenne 20.5, nb 2 ; Chambre moyenne 17.5, nb 3." style="display: block; margin: 0.3em auto 0; width: 90%;">
+
+<!--
+(1 min 15)
+
+Après $match et $unwind (étapes inchangées, non recopiées). Un groupe = un document en sortie, avec la clé dans _id. Le Salon a 4 mesures : 3 du capteur C1 et 1 du capteur C4, soit (19.5 + 21 + 22.5 + 20) / 4 = 20.75. Le capteur d'humidité C2 a été écarté par le $match. Les documents d'entrée du schéma sont abrégés (champs h, etage et type omis).
+
+Sortie obtenue sur MongoDB 9.0.4 ; l'ordre des groupes change d'une exécution à l'autre (on y revient avec $sort).
+
+Le tableau des accumulateurs et de leur équivalent SQL est dans l'énoncé du TP1, partie 7. C'est le GROUP BY piece du SQL.
+-->
+
+---
+
+<p class="etiquette">⚙️ Étape 3 · regrouper, suite · 9 → 3 documents</p>
+
+## Afficher l'étage : un champ de `$group` est un accumulateur
+
+<div class="cols" style="grid-template-columns: 1fr 1fr; align-items: start;">
+<div class="dense">
+
+**Le réflexe d'une projection**
+
+<div class="err">
+
+```text
+{ $group: { _id: "$piece", etage: "$etage", … } }
+MongoServerError: The field 'etage' must be an
+accumulator object
+```
+
+</div>
+
+</div>
+<div class="dense">
+
+**Un accumulateur : `$first`**
+
+```js
+  { $group: { _id: "$piece",
+      etage: { $first: "$etage" },
+      moyenne: { $avg: "$mesures.v" },
+      nb: { $sum: 1 } } }
+// [ { _id: 'Chambre', etage: 1,
+//     moyenne: 17.5, nb: 3 },
+//   { _id: 'Salon', etage: 0,
+//     moyenne: 20.75, nb: 4 },
+//   { _id: 'Cuisine', etage: 0,
+//     moyenne: 20.5, nb: 2 } ]
+```
+
+</div>
+</div>
+
+<p class="petit centre" style="margin-top: 0.6rem;">Hors de <code>_id</code>, chaque champ de <code>&#36;group</code> est calculé sur <b>tout le groupe</b>. Tous les capteurs d'une pièce ont le même étage : le premier suffit.</p>
+
+<!--
+(45 s)
+
+Le besoin : afficher aussi l'étage de chaque pièce. Le réflexe, écrire etage: "$etage" comme dans une projection, échoue : dans $group, tout champ autre que _id doit être un accumulateur (erreur obtenue sur MongoDB 9.0.4). $first prend la valeur du premier document du groupe. En SQL, on écrirait GROUP BY piece, etage.
+
+Sortie obtenue sur MongoDB 9.0.4, après $match et $unwind (ordre des groupes quelconque).
+
+Renvoi au TP1 : ex. 64 (« gardez son nom avec un accumulateur »). Ne pas en dire plus.
+-->
+
+---
+
+<p class="etiquette">⚙️ Étape 4 · mettre en forme · 3 → 3 documents</p>
+
+## Le résultat s'appelle `_id` : renommer et arrondir
+
+<p class="petit" style="margin: 0 0 0.2rem;">Après <code>&#36;group</code>, la pièce s'appelle <code>_id</code> et la moyenne du Salon vaut 20.75 : on veut <code>piece</code>, et une décimale.</p>
+
+<div class="dense">
+
+```js
+  { $project: {
+      _id: 0,                                 // retire _id
+      piece: "$_id",                          // renomme : la valeur de _id
+      etage: "$etage",                        // recopie
+      moyenne: { $round: ["$moyenne", 1] },   // calcule : arrondi à 1 décimale
+      nb: "$nb"
+  } }
+// [ { piece: 'Chambre', etage: 1, moyenne: 17.5, nb: 3 },
+//   { piece: 'Salon', etage: 0, moyenne: 20.8, nb: 4 }, … ]
+```
+
+</div>
+
+<img src="assets/schemas/s2-project.svg" alt="$project sur le document du Salon. En entrée : _id Salon, etage 0, moyenne 20.75, nb 4. En sortie : piece Salon, renommé depuis _id ; etage 0, recopié ; moyenne 20.8, calculée par $round ; nb 4, recopié. Le champ _id, exclu, disparaît." style="display: block; width: 100%; margin: 0.4em auto 0;">
+
+<p class="petit centre" style="margin-top: 0.3rem;"><code>&#36;project</code>, c'est le <code>SELECT</code> : le nombre de documents ne change pas, leur <b>forme</b> si. Un champ non cité disparaît.</p>
+
+<!--
+(45 s)
+
+Après les étapes $match, $unwind et $group (avec $first). "$_id" désigne la valeur du champ _id produit par $group, ici le nom de la pièce : piece: "$_id" la recopie sous un nom parlant ; _id: 0 retire le champ d'origine, sinon la pièce apparaîtrait deux fois.
+
+$round arrondit 20.75 à 20.8. Les moyennes de $group restent exactes ; l'arrondi ne sert qu'à l'affichage, d'où sa place en fin de pipeline.
+
+Sortie obtenue sur MongoDB 9.0.4 (trois documents, dans un ordre quelconque ; le troisième est { piece: 'Cuisine', etage: 0, moyenne: 20.5, nb: 2 }). Détail : avec etage: 1 et nb: 1 (inclusion) au lieu de "$etage" et "$nb", le résultat est le même, mais les champs inclus sortent en tête : { etage: 1, nb: 3, piece: 'Chambre', moyenne: 17.5 } (vérifié sur 9.0.4).
+-->
+
+---
+
+<p class="etiquette">⚙️ Étape 5 · trier · 3 → 3 documents</p>
+
+## `$sort` : le pipeline complet, et son équivalent SQL
+
+<div class="cols-62" style="align-items: center;">
+<div class="dense">
+
+```js
+db.capteurs.aggregate([
+  { $match: { type: "temperature" } },     // WHERE
+  { $unwind: "$mesures" },                 // JOIN mesures
+  { $group: { _id: "$piece",               // GROUP BY
+      etage: { $first: "$etage" },
+      moyenne: { $avg: "$mesures.v" },
+      nb: { $sum: 1 } } },
+  { $project: { _id: 0, piece: "$_id",     // SELECT
+      etage: "$etage", nb: "$nb",
+      moyenne: { $round: ["$moyenne", 1] } } },
+  { $sort: { moyenne: -1 } }               // ORDER BY
+])
+// [ { piece: 'Salon', etage: 0, nb: 4, moyenne: 20.8 },
+//   { piece: 'Cuisine', etage: 0, nb: 2, moyenne: 20.5 },
+//   { piece: 'Chambre', etage: 1, nb: 3, moyenne: 17.5 } ]
+```
+
+</div>
+<div style="font-size: 0.85em;">
+
+| SQL | Étape |
+|---|---|
+| `WHERE` | `$match` |
+| une ligne par mesure | `$unwind` |
+| `GROUP BY` | `$group` |
+| `HAVING` | `$match` après |
+| `SELECT` | `$project` |
+| `ORDER BY` | `$sort` |
+| `LIMIT` | `$limit` |
+
+</div>
+</div>
+
+<p class="petit centre" style="margin-top: 0.4rem;"><code>&#36;sort</code> : même convention que <code>sort()</code> de <code>find</code> ; sans lui, l'ordre des groupes est quelconque.<br>Nombre de documents, de la collection au résultat : <b>5 → 4 → 9 → 3 → 3 → 3</b>.</p>
+
+<!--
+(1 min)
+
+Dernière étape : l'ordre des groupes de $group change d'une exécution à l'autre ; { $sort: { moyenne: -1 } } le fixe : Salon, Cuisine, Chambre. Même convention 1 / -1 que sort() dans find : ORDER BY … ASC, DESC ; plusieurs clés départagent les ex aequo ({ moyenne: -1, piece: 1 }).
+
+Le pipeline est complet : c'est lui qui répond à la question de la diapo « Cinq capteurs ». Lire le code avec la colonne SQL : c'est le repère des étudiants qui viennent du relationnel. L'analogie casse à deux endroits : $unwind n'a pas d'équivalent direct (dans un schéma relationnel, les mesures seraient dans une table à part, et la jointure donnerait une ligne par mesure) ; et l'ordre des étapes est celui qu'on écrit, alors qu'en SQL l'ordre des clauses est fixé. $first n'a pas d'équivalent non plus : en SQL, on écrirait GROUP BY piece, etage.
+
+Résultat obtenu sur MongoDB 9.0.4, recopié sous le pipeline. La ligne du bas se lit avec les étapes : la collection a 5 documents, $match en retire (4), $unwind en crée (9, un par mesure), $group les rassemble (3, un par pièce), $project et $sort changent leur forme et leur ordre, pas leur nombre. C'est la question à se poser avant chaque étape : combien de documents entrent, et de quelle forme ? Le schéma « document par document » est dans l'annexe du support S2.
+
+Lien avec le TP : un exercice qui impose un tri et qui reçoit les bons documents dans le mauvais ordre ne rapporte que la moitié des points (🟡 dans r510-verifier).
+
+Transition : deux lignes du tableau, HAVING et LIMIT, ne sont pas dans ce pipeline. Ce sont deux des trois variantes qui suivent, chacune une autre question sur les mêmes capteurs.
+
+Pour la pagination d'une API (projet), $skip: n saute les n premiers documents : $sort, puis $skip, puis $limit.
+-->
+
+---
+
+<p class="etiquette">🔀 Variante A · filtrer les groupes</p>
+
+## Seulement les pièces à 20 °C ou plus ?
+
+<div class="cols">
+<div class="dense">
+
+**Avant `$group` : `moyenne` n'existe pas**
+
+```js
+  // $match, $unwind, puis :
+  { $match: { moyenne: { $gte: 20 } } },
+  { $group: { _id: "$piece",
+      moyenne: { $avg: "$mesures.v" },
+      nb: { $sum: 1 } } }
+// []
+```
+
+</div>
+<div class="dense">
+
+**Après `$group` : il filtre les groupes**
+
+```js
+  // $match, $unwind, $group, puis :
+  { $match: { moyenne: { $gte: 20 } } }
+// [ { _id: 'Cuisine', moyenne: 20.5, nb: 2 },
+//   { _id: 'Salon', moyenne: 20.75, nb: 4 } ]
+```
+
+</div>
+</div>
+
+<div class="box" style="margin-top: 1rem; font-size: 0.85em;">
+
+Un second `$match`, **après** `$group`, filtre sur un champ que `$group` a produit : c'est le `HAVING` du SQL.
+
+</div>
+
+<!--
+(1 min)
+
+Le besoin : on ne veut plus que les pièces dont la moyenne atteint 20 °C. Le réflexe : un $match, placé comme d'habitude en tête, avant le $group. Il ne renvoie rien : avant le $group, les documents sont des mesures, et aucun n'a de champ moyenne. Le filtre doit venir après l'étape qui produit le champ. La Chambre (17.5) est écartée.
+
+Sorties obtenues sur MongoDB 9.0.4 (étapes $match { type: "temperature" } et $unwind en tête, non recopiées ; ordre des groupes quelconque).
+
+C'est le WHERE et le HAVING du SQL : même étape $match, deux places, deux sens. Cette variante ne fait pas partie du pipeline final : la question des capteurs porte sur toutes les pièces.
+
+Renvoi au TP1 : ex. 64 (« le seuil porte sur les groupes »). Ne pas en dire plus.
+-->
+
+---
+
+<p class="etiquette">🔀 Variante B · une moyenne par capteur</p>
+
+## Par document ou par groupe ?
+
+<div class="cols" style="grid-template-columns: 1.3fr 1fr;">
+<div class="dense">
+
+**Dans `$project` : sur le tableau d'un document**
+
+```js
+db.capteurs.aggregate([
+  { $match: { type: "temperature" } },
+  { $project: { piece: 1,
+      nb: { $size: "$mesures" },
+      moyenne: { $avg: "$mesures.v" } } }
+])
+// [ { _id: 'C1', piece: 'Salon', nb: 3, moyenne: 21 },
+//   { _id: 'C3', piece: 'Cuisine', nb: 2, moyenne: 20.5 },
+//   { _id: 'C4', piece: 'Salon', nb: 1, moyenne: 20 },
+//   { _id: 'C5', piece: 'Chambre', nb: 3, moyenne: 17.5 } ]
+```
+
+</div>
+<div>
+
+<div class="carte vert" style="font-size: 0.78em;">
+<b class="t">Une moyenne par capteur</b>
+Sans <code>&#36;unwind</code> ni <code>&#36;group</code> : <code>&#36;avg</code> et <code>&#36;size</code> sont des <b>expressions</b>, calculées sur le tableau de chaque document.
+</div>
+
+<div class="carte orange" style="font-size: 0.78em; margin-top: 0.7rem;">
+<b class="t">Une moyenne par pièce</b>
+Dans <code>&#36;group</code>, <code>&#36;avg</code> est un <b>accumulateur</b>, calculé sur les documents du groupe : il faut d'abord <code>&#36;unwind</code>.
+</div>
+
+</div>
+</div>
+
+<!--
+(1 min 15)
+
+Le même mot, $avg, deux rôles. La question à se poser avant d'écrire un pipeline : la statistique porte-t-elle sur un document (ses éléments de tableau) ou sur plusieurs documents ? Le Salon le montre : 21 pour C1, 20 pour C4, mais 20.75 pour la pièce, la moyenne de ses 4 mesures, pas celle des deux capteurs.
+
+Sortie obtenue sur MongoDB 9.0.4.
+
+$size exige un tableau : sur un document sans champ mesures, le pipeline s'arrête (« The argument to $size must be an array, but was of type: missing », vérifié en ajoutant un capteur sans mesures). Écarter d'abord ces documents avec un $match. $size en requête (dans find) et en expression : voir l'annexe du support S2.
+
+Renvoi au TP1 : ex. 61 et 62 (« Ici, pas besoin de $group : chaque livre porte ses avis »). Ne pas en dire plus.
+-->
+
+---
+
+<p class="etiquette">🔀 Variante C · les deux mesures les plus chaudes</p>
+
+## `$sort` et `$limit` : l'ordre des étapes compte
+
+<p class="petit" style="margin: 0 0 0.3rem;">Après <code>&#36;match</code> et <code>&#36;unwind</code> (9 mesures) :</p>
+
+<div class="cols">
+<div class="dense">
+
+**`$limit` avant `$sort`**
+
+```js
+  { $limit: 2 },
+  { $sort: { "mesures.v": -1 } },
+  { $project: { _id: 0, piece: 1, v: "$mesures.v" } }
+// [ { piece: 'Salon', v: 21 },
+//   { piece: 'Salon', v: 19.5 } ]
+```
+
+</div>
+<div class="dense">
+
+**`$sort` avant `$limit`**
+
+```js
+  { $sort: { "mesures.v": -1 } },
+  { $limit: 2 },
+  { $project: { _id: 0, piece: 1, v: "$mesures.v" } }
+// [ { piece: 'Cuisine', v: 23 },
+//   { piece: 'Salon', v: 22.5 } ]
+```
+
+</div>
+</div>
+
+<p class="petit" style="margin-top: 0.5rem;"><code>&#36;limit: n</code> coupe le flux <b>dans l'ordre où il le reçoit</b> : à gauche, les deux premières mesures du capteur C1. Pour « les n plus… », il se place <b>après</b> <code>&#36;sort</code>.</p>
+
+<div class="warn" style="margin-top: 0.8rem;">
+
+En séance 1, `find` triait toujours avant de limiter, quel que soit l'ordre de `.sort()` et `.limit()`. Un pipeline exécute ses étapes **dans l'ordre écrit**.
+
+</div>
+
+<!--
+(1 min)
+
+Troisième question sur les mêmes capteurs : les deux mesures de température les plus chaudes de la journée. On repart de $match et $unwind (9 documents, une mesure chacun). Avec $limit en premier, le pipeline garde les deux premières mesures du flux, celles de C1 à 8 h et à 12 h, puis ne trie que ces deux-là : la Cuisine (23) manque. Avec $sort puis $limit, on obtient la bonne réponse.
+
+Sorties obtenues sur MongoDB 9.0.4, sur les capteurs rechargés (le $unwind suit l'ordre de la collection et celui des tableaux).
+
+Le contraste avec la séance 1 : dans find, l'ordre d'appel de .limit() et .sort() ne compte pas, le serveur trie toujours avant de limiter.
+
+Renvoi au TP1 : ex. 62 (« Les 3 plus gros emprunteurs »).
+-->
+
+---
+
+## Écrire un pipeline sans se tromper
+
+<style scoped>
+table { width: 100%; font-size: 0.72em; }
+td:nth-child(1) code, td:nth-child(2) code { white-space: nowrap; }
+</style>
+
+<div class="box" style="font-size: 0.85em; margin-top: 0;">
+
+**Une étape à la fois.** On ajoute une étape, on exécute (sélection + `Ctrl+Alt+S`), on **regarde la forme** de ce qui sort, puis on écrit la suivante.
+
+</div>
+
+| Au lieu de | Écrire | Pourquoi |
+|---|---|---|
+| `aggregate({ $match: … })` | `aggregate([ { $match: … } ])` | le pipeline est un **tableau**, même d'une seule étape |
+| `{ $projection: … }` | `{ $project: … }` | `$projection` n'existe pas |
+| `{ $project: { $piece: 1 } }` | `{ $project: { piece: 1 } }` | le `$` va dans la **valeur** (`"$piece"`), jamais dans la clé |
+| `{ $match: { piece: "$piece" } }` | un filtre, comme dans `find` | dans `$match`, `"$piece"` est une simple chaîne |
+
+<div class="warn" style="margin-top: 0.8rem;">
+
+🤖 **Pour le correcteur automatique** : la réponse se **termine** par <code style="white-space: nowrap">db.&lt;collection&gt;.aggregate([...])</code> (ou `.toArray()`). Un `find` ou un calcul placé après vaut 0.
+
+</div>
+
+<!--
+(1 min)
+
+Les messages d'erreur ont été obtenus sur MongoDB 9.0.4 :
+- $projection : « Unrecognized pipeline stage name: '$projection' » ;
+- $piece en clé : « Invalid $project :: caused by :: Consider using $getField or $setField for a field path with '.' or '$'. :: caused by :: FieldPath field names may not start with '$', given '$piece'. » ;
+- { $match: { piece: "$piece" } } ne lève aucune erreur : il compare piece à la chaîne "$piece" et ne renvoie aucun document. Comparer deux champs d'un même document demande $expr : c'est la partie 1, juste après.
+
+La méthode « une étape à la fois » répond à l'erreur la plus fréquente, celle de la diapo « moyenne: null » : se tromper sur la forme du document qui entre dans l'étape.
+
+Le playground du TP1 propose pour chaque exercice de la partie 7 un squelette commenté, à compléter étape par étape. Un squelette aggregate([]) resté vide sous la réponse est ignoré par le correcteur automatique (il note la dernière instruction utile). En revanche, une réponse qui se termine par un find ou par un calcul en JavaScript après le pipeline vaut 0, avec l'un de ces messages : « Cet exercice demande un pipeline d'agrégation (aggregate) » ou « Terminez la réponse par le pipeline lui-même, db.….aggregate([...]) : un calcul en JavaScript après le pipeline vaut 0 ».
+-->
+
+---
+
+<!-- header: Le pipeline · à retenir -->
+
+## À retenir : tirer des statistiques
+
+<div class="g2" style="font-size: 0.8em; align-items: stretch;">
+<div class="carte vert">
+<b class="t">⚙️ Le pipeline, étape par étape</b>
+
+- Avant chaque étape : **combien** de documents entrent, de **quelle forme** ?
+- `$unwind` : un document par élément, avant un `$group` sur les éléments.
+- `$group` : un document par valeur de `_id` ; les autres champs sont des accumulateurs (`$sum`, `$avg`, `$first`).
+- `$project` change la forme, `$sort` l'ordre.
+
+</div>
+<div class="carte">
+<b class="t">🔀 Les variantes</b>
+
+- `$match` après `$group` : il filtre les groupes, c'est le `HAVING`.
+- Dans `$project`, `$avg` et `$size` calculent sur le tableau **d'un** document, sans `$unwind`.
+- L'ordre écrit est l'ordre exécuté : `$match` tôt, `$sort` avant `$limit`.
+
+</div>
+</div>
+
+<div class="bandeau" style="margin-top: 1rem; font-size: 0.85em;">
+
+Un pipeline se lit **étape par étape** : combien de documents entrent, combien sortent, de quelle forme. La séance 3 ajoute des étapes, qui se lisent de la même façon.
+
+</div>
+
+<!--
+(30 s)
+
+Fin du rattrapage. Transition vers la séance 3 : les nouvelles étapes ($expr dans un filtre, $addFields, fenêtres, $lookup, $bucket, $facet) portent toutes la même étiquette que les étapes des capteurs, avec le nombre de documents qui entrent et qui sortent.
 -->
 
 ---
@@ -99,7 +755,7 @@ Les objectifs reprennent les « Objectif » des parties de l'énoncé. « Déjà
 <div class="box" style="margin-top: 0.3rem; font-size: 0.7em;"><b>Des données réelles</b>, avec leurs défauts : restaurants jamais inspectés, scores à <code>null</code>, un borough « Missing ». Les repérer fait partie du travail.</div>
 
 <!--
-(1 min)
+(45 s)
 
 Un vrai jeu de données, publié par MongoDB : les inspections sanitaires des restaurants de New York (NYC Open Data). Provenance et licences dans data/PROVENANCE.md du dépôt.
 
@@ -137,7 +793,7 @@ table { display: table; width: 100%; font-size: 0.74em; }
 
 La même collection films qu'en S1 et S2, troisième état : plate en S1, imbriquée en S2 (realisation: { nom, pays }), référencée en S3 (realisateur: "Miyazaki", et le pays dans realisateurs). Ce sont aussi les films d'entraînement de l'énoncé et des skills du tuteur (approfondir-une-notion, quiz-thematique) ; Totoro n'y est pas. Chaque film a un _id ObjectId généré, que les diapos masquent.
 
-Les notes sont rangées de la plus ancienne à la plus récente (presse, puis public). Les dates ne servent qu'à la diapo 16 (« la tendance du mois ») ; le bloc de l'énoncé, sans dates, suffit pour toutes les autres, et leurs résultats sont identiques.
+Les notes sont rangées de la plus ancienne à la plus récente (presse, puis public). Les dates ne servent qu'à la diapo 30 (« la tendance ») ; le bloc de l'énoncé, sans dates, suffit pour toutes les autres, et leurs résultats sont identiques.
 
 Script à coller dans essais.mongodb.js pour rejouer toutes les diapos (il vide d'abord les deux collections) :
 
@@ -160,6 +816,43 @@ db.realisateurs.insertMany([
 
 ---
 
+<!-- header: Séance 3 · le tableau de bord -->
+
+## Onze questions au tableau de bord, une étape pour chacune
+
+<style scoped>
+table { display: table; width: 100%; font-size: 0.64em; }
+td:nth-child(1), td:nth-child(2), td:nth-child(4), td:nth-child(5) { text-align: center; }
+</style>
+
+| Partie | N° | Question | Étape | Documents |
+|---|---|---|---|---|
+| 🔎 1 | 1 | La presse a-t-elle mieux noté le film que le public ? | ? | ? |
+| | 2 | Quelles fiches sont mal saisies ? | ? | ? |
+| 🧮 2 | 3 | Combien de notes a chaque film ? | ? | ? |
+| | 4 | Pour chaque source : combien d'années notées, quelle meilleure moyenne ? | ? | ? |
+| | 5 | Quel rang a chaque film dans son année ? | ? | ? |
+| | 6 | Combien de notes chaque mois ? | ? | ? |
+| | 7 | Combien de minutes au catalogue, sortie après sortie ? | ? | ? |
+| 🔗 3 | 8 | De quel pays est le réalisateur ? | ? | ? |
+| | 9 | Combien de films courts, moyens, longs ? | ? | ? |
+| | 10 | Tout l'écran d'accueil en une seule requête ? | ? | ? |
+| ⚡ 4 | 11 | Pourquoi est-ce lent, et comment l'éviter ? | ? | ? |
+
+<p class="petit centre" style="margin-top: 0.4rem;">Comme en début de séance, pour chaque étape : <b>combien de documents entrent, combien sortent</b> ?</p>
+
+<!--
+(45 s)
+
+Le fil du premier temps : onze questions qu'une cinémathèque poserait à son tableau de bord, posées sur les quatre films. Chacune demande une étape nouvelle ; les deux colonnes vides se remplissent au fil des parties, et « À retenir » montre la grille remplie.
+
+Lire seulement les questions, sans chercher les réponses : chaque diapo des parties 1 à 4 porte une étiquette « 🎯 Question N », suivie du nombre de documents qui entrent et qui sortent, comme les étiquettes « Étape N » du rattrapage. La question 11 se mesure sur les vraies données (25 359 restaurants) : sur 4 films, rien n'est lent.
+
+Les questions suivent les parties de l'énoncé (1 et 2 : partie 1 ; 3 à 7 : partie 2 ; 8 à 10 : partie 3 ; 11 : partie 4), sans être celles des exercices.
+-->
+
+---
+
 <!-- header: Partie 1 · filtrer -->
 
 <!-- _class: lead -->
@@ -176,6 +869,8 @@ Même titre que la partie 1 de l'énoncé du TP2 (ex. 1 à 3). Deux premières q
 -->
 
 ---
+
+<p class="etiquette">🎯 Question 1 · presse contre public · 4 → 0 document</p>
 
 ## Le réflexe du TP1 ne trouve rien
 
@@ -196,20 +891,22 @@ Ni erreur ni résultat : dans un filtre, `"$notes.1.note"` est une **chaîne**. 
 </div>
 <div class="box">
 
-**Déjà vu en S2** : `{ $match: { piece: "$piece" } }` ne renvoyait rien, pour la même raison.
+**Vu en début de séance** : `{ $match: { piece: "$piece" } }` ne renvoie rien, pour la même raison.
 
 </div>
 </div>
 
 <!--
-(45 s)
+(30 s)
 
 Le besoin d'abord. La traduction naïve de WHERE a > b : notes.0.note (la note d'indice 0, notation pointée du TP1) comparée à "$notes.1.note". Résultat obtenu sur MongoDB 9.0.4 : [], sans erreur. La même requête avec une constante, { "notes.0.note": { $gt: 4 } }, renvoie bien Chihiro et La Haine : c'est la comparaison à un autre champ qui ne marche pas.
 
-Le $ n'est interprété comme « valeur du champ » que dans une expression d'agrégation. S2 l'avait annoncé dans « Écrire un pipeline sans se tromper » (dernière ligne du tableau) : « comparer deux champs d'un même document demande $expr, vu au TP2 ».
+Le $ n'est interprété comme « valeur du champ » que dans une expression d'agrégation. Le rattrapage vient de l'annoncer (« Écrire un pipeline sans se tromper », dernière ligne du tableau) : comparer deux champs d'un même document demande $expr.
 -->
 
 ---
+
+<p class="etiquette">🎯 Question 1 · presse contre public · 4 → 2 documents</p>
 
 ## `$expr` : les expressions du pipeline, dans un filtre
 
@@ -249,6 +946,8 @@ Le coût : $expr se calcule document par document et profite rarement d'un index
 
 ---
 
+<p class="etiquette">🎯 Question 2 · fiches mal saisies · 6 → ? documents</p>
+
 ## ❓ Deux films mal saisis : que trouve chaque filtre ?
 
 <div class="dense">
@@ -283,6 +982,8 @@ Ce n'est pas une question de l'énoncé : on montre les briques (null, absent, t
 
 ---
 
+<p class="etiquette">🎯 Question 2 · fiches mal saisies · 6 → 2 ou 1 document</p>
+
 ## `null`, absent, ou d'un autre type
 
 <style scoped>
@@ -308,7 +1009,7 @@ Un schéma libre accepte un champ manquant ici, un `null` là, un nombre en text
 
 Réponses obtenues sur MongoDB 9.0.4 avec les deux films ajoutés : 2, 1, 1 ; le find renvoie les 4 films de l'énoncé et « Film sans durée », pas « Film inconnu » : $gte ne compare que des valeurs de même famille de types (ici les nombres). { annee: { $type: "string" } } ne trouve que « Film inconnu ». La liste des noms de types ($type: "int", "double", "date"...) est en annexe.
 
-Penser à recharger les films (script de la diapo 4) avant la suite.
+Penser à recharger les films (script de la diapo 18) avant la suite.
 
 C'est l'exercice 3 : une consigne qui dit « enregistré à null (le champ existe et vaut null) » appelle une seule de ces écritures.
 -->
@@ -322,7 +1023,7 @@ C'est l'exercice 3 : une consigne qui dit « enregistré à null (le champ exist
 
 # Partie 2 - 🧮 Calculer
 
-Pour chaque film : combien de notes, quel rang dans son année ? Et la tendance des notes, mois après mois ?
+Pour chaque film : combien de notes, quel rang dans son année ? Et la tendance, mois après mois ?
 
 <!--
 (10 s)
@@ -331,6 +1032,8 @@ Même titre que la partie 2 de l'énoncé (ex. 4 à 6) : $addFields et fenêtres
 -->
 
 ---
+
+<p class="etiquette">🎯 Question 3 · notes par film · 4 → 4 documents</p>
 
 ## Ajouter un calcul sans perdre les champs : `$addFields`
 
@@ -371,73 +1074,12 @@ $addFields ajoute (ou remplace) des champs et garde tous les autres, qui restent
 
 Résultat obtenu sur MongoDB 9.0.4. L'énoncé montre le même exemple, avec annee dans la projection.
 
-$avg et $size calculent sur le tableau d'un document, comme dans le $project des capteurs en S2 (« Par document ou par groupe ? »). L'exercice 4 utilise $addFields, puis un filtre sur un champ calculé : ne pas en dire plus.
+$avg et $size calculent sur le tableau d'un document, comme dans le $project de la variante B du rattrapage (« Par document ou par groupe ? »). L'exercice 4 utilise $addFields, puis un filtre sur un champ calculé : ne pas en dire plus.
 -->
 
 ---
 
-## Le plus long film de chaque année : `$group` perd les films
-
-<div class="cols" style="grid-template-columns: 1fr 1fr; align-items: center;">
-<div>
-
-```js
-db.films.aggregate([
-  { $group: { _id: "$annee",
-      plus_long: { $max: "$duree" } } },
-  { $sort: { _id: 1 } }
-])
-// { _id: 1995, plus_long: 98 }
-// { _id: 2000, plus_long: 82 }
-// { _id: 2001, plus_long: 125 }
-```
-
-</div>
-<div class="warn">
-
-3 documents : **un par année**. Quel film dure 125 min ? Le titre a disparu, et Amélie aussi.
-
-</div>
-</div>
-
-<div class="box" style="margin-top: 1rem;">
-
-On veut **chaque film**, avec son **rang** dans son année : un calcul **sur le groupe**, sans fusionner les documents. En SQL : `RANK() OVER (PARTITION BY annee …)`.
-
-</div>
-
-<!--
-(40 s)
-
-Le besoin : « le film le plus long de chaque année, et le rang de chaque film dans son année ». Le réflexe du TP1, $group, résume chaque groupe en un document : on obtient la durée maximale, mais plus le film. Résultat obtenu sur MongoDB 9.0.4.
-
-$setWindowFields correspond aux fonctions de fenêtre de SQL (R4.03) ; sinon, la présenter comme un $group qui ne fusionne pas les documents.
--->
-
----
-
-## `$setWindowFields` : partitionner, trier, calculer
-
-<img src="assets/schemas/s3-fenetre-rang.svg" alt="$setWindowFields en trois temps sur les 4 films. 1, partitionBy: &quot;$annee&quot; : trois groupes, 1995 (La Haine), 2000 (Glaneurs), 2001 (Amélie et Chihiro, dans un ordre quelconque). 2, sortBy: { duree: -1 } : en 2001, Chihiro (125 min) passe avant Amélie (122 min). 3, output: { rang: { $rank: {} } } : chaque film reçoit son rang dans son groupe, La Haine 1, Glaneurs 1, Chihiro 1, Amélie 2. En SQL : RANK() OVER (PARTITION BY annee ORDER BY duree DESC)." style="display:block; width:100%; margin:0.1rem auto 0;">
-
-```js
-{ $setWindowFields: { partitionBy: "$annee", sortBy: { duree: -1 },
-                      output: { rang: { $rank: {} } } } }
-```
-
-<p class="petit">Les 4 films ressortent, avec tous leurs champs et <code>rang</code>. Deux ex aequo ont le même rang, puis un rang est sauté (annexe : <code>&#36;denseRank</code>).</p>
-
-<!--
-(1 min 5)
-
-Dérouler les trois temps de gauche à droite : partitionBy découpe en groupes (sans lui, un seul groupe), sortBy ordonne chaque groupe (avant le tri, Amélie et Chihiro arrivent dans un ordre quelconque), output nomme le champ ajouté et dit comment le calculer.
-
-Avec { $project: { _id: 0, titre: 1, annee: 1, duree: 1, rang: 1 } } et { $sort: { annee: 1, rang: 1 } } derrière, MongoDB 9.0.4 renvoie : La Haine 1995 98 rang 1, Les Glaneurs et la Glaneuse 2000 82 rang 1, Le Voyage de Chihiro 2001 125 rang 1, Amélie Poulain 2001 122 rang 2 (exemple de l'énoncé). Ajouter un $sort si l'ordre de sortie compte.
-
-L'exercice 5 demande $rank : deux ex aequo ont le même rang.
--->
-
----
+<p class="etiquette">🎯 Question 4 · chaque source · 4 → 5 → 5 documents</p>
 
 ## ❓ Après un `$group`, où est passée la source ?
 
@@ -470,12 +1112,14 @@ db.films.aggregate([
 <!--
 (30 s)
 
-Prédiction de la partie 2 : l'erreur de référence, la plus fréquente (lire la forme du document qui sort de l'étape). Après le premier $group, il n'y a plus de champ source : il est dans _id.
+Prédiction de la partie 2 : l'erreur de référence, la plus fréquente (lire la forme du document qui sort de l'étape, comme au rattrapage). Après le premier $group, il n'y a plus de champ source : il est dans _id. Compte des documents : 4 films, 5 après $unwind (une note chacun), 5 groupes (presse 1995, 2000, 2001 ; public 1995, 2001).
 
 Résultat obtenu sur MongoDB 9.0.4. Laisser répondre : beaucoup choisissent "$source", et pensent qu'une erreur sera levée.
 -->
 
 ---
+
+<p class="etiquette">🎯 Question 4 · chaque source · 5 → 2 documents</p>
 
 ## `"$_id.source"` : le chemin dans le document qui sort
 
@@ -504,26 +1148,59 @@ Résultat obtenu sur MongoDB 9.0.4. Laisser répondre : beaucoup choisissent "$s
 </div>
 </div>
 
-<img src="assets/schemas/s3-champs-documents.svg" alt="Deux questions à se poser à chaque étape. À gauche, quels champs restent : le film Chihiro, avec ses 6 champs, passe dans $project, qui ne garde que les champs cités (titre et nb_notes), ou dans $addFields, qui garde les 6 champs et ajoute nb_notes. À droite, combien de documents restent : les 4 films passent dans $group par année, qui rend 3 documents, un par année, ou dans $setWindowFields partitionné par année, qui rend les 4 films, chacun avec un champ calculé sur son année." style="display:block; width:100%; margin:0.5rem auto 0;">
+<div class="box" style="margin-top: 0.8rem;">
+
+Le document qui sort d'un `$group` n'a que `_id` et ses accumulateurs : **sa clé devient `_id`**. L'étape suivante lit `"$_id.source"`, comme `"$_id"` en début de séance (« renommer et arrondir »).
+
+</div>
 
 <!--
-(1 min 5)
+(50 s)
 
 Les deux sorties ont été obtenues sur MongoDB 9.0.4, avec le pipeline de la diapo précédente sans son $sort, suivi de ce second $group puis de { $sort: { _id: 1 } }. Avec "$_id.source" : la presse a noté 3 années de sortie, meilleure moyenne 5 ; le public 2, meilleure moyenne 4. Avec "$source" : un seul groupe, _id: null, qui mélange les 5 documents, sans erreur ni avertissement.
 
-Le schéma résume la partie : deux questions à se poser avant chaque étape, quels champs entrent (à gauche : $project ou $addFields), combien de documents (à droite : $group ou $setWindowFields). Un $group renomme tout : sa clé devient _id.
+Un $group renomme tout : sa clé devient _id. Le schéma « quels champs, combien de documents » ($project ou $addFields, $group ou $setWindowFields) est en annexe.
 
 Un _id composé sert aussi à l'exercice 5 (le TIP de l'énoncé le décrit en mots) : ne pas en dire plus.
 -->
 
 ---
 
-## La tendance du mois : `$dateTrunc`, puis une fenêtre
+<p class="etiquette">🎯 Question 5 · rang dans l'année · 4 → 4 documents</p>
+
+## `$setWindowFields` : partitionner, trier, calculer
+
+<img src="assets/schemas/s3-fenetre-rang.svg" alt="$setWindowFields en trois temps sur les 4 films. 1, partitionBy: &quot;$annee&quot; : trois groupes, 1995 (La Haine), 2000 (Glaneurs), 2001 (Amélie et Chihiro, dans un ordre quelconque). 2, sortBy: { duree: -1 } : en 2001, Chihiro (125 min) passe avant Amélie (122 min). 3, output: { rang: { $rank: {} } } : chaque film reçoit son rang dans son groupe, La Haine 1, Glaneurs 1, Chihiro 1, Amélie 2. En SQL : RANK() OVER (PARTITION BY annee ORDER BY duree DESC)." style="display:block; width:100%; margin:0.1rem auto 0;">
+
+```js
+{ $setWindowFields: { partitionBy: "$annee", sortBy: { duree: -1 },
+                      output: { rang: { $rank: {} } } } }
+```
+
+<p class="petit">Un <code>&#36;group</code> par année rendrait 3 documents, sans les titres. Ici, les 4 films ressortent, avec tous leurs champs et <code>rang</code>. Deux ex aequo ont le même rang, puis un rang est sauté (annexe : <code>&#36;denseRank</code>).</p>
+
+<!--
+(1 min 15)
+
+Le besoin : le rang de chaque film dans son année. Le réflexe, un $group par année (avec $max: "$duree"), rend 3 documents, { _id: 1995, plus_long: 98 }, { _id: 2000, plus_long: 82 }, { _id: 2001, plus_long: 125 } (obtenu sur MongoDB 9.0.4) : le titre a disparu, et Amélie aussi. On veut un calcul sur le groupe sans fusionner les documents : en SQL, RANK() OVER (PARTITION BY annee ORDER BY duree DESC), les fonctions de fenêtre de R4.03.
+
+Dérouler les trois temps de gauche à droite : partitionBy découpe en groupes (sans lui, un seul groupe), sortBy ordonne chaque groupe (avant le tri, Amélie et Chihiro arrivent dans un ordre quelconque), output nomme le champ ajouté et dit comment le calculer.
+
+Avec { $project: { _id: 0, titre: 1, annee: 1, duree: 1, rang: 1 } } et { $sort: { annee: 1, rang: 1 } } derrière, MongoDB 9.0.4 renvoie : La Haine 1995 98 rang 1, Les Glaneurs et la Glaneuse 2000 82 rang 1, Le Voyage de Chihiro 2001 125 rang 1, Amélie Poulain 2001 122 rang 2 (exemple de l'énoncé). Ajouter un $sort si l'ordre de sortie compte.
+
+L'exercice 5 demande $rank : deux ex aequo ont le même rang.
+-->
+
+---
+
+<p class="etiquette">🎯 Questions 6 et 7 · par mois : 5 → 4 · cumul : 4 → 4 documents</p>
+
+## La tendance : `$dateTrunc`, puis une fenêtre
 
 <div class="cols" style="align-items: start;">
 <div class="dense">
 
-**Un groupe par mois**
+**6. Combien de notes chaque mois ?**
 
 ```js
 db.films.aggregate([
@@ -542,7 +1219,7 @@ db.films.aggregate([
 </div>
 <div class="dense">
 
-**Une fenêtre : la durée cumulée**
+**7. Minutes au catalogue, sortie après sortie**
 
 ```js
 db.films.aggregate([
@@ -581,7 +1258,7 @@ db.films.aggregate([
 
 Le besoin : combien de notes chaque mois ? Un $group sur la date exacte donne un groupe par jour (5 groupes d'une note, vérifié sur MongoDB 9.0.4) ; $dateTrunc calcule, pour chaque note, le premier jour de son mois (unit: "month" ; aussi "week", "year"...), et devient la clé du $group : un groupe par mois. Résultat obtenu sur MongoDB 9.0.4.
 
-À droite, une fenêtre porte sur des documents voisins, dans l'ordre de sortBy, par rapport au document courant : c'est l'exemple de l'énoncé, ici sur les films par année. Résultat obtenu sur MongoDB 9.0.4 (la projection garde aussi annee et duree dans l'énoncé : { titre: 'La Haine', annee: 1995, duree: 98, duree_cumulee: 98 }...). Sans window, $sum porte sur toute la partition : 427 pour chaque film. documents: [-2, 0] figure dans l'énoncé ; en début de série, la fenêtre contient moins de documents. Le schéma du cumul est en annexe.
+À droite, la question 7 : combien de minutes de projection compte le catalogue, à mesure que les films sortent ? Une fenêtre porte sur des documents voisins, dans l'ordre de sortBy, par rapport au document courant : c'est l'exemple de l'énoncé, ici sur les films par année. Résultat obtenu sur MongoDB 9.0.4 (la projection garde aussi annee et duree dans l'énoncé : { titre: 'La Haine', annee: 1995, duree: 98, duree_cumulee: 98 }...). Sans window, $sum porte sur toute la partition : 427 pour chaque film. documents: [-2, 0] figure dans l'énoncé ; en début de série, la fenêtre contient moins de documents. Le schéma du cumul est en annexe.
 
 L'exercice 6 a besoin de $dateTrunc et d'une fenêtre, sur une autre question : ne pas en dire plus, et ne pas assembler les deux briques devant la salle.
 -->
@@ -605,47 +1282,13 @@ Même titre que la partie 3 de l'énoncé (ex. 7 à 9) : les briques d'un tablea
 
 ---
 
+<p class="etiquette">🎯 Question 8 · pays du réalisateur · 4 → 4 documents</p>
+
 ## Le pays du réalisateur est ailleurs : `$lookup`
 
 <img src="assets/schemas/s3-lookup.svg" alt="Mécanisme de $lookup: { from: &quot;realisateurs&quot;, localField: &quot;realisateur&quot;, foreignField: &quot;nom&quot;, as: &quot;r&quot; }, sur deux films. 1, la valeur du champ realisateur du film est comparée au champ nom de chaque document de realisateurs ; 2, les documents égaux sont rangés dans le tableau r, ajouté au film. Le Voyage de Chihiro, &quot;Miyazaki&quot; : r contient { nom: &quot;Miyazaki&quot;, pays: &quot;Japon&quot; }. La Haine, &quot;Kassovitz&quot; : aucun nom égal, r est vide. r reçoit 0, 1 ou plusieurs documents, toujours dans un tableau." style="display:block; width:100%; margin:0.1rem auto 0;">
 
-<p class="petit" style="margin-top: 0.4rem;">Critère de S2 : « données modifiées souvent, indépendamment du document parent » → <b>référencer</b>. Le réalisateur vit à part du film ; <code>&#36;lookup</code> le recolle au moment de la requête. En SQL : <code>LEFT OUTER JOIN</code>.</p>
-
-<!--
-(50 s)
-
-Une ligne de rappel suffit : la ligne citée est celle du tableau des critères de l'énoncé du TP1 (« Modéliser la médiathèque »), repris en S2 ; le TP3 y revient. Le pays d'un réalisateur est écrit une fois, dans realisateurs : $lookup va le chercher.
-
-Dérouler le schéma en suivant les numéros : la valeur de localField (realisateur), la comparaison avec foreignField (nom) de chaque document de from, le tableau as. MongoDB ne vérifie pas la « clé étrangère » : Kassovitz n'a pas de document dans realisateurs.
-
-Dans le TP, la population de chaque borough est rangée à part, dans boroughs (exercice 7).
--->
-
----
-
-## Ce que rend `$lookup` : toujours un tableau
-
-<div class="dense">
-
-```js
-db.films.aggregate([
-  { $lookup: { from: "realisateurs", localField: "realisateur", foreignField: "nom", as: "r" } },
-  { $project: { _id: 0, titre: 1, "r.nom": 1, "r.pays": 1 } },
-  { $sort: { titre: 1 } }
-])
-// { titre: 'Amélie Poulain', r: [ { nom: 'Jeunet', pays: 'France' } ] }
-// { titre: 'La Haine', r: [] }
-// { titre: 'Le Voyage de Chihiro', r: [ { nom: 'Miyazaki', pays: 'Japon' } ] }
-// { titre: 'Les Glaneurs et la Glaneuse', r: [ { nom: 'Varda', pays: 'France' } ] }
-```
-
-</div>
-
-<div class="warn" style="font-size: 0.8em;">
-
-`"$r.pays"` est donc un **tableau** (`["France"]`), pas une valeur : `$concat` avec `"$r.pays"` échoue (« `$concat supports only strings` »), un calcul aussi.
-
-</div>
+<p class="petit" style="margin-top: 0.4rem;">Critère de S2 : « données modifiées souvent, indépendamment du document parent » → <b>référencer</b>. <code>&#36;lookup</code> recolle le réalisateur au moment de la requête, comme un <code>LEFT OUTER JOIN</code>. <code>r</code> est <b>toujours un tableau</b> : <code>"&#36;r.pays"</code> vaut <code>["France"]</code>, pas <code>"France"</code>.</p>
 
 <div class="box" style="font-size: 0.8em;">
 
@@ -654,16 +1297,22 @@ db.films.aggregate([
 </div>
 
 <!--
-(45 s)
+(1 min 5)
 
-Même avec un seul document trouvé, r est un tableau : $lookup ne sait pas d'avance combien il en trouvera (deux réalisateurs du même nom donneraient deux documents). Chaque document trouvé garde son _id, que la projection masque ici.
+Une ligne de rappel suffit : la ligne citée est celle du tableau des critères de l'énoncé du TP1 (« Modéliser la médiathèque »), repris en S2 ; le TP3 y revient. Le pays d'un réalisateur est écrit une fois, dans realisateurs : $lookup va le chercher.
 
-Vérifié sur MongoDB 9.0.4 : le résultat affiché ; { $concat: ["$titre", " (", "$r.pays", ")"] } fait échouer l'agrégation avec « $concat supports only strings ».
+Dérouler le schéma en suivant les numéros : la valeur de localField (realisateur), la comparaison avec foreignField (nom) de chaque document de from, le tableau as. MongoDB ne vérifie pas la « clé étrangère » : Kassovitz n'a pas de document dans realisateurs.
+
+Même avec un seul document trouvé, r est un tableau : $lookup ne sait pas d'avance combien il en trouvera (deux réalisateurs du même nom donneraient deux documents). Vérifié sur MongoDB 9.0.4 : avec { $project: { _id: 0, titre: 1, "r.nom": 1, "r.pays": 1 } }, Amélie donne r: [ { nom: 'Jeunet', pays: 'France' } ], La Haine r: [] ; { $concat: ["$titre", " (", "$r.pays", ")"] } fait échouer l'agrégation avec « $concat supports only strings ».
 
 Prédiction de la partie 3 : laisser répondre. Réponse fréquente : 4.
+
+Dans le TP, la population de chaque borough est rangée à part, dans boroughs (exercice 7).
 -->
 
 ---
+
+<p class="etiquette">🎯 Question 8 · pays du réalisateur · 4 → 3 documents</p>
 
 ## `$unwind` : du tableau à la valeur
 
@@ -723,62 +1372,7 @@ Le dernier encadré est le TIP de l'exercice 7, en mots : compter d'abord (5 bor
 
 ---
 
-## Compter par tranches, avec ce qu'on sait
-
-<div class="cols" style="grid-template-columns: 0.9fr 1.1fr; align-items: start;">
-<div class="dense">
-
-**Un `$group` sur la durée**
-
-```js
-db.films.aggregate([
-  { $group: { _id: "$duree",
-              nb: { $sum: 1 } } },
-  { $sort: { _id: 1 } } ])
-// { _id: 82, nb: 1 }, { _id: 98, nb: 1 },
-// { _id: 122, nb: 1 }, { _id: 125, nb: 1 }
-```
-
-</div>
-<div class="dense">
-
-**Un compteur par tranche : `$sum` et `$cond`**
-
-```js
-db.films.aggregate([
-  { $group: { _id: null,
-      courts: { $sum: { $cond:
-        [{ $lt: ["$duree", 90] }, 1, 0] } },
-      longs:  { $sum: { $cond:
-        [{ $gte: ["$duree", 120] }, 1, 0] } } } } ])
-// [ { _id: null, courts: 1, longs: 2 } ]
-```
-
-</div>
-</div>
-
-<div class="g2" style="margin-top: 0.4rem; align-items: stretch;">
-<div class="warn">
-
-Une valeur **continue** : un groupe par durée exacte, quatre groupes d'un film.
-
-</div>
-<div class="box">
-
-`$cond` vaut 1 ou 0 : le `SUM(CASE WHEN … THEN 1 ELSE 0 END)` de SQL. Mais **une expression par tranche** : il faut un histogramme.
-
-</div>
-</div>
-
-<!--
-(45 s)
-
-Le besoin : combien de films courts (moins de 90 min), moyens, longs (120 min et plus) ? Deux tentatives avec ce qu'on sait. À gauche, $group sur la durée exacte : un groupe par valeur. À droite, le comptage conditionnel : $cond: [condition, si vrai, si faux] vaut 1 ou 0 pour chaque film, et $sum additionne. Ça marche, mais il faut une expression par tranche, et la tranche « moyens » est déjà oubliée. Résultats obtenus sur MongoDB 9.0.4.
-
-$sum + $cond reste utile pour compter sous condition dans un groupe (bonus 4 du TP2, projet).
--->
-
----
+<p class="etiquette">🎯 Question 9 · courts, moyens, longs · 4 → 3 documents</p>
 
 ## `$bucket` : une tranche par plage de valeurs
 
@@ -794,12 +1388,12 @@ db.films.aggregate([ { $bucket: { groupBy: "$duree", boundaries: [0, 90, 120],
 
 </div>
 
-<p class="petit">Borne <b>basse incluse</b>, borne <b>haute exclue</b> : « de 90 à 119 min » s'écrit avec 90 et 120. <code>groupBy</code> accepte une expression. Les autres règles : en annexe.</p>
+<p class="petit">Un <code>&#36;group</code> sur <code>duree</code> ferait un groupe par durée exacte : quatre groupes d'un film. Borne <b>basse incluse</b>, borne <b>haute exclue</b> : « de 90 à 119 min » s'écrit avec 90 et 120. <code>groupBy</code> accepte une expression. Les autres règles : en annexe.</p>
 
 <!--
 (1 min)
 
-Lire le schéma de haut en bas : les bornes découpent l'axe, chaque film tombe dans une tranche, chaque tranche donne un document. Les bornes et la valeur de default, en ambre, sont écrites dans la requête ; elles deviennent les _id. En SQL, il faudrait un GROUP BY sur un CASE WHEN.
+Le besoin : combien de films courts (moins de 90 min), moyens, longs (120 min et plus) ? Un $group sur la durée exacte donne un groupe par valeur (vérifié sur MongoDB 9.0.4 : 4 groupes d'un film) ; le comptage par $sum et $cond, une expression par tranche, est en annexe. Lire le schéma de haut en bas : les bornes découpent l'axe, chaque film tombe dans une tranche, chaque tranche donne un document. Les bornes et la valeur de default, en ambre, sont écrites dans la requête ; elles deviennent les _id. En SQL, il faudrait un GROUP BY sur un CASE WHEN.
 
 Résultat réel sur MongoDB 9.0.4 : { _id: 0, nb: 1 }, { _id: 90, nb: 1 }, { _id: 'long', nb: 2 }. Sur une collection d'essai, un film de 90 min va dans la tranche 90, un film de 120 min dans default.
 
@@ -807,6 +1401,8 @@ Règles en annexe : une tranche vide n'apparaît pas ; sans default, un document
 -->
 
 ---
+
+<p class="etiquette">🎯 Question 10 · écran d'accueil · 4 → 3 → 1 document</p>
 
 ## Plusieurs résumés en une requête : `$facet`, filtré d'abord
 
@@ -861,6 +1457,8 @@ Même titre que la partie 4 de l'énoncé (ex. 10 à 12) : explain() et règle E
 
 ---
 
+<p class="etiquette">🎯 Question 11 · mesurer d'abord</p>
+
 ## Mesurer d'abord : `explain("executionStats")`
 
 <img src="assets/schemas/s3-explain.svg" alt="Extraits de db.restaurants.find({ borough: &quot;Bronx&quot; }).explain(&quot;executionStats&quot;). Sans index, winningPlan n'a qu'une étape, COLLSCAN ; nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 : 23 021 documents lus pour rien. Avec l'index { borough: 1 }, winningPlan a pour étape FETCH, dont l'entrée (inputStage) est IXSCAN sur l'index borough_1, exécutée en premier ; nReturned 2338, totalKeysExamined 2338, totalDocsExamined 2338 : aucun document lu pour rien." style="display:block; width:100%; margin:0.1rem auto 0;">
@@ -900,6 +1498,8 @@ Le mécanisme, dessiné sur les films (COLLSCAN contre IXSCAN puis FETCH), est e
 
 ---
 
+<p class="etiquette">🎯 Question 11 · lus contre renvoyés</p>
+
 ## ❓ Une condition que l'index ne connaît pas
 
 ```js
@@ -922,6 +1522,8 @@ Prédiction de la partie 4. Laisser répondre. Réponse fréquente : 1 et 1, « 
 -->
 
 ---
+
+<p class="etiquette">🎯 Question 11 · 2 lus pour 1 renvoyé</p>
 
 ## Une condition hors de l'index : des documents lus pour rien
 
@@ -956,6 +1558,8 @@ C'est la question posée par l'exercice 10 : pourquoi le nombre de documents exa
 
 ---
 
+<p class="etiquette">🎯 Question 11 · l'ordre des champs</p>
+
 ## Index composé : l'ordre des champs compte
 
 <img src="assets/schemas/s3-esr.svg" alt="L'index composé { annee: 1, titre: 1 } range ses clés par annee, puis par titre à annee égale : (1995, La Haine), (2000, Les Glaneurs et la Glaneuse), (2001, Amélie Poulain), (2001, Le Voyage de Chihiro). À gauche, une égalité, find({ annee: 2001 }).sort({ titre: 1 }) : les clés 2001 forment un seul bloc, déjà trié par titre ; plan FETCH ← IXSCAN, pas de tri. À droite, un intervalle, find({ annee: { $gte: 2000 } }).sort({ titre: 1 }) : deux blocs, 2000 puis 2001, chacun trié à part ; l'ordre de lecture n'est pas l'ordre des titres ; plan FETCH ← SORT ← IXSCAN, un tri en mémoire." style="display:block; width:100%; margin:0.1rem auto 0;">
@@ -971,6 +1575,8 @@ Plans obtenus sur MongoDB 9.0.4, avec les 4 films et le seul index { annee: 1, t
 -->
 
 ---
+
+<p class="etiquette">🎯 Question 11 · la règle ESR</p>
 
 ## La règle ESR : égalité, puis tri (*Sort*), puis intervalle (*Range*)
 
@@ -1010,6 +1616,8 @@ memLimit vaut 104857600 octets dans l'étape SORT ; au-delà, le tri passe par l
 
 ---
 
+<p class="etiquette">🎯 Question 11 · 0 document lu</p>
+
 ## Encore 2 documents lus pour 2 renvoyés. Et zéro ?
 
 <img src="assets/schemas/s3-couverte.svg" alt="Avec l'index { annee: 1, titre: 1, duree: 1 }, la requête find({ annee: 2001, duree: { $gt: 100 } }, projection).sort({ titre: 1 }) lit la clé (2001, Amélie Poulain, 122). À gauche, projection { _id: 0, titre: 1, duree: 1 } : titre et duree sont pris dans la clé, le résultat se construit sans document ; plan PROJECTION_COVERED ← IXSCAN, totalDocsExamined 0. À droite, projection { titre: 1, duree: 1 } : _id, projeté par défaut, est absent de la clé ; MongoDB lit le document (FETCH) pour le prendre ; plan PROJECTION_SIMPLE ← FETCH ← IXSCAN, totalDocsExamined 2." style="display:block; width:100%; margin:0.1rem auto 0;">
@@ -1025,7 +1633,7 @@ const e = db.films.find({ annee: 2001, duree: { $gt: 100 } }, { _id: 0, titre: 1
 
 </div>
 
-<div class="carte vert" style="font-size: 0.7em;">
+<div class="carte vert" style="font-size: 0.66em;">
 <b class="t">🤖 Requête couverte : l'index contient tout ce qui est filtré, trié et projeté</b>
 <code>_id</code> est projeté par défaut : écrire <code>_id: 0</code>. Exercices 11 et 12 : le correcteur automatique lit aussi le <b>plan</b>. Créez l'index, <b>puis</b> la requête, dans la même réponse. Pas de <code>Ctrl+Alt+R</code>.
 </div>
@@ -1044,37 +1652,37 @@ Le correcteur automatique lit le profileur de MongoDB : il voit le plan réellem
 
 <!-- header: Séance 3 · premier temps -->
 
-## À retenir : questions et réponses rapides
+## À retenir : la grille remplie
 
-<div class="g2" style="font-size: 0.72em; align-items: stretch;">
-<div class="carte vert">
-<b class="t">Poser les questions</b>
+<style scoped>
+table { display: table; width: 100%; font-size: 0.6em; }
+td:nth-child(1), td:nth-child(4) { text-align: center; }
+</style>
 
-- Comparer deux champs : `$expr` (dans un filtre, `"$b"` est une chaîne).
-- `null` trouve aussi l'absent ; `$type` repère le mauvais type.
-- `$addFields` ajoute, `$project` choisit ; une fenêtre garde chaque document.
-- Après `$group`, le chemin est `"$_id.x"`.
+| N° | Question | Étape | Documents | À retenir |
+|---|---|---|---|---|
+| 1 | Presse contre public | `$expr` | 4 → 2 | dans un filtre, `"$b"` est une chaîne |
+| 2 | Fiches mal saisies | `$type`, `$exists` | 6 → 2 ou 1 | `null` trouve aussi l'absent |
+| 3 | Notes par film | `$addFields` | 4 → 4 | ajoute un champ, garde les autres |
+| 4 | Chaque source | `$group`, puis `$group` | 5 → 5 → 2 | la clé est dans `_id` : `"$_id.source"` |
+| 5 | Rang dans l'année | `$setWindowFields` | 4 → 4 | `$group` aurait fusionné : 4 → 3 |
+| 6 | Notes par mois | `$dateTrunc` | 5 → 4 | la date ramenée au 1<sup>er</sup> du mois |
+| 7 | Minutes au catalogue | `window` | 4 → 4 | du premier document au courant |
+| 8 | Pays du réalisateur | `$lookup` | 4 → 4 | un tableau ; `$unwind` ensuite : 4 → 3 |
+| 9 | Courts, moyens, longs | `$bucket` | 4 → 3 | borne basse incluse |
+| 10 | Écran d'accueil | `$facet` | 3 → 1 | un seul document ; filtrer avant |
+| 11 | Pourquoi c'est lent | un index | lus = renvoyés | mesurer ; **E**, **S**, **R** ; couverte : `_id: 0` |
 
-</div>
-<div class="carte">
-<b class="t">Croiser, résumer, aller vite</b>
-
-- `$lookup` rend un tableau : `$unwind` ensuite ; regrouper avant de joindre.
-- `$bucket` : borne basse incluse ; `$facet` : un document, filtré avant.
-- Mesurer avec `explain("executionStats")` ; index composé : **E**, **S**, **R**.
-- Couverte : `_id: 0`.
-
-</div>
-</div>
-
-<div class="bandeau" style="margin-top: 0.8rem; font-size: 0.82em;">
+<div class="bandeau" style="margin-top: 0.5rem; font-size: 0.8em;">
 
 Le tableau de bord : des questions écrites **étape par étape**, et un index **mesuré**, pas deviné.
 
 </div>
 
 <!--
-(40 s)
+(50 s)
+
+La grille de la diapo 19, remplie : une ligne par question, avec l'étape qui y répond et le nombre de documents qui entrent et qui sortent. Faire relire la colonne « Documents » : elle dit ce que fait chaque étape (filtrer, ajouter un champ, regrouper, résumer). Seule la question 11 se lit autrement : documents lus contre documents renvoyés.
 
 Première moitié de la réponse à la question directrice : quelles questions poser (parties 1 à 3), comment y répondre vite (partie 4). Le troisième morceau, le servir, est l'objet du second temps (partie 6), avec la partie 5 (« où ? »).
 
@@ -1135,11 +1743,11 @@ Partie 6, Java et Javalin (1 h à 1 h 15). Quatre bonus, hors barème.
 <!--
 (50 s)
 
-Fin du premier temps : diapos 1 à 31 en 23 min 40, plus les deux diapos « À vous » (50 s + 30 s), soit 25 min. Second temps (diapos 34 à 44) : 7 min 30.
+Fin du premier temps : diapos 1 à 43 en 34 min 45 (dont le rattrapage, 12 min 40), plus les deux diapos « À vous » (50 s + 30 s), soit 36 min 5. Second temps (diapos 46 à 56) : 7 min 30.
 
 Trois rendus au plus : fin de séance 3, un rendu intermédiaire facultatif, puis le rendu final au plus tard le dimanche 13 décembre 2026 à 23 h 59. r510-sauver sauvegarde sans noter ; seul r510-rendre déclenche la correction.
 
-Le minutage suppose le premier temps du point cours déjà fait (25 min) : 15 + 50 + 35 + 30 + 30 + 10 = 2 h 50, soit 3 h 15 avec le point cours ; il reste 45 minutes de marge. La partie 6 (exercices 15 à 18) se termine en autonomie ; les diapos 39 à 42 et l'annexe servent de référence. Le bonus 4 ($merge) sera vu au point cours S4.
+Le minutage suppose le premier temps du point cours déjà fait (36 min 5, rattrapage compris) : 15 + 50 + 35 + 30 + 30 + 10 = 2 h 50 de travail, plus le point cours ; il reste un peu plus d'une demi-heure de marge sur les 4 heures. La partie 6 (exercices 15 à 18) se termine en autonomie ; les diapos 51 à 54 et l'annexe servent de référence. Le bonus 4 ($merge) sera vu au point cours S4.
 
 Lancer ./mvnw -q compile dès la mise en place : le premier lancement télécharge Maven et les dépendances (une à deux minutes).
 -->
@@ -1226,7 +1834,7 @@ Une question de plus au tableau de bord : **où** ?
 <!--
 (10 s)
 
-Début du second temps : à projeter quand la majorité du groupe attaque la partie 5. Diapos 34 à 44, 7 min 30. Même titre que la partie 5 de l'énoncé (ex. 13 et 14).
+Début du second temps : à projeter quand la majorité du groupe attaque la partie 5. Diapos 46 à 56, 7 min 30. Même titre que la partie 5 de l'énoncé (ex. 13 et 14).
 -->
 
 ---
@@ -1613,10 +2221,22 @@ Ce support ne reprend aucun contenu de MongoDB for Academia. Pour les étudiants
 
 # Annexe
 
-Référence, non projetée : rangs, fenêtre, index et plans, `$bucket`, `$facet`, pilote Java, routes, types BSON
+Référence, non projetée : champs et documents, rangs, fenêtre, index et plans, `$cond` et `$bucket`, `$facet`, pilote Java, routes, types BSON
 
 <!--
 (Hors minutage : l'annexe n'est pas projetée. Elle reste dans le PDF et en ligne : l'énoncé du TP2 renvoie aux diapositives pour la partie 6. $merge (bonus 4 du TP2) et $jsonSchema (TP3) sont au point cours S4.)
+-->
+
+---
+
+## Quels champs, combien de documents ?
+
+<img src="assets/schemas/s3-champs-documents.svg" alt="Deux questions à se poser à chaque étape. À gauche, quels champs restent : le film Chihiro, avec ses 6 champs, passe dans $project, qui ne garde que les champs cités (titre et nb_notes), ou dans $addFields, qui garde les 6 champs et ajoute nb_notes. À droite, combien de documents restent : les 4 films passent dans $group par année, qui rend 3 documents, un par année, ou dans $setWindowFields partitionné par année, qui rend les 4 films, chacun avec un champ calculé sur son année." style="display:block; width:100%; margin:0.4rem auto 0;">
+
+<p class="petit" style="margin-top: 0.6rem;"><code>&#36;project</code> ne garde que les champs cités, <code>&#36;addFields</code> garde tout et ajoute. <code>&#36;group</code> rend un document par groupe, <code>&#36;setWindowFields</code> garde chaque document et lui ajoute un champ calculé sur son groupe.</p>
+
+<!--
+Diapo de référence : elle résume la partie 2 (questions 3 à 5 de la grille). Le schéma reprend Chihiro et les 4 films de la partie 2.
 -->
 
 ---
@@ -1684,6 +2304,61 @@ table { display: table; width: 100%; font-size: 0.8em; }
 
 <!--
 Diapo de référence (ancienne diapo « Vérifier un plan avant de rendre »). Exercice 11 : index utilisé, pas de SORT, documents lus = renvoyés. Exercice 12 : index utilisé, pas de SORT, totalDocsExamined à 0.
+-->
+
+---
+
+## Compter par tranches, avec ce qu'on sait
+
+<div class="cols" style="grid-template-columns: 0.9fr 1.1fr; align-items: start;">
+<div class="dense">
+
+**Un `$group` sur la durée**
+
+```js
+db.films.aggregate([
+  { $group: { _id: "$duree",
+              nb: { $sum: 1 } } },
+  { $sort: { _id: 1 } } ])
+// { _id: 82, nb: 1 }, { _id: 98, nb: 1 },
+// { _id: 122, nb: 1 }, { _id: 125, nb: 1 }
+```
+
+</div>
+<div class="dense">
+
+**Un compteur par tranche : `$sum` et `$cond`**
+
+```js
+db.films.aggregate([
+  { $group: { _id: null,
+      courts: { $sum: { $cond:
+        [{ $lt: ["$duree", 90] }, 1, 0] } },
+      longs:  { $sum: { $cond:
+        [{ $gte: ["$duree", 120] }, 1, 0] } } } } ])
+// [ { _id: null, courts: 1, longs: 2 } ]
+```
+
+</div>
+</div>
+
+<div class="g2" style="margin-top: 0.4rem; align-items: stretch;">
+<div class="warn">
+
+Une valeur **continue** : un groupe par durée exacte, quatre groupes d'un film.
+
+</div>
+<div class="box">
+
+`$cond` vaut 1 ou 0 : le `SUM(CASE WHEN … THEN 1 ELSE 0 END)` de SQL. Mais **une expression par tranche** : il faut un histogramme.
+
+</div>
+</div>
+
+<!--
+Diapo de référence. Le besoin : combien de films courts (moins de 90 min), moyens, longs (120 min et plus) ? Deux tentatives avec ce qu'on sait. À gauche, $group sur la durée exacte : un groupe par valeur. À droite, le comptage conditionnel : $cond: [condition, si vrai, si faux] vaut 1 ou 0 pour chaque film, et $sum additionne. Ça marche, mais il faut une expression par tranche, et la tranche « moyens » est déjà oubliée. Résultats obtenus sur MongoDB 9.0.4.
+
+$sum + $cond reste utile pour compter sous condition dans un groupe (bonus 4 du TP2, projet).
 -->
 
 ---
