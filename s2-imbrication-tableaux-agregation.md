@@ -1144,14 +1144,20 @@ Montrer la démarche en direct : on écrit l'étape 1, on sélectionne, Ctrl+Alt
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">⚙️ Étape 1 · filtrer · 5 → 4 documents</p>
 
 ## Un pipeline enchaîne des étapes
 
+<style scoped>
+pre { font-size: 0.82em; }
+</style>
+
 <img src="assets/schemas/s2-pipeline-principe.svg" alt="Dans le serveur MongoDB, les documents d'une collection traversent des étapes successives. L'étape 1, $match, filtre : il en reste moins. Les étapes suivantes restent à trouver, marquées d'un point d'interrogation, jusqu'au résultat. Chaque étape reçoit les documents de la précédente et en produit de nouveaux." style="display:block; width:88%; margin:0.2em auto 0;">
 
-<div class="cols-62" style="margin-top: 0.4rem; align-items: center;">
-<div class="dense">
+<div class="cols-62" style="align-items: center;">
+<div>
 
 ```js
 db.capteurs.aggregate([                // un TABLEAU d'étapes
@@ -1161,7 +1167,7 @@ db.capteurs.aggregate([                // un TABLEAU d'étapes
 ```
 
 </div>
-<div class="petit">
+<div>
 
 Chaque étape lit les documents produits par la précédente, comme `grep | sort | head`. `$match` filtre comme `find`.
 
@@ -1348,11 +1354,13 @@ Pas d'erreur, un résultat faux : c'est l'erreur la plus fréquente en agrégati
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">⚙️ Étape 2 · découper · 4 → 9 documents</p>
 
 ## `$unwind` : un document par élément du tableau
 
-<div class="cols" style="grid-template-columns: 0.68fr 1.32fr; align-items: center;">
+<div class="cols" style="grid-template-columns: 0.62fr 1.38fr; align-items: center;">
 <div>
 
 ```js
@@ -1364,7 +1372,7 @@ db.capteurs.aggregate([
 // 9 documents : 3 + 2 + 1 + 3
 ```
 
-<div class="petit">
+<div style="font-size: 0.85em;">
 
 - **Un document par élément**, les autres champs recopiés.
 - Le Salon : **4 documents**, chacun avec **un seul nombre**.
@@ -1441,12 +1449,15 @@ Le tableau des accumulateurs et de leur équivalent SQL est dans l'énoncé, par
 <style scoped>
 table { display: table; width: 100%; margin: 0; }
 table th, table td { padding: 0.2em 0.8em; }
-.box pre { font-size: 1.25em; margin: 0.4em 0; }
+.carte pre { font-size: 0.95em; margin: auto 0 0; }
+.carte p { margin: 0 0 0.5em; }
+.g2 > .carte { display: flex; flex-direction: column; }
+.cols > div:first-child { justify-content: center; }
 </style>
 
-<p class="petit" style="margin: 0 0 0.4rem;">Le groupe Salon reçoit <b>4 documents</b>, donc 4 étages, pour <b>un seul</b> document en sortie : lequel garder ?</p>
+<p class="petit" style="margin: 0 0 0.3rem;">Le groupe Salon reçoit <b>4 documents</b>, donc 4 étages, pour <b>un seul</b> document en sortie : lequel garder ?</p>
 
-<div class="cols" style="grid-template-columns: 1fr 1.1fr; align-items: center;">
+<div class="cols egal">
 <div>
 
 | `_id` | `piece` | `etage` | `mesures.v` |
@@ -1457,7 +1468,7 @@ table th, table td { padding: 0.2em 0.8em; }
 | C4 | Salon | **0** | 20 |
 
 </div>
-<div class="dense">
+<div class="dense" style="display: flex; flex-direction: column;">
 
 ```js
   { $group: { _id: "$piece",
@@ -1475,25 +1486,23 @@ table th, table td { padding: 0.2em 0.8em; }
 </div>
 </div>
 
-<div class="g2" style="margin-top: 0.6rem; align-items: stretch; font-size: 0.84em;">
-<div class="box">
-
-Hors de `_id`, chaque champ de `$group` **réduit le groupe à une seule valeur** : c'est un **accumulateur**. Ici, les 4 étages valent 0 : la première valeur suffit.
+<div class="g2" style="align-items: stretch; font-size: 0.8em; margin-top: 0.5rem;">
+<div class="carte">
+<b class="t">Un accumulateur par champ</b>
+<p>Hors de <code>_id</code>, chaque champ réduit le groupe à <b>une seule valeur</b>. Les 4 étages valent 0 : la première suffit.</p>
 
 ```js
-etage: { $first: "$etage" }   // 0, 0, 0, 0 → 0
+etage: { $first: "$etage" }
 ```
 
 </div>
-<div class="box">
-
-**Plusieurs champs dans la clé**, comme `GROUP BY piece, etage` :
+<div class="carte">
+<b class="t">Plusieurs champs dans la clé</b>
+<p>Comme <code style="white-space: nowrap;">GROUP BY piece, etage</code> ; on lit ensuite <code>"&#36;_id.piece"</code>.</p>
 
 ```js
 _id: { piece: "$piece", etage: "$etage" }
 ```
-
-La clé devient un document : on lit ensuite `"$_id.piece"`.
 
 </div>
 </div>
@@ -1570,11 +1579,13 @@ Sortie obtenue sur MongoDB 9.0.4 (trois documents, dans un ordre quelconque ; le
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">⚙️ Étape 5 · trier · 3 → 3 documents</p>
 
 ## Trier les pièces : `$sort`
 
-<div class="cols" style="grid-template-columns: 1fr 1fr; align-items: stretch;">
+<div class="cols egal" style="grid-template-columns: 1fr 1fr;">
 <div>
 
 <p class="petit" style="margin: 0 0 0.3rem;">Après <code>&#36;project</code> : un ordre <b>quelconque</b></p>
@@ -1605,7 +1616,7 @@ Sortie obtenue sur MongoDB 9.0.4 (trois documents, dans un ordre quelconque ; le
 </div>
 </div>
 
-<div class="g2" style="margin-top: 0.7rem; align-items: stretch;">
+<div class="g2" style="align-items: stretch;">
 <div class="box">
 
 `-1` : décroissant, `1` : croissant, comme `sort()` de `find`. Une seconde clé départage les ex aequo, par exemple la pièce après la moyenne.
@@ -1630,12 +1641,14 @@ Pour la pagination d'une API (projet), $skip: n saute les n premiers documents :
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">⚙️ Le pipeline complet · 5 → 4 → 9 → 3 → 3 → 3 documents</p>
 
 ## Le pipeline complet, et son équivalent SQL
 
-<div class="cols" style="grid-template-columns: 1.15fr 1fr; align-items: stretch;">
-<div class="dense">
+<div class="cols egal" style="grid-template-columns: 1.15fr 1fr;">
+<div class="dense" style="display: flex; flex-direction: column;">
 
 ```js
 db.capteurs.aggregate([
@@ -1678,7 +1691,7 @@ En SQL, l'ordre des clauses est fixé ; un pipeline exécute ses étapes **dans 
 </div>
 </div>
 
-<p class="petit centre" style="margin-top: 0.5rem;"><code>HAVING</code> et <code>LIMIT</code> n'y sont pas : ce sont deux des variantes qui suivent.</p>
+<p class="petit centre"><code>HAVING</code> et <code>LIMIT</code> n'y sont pas : ce sont deux des variantes qui suivent.</p>
 
 <!--
 (1 min)
@@ -1698,8 +1711,8 @@ Transition : HAVING et LIMIT ne sont pas dans ce pipeline. Ce sont deux des troi
 
 ## Seulement les pièces à 20 °C ou plus ?
 
-<div class="cols" style="align-items: start;">
-<div class="dense">
+<div class="cols egal">
+<div class="dense" style="display: flex; flex-direction: column;">
 
 **Avant `$group` : rien ne sort**
 
@@ -1716,7 +1729,7 @@ db.capteurs.aggregate([
 ```
 
 </div>
-<div class="dense">
+<div class="dense" style="display: flex; flex-direction: column;">
 
 **Après `$group` : il filtre les groupes**
 
@@ -1736,7 +1749,7 @@ db.capteurs.aggregate([
 </div>
 </div>
 
-<div class="g2" style="margin-top: 0.4rem; align-items: stretch;">
+<div class="g2" style="align-items: stretch; margin-top: 0.6rem;">
 <div class="warn">
 
 Avant `$group`, chaque document est **une mesure** : aucun n'a de champ `moyenne`.
@@ -1749,7 +1762,7 @@ Chaque document est **une pièce**, avec sa `moyenne` : la Chambre (17.5) est é
 </div>
 </div>
 
-<div class="bandeau" style="margin-top: 0.7rem; font-size: 0.85em;">
+<div class="bandeau" style="font-size: 0.85em; margin-top: 0.6rem;">
 
 Un second `$match`, **après** `$group` : c'est le `HAVING` du SQL, `HAVING AVG(m.v) >= 20`.
 
@@ -1769,30 +1782,32 @@ Renvoi : ex. 64 (« le seuil porte sur les groupes »). Ne pas en dire plus.
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">🔀 Variante B · une moyenne par capteur</p>
 
 ## Par document ou par groupe ?
 
-<div class="cols" style="align-items: start; grid-template-columns: 1.12fr 1fr;">
-<div class="dense">
+<div class="cols egal">
+<div class="dense" style="display: flex; flex-direction: column;">
 
 **Par capteur : `$project`**, 4 → 4
 
 ```js
 db.capteurs.aggregate([
   { $match: { type: "temperature" } },
-  { $project: { piece: 1,
+  { $project: {
       nb: { $size: "$mesures" },
       moyenne: { $avg: "$mesures.v" } } }
 ])
-// [ { _id: 'C1', piece: 'Salon', nb: 3, moyenne: 21 },
-//   { _id: 'C3', piece: 'Cuisine', nb: 2, moyenne: 20.5 },
-//   { _id: 'C4', piece: 'Salon', nb: 1, moyenne: 20 },
-//   { _id: 'C5', piece: 'Chambre', nb: 3, moyenne: 17.5 } ]
+// [ { _id: 'C1', nb: 3, moyenne: 21 },
+//   { _id: 'C3', nb: 2, moyenne: 20.5 },
+//   { _id: 'C4', nb: 1, moyenne: 20 },
+//   { _id: 'C5', nb: 3, moyenne: 17.5 } ]
 ```
 
 </div>
-<div class="dense">
+<div class="dense" style="display: flex; flex-direction: column;">
 
 **Par pièce : `$unwind` + `$group`**, 4 → 9 → 3
 
@@ -1812,7 +1827,7 @@ db.capteurs.aggregate([
 </div>
 </div>
 
-<div class="g2" style="margin-top: 0.4rem; align-items: stretch;">
+<div class="g2" style="align-items: stretch;">
 <div class="box">
 
 `$avg` et `$size` sont des **expressions** : calculées sur le tableau de **chaque document**.
@@ -1825,7 +1840,7 @@ db.capteurs.aggregate([
 </div>
 </div>
 
-<div class="bandeau" style="margin-top: 0.6rem; font-size: 0.82em;">
+<div class="bandeau" style="font-size: 0.82em;">
 
 Le Salon : 21 pour C1 et 20 pour C4, mais **20.75** pour la pièce, la moyenne de ses 4 mesures.
 
@@ -1834,7 +1849,7 @@ Le Salon : 21 pour C1 et 20 pour C4, mais **20.75** pour la pièce, la moyenne d
 <!--
 (1 min 15)
 
-Le même mot, $avg, deux rôles, sur deux pipelines complets (à droite, celui de la diapo « Après $unwind, $group donne la bonne moyenne », sans $first ; sortie obtenue sur MongoDB 9.0.4). La question à se poser avant d'écrire un pipeline : la statistique porte-t-elle sur un document (ses éléments de tableau) ou sur plusieurs documents ? Le Salon le montre : 21 pour C1, 20 pour C4, mais 20.75 pour la pièce, la moyenne de ses 4 mesures, pas celle des deux capteurs.
+Le même mot, $avg, deux rôles, sur deux pipelines complets (à droite, celui de la diapo « Après $unwind, $group donne la bonne moyenne », sans $first ; sortie obtenue sur MongoDB 9.0.4). La question à se poser avant d'écrire un pipeline : la statistique porte-t-elle sur un document (ses éléments de tableau) ou sur plusieurs documents ? C1 et C4 sont les deux capteurs du Salon : 21 pour C1, 20 pour C4, mais 20.75 pour la pièce, la moyenne de ses 4 mesures, pas celle des deux capteurs.
 
 Sortie obtenue sur MongoDB 9.0.4.
 
@@ -1921,10 +1936,12 @@ Renvoi : ex. 62 (« Les 3 plus gros emprunteurs »).
 
 ---
 
+<!-- _class: aere -->
+
 ## Un résultat faux, sans erreur : que vérifier ?
 
 <style scoped>
-table { display: table; width: 100%; font-size: 0.78em; margin: 0.8rem 0 0; }
+table { display: table; width: 100%; font-size: 0.8em; }
 td:nth-child(1) { white-space: nowrap; }
 </style>
 
@@ -1941,7 +1958,7 @@ td:nth-child(1) { white-space: nowrap; }
 | pas les bons documents | `$limit` placé avant `$sort` | variante C |
 | `[]` | `"$piece"` dans un `$match` : une chaîne, pas la valeur du champ | `$expr`, TP2 |
 
-<div class="warn" style="margin-top: 0.8rem;">
+<div class="warn">
 
 ❗ **Pour le correcteur automatique** : la réponse se **termine** par le pipeline, et elle s'arrête à la **première erreur**. Une ancienne ligne fausse laissée au-dessus de la bonne vaut 0.
 
