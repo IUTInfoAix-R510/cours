@@ -56,6 +56,8 @@ Les exemples portent sur les capteurs de la séance 2 (rattrapage, base demo) pu
 
 <!-- header: Séance 3 · objectifs -->
 
+<!-- _class: aere -->
+
 ## Un tableau de bord pour une cinémathèque
 
 <div class="bandeau" style="font-size: 0.9em;">
@@ -64,7 +66,7 @@ Les exemples portent sur les capteurs de la séance 2 (rattrapage, base demo) pu
 
 </div>
 
-<div class="g2" style="margin-top: 0.9rem; font-size: 0.74em; align-items: stretch;">
+<div class="g2" style="margin-top: 0.9rem; font-size: 0.84em; align-items: stretch;">
 <div class="carte vert">
 <b class="t">🎯 À la fin de la séance, vous saurez</b>
 
@@ -139,6 +141,8 @@ Le fil : une seule question (la température moyenne de chaque pièce, triée), 
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Cinq capteurs, une journée, une question
 
@@ -246,6 +250,8 @@ mongosh accepte une étape isolée, aggregate({ $match: ... }), mais la document
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">⚙️ Premier essai · regrouper · 4 → 3 documents</p>
 
 ## Regrouper par pièce avec `$group`
@@ -297,6 +303,8 @@ Le $ en tête d'une chaîne désigne la valeur d'un champ du document entrant : 
 -->
 
 ---
+
+<!-- _class: aere -->
 
 <p class="etiquette">⚙️ Premier essai · regrouper, suite · 4 → 3 documents</p>
 
@@ -352,6 +360,8 @@ Réponses fréquentes à la prédiction : 20.75, le GROUP BY du SQL, (19.5 + 21 
 -->
 
 ---
+
+<!-- _class: aere -->
 
 <p class="etiquette">⚙️ Premier essai · regrouper, suite · 4 → 3 documents</p>
 
@@ -1040,6 +1050,8 @@ Le correcteur automatique exécute toute la réponse, de haut en bas, et s'arrê
 ---
 
 <!-- header: Le pipeline · à retenir -->
+
+<!-- _class: aere -->
 
 ## À retenir : le pipeline d'agrégation
 
@@ -2329,6 +2341,8 @@ Prédiction de la partie 4. Faire lire le tableau de gauche : l'index range les 
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">🎯 Question 11 · 2 lus pour 1 renvoyé</p>
 
 ## Une condition hors de l'index : des documents lus pour rien
@@ -2580,6 +2594,8 @@ boroughs a été construite pour le TP, avec des chiffres du US Census Bureau (5
 
 <!-- header: "" -->
 
+<!-- _class: aere -->
+
 ## À vous : la séance 3
 
 <style scoped>
@@ -2640,6 +2656,8 @@ Lancer ./mvnw -q compile dès la mise en place : le premier lancement téléchar
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Nouveau dans ce TP : le tuteur lit votre travail avec vous
 
@@ -2801,6 +2819,8 @@ Dans les vraies données : neighborhoods.geometry est un Polygon (168 quartiers)
 
 ---
 
+<!-- _class: aere -->
+
 ## Interroger les lieux : deux questions inverses
 
 <div class="box" style="margin-top: 0; font-size: 0.78em; padding-top: 0.5em; padding-bottom: 0.5em;">
@@ -2830,6 +2850,8 @@ Exercice 14 : des points dans une zone. Exercice 13 : la zone d'un point.
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Interroger les lieux : la forme vient d'un document
 
@@ -3012,6 +3034,8 @@ Méthode à conseiller pour les exercices 15 à 17 : écrire la requête dans es
 
 ---
 
+<!-- _class: aere -->
+
 ## Une route Javalin : lire l'URL, choisir le statut
 
 <p class="petit" style="margin: 0 0 0.3rem;"><b>Ce qu'on veut</b> : une même route pour n'importe quelle durée ou n'importe quel titre. Elle lit l'URL, et répond même quand la demande est mauvaise.</p>
@@ -3095,6 +3119,8 @@ Au premier ./mvnw, Maven télécharge ses dépendances (une à deux minutes). Ct
 ---
 
 <!-- header: Séance 3 · second temps -->
+
+<!-- _class: aere -->
 
 ## À retenir : où, et comment servir
 
