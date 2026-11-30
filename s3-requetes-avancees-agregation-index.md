@@ -69,7 +69,7 @@ Les exemples portent sur les capteurs de la séance 2 (rattrapage, base demo) pu
 <div class="carte vert">
 <b class="t">🎯 À la fin de la séance, vous saurez</b>
 
-1. **construire** un pipeline (rattrapage du TP1), puis **filtrer**, **calculer** et **joindre** (parties 1 à 3) ;
+1. **construire** un pipeline (partie 7 du TP1), puis **filtrer**, **calculer** et **joindre** (parties 1 à 3) ;
 2. **mesurer** une requête et choisir son index (partie 4) ;
 3. **localiser** : des lieux dans une zone, la zone d'un lieu (partie 5) ;
 4. **servir** le tableau de bord en Java (partie 6).
@@ -1353,7 +1353,7 @@ WHERE note_presse > note_public;   -- 2 lignes
 
 - Dans un filtre, après `$gt`, on écrit une **valeur fixe** : `"$notes.1.note"` y reste un texte.
 - Une note n'est jamais comparée à du texte : avec `$lt`, c'est aussi `[]`.
-- Même piège que `"$piece"` dans un `$match` (<a href="#ancre-resultat-faux">au rattrapage</a>).
+- Même piège que `"$piece"` dans un `$match` (<a href="#ancre-resultat-faux">en début de séance</a>).
 
 </div>
 
