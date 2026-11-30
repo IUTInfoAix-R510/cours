@@ -468,6 +468,8 @@ Renvoi au TP1 : ex. 60, 63 et 64 (« il faut d'abord un document par couple... �
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">⚙️ Étape 3 · regrouper · 9 → 3 documents</p>
 
 ## Après `$unwind`, `$group` donne la bonne moyenne
@@ -1854,6 +1856,8 @@ L'exercice 5 demande $rank : deux ex aequo ont le même rang.
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">🎯 Question 6 · minutes au catalogue · 4 → 4 documents</p>
 
 ## Minutes au catalogue : une fenêtre qui avance
@@ -3078,6 +3082,8 @@ Prédiction de la partie 6 : laisser répondre. Réponses fréquentes : une erre
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Une route Javalin : ce qu'elle renvoie, statut et corps
 
