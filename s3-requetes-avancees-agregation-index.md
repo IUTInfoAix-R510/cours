@@ -1502,38 +1502,63 @@ $avg et $size calculent sur le tableau d'un document, comme dans le $project de 
 
 <p class="etiquette">🎯 Question 4 · chaque source · 4 → 5 → 5 documents</p>
 
-## Après un `$group`, où est passée la source ?
+## Regrouper deux fois : où est passée la source ?
 
-<p class="petit" style="margin-bottom: 0.2rem;">Pour chaque source (presse, public) : combien d'années de sortie notées, et la meilleure moyenne ? D'abord un <code>&#36;group</code> dont l'<code>_id</code> est un <b>document à deux champs</b> :</p>
+<style scoped>
+.cols pre { margin: 0; }
+.cols p.etiquette { margin-top: 0; }
+.cols > div { display: flex; flex-direction: column; }
+.cols > div > pre { flex: 1; }
+table { display: table; width: 100%; font-size: 0.72em; margin: 0; }
+td:nth-child(2) { text-align: center; font-weight: bold; color: #c0392b; }
+</style>
 
-<div class="dense">
+<div class="box" style="margin-top: 0; font-size: 0.8em;">
+
+**Ce qu'on veut**, pour la presse et pour le public : combien d'années de sortie sont notées, et la meilleure moyenne d'une année. Il faut **deux regroupements** : par source et par année, puis par source.
+
+</div>
+
+<div class="cols" style="margin-top: 0.5rem; align-items: stretch;">
+<div>
+<p class="etiquette">Premier regroupement : par source et par année</p>
 
 ```js
 db.films.aggregate([
-  { $unwind: "$notes" },
-  { $group: { _id: { source: "$notes.source", annee: "$annee" },
-              moyenne: { $avg: "$notes.note" } } },
-  { $sort: { "_id.source": 1, "_id.annee": 1 } }
+  { $unwind: "$notes" },                 // 4 → 5
+  { $group: {                            // 5 → 5
+      _id: { source: "$notes.source",
+             annee: "$annee" },
+      moyenne: { $avg: "$notes.note" } } }
 ])
-// { _id: { source: 'presse', annee: 1995 }, moyenne: 5 }
-// { _id: { source: 'presse', annee: 2000 }, moyenne: 4 }
-// { _id: { source: 'presse', annee: 2001 }, moyenne: 5 }
-// { _id: { source: 'public', annee: 1995 }, moyenne: 2 }
-// { _id: { source: 'public', annee: 2001 }, moyenne: 4 }
 ```
 
 </div>
+<div>
+<p class="etiquette">Ce qui en sort : 5 documents</p>
 
-<div class="box" style="font-size: 0.8em;">
-
-❓ Étape suivante, un second `$group` par source : `_id: "$source"` ou `_id: "$_id.source"` ? Que rend l'**autre** ?
+```js
+{ _id: { source: 'presse', annee: 1995 }, moyenne: 5 }
+{ _id: { source: 'presse', annee: 2000 }, moyenne: 4 }
+{ _id: { source: 'presse', annee: 2001 }, moyenne: 5 }
+{ _id: { source: 'public', annee: 1995 }, moyenne: 2 }
+{ _id: { source: 'public', annee: 2001 }, moyenne: 4 }
+```
 
 </div>
+</div>
+
+<p class="etiquette" style="margin-top: 0.6rem;">Second regroupement, par source : deux écritures. Que rend chacune ?</p>
+
+| Étape ajoutée | Prédiction |
+|---|---|
+| `{ $group: { _id: "$source", nb_annees: { $sum: 1 }, meilleure: { $max: "$moyenne" } } }` | ? |
+| `{ $group: { _id: "$_id.source", nb_annees: { $sum: 1 }, meilleure: { $max: "$moyenne" } } }` | ? |
 
 <!--
 (30 s)
 
-Prédiction de la partie 2 : l'erreur de référence, la plus fréquente (lire la forme du document qui sort de l'étape, comme au rattrapage). Après le premier $group, il n'y a plus de champ source : il est dans _id. Compte des documents : 4 films, 5 après $unwind (une note chacun), 5 groupes (presse 1995, 2000, 2001 ; public 1995, 2001).
+Prédiction de la partie 2 : l'erreur de référence, la plus fréquente (lire la forme du document qui sort de l'étape, comme au rattrapage). Lire d'abord l'objectif, puis faire regarder la colonne de droite : chaque document qui sort n'a que deux champs, _id et moyenne ; source est rangé dans _id. Après le premier $group, il n'y a plus de champ source : il est dans _id. Compte des documents : 4 films, 5 après $unwind (une note chacun), 5 groupes (presse 1995, 2000, 2001 ; public 1995, 2001).
 
 Résultat obtenu sur MongoDB 9.0.4. Laisser répondre : beaucoup choisissent "$source", et pensent qu'une erreur sera levée.
 -->
@@ -1542,36 +1567,60 @@ Résultat obtenu sur MongoDB 9.0.4. Laisser répondre : beaucoup choisissent "$s
 
 <p class="etiquette">🎯 Question 4 · chaque source · 5 → 2 documents</p>
 
-## `"$_id.source"` : le chemin dans le document qui sort
+## Regrouper deux fois : la source est dans `_id`
 
-<div class="cols" style="align-items: start;">
-<div class="dense">
+<style scoped>
+.cols pre { margin: 0; }
+.cols p.etiquette { margin-top: 0; }
+.cols p.petit { margin: 0.5em 0 0; font-size: 0.8em; }
+.carte { font-size: 0.85em; }
+.carte b.t { font-size: 1em; }
+.carte pre { font-size: 1.15em; margin-top: 0.4em; }
+.reponse table { display: table; width: 100%; font-size: 0.72em; margin: 0; }
+.reponse td:nth-child(2), .reponse td:nth-child(3), .reponse th:nth-child(2), .reponse th:nth-child(3) { text-align: center; }
+</style>
+
+<div class="cols" style="align-items: stretch;">
+<div class="carte vert" style="margin: 0;">
+<b class="t">✅ <code>_id: "&#36;_id.source"</code> : 2 groupes</b>
 
 ```js
-  { $group: { _id: "$_id.source",
-      nb_annees: { $sum: 1 },
-      meilleure: { $max: "$moyenne" } } },
-  { $sort: { _id: 1 } }
-// [ { _id: 'presse', nb_annees: 3, meilleure: 5 },
-//   { _id: 'public', nb_annees: 2, meilleure: 4 } ]
+{ $group: { _id: "$_id.source",
+    nb_annees: { $sum: 1 },
+    meilleure: { $max: "$moyenne" } } },
+{ $sort: { _id: 1 } }
+// { _id: 'presse', nb_annees: 3, meilleure: 5 }
+// { _id: 'public', nb_annees: 2, meilleure: 4 }
 ```
 
 </div>
-<div class="dense">
+<div class="carte rouge" style="margin: 0;">
+<b class="t">❌ <code>_id: "&#36;source"</code> : un seul groupe</b>
 
 ```js
-  { $group: { _id: "$source", … } }
-// [ { _id: null, nb_annees: 5, meilleure: 5 } ]
+{ $group: { _id: "$source", … } }
+// { _id: null, nb_annees: 5, meilleure: 5 }
 ```
 
-<p class="petit"><code>"&#36;source"</code> n'existe plus après le premier <code>&#36;group</code> : il vaut « absent » pour tous, d'où <b>un seul</b> groupe, et aucune erreur.</p>
+<p class="petit">Aucun document n'a de champ <code>source</code> : tous ont la même clé, « absente », d'où <b>un seul</b> groupe. Et <b>aucune erreur</b>.</p>
 
 </div>
 </div>
 
-<div class="box" style="margin-top: 0.8rem;">
+<p class="etiquette" style="margin-top: 0.7rem;">La réponse pour le tableau de bord</p>
 
-Le document qui sort d'un `$group` n'a que `_id` et ses accumulateurs : **sa clé devient `_id`**. L'étape suivante lit `"$_id.source"`, comme `"$_id"` en début de séance (« renommer et arrondir »).
+<div class="reponse">
+
+| source | années de sortie notées | meilleure moyenne d'une année |
+|---|---|---|
+| presse | 3 | 5 |
+| public | 2 | 4 |
+
+</div>
+
+<div class="bandeau" style="margin-top: 0.7rem; font-size: 0.85em;">
+
+Après un `$group`, **la clé est rangée dans `_id`** : l'étape suivante lit `"$_id.source"`.
 
 </div>
 
@@ -1580,7 +1629,7 @@ Le document qui sort d'un `$group` n'a que `_id` et ses accumulateurs : **sa cl�
 
 Les deux sorties ont été obtenues sur MongoDB 9.0.4, avec le pipeline de la diapo précédente sans son $sort, suivi de ce second $group puis de { $sort: { _id: 1 } }. Avec "$_id.source" : la presse a noté 3 années de sortie, meilleure moyenne 5 ; le public 2, meilleure moyenne 4. Avec "$source" : un seul groupe, _id: null, qui mélange les 5 documents, sans erreur ni avertissement.
 
-Un $group renomme tout : sa clé devient _id. Le schéma « quels champs, combien de documents » ($project ou $addFields, $group ou $setWindowFields) est en annexe.
+Un $group renomme tout : sa clé devient _id, comme "$_id" en début de séance (« renommer et arrondir »). Le schéma « quels champs, combien de documents » ($project ou $addFields, $group ou $setWindowFields) est en annexe.
 
 La clé à plusieurs champs a été vue en début de séance (diapo 11, « Garder l'étage de chaque pièce ») : ici, on en lit un champ après le $group. Un _id composé sert aussi à l'exercice 5 (le TIP de l'énoncé le décrit en mots) : ne pas en dire plus.
 -->
