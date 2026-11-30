@@ -36,16 +36,16 @@ Séance 3 · TP2 · semaine du 30 novembre 2026
 Question directrice de la séance, posée ici, reprise en sous-titre de chaque intercalaire et conclue dans les deux « À retenir ». Ses trois morceaux suivent le TP : quelles questions (parties 1 à 3), y répondre vite (partie 4), le servir (partie 6, en Java). La partie 5 (« où ? ») ajoute une question de plus au tableau de bord.
 
 Le point cours se fait en deux temps (somme des durées notées en tête de chaque diapo) :
-- premier temps, en début de séance, 38 min 55 en tout : ouverture (diapos 1 et 2), rattrapage du pipeline de la séance 2 (diapos 3 à 19, 15 min 30), puis les données, la grille du tableau de bord, les parties 1 à 4 et « À retenir » (diapos 20 à 46, 20 min 45), et les deux diapos « À vous » (47 et 48) ;
-- second temps, quand la majorité du groupe attaque la partie 5 : diapos 49 à 59 (géospatial, Java et Javalin, « À retenir », « Des questions ? ») en 7 min 30. Les diapos Java servent aussi de référence pour la partie 6, faite en autonomie.
+- premier temps, en début de séance, 39 min 5 en tout : ouverture (diapos 1 et 2), rattrapage du pipeline de la séance 2 (diapos 3 à 19, 15 min 30), puis le tableau de bord : intercalaire, films, grille, parties 1 à 4 et « À retenir » (diapos 20 à 46, 20 min 10), enfin les restaurants du TP et les deux diapos « À vous » (diapos 47 à 49, 2 min 5) ;
+- second temps, quand la majorité du groupe attaque la partie 5 : diapos 50 à 60 (géospatial, Java et Javalin, « À retenir », « Des questions ? ») en 7 min 30. Les diapos Java servent aussi de référence pour la partie 6, faite en autonomie.
 
-Si le temps manque : les diapos 16 (variante B, une moyenne par capteur), 20 (les restaurants, décrits dans l'énoncé) et 43 (le schéma de l'index composé, que la règle ESR reprend) se lisent vite.
+Si le temps manque : les diapos 16 (variante B, une moyenne par capteur), 47 (les restaurants, décrits dans l'énoncé) et 43 (le schéma de l'index composé, que la règle ESR reprend) se lisent vite.
 
 Le rattrapage est le second temps de la séance 2, qui n'a pas pu être fait : ses diapos sont celles du support S2 (diapos 25 à 41), reprises telles quelles sur les capteurs, avec leurs renvois aux exercices 60 à 67 du TP1. Il installe la lecture qui sert ensuite toute la séance : avant chaque étape, combien de documents entrent, combien sortent, de quelle forme.
 
 Le fil du premier temps est la grille de la diapo 22 : onze questions du tableau de bord, chacune résolue par une étape nouvelle. Chaque diapo des parties 1 à 4 porte une étiquette « 🎯 Question N », avec le nombre de documents qui entrent et qui sortent ; « À retenir » (diapo 46) est la grille remplie.
 
-Une prédiction par partie (diapo question, puis diapo réponse) : diapos 7-8 au rattrapage, 26-27, 30-31, 35-36, 41-42, puis 51-52 et 56-57 au second temps.
+Une prédiction par partie (diapo question, puis diapo réponse) : diapos 7-8 au rattrapage, 26-27, 30-31, 35-36, 41-42, puis 52-53 et 57-58 au second temps.
 
 L'annexe, après les Crédits, n'est pas projetée : champs et documents, rangs ($denseRank), fenêtre en image, index et lecture d'un plan, comptage par $cond, règles secondaires de $bucket, lecture d'un $facet, pilote Java, paramètres et statuts d'une route, types BSON. $merge (bonus 4 du TP2) et $jsonSchema (TP3) sont enseignés au point cours S4 : ils ne sont plus dans ce support.
 
@@ -1042,32 +1042,31 @@ Transition vers la séance 3 : les nouvelles étapes ($expr dans un filtre, $add
 
 ---
 
-<!-- header: Séance 3 · les données -->
+<!-- header: Séance 3 · le tableau de bord -->
 
-## Les données du TP : les restaurants de New York
+<!-- _class: lead -->
+<!-- _header: "" -->
 
-<img src="assets/schemas/s3-donnees.svg" alt="Les trois collections de la base tp2. restaurants, 25 359 documents : _id ; address, document imbriqué avec building, street, zipcode et coord (longitude, latitude) ; borough ; cuisine ; grades, tableau de documents date, grade, score, de la plus récente à la plus ancienne ; name ; restaurant_id, une chaîne. neighborhoods, 195 documents : name et geometry, un Polygon ou un MultiPolygon GeoJSON. boroughs, 5 documents créés pour le TP : code FIPS, nom, comte, population du recensement 2020, superficie. Le champ borough des restaurants correspond au champ nom de boroughs ($lookup, partie 3) ; les coordonnées d'un restaurant tombent dans la geometry d'un quartier ($geoWithin, partie 5). Le score compte des points de pénalité : plus il est bas, mieux c'est." style="display:block; width:100%; margin:0.2rem auto 0 auto;">
+# 📊 Le tableau de bord d'une cinémathèque
 
-<div class="box" style="margin-top: 0.3rem; font-size: 0.7em;"><b>Des données réelles</b>, avec leurs défauts : restaurants jamais inspectés, scores à <code>null</code>, un borough « Missing ». Les repérer fait partie du travail.</div>
+Quelles **questions** lui poser, comment y répondre **vite**, comment le **servir** ?
 
 <!--
-(45 s)
+(10 s)
 
-Un vrai jeu de données, publié par MongoDB : les inspections sanitaires des restaurants de New York (NYC Open Data). Provenance et licences dans data/PROVENANCE.md du dépôt.
-
-Faire lire la structure d'un restaurant : address est un document imbriqué, grades un tableau de documents, rangés de la plus récente à la plus ancienne inspection. Les notes A, B, C correspondent normalement aux scores 0-13, 14-27, 28 et plus.
-
-Les défauts, comptés sur MongoDB 9.0.4 : 738 restaurants sans inspection, 13 scores à null, 51 restaurants au borough « Missing », des noms vides. Ne pas les montrer plus : l'exercice 3 les cherche.
-
-boroughs a été construite pour le TP, avec des chiffres du US Census Bureau ; elle sert au $lookup de la partie 3. neighborhoods sert au géospatial (partie 5).
+Fin du pipeline de la séance 2, début de la séance 3 proprement dite : la question directrice de la diapo 2 revient. Les exemples quittent les capteurs pour les films de la cinémathèque, que la grille de la diapo 22 interroge onze fois. Les restaurants du TP ne viennent qu'à la fin du premier temps, avant « À vous ».
 -->
 
 ---
 
+<!-- header: Séance 3 · les films -->
 ## Les films, désormais référencés
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.74em; }
+.cols table { font-size: 0.8em; margin: 0; }
+.cols p { margin: 0.2em 0; }
+p.note-dates { font-size: 0.62em; margin: 0.35rem 0 0; }
 </style>
 
 <p class="petit">Les films de S1 et S2 (sans Totoro). En S2, la réalisation était <b>imbriquée</b> ; ici, le film ne garde que le nom, et le pays est rangé <b>une fois</b>, dans <code>realisateurs</code>.</p>
@@ -1079,15 +1078,32 @@ table { display: table; width: 100%; font-size: 0.74em; }
 | La Haine | 1995 | 98 | `"Kassovitz"` | presse 5 (09/02), public 2 (20/04) |
 | Amélie Poulain | 2001 | 122 | `"Jeunet"` | *aucune* : `[]` |
 
-<div class="cols" style="margin-top: 0.5rem;">
-<div class="box"><code>realisateurs</code> : Miyazaki (Japon), Varda et Jeunet (France). <b>Pas de Kassovitz.</b></div>
-<div class="box">Les dates des notes sont de 2026. L'énoncé charge les mêmes films, <b>sans</b> ces dates.</div>
+<div class="cols" style="margin-top: 0.5rem; align-items: stretch;">
+<div class="box" style="margin: 0;">
+<p class="etiquette">La collection realisateurs</p>
+
+| nom | pays |
+|---|---|
+| `"Miyazaki"` | Japon |
+| `"Varda"` | France |
+| `"Jeunet"` | France |
+
 </div>
+<div class="warn" style="margin: 0;">
+<p class="etiquette">Kassovitz n'y est pas</p>
+<p>La Haine désigne un réalisateur <b>absent</b> de cette collection.</p>
+<p>MongoDB ne vérifie pas les références : pas de clé étrangère. La jointure de la partie 3 le montrera.</p>
+</div>
+</div>
+
+<p class="note-dates">Les dates des notes sont de 2026. L'énoncé charge les mêmes films, <b>sans</b> ces dates.</p>
 
 <!--
 (40 s)
 
 La même collection films qu'en S1 et S2, troisième état : plate en S1, imbriquée en S2 (realisation: { nom, pays }), référencée en S3 (realisateur: "Miyazaki", et le pays dans realisateurs). Ce sont aussi les films d'entraînement de l'énoncé et des skills du tuteur (approfondir-une-notion, quiz-thematique) ; Totoro n'y est pas. Chaque film a un _id ObjectId généré, que les diapos masquent.
+
+Kassovitz manque exprès dans realisateurs : c'est le film sans correspondance de la jointure (diapo 35, « La Haine » reçoit un tableau vide). Le dire ici évite qu'on le prenne pour un oubli.
 
 Les notes sont rangées de la plus ancienne à la plus récente (presse, puis public). Les dates ne servent qu'à la diapo 33 (« la tendance ») ; le bloc de l'énoncé, sans dates, suffit pour toutes les autres, et leurs résultats sont identiques.
 
@@ -1121,7 +1137,7 @@ table { display: table; width: 100%; font-size: 0.64em; }
 td:nth-child(1), td:nth-child(2), td:nth-child(4), td:nth-child(5) { text-align: center; }
 </style>
 
-| Partie | N° | Question | Étape | Documents |
+| Partie | N° | Question | Étape | Entrent → sortent |
 |---|---|---|---|---|
 | 🔎 1 | 1 | La presse a-t-elle mieux noté le film que le public ? | ? | ? |
 | | 2 | Quelles fiches sont mal saisies ? | ? | ? |
@@ -1135,7 +1151,7 @@ td:nth-child(1), td:nth-child(2), td:nth-child(4), td:nth-child(5) { text-align:
 | | 10 | Tout l'écran d'accueil en une seule requête ? | ? | ? |
 | ⚡ 4 | 11 | Pourquoi est-ce lent, et comment l'éviter ? | ? | ? |
 
-<p class="petit centre" style="margin-top: 0.4rem;">Comme en début de séance, pour chaque étape : <b>combien de documents entrent, combien sortent</b> ?</p>
+<p class="petit centre" style="margin-top: 0.4rem;">Les deux colonnes se remplissent au fil des parties : l'<b>étape</b> qui répond, puis le <b>nombre de documents</b> qu'elle reçoit et qu'elle renvoie, comme « 5 → 4 » pour le filtre des capteurs.</p>
 
 <!--
 (45 s)
@@ -1785,7 +1801,7 @@ Un index coûte de la place et du travail à chaque écriture. Il **reste** d'un
 <!--
 (1 min 5)
 
-Ici les vraies données, comme dans l'énoncé (Exemple C du playground) : sur 4 films, rien ne se voit ; sur 25 359 restaurants, si. Chiffres obtenus sur MongoDB 9.0.4, base tp2 : sans index, COLLSCAN, nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 ; avec { borough: 1 }, FETCH ← IXSCAN (index borough_1), 2338 partout. Plus de 90 % du travail était perdu sans index.
+Ici les vraies données, comme dans l'énoncé (Exemple C du playground) : sur 4 films, rien ne se voit ; sur 25 359 restaurants, si. La collection restaurants n'est présentée qu'à la diapo 47, avant « À vous » : ici, dire seulement qu'il s'agit des 25 359 restaurants de New York du TP. Chiffres obtenus sur MongoDB 9.0.4, base tp2 : sans index, COLLSCAN, nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 ; avec { borough: 1 }, FETCH ← IXSCAN (index borough_1), 2338 partout. Plus de 90 % du travail était perdu sans index.
 
 "executionStats" exécute la requête et compte ; explain() seul ne donne que le plan (vérifié : pas de champ executionStats). Lire le plan de l'intérieur vers l'extérieur : l'étape la plus imbriquée (inputStage) s'exécute en premier. executionTimeMillis varie d'une exécution à l'autre ; les compteurs, non.
 
@@ -1955,7 +1971,7 @@ table { display: table; width: 100%; font-size: 0.6em; }
 td:nth-child(1), td:nth-child(4) { text-align: center; }
 </style>
 
-| N° | Question | Étape | Documents | À retenir |
+| N° | Question | Étape | Entrent → sortent | À retenir |
 |---|---|---|---|---|
 | 1 | Presse contre public | `$expr` | 4 → 2 | dans un filtre, `"$b"` est une chaîne |
 | 2 | Fiches mal saisies | `$type`, `$exists` | 6 → 2 ou 1 | `null` trouve aussi l'absent |
@@ -1978,11 +1994,33 @@ Le tableau de bord : des questions écrites **étape par étape**, et un index *
 <!--
 (50 s)
 
-La grille de la diapo 22, remplie : une ligne par question, avec l'étape qui y répond et le nombre de documents qui entrent et qui sortent. Faire relire la colonne « Documents » : elle dit ce que fait chaque étape (filtrer, ajouter un champ, regrouper, résumer). Seule la question 11 se lit autrement : documents lus contre documents renvoyés.
+La grille de la diapo 22, remplie : une ligne par question, avec l'étape qui y répond et le nombre de documents qui entrent et qui sortent. Faire relire la colonne « Entrent → sortent » : elle dit ce que fait chaque étape (filtrer, ajouter un champ, regrouper, résumer). Seule la question 11 se lit autrement : documents lus contre documents renvoyés.
 
 Première moitié de la réponse à la question directrice : quelles questions poser (parties 1 à 3), comment y répondre vite (partie 4). Le troisième morceau, le servir, est l'objet du second temps (partie 6), avec la partie 5 (« où ? »).
 
 Fin du premier temps : enchaîner sur les deux diapos « À vous », puis lancer le travail.
+-->
+
+---
+
+<!-- header: Séance 3 · au TP -->
+
+## Au TP : les mêmes questions, sur les restaurants de New York
+
+<img src="assets/schemas/s3-donnees.svg" alt="Les trois collections de la base tp2. restaurants, 25 359 documents : _id ; address, document imbriqué avec building, street, zipcode et coord (longitude, latitude) ; borough ; cuisine ; grades, tableau de documents date, grade, score, de la plus récente à la plus ancienne ; name ; restaurant_id, une chaîne. neighborhoods, 195 documents : name et geometry, un Polygon ou un MultiPolygon GeoJSON. boroughs, 5 documents créés pour le TP : code FIPS, nom, comte, population du recensement 2020, superficie. Le champ borough des restaurants correspond au champ nom de boroughs ($lookup, partie 3) ; les coordonnées d'un restaurant tombent dans la geometry d'un quartier ($geoWithin, partie 5). Le score compte des points de pénalité : plus il est bas, mieux c'est." style="display:block; width:100%; margin:0.2rem auto 0 auto;">
+
+<div class="box" style="margin-top: 0.3rem; font-size: 0.7em;"><b>Des données réelles</b>, avec leurs défauts : restaurants jamais inspectés, scores à <code>null</code>, un borough « Missing ». Les repérer fait partie du travail.</div>
+
+<!--
+(45 s)
+
+Passage au TP : les questions du cours, posées sur les films, se posent maintenant sur un vrai jeu de données. Un vrai jeu de données, publié par MongoDB : les inspections sanitaires des restaurants de New York (NYC Open Data). Provenance et licences dans data/PROVENANCE.md du dépôt.
+
+Faire lire la structure d'un restaurant : address est un document imbriqué, grades un tableau de documents, rangés de la plus récente à la plus ancienne inspection. Les notes A, B, C correspondent normalement aux scores 0-13, 14-27, 28 et plus.
+
+Les défauts, comptés sur MongoDB 9.0.4 : 738 restaurants sans inspection, 13 scores à null, 51 restaurants au borough « Missing », des noms vides. Ne pas les montrer plus : l'exercice 3 les cherche.
+
+boroughs a été construite pour le TP, avec des chiffres du US Census Bureau ; elle sert au $lookup de la partie 3. neighborhoods sert au géospatial (partie 5).
 -->
 
 ---
@@ -2039,11 +2077,11 @@ Partie 6, Java et Javalin (1 h à 1 h 15). Quatre bonus, hors barème.
 <!--
 (50 s)
 
-Fin du premier temps : diapos 1 à 46 en 37 min 35 (dont le rattrapage, 15 min 30), plus les deux diapos « À vous » (50 s + 30 s), soit 38 min 55. Second temps (diapos 49 à 59) : 7 min 30.
+Fin du premier temps : diapos 1 à 47 en 37 min 45 (dont le rattrapage, 15 min 30, et les restaurants du TP, diapo 47), plus les deux diapos « À vous » (50 s + 30 s), soit 39 min 5. Second temps (diapos 50 à 60) : 7 min 30.
 
 Trois rendus au plus : fin de séance 3, un rendu intermédiaire facultatif, puis le rendu final au plus tard le dimanche 13 décembre 2026 à 23 h 59. r510-sauver sauvegarde sans noter ; seul r510-rendre déclenche la correction.
 
-Le minutage suppose le premier temps du point cours déjà fait (38 min 55, rattrapage compris) : 15 + 50 + 35 + 30 + 30 + 10 = 2 h 50 de travail, plus le point cours ; il reste un peu plus d'une demi-heure de marge sur les 4 heures. La partie 6 (exercices 15 à 18) se termine en autonomie ; les diapos 54 à 57 et l'annexe servent de référence. Le bonus 4 ($merge) sera vu au point cours S4.
+Le minutage suppose le premier temps du point cours déjà fait (39 min 5, rattrapage compris) : 15 + 50 + 35 + 30 + 30 + 10 = 2 h 50 de travail, plus le point cours ; il reste un peu plus d'une demi-heure de marge sur les 4 heures. La partie 6 (exercices 15 à 18) se termine en autonomie ; les diapos 55 à 58 et l'annexe servent de référence. Le bonus 4 ($merge) sera vu au point cours S4.
 
 Lancer ./mvnw -q compile dès la mise en place : le premier lancement télécharge Maven et les dépendances (une à deux minutes).
 -->
@@ -2130,7 +2168,7 @@ Une question de plus au tableau de bord : **où** ?
 <!--
 (10 s)
 
-Début du second temps : à projeter quand la majorité du groupe attaque la partie 5. Diapos 49 à 59, 7 min 30. Même titre que la partie 5 de l'énoncé (ex. 13 et 14).
+Début du second temps : à projeter quand la majorité du groupe attaque la partie 5. Diapos 50 à 60, 7 min 30. Même titre que la partie 5 de l'énoncé (ex. 13 et 14).
 -->
 
 ---
