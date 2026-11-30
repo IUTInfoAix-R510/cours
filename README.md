@@ -119,6 +119,7 @@ Une **prédiction** par partie : une diapo « question » (« combien de documen
 - Une idée par diapo, sans diapo vide ni surchargée (au plus environ 120 mots à l'écran, code compris), avec des cartes de même hauteur.
 - Pour un processus (un pipeline, par exemple) : une diapo pour les données, puis une diapo par étape.
 - Le code ne descend pas sous 0,62 em (classe `dense`) : en dessous, couper la diapo.
+- Une diapo dont le contenu laisse le bas libre prend la classe `aere` (`<!-- _class: aere -->`) : l'espace est réparti entre les blocs, au lieu de tasser le contenu en haut.
 - Le texte d'un schéma reste lisible une fois projeté (au moins 18 px une fois rendu).
 - La durée de chaque diapo dans ses notes, le total de chaque temps dans les notes de « À vous ».
 - Le résultat d'une requête en commentaire `// …` sous la requête, dans le même bloc de code, recopié de la sortie réelle (apostrophes simples de mongosh). Le détail document par document, s'il en faut un, dans un tableau. Une erreur dans un bloc `err` (fond rouge), jamais dans un bloc vert.

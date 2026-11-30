@@ -423,9 +423,17 @@ Même titre que la partie 1 de l'énoncé du TP1 (exemples A à C, exercices 1 �
 
 ---
 
+<!-- _class: aere -->
+
 ## Insérer les films : insertOne, insertMany
 
-<div class="dense">
+<style scoped>
+pre { font-size: 0.74em; }
+.box { margin-top: 1.2rem !important; font-size: 0.85em !important; }
+</style>
+
+
+<div>
 
 ```js
 use('demo');
@@ -475,13 +483,17 @@ db.capteurs.insertOne({ _id: "C1", piece: "Salon", type: "temperature", derniere
 
 ---
 
+<!-- _class: aere -->
+
 ## Types et `_id` : que répond MongoDB ?
 
 <style scoped>
-pre { font-size: 0.82em; }
+pre { font-size: 1.05em; }
+.carte { font-size: 1.1em; }
+.box { font-size: 1em !important; margin-top: 2rem !important; }
 </style>
 
-<div class="g2" style="margin-top: 0.8rem; align-items: stretch;">
+<div class="g2" style="margin-top: 1.6rem; align-items: stretch;">
 <div class="carte">
 <b class="t">A. Combien de films ?</b>
 
@@ -706,10 +718,14 @@ Laisser chercher. En SQL, NULL < 120 et NULL <> 98 sont tous deux « inconnus »
 
 ---
 
+<!-- _class: aere -->
+
 ## Le film sans durée : ignoré par `$lt`, gardé par `$ne`
 
 <style scoped>
-table { font-size: 0.74em; }
+pre { font-size: 0.85em; }
+.box { font-size: 0.85em !important; margin-top: 1rem !important; }
+table { font-size: 0.86em; }
 th, td:first-child { white-space: nowrap; }
 td:nth-child(n+3), th:nth-child(n+3) { text-align: center; }
 </style>
@@ -884,6 +900,8 @@ Renvois : exercices 9 à 12.
 
 ---
 
+<!-- _class: aere -->
+
 ## Combien de films récents, et quels genres proposer ?
 
 <style scoped>
@@ -918,10 +936,13 @@ Renvois : exercices 9 à 12.
 
 ---
 
+<!-- _class: aere -->
+
 ## Le programme du ciné-club, deux films par page : la page 2 ?
 
 <style scoped>
-pre { font-size: 0.7em; }
+pre { font-size: 0.88em; }
+.g3 { font-size: 0.95em; margin-top: 1.2rem !important; }
 </style>
 
 ```js
@@ -1096,10 +1117,14 @@ Renvois : exercices 24 à 28, 30 et 31.
 
 ---
 
+<!-- _class: aere -->
+
 ## Exécutées deux fois : que valent les champs ?
 
 <style scoped>
-pre { font-size: 0.8em; }
+pre { font-size: 1em; margin-top: 1.4rem; }
+p { font-size: 1em !important; }
+.box { font-size: 1em !important; margin-top: 2rem !important; }
 </style>
 
 <p style="font-size: 0.85em;">La Haine n'a ni <code>langue</code>, ni <code>diffusions</code>, ni <code>prix</code>. On exécute ces trois lignes, puis on les exécute <b>une seconde fois</b> (un Ctrl+Alt+R de trop, par exemple).</p>
@@ -1266,10 +1291,14 @@ Même titre que la partie 4 de l'énoncé du TP1 (exercices 36 à 40).
 
 ---
 
+<!-- _class: aere -->
+
 ## Deux `deleteOne` : combien de films restent ?
 
 <style scoped>
-pre { font-size: 0.8em; }
+pre { font-size: 1.15em; margin-top: 1.4rem; }
+p { font-size: 1em !important; }
+.box { font-size: 1em !important; margin-top: 2rem !important; }
 </style>
 
 <p style="font-size: 0.85em;">La collection compte six films, dont trois sortis avant 2000 (Totoro, La Haine, Le Dîner de cons). On exécute <b>deux fois</b> :</p>

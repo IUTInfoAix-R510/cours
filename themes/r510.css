@@ -45,6 +45,18 @@ section.lead {
   place-content: safe center center !important;
 }
 
+/* Diapo « aérée » : <!-- _class: aere -->. Quand le contenu laisse du bas libre,
+ * l'espace est réparti : un écart régulier entre les blocs, et le bloc sous le titre
+ * centré dans la hauteur restante (le titre reste en haut). */
+section.aere {
+  display: flex !important;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+section.aere > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+section.aere > h2 { margin-bottom: auto !important; }
+section.aere > :last-child { margin-bottom: auto !important; }
+
 h1, h2 {
   color: var(--vert-mongo);
 }

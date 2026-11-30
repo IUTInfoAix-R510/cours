@@ -93,7 +93,15 @@ Les objectifs reprennent les niveaux « Analyser » (ex. 41 à 59) et « Créer 
 
 <!-- header: Séance 2 · la médiathèque -->
 
+<!-- _class: aere -->
+
 ## La fiche d'un livre, en SQL
+
+<style scoped>
+pre { font-size: 0.8em; }
+.g2 { margin-top: 1.2rem !important; }
+</style>
+
 
 <div class="cols" style="grid-template-columns: 1fr 1.5fr; align-items: center;">
 <div class="petit">
@@ -103,7 +111,7 @@ L'énoncé part de **neuf tables** : `livres`, `auteurs`, `livre_auteur`, `categ
 Afficher la fiche de Dune, avec ses auteurs, ses exemplaires et ses avis :
 
 </div>
-<div class="dense">
+<div>
 
 ```sql
 SELECT l.titre, a.nom, e.code, v.note
@@ -224,11 +232,13 @@ Puis laisser vraiment les 5 minutes aux questions de modélisation de l'énoncé
 
 <!-- header: Séance 2 · le fil des parties 5 et 6 -->
 
+<!-- _class: aere -->
+
 ## Une question pour les parties 5 et 6 : que vise-t-on ?
 
 <style scoped>
-table { width: 100%; font-size: 0.74em; }
-td, th { padding: 0.35em 0.7em; }
+table { width: 100%; font-size: 0.86em; }
+td, th { padding: 0.55em 0.7em; }
 td:nth-child(3), td:nth-child(4) { color: #9aa5b1; text-align: center; width: 17%; }
 </style>
 
@@ -452,12 +462,20 @@ Renvoi : ex. 42 et 44 de la partie 5 (un chemin, parfois sur trois niveaux).
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">🎯 Cible 1 · un champ d'un document imbriqué</p>
 
 ## Le pays seul, au premier niveau du résultat
 
+<style scoped>
+pre { font-size: 0.82em; }
+p { margin-top: 1.4rem; }
+</style>
+
+
 <div class="cols">
-<div class="dense">
+<div>
 
 **`"realisation.pays": 1` : l'imbrication reste**
 
@@ -469,7 +487,7 @@ db.films.find({ _id: "F01" },
 ```
 
 </div>
-<div class="dense">
+<div>
 
 **`"$realisation.pays"` : le champ remonte**
 
@@ -597,12 +615,19 @@ Renvoi : ex. 49 (« les deux conditions portent sur le même emprunt »).
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">🎯 Cible 3 · un élément précis d'un tableau</p>
 
 ## On ne veut que la séance trouvée
 
+<style scoped>
+pre { font-size: 0.74em; }
+</style>
+
+
 <div class="cols">
-<div class="dense">
+<div>
 
 **`seances: 1` : tout le tableau revient**
 
@@ -614,7 +639,7 @@ db.films.find({ seances: { $elemMatch:
 ```
 
 </div>
-<div class="dense">
+<div>
 
 **`"seances.$": 1` : la séance trouvée**
 
@@ -799,6 +824,8 @@ Renvoi : ex. 52 (« Vous ne connaissez pas la position de l'exemplaire dans le t
 -->
 
 ---
+
+<!-- _class: aere -->
 
 <p class="etiquette">🎯 Cible 3 · un élément précis d'un tableau</p>
 
