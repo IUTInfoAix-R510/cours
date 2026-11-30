@@ -1184,34 +1184,80 @@ Même titre que la partie 1 de l'énoncé du TP2 (ex. 1 à 3). Deux premières q
 
 <p class="etiquette">🎯 Question 1 · presse contre public · 4 → 0 document</p>
 
-## Le réflexe du TP1 ne trouve rien
+## Comparer deux notes du même film : le filtre renvoie `[]`
 
-<p>Les films que la presse a <b>mieux notés</b> que le public. En SQL, deux colonnes d'une même ligne : <code>WHERE note_presse &gt; note_public</code>.</p>
+<style scoped>
+table { display: table; width: 100%; font-size: 0.66em; margin: 0; }
+td:nth-child(2), td:nth-child(3), td:nth-child(4) { text-align: center; }
+.cols pre { margin: 0 0 0.4rem; }
+.cols p.etiquette { margin-top: 0; }
+.warn ul { margin: 0.2em 0 0; }
+.cols > div:last-child { display: flex; flex-direction: column; justify-content: space-between; }
+.cols > div:last-child > div > p.etiquette, .cols > div:last-child > div > pre { margin-top: 0; margin-bottom: 0.25em; }
+.cols > div:last-child > div:last-child > pre, .cols > div:first-child > pre:last-of-type { margin-bottom: 0; }
+.warn p { margin: 0; }
+</style>
+
+<div class="cols" style="align-items: stretch;">
+<div>
+
+<p class="etiquette">Ce qu'on attend : 2 films</p>
+
+| titre | presse | public | attendu |
+|---|---|---|---|
+| Le Voyage de Chihiro | 5 | 4 | **oui** |
+| Les Glaneurs et la Glaneuse | 4 | | non |
+| La Haine | 5 | 2 | **oui** |
+| Amélie Poulain | | | non |
+
+<p class="etiquette" style="margin-top: 0.6rem;">En SQL : deux colonnes de la même ligne</p>
+
+```sql
+SELECT titre FROM films
+WHERE note_presse > note_public;   -- 2 lignes
+```
+
+</div>
+<div>
+
+<div>
+<p class="etiquette">Le filtre du TP1, avec la notation pointée</p>
 
 ```js
 db.films.find(
-  { "notes.0.note": { $gt: "$notes.1.note" } },   // la 1re note contre la 2e ?
+  { "notes.0.note": { $gt: "$notes.1.note" } },
   { _id: 0, titre: 1 })
 // []
 ```
 
-<div class="cols" style="margin-top: 0.6rem; align-items: stretch;">
-<div class="warn">
+</div>
+<div>
+<p class="etiquette">Ce que compare le filtre, pour Chihiro</p>
 
-Ni erreur ni résultat : dans un filtre, `"$notes.1.note"` est une **chaîne**. On compare une note à un texte.
+```js
+5 > "$notes.1.note"   // une note et un texte
+5 > 4                 // ce qu'on voulait
+```
 
 </div>
-<div class="box">
-
-**Vu en début de séance** : `{ $match: { piece: "$piece" } }` ne renvoie rien, pour la même raison.
 
 </div>
+</div>
+
+<div class="warn" style="margin-top: 0.8rem; padding-top: 0.5rem; padding-bottom: 0.5rem;">
+
+**Ni erreur, ni résultat.**
+
+- Dans un filtre, après `$gt`, on écrit une **valeur fixe** : `"$notes.1.note"` y reste un texte.
+- Une note n'est jamais comparée à du texte : avec `$lt`, c'est aussi `[]`.
+- Même piège que `"$piece"` dans un `$match` (diapo 18).
+
 </div>
 
 <!--
 (30 s)
 
-Le besoin d'abord. La traduction naïve de WHERE a > b : notes.0.note (la note d'indice 0, notation pointée du TP1) comparée à "$notes.1.note". Résultat obtenu sur MongoDB 9.0.4 : [], sans erreur. La même requête avec une constante, { "notes.0.note": { $gt: 4 } }, renvoie bien Chihiro et La Haine : c'est la comparaison à un autre champ qui ne marche pas.
+Le besoin d'abord, avec le résultat attendu : 2 films (Chihiro, 5 contre 4 ; La Haine, 5 contre 2) ; les Glaneurs n'ont qu'une note, Amélie aucune. La traduction naïve de WHERE a > b : notes.0.note (la note d'indice 0, notation pointée du TP1) comparée à "$notes.1.note". Résultat obtenu sur MongoDB 9.0.4 : [], sans erreur. La même requête avec une constante, { "notes.0.note": { $gt: 4 } }, renvoie bien Chihiro et La Haine : c'est la comparaison à un autre champ qui ne marche pas. Avec $lt à la place de $gt, le résultat est aussi [] (vérifié sur 9.0.4) : MongoDB ne compare une valeur qu'aux valeurs du même type, un nombre n'est donc ni plus grand ni plus petit qu'une chaîne.
 
 Le $ n'est interprété comme « valeur du champ » que dans une expression d'agrégation. Le rattrapage vient de l'annoncer (« Un résultat faux, sans erreur : que vérifier ? », dernière ligne du tableau) : comparer deux champs d'un même document demande $expr.
 -->
@@ -1220,9 +1266,9 @@ Le $ n'est interprété comme « valeur du champ » que dans une expression d'ag
 
 <p class="etiquette">🎯 Question 1 · presse contre public · 4 → 2 documents</p>
 
-## `$expr` : les expressions du pipeline, dans un filtre
+## Comparer deux notes du même film : `$expr`
 
-<img src="assets/schemas/s3-expr.svg" alt="Sur le même film, La Haine. À gauche, un filtre classique, { duree: { $gt: 100 } }, compare une valeur du document (duree, 98) à une constante écrite dans la requête (100) : faux, le film est écarté. À droite, { $expr: { $gt: [A, B] } } compare deux valeurs du même document : A, la première note (5), et B, la dernière (2) ; 5 > 2, vrai, le film est retenu." style="display:block; width:100%; margin:0.1rem auto 0;">
+<img src="assets/schemas/s3-expr.svg" alt="Sur le même film, La Haine. À gauche, le filtre de la diapo 24, { &quot;notes.0.note&quot;: { $gt: &quot;$notes.1.note&quot; } }, compare une valeur du document (la première note, 5) à une constante écrite dans la requête, le texte &quot;$notes.1.note&quot; : faux, le film est écarté. À droite, { $expr: { $gt: [A, B] } } compare deux valeurs du même document : A, la première note (5), et B, la dernière (2) ; 5 > 2, vrai, le film est retenu." style="display:block; width:100%; margin:0.1rem auto 0;">
 
 <div class="dense">
 
@@ -1247,7 +1293,7 @@ db.films.find(
 <!--
 (1 min 15)
 
-Lire le schéma par ses couleurs : en bleu, ce qui vient du document ; en ambre, ce qui est écrit dans la requête. À gauche, une seule valeur vient du document ; à droite, les deux.
+La réponse à la diapo 24, sur le même film. Lire le schéma par ses couleurs : en bleu, ce qui vient du document ; en ambre, ce qui est écrit dans la requête. À gauche, le filtre de la diapo 24 : une seule valeur vient du document (5), l'autre est le texte "$notes.1.note". À droite, avec $expr, les deux viennent du document : 5 > 2, La Haine est retenue.
 
 $expr accepte les expressions du pipeline, celles de $project et $addFields : { $gt: [A, B] } compare deux valeurs calculées pour chaque document. "$notes.note" est le tableau des notes du film ([5, 4] pour Chihiro). C'est l'exemple de l'énoncé. Résultat obtenu sur MongoDB 9.0.4 ; par un $project avec les mêmes expressions : Chihiro A 5, B 4 ; Glaneurs A 4, B 4 (une seule note, A = B, faux) ; La Haine A 5, B 2 ; Amélie, tableau vide, $arrayElemAt ne renvoie rien et la comparaison est fausse.
 
