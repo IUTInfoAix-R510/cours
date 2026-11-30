@@ -2505,9 +2505,34 @@ Fin du premier temps : enchaîner sur les deux diapos « À vous », puis lancer
 
 ## Au TP : les mêmes questions, sur les restaurants de New York
 
-<img src="assets/schemas/s3-donnees.svg" alt="Les trois collections de la base tp2. restaurants, 25 359 documents : _id ; address, document imbriqué avec building, street, zipcode et coord (longitude, latitude) ; borough ; cuisine ; grades, tableau de documents date, grade, score, de la plus récente à la plus ancienne ; name ; restaurant_id, une chaîne. neighborhoods, 195 documents : name et geometry, un Polygon ou un MultiPolygon GeoJSON. boroughs, 5 documents créés pour le TP : code FIPS, nom, comte, population du recensement 2020, superficie. Le champ borough des restaurants correspond au champ nom de boroughs ($lookup, partie 3) ; les coordonnées d'un restaurant tombent dans la geometry d'un quartier ($geoWithin, partie 5). Le score compte des points de pénalité : plus il est bas, mieux c'est." style="display:block; width:100%; margin:0.2rem auto 0 auto;">
+<div style="margin-top: 0.4rem;">
 
-<div class="box" style="margin-top: 0.3rem; font-size: 0.7em;"><b>Des données réelles</b>, avec leurs défauts : restaurants jamais inspectés, scores à <code>null</code>, un borough « Missing ». Les repérer fait partie du travail.</div>
+<img src="assets/schemas/s3-donnees.svg" alt="Les trois collections de la base tp2. restaurants, 25 359 documents : address, document imbriqué qui contient coord (longitude, latitude) ; borough ; cuisine ; grades, tableau de documents date, grade, score ; name. neighborhoods, 195 documents : geometry, un Polygon GeoJSON, et name. boroughs, 5 documents : nom et population. Le champ borough des restaurants correspond au champ nom de boroughs ($lookup) ; les coordonnées d'un restaurant tombent dans la geometry d'un quartier ($geoWithin)." style="display:block; width:100%; margin:0.8rem auto 0 auto;">
+
+</div>
+
+<style scoped>
+.g3 { gap: 0.8rem; margin-top: 0.8rem; align-items: stretch; font-size: 0.75em; }
+.g3 > div { margin: 0; }
+.g3 p { margin: 0.2em 0; }
+</style>
+
+<div class="g3">
+<div class="carte">
+<b class="t">Parties 1, 2 et 4</b>
+<p><code>restaurants</code> seule : filtrer, calculer, indexer</p>
+</div>
+<div class="carte">
+<b class="t">Partie 3</b>
+<p>+ <code>boroughs</code>, rejointe par <code>&#36;lookup</code></p>
+</div>
+<div class="carte">
+<b class="t">Partie 5</b>
+<p>+ <code>neighborhoods</code>, par <code>&#36;geoWithin</code></p>
+</div>
+</div>
+
+<div class="box" style="margin-top: 0.8rem; font-size: 0.85em;"><b>Des données réelles</b>, avec leurs défauts : les repérer fait partie du travail.</div>
 
 <!--
 (45 s)
@@ -2518,7 +2543,7 @@ Faire lire la structure d'un restaurant : address est un document imbriqué, gra
 
 Les défauts, comptés sur MongoDB 9.0.4 : 738 restaurants sans inspection, 13 scores à null, 51 restaurants au borough « Missing », des noms vides. Ne pas les montrer plus : l'exercice 3 les cherche.
 
-boroughs a été construite pour le TP, avec des chiffres du US Census Bureau ; elle sert au $lookup de la partie 3. neighborhoods sert au géospatial (partie 5).
+boroughs a été construite pour le TP, avec des chiffres du US Census Bureau (5 documents : _id, le code FIPS ; nom ; comte ; population du recensement 2020 ; superficie_km2) ; elle sert au $lookup de la partie 3. neighborhoods (_id, name, geometry, un Polygon ou un MultiPolygon) sert au géospatial (partie 5). Dans restaurants, restaurant_id est une chaîne, et le score compte des points de pénalité : plus il est bas, mieux c'est. Les défauts à citer si on demande des exemples : restaurants jamais inspectés, scores à null, un borough « Missing ».
 -->
 
 ---
