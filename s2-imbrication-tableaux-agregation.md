@@ -174,7 +174,7 @@ Ne pas dire ici ce que chaque copie rend simple, ni ce qui se passe si une seule
 
 ## Neuf tables, deux collections
 
-<img src="assets/schemas/s2-mediatheque-structure.svg" alt="Structure des deux collections. livres : _id, titre, annee ; auteurs, tableau de documents ; categories, tableau ; serie, document imbriqué facultatif ; exemplaires, tableau de documents dont chaque élément peut contenir emprunt_actuel, document imbriqué de troisième niveau avec membre_id qui référence un membre ; avis, tableau facultatif de documents avec membre_id. membres : _id, prenom, nom, ville, inscription ; parrain_id, référence facultative vers un membre ; emprunts, tableau de documents avec exemplaire, livre_id qui référence un livre, titre, dates et date_retour facultative. Un emprunt en cours est écrit deux fois : dans le livre et dans le membre." style="display:block; width:93%; margin:0.2rem auto 0 auto;">
+<img src="assets/schemas/s2-mediatheque-structure.svg" alt="Structure des deux collections. livres : _id, titre, annee ; auteurs, tableau de documents ; categories, tableau ; serie, document imbriqué facultatif ; exemplaires, tableau de documents dont chaque élément peut contenir emprunt_actuel, document imbriqué de troisième niveau avec membre_id qui référence un membre ; avis, tableau facultatif de documents avec membre_id. membres : _id, prenom, nom, ville, inscription ; parrain_id, référence facultative vers un membre ; emprunts, tableau de documents avec exemplaire, livre_id qui référence un livre, titre, dates et date_retour facultative. Un emprunt en cours est écrit deux fois : dans le livre et dans le membre." style="display:block; width:100%; margin:0.2rem auto 0 auto;">
 
 <p class="petit" style="margin-top: 0.3rem;">Ce qui se lit avec le livre est <b>embarqué</b> ; <code>membre_id</code>, <code>livre_id</code> et <code>parrain_id</code> sont des <b>références</b> vers un autre document.</p>
 
@@ -208,7 +208,7 @@ td, th { padding: 0.2em 0.6em; }
 | Un nombre d'éléments grand ou sans limite (toutes les mesures d'un capteur) | Référencer |
 | Données modifiées souvent, indépendamment du document parent | Référencer |
 
-<img src="assets/schemas/s2-relations.svg" alt="Trois sortes de relations, dont la 1-N en deux cas, et le choix le plus courant : 1-1, une personne et son adresse postale, embarquer le document ; 1-N avec peu d'éléments, un client et ses adresses de livraison, embarquer un tableau ; 1-N sans limite, un capteur et ses mesures, référencer avec l'_id du capteur dans chaque mesure ; N-N, des étudiants et des cours C1, C2 et C3, un tableau d'_id de cours d'un côté ou des deux." style="display:block; width:92%; margin:0.3rem auto 0 auto;">
+<img src="assets/schemas/s2-relations.svg" alt="Trois sortes de relations, dont la 1-N en deux cas, et le choix le plus courant : 1-1, une personne et son adresse postale, embarquer le document ; 1-N avec peu d'éléments, un client et ses adresses de livraison, embarquer un tableau ; 1-N sans limite, un capteur et ses mesures, référencer avec l'_id du capteur dans chaque mesure ; N-N, des étudiants et des cours C1, C2 et C3, un tableau d'_id de cours d'un côté ou des deux." style="display:block; width:100%; margin:0.3rem auto 0 auto;">
 
 <div class="warn" style="font-size: 0.72em; margin-top: 0.2rem;">
 
@@ -813,7 +813,7 @@ db.films.updateOne({ _id: "F01", "seances.date": ISODate("2026-11-29") },
 
 </div>
 
-<img src="assets/schemas/s2-positionnel.svg" alt="Le tableau seances du Voyage de Chihiro après le $push et le $pull : la séance du 29 novembre en position 0, celle du 30 novembre en position 1. Le filtre seances.date égal au 29 novembre trouve l'élément en position 0 ; dans seances.$.libres, $ vaut cette position, comme si l'on avait écrit seances.0, et les places libres passent de 40 à 38." style="display: block; margin: 0.2em auto 0; width: 86%;">
+<img src="assets/schemas/s2-positionnel.svg" alt="Le tableau seances du Voyage de Chihiro après le $push et le $pull : la séance du 29 novembre en position 0, celle du 30 novembre en position 1. Le filtre seances.date égal au 29 novembre trouve l'élément en position 0 ; dans seances.$.libres, $ vaut cette position, comme si l'on avait écrit seances.0, et les places libres passent de 40 à 38." style="display: block; margin: 0.2em auto 0; width:100%;">
 
 <div class="warn" style="font-size: 0.76em; margin-top: 0.3rem;"><b>Le piège</b> : un indice écrit à la main, <code>"seances.2.libres"</code>, vise une position qui a changé. MongoDB crée une séance fantôme, sans erreur.</div>
 
@@ -1173,7 +1173,7 @@ Montrer la démarche en direct : on écrit l'étape 1, on sélectionne, Ctrl+Alt
 pre { font-size: 0.82em; }
 </style>
 
-<img src="assets/schemas/s2-pipeline-principe.svg" alt="Dans le serveur MongoDB, les documents d'une collection traversent des étapes successives. L'étape 1, $match, filtre : il en reste moins. Les étapes suivantes restent à trouver, marquées d'un point d'interrogation, jusqu'au résultat. Chaque étape reçoit les documents de la précédente et en produit de nouveaux." style="display:block; width:88%; margin:0.2em auto 0;">
+<img src="assets/schemas/s2-pipeline-principe.svg" alt="Dans le serveur MongoDB, les documents d'une collection traversent des étapes successives. L'étape 1, $match, filtre : il en reste moins. Les étapes suivantes restent à trouver, marquées d'un point d'interrogation, jusqu'au résultat. Chaque étape reçoit les documents de la précédente et en produit de nouveaux." style="display:block; width:100%; margin:0.2em auto 0;">
 
 <div class="cols-62" style="align-items: center;">
 <div>
@@ -1451,7 +1451,7 @@ Renvoi : ex. 60, 63 et 64 (« il faut d'abord un document par couple... »).
 </div>
 </div>
 
-<img src="assets/schemas/s2-group.svg" alt="$group : les 9 documents issus de $unwind sont rangés par pièce. Salon reçoit 19.5, 21, 22.5 et 20 ; Cuisine 18 et 23 ; Chambre 17, 17.5 et 18. Chaque groupe donne un document : Salon moyenne 20.75, nb 4 ; Cuisine moyenne 20.5, nb 2 ; Chambre moyenne 17.5, nb 3." style="display: block; margin: 0.2em auto 0; width: 84%;">
+<img src="assets/schemas/s2-group.svg" alt="$group : les 9 documents issus de $unwind sont rangés par pièce. Salon reçoit 19.5, 21, 22.5 et 20 ; Cuisine 18 et 23 ; Chambre 17, 17.5 et 18. Chaque groupe donne un document : Salon moyenne 20.75, nb 4 ; Cuisine moyenne 20.5, nb 2 ; Chambre moyenne 17.5, nb 3." style="display: block; margin: 0.2em auto 0; width:100%;">
 
 <!--
 (1 min 15)

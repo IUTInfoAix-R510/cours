@@ -1,48 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 270" font-family="sans-serif" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1151.2 270" font-family="sans-serif" role="img" aria-labelledby="t">
   <title id="t">Avec l'index { annee: 1, titre: 1, duree: 1 }, la requête find({ annee: 2001, duree: { $gt: 100 } }, projection).sort({ titre: 1 }) lit la clé (2001, Amélie Poulain, 122). À gauche, projection { _id: 0, titre: 1, duree: 1 } : titre et duree sont pris dans la clé, le résultat { titre: 'Amélie Poulain', duree: 122 } se construit sans document ; plan PROJECTION_COVERED ← IXSCAN, totalDocsExamined 0. À droite, projection { titre: 1, duree: 1 } : _id, projeté par défaut, est absent de la clé ; MongoDB lit le document (FETCH) pour le prendre ; résultat { _id: ObjectId(…), titre, duree } ; plan PROJECTION_SIMPLE ← FETCH ← IXSCAN, totalDocsExamined 2, chaque film est lu.</title>
   <defs>
     <marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
     <marker id="flr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
   </defs>
-  <text x="495" y="18" font-size="18" fill="#333" text-anchor="middle"><tspan font-family="monospace">index { annee: 1, titre: 1, duree: 1 }</tspan> · la même requête, deux <tspan font-weight="bold" fill="#9a6400">projections</tspan></text>
+  <text x="575.6" y="18" font-size="18" fill="#333" text-anchor="middle"><tspan font-family="monospace">index { annee: 1, titre: 1, duree: 1 }</tspan> · la même requête, deux <tspan font-weight="bold" fill="#9a6400">projections</tspan></text>
 
   <!-- couverte -->
-  <rect x="2" y="30" width="480" height="238" rx="10" fill="#f7f9fb" stroke="#13aa52" stroke-width="2.5"/>
-  <text x="16" y="56" font-size="19" font-weight="bold" fill="#00684a">Couverte : <tspan font-family="monospace" fill="#9a6400">{ _id: 0, titre: 1, duree: 1 }</tspan></text>
-  <rect x="16" y="68" width="292" height="34" rx="6" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
-  <text x="28" y="91" font-family="monospace" font-size="18" fill="#333">2001 "Amélie Poulain" 122</text>
-  <text x="320" y="91" font-size="18" fill="#555">une clé</text>
-  <line x1="166" y1="104" x2="166" y2="134" stroke="#13aa52" stroke-width="2.2" marker-end="url(#fl)"/>
-  <text x="178" y="126" font-size="18" fill="#00684a">titre, duree : pris dans la clé</text>
-  <rect x="16" y="140" width="440" height="34" rx="6" fill="#fff" stroke="#13aa52" stroke-width="2"/>
-  <text x="28" y="163" font-family="monospace" font-size="18" fill="#333">{ titre: 'Amélie Poulain', duree: 122 }</text>
-  <text x="16" y="213" font-size="18" fill="#555">Plan :</text>
-  <rect x="78" y="192" width="210" height="32" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
-  <text x="183" y="214" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="middle">PROJECTION_COVERED</text>
-  <text x="300" y="215" font-size="18" fill="#555" text-anchor="middle">←</text>
-  <rect x="312" y="192" width="80" height="32" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
-  <text x="352" y="214" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="middle">IXSCAN</text>
-  <text x="16" y="254" font-size="18" fill="#333"><tspan font-family="monospace" font-weight="bold" fill="#00684a">totalDocsExamined: 0</tspan> : aucun document lu</text>
+  <rect x="2.3" y="30" width="558.1" height="238" rx="10" fill="#f7f9fb" stroke="#13aa52" stroke-width="2.5"/>
+  <text x="18.6" y="56" font-size="19" font-weight="bold" fill="#00684a">Couverte : <tspan font-family="monospace" fill="#9a6400">{ _id: 0, titre: 1, duree: 1 }</tspan></text>
+  <rect x="18.6" y="68" width="339.5" height="34" rx="6" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
+  <text x="32.6" y="91" font-family="monospace" font-size="18" fill="#333">2001 "Amélie Poulain" 122</text>
+  <text x="372.1" y="91" font-size="18" fill="#555">une clé</text>
+  <line x1="193" y1="104" x2="193" y2="134" stroke="#13aa52" stroke-width="2.2" marker-end="url(#fl)"/>
+  <text x="207" y="126" font-size="18" fill="#00684a">titre, duree : pris dans la clé</text>
+  <rect x="18.6" y="140" width="511.6" height="34" rx="6" fill="#fff" stroke="#13aa52" stroke-width="2"/>
+  <text x="32.6" y="163" font-family="monospace" font-size="18" fill="#333">{ titre: 'Amélie Poulain', duree: 122 }</text>
+  <text x="18.6" y="213" font-size="18" fill="#555">Plan :</text>
+  <rect x="90.7" y="192" width="244.2" height="32" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
+  <text x="212.8" y="214" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="middle">PROJECTION_COVERED</text>
+  <text x="348.8" y="215" font-size="18" fill="#555" text-anchor="middle">←</text>
+  <rect x="362.8" y="192" width="93" height="32" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
+  <text x="409.3" y="214" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="middle">IXSCAN</text>
+  <text x="18.6" y="254" font-size="18" fill="#333"><tspan font-family="monospace" font-weight="bold" fill="#00684a">totalDocsExamined: 0</tspan> : aucun document lu</text>
 
   <!-- non couverte -->
-  <rect x="496" y="30" width="492" height="238" rx="10" fill="#f7f9fb" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="7 5"/>
-  <text x="510" y="56" font-size="19" font-weight="bold" fill="#c0392b">Non couverte : <tspan font-family="monospace" fill="#9a6400">{ titre: 1, duree: 1 }</tspan></text>
-  <rect x="510" y="68" width="292" height="34" rx="6" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
-  <text x="522" y="91" font-family="monospace" font-size="18" fill="#333">2001 "Amélie Poulain" 122</text>
-  <line x1="804" y1="85" x2="830" y2="85" stroke="#c0392b" stroke-width="2.2" marker-end="url(#flr)"/>
-  <rect x="838" y="68" width="78" height="34" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
-  <text x="877" y="91" font-family="monospace" font-size="18" font-weight="bold" fill="#c0392b" text-anchor="middle">FETCH</text>
-  <text x="510" y="126" font-size="18" fill="#c0392b"><tspan font-family="monospace">_id</tspan>, projeté par défaut, n'est pas dans la clé</text>
-  <rect x="510" y="140" width="404" height="34" rx="6" fill="#fff" stroke="#c0392b" stroke-width="2"/>
-  <text x="522" y="163" font-family="monospace" font-size="18" fill="#333">{ _id: ObjectId(…), titre, duree }</text>
-  <text x="510" y="213" font-size="18" fill="#555">Plan :</text>
-  <rect x="572" y="192" width="196" height="32" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
-  <text x="670" y="214" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="middle">PROJECTION_SIMPLE</text>
-  <text x="780" y="215" font-size="18" fill="#555" text-anchor="middle">←</text>
-  <rect x="792" y="192" width="74" height="32" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
-  <text x="829" y="214" font-family="monospace" font-size="18" font-weight="bold" fill="#c0392b" text-anchor="middle">FETCH</text>
-  <text x="878" y="215" font-size="18" fill="#555" text-anchor="middle">←</text>
-  <rect x="890" y="192" width="80" height="32" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
-  <text x="930" y="214" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="middle">IXSCAN</text>
-  <text x="510" y="254" font-size="18" fill="#333"><tspan font-family="monospace" font-weight="bold" fill="#c0392b">totalDocsExamined: 2</tspan> : chaque film est lu</text>
+  <rect x="576.7" y="30" width="572.1" height="238" rx="10" fill="#f7f9fb" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="593" y="56" font-size="19" font-weight="bold" fill="#c0392b">Non couverte : <tspan font-family="monospace" fill="#9a6400">{ titre: 1, duree: 1 }</tspan></text>
+  <rect x="593" y="68" width="339.5" height="34" rx="6" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
+  <text x="607" y="91" font-family="monospace" font-size="18" fill="#333">2001 "Amélie Poulain" 122</text>
+  <line x1="934.9" y1="85" x2="965.1" y2="85" stroke="#c0392b" stroke-width="2.2" marker-end="url(#flr)"/>
+  <rect x="974.4" y="68" width="90.7" height="34" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+  <text x="1019.8" y="91" font-family="monospace" font-size="18" font-weight="bold" fill="#c0392b" text-anchor="middle">FETCH</text>
+  <text x="593" y="126" font-size="18" fill="#c0392b"><tspan font-family="monospace">_id</tspan>, projeté par défaut, n'est pas dans la clé</text>
+  <rect x="593" y="140" width="469.8" height="34" rx="6" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+  <text x="607" y="163" font-family="monospace" font-size="18" fill="#333">{ _id: ObjectId(…), titre, duree }</text>
+  <text x="593" y="213" font-size="18" fill="#555">Plan :</text>
+  <rect x="665.1" y="192" width="227.9" height="32" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
+  <text x="779.1" y="214" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="middle">PROJECTION_SIMPLE</text>
+  <text x="907" y="215" font-size="18" fill="#555" text-anchor="middle">←</text>
+  <rect x="920.9" y="192" width="86" height="32" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+  <text x="964" y="214" font-family="monospace" font-size="18" font-weight="bold" fill="#c0392b" text-anchor="middle">FETCH</text>
+  <text x="1020.9" y="215" font-size="18" fill="#555" text-anchor="middle">←</text>
+  <rect x="1034.9" y="192" width="93" height="32" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
+  <text x="1081.4" y="214" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="middle">IXSCAN</text>
+  <text x="593" y="254" font-size="18" fill="#333"><tspan font-family="monospace" font-weight="bold" fill="#c0392b">totalDocsExamined: 2</tspan> : chaque film est lu</text>
 </svg>

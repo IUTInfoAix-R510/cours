@@ -215,7 +215,7 @@ Montrer la démarche en direct : on écrit l'étape 1, on sélectionne, Ctrl+Alt
 pre { font-size: 0.82em; }
 </style>
 
-<img src="assets/schemas/s2-pipeline-principe.svg" alt="Dans le serveur MongoDB, les documents d'une collection traversent des étapes successives. L'étape 1, $match, filtre : il en reste moins. Les étapes suivantes restent à trouver, marquées d'un point d'interrogation, jusqu'au résultat. Chaque étape reçoit les documents de la précédente et en produit de nouveaux." style="display:block; width:88%; margin:0.2em auto 0;">
+<img src="assets/schemas/s2-pipeline-principe.svg" alt="Dans le serveur MongoDB, les documents d'une collection traversent des étapes successives. L'étape 1, $match, filtre : il en reste moins. Les étapes suivantes restent à trouver, marquées d'un point d'interrogation, jusqu'au résultat. Chaque étape reçoit les documents de la précédente et en produit de nouveaux." style="display:block; width:100%; margin:0.2em auto 0;">
 
 <div class="cols-62" style="align-items: center;">
 <div>
@@ -497,7 +497,7 @@ Renvoi au TP1 : ex. 60, 63 et 64 (« il faut d'abord un document par couple... �
 </div>
 </div>
 
-<img src="assets/schemas/s2-group.svg" alt="$group : les 9 documents issus de $unwind sont rangés par pièce. Salon reçoit 19.5, 21, 22.5 et 20 ; Cuisine 18 et 23 ; Chambre 17, 17.5 et 18. Chaque groupe donne un document : Salon moyenne 20.75, nb 4 ; Cuisine moyenne 20.5, nb 2 ; Chambre moyenne 17.5, nb 3." style="display: block; margin: 0.2em auto 0; width: 84%;">
+<img src="assets/schemas/s2-group.svg" alt="$group : les 9 documents issus de $unwind sont rangés par pièce. Salon reçoit 19.5, 21, 22.5 et 20 ; Cuisine 18 et 23 ; Chambre 17, 17.5 et 18. Chaque groupe donne un document : Salon moyenne 20.75, nb 4 ; Cuisine moyenne 20.5, nb 2 ; Chambre moyenne 17.5, nb 3." style="display: block; margin: 0.2em auto 0; width:100%;">
 
 <!--
 (1 min 15)
@@ -2014,7 +2014,7 @@ Même titre que la partie 3 de l'énoncé (ex. 7 à 9) : les briques d'un tablea
 
 <p class="petit" style="margin: 0 0 0.1rem;"><b>Ce qu'on veut</b> : le pays du réalisateur de chaque film, rangé dans une <b>autre collection</b>.</p>
 
-<img src="assets/schemas/s3-lookup.svg" alt="Mécanisme de $lookup: { from: &quot;realisateurs&quot;, localField: &quot;realisateur&quot;, foreignField: &quot;nom&quot;, as: &quot;r&quot; }, sur deux films. 1, la valeur du champ realisateur du film est comparée au champ nom de chaque document de realisateurs ; 2, les documents égaux sont rangés dans le tableau r, ajouté au film. Le Voyage de Chihiro, &quot;Miyazaki&quot; : r contient { nom: &quot;Miyazaki&quot;, pays: &quot;Japon&quot; }. La Haine, &quot;Kassovitz&quot; : aucun nom égal, r est vide. r reçoit 0, 1 ou plusieurs documents, toujours dans un tableau." style="display:block; width:94%; margin:0.2rem auto 0;">
+<img src="assets/schemas/s3-lookup.svg" alt="Mécanisme de $lookup: { from: &quot;realisateurs&quot;, localField: &quot;realisateur&quot;, foreignField: &quot;nom&quot;, as: &quot;r&quot; }, sur deux films. 1, la valeur du champ realisateur du film est comparée au champ nom de chaque document de realisateurs ; 2, les documents égaux sont rangés dans le tableau r, ajouté au film. Le Voyage de Chihiro, &quot;Miyazaki&quot; : r contient { nom: &quot;Miyazaki&quot;, pays: &quot;Japon&quot; }. La Haine, &quot;Kassovitz&quot; : aucun nom égal, r est vide. r reçoit 0, 1 ou plusieurs documents, toujours dans un tableau." style="display:block; width:100%; margin:0.2rem auto 0;">
 
 <style scoped>
 .g2 { gap: 0.8rem; margin-top: 0.7rem; align-items: stretch; font-size: 0.82em; }
@@ -2127,7 +2127,7 @@ Le dernier encadré est l'idée du TIP de l'exercice 7, sans ses chiffres : ne p
 
 <p class="etiquette" style="margin-top: 0.5rem;">Avec <code>&#36;bucket</code> : des bornes découpent les durées en tranches</p>
 
-<img src="assets/schemas/s3-bucket.svg" alt="Mécanisme de $bucket: { groupBy: &quot;$duree&quot;, boundaries: [0, 90, 120], default: &quot;long&quot;, output: { nb: { $sum: 1 } } }. Les bornes découpent l'axe des durées en deux tranches, de 0 inclus à 90 exclu et de 90 inclus à 120 exclu ; default reçoit le reste. Les Glaneurs, 82 minutes, tombent dans la tranche de 0 à 90 ; La Haine, 98, dans celle de 90 à 120 ; Amélie, 122, et Chihiro, 125, dans default. En sortie, un document par tranche : { _id: 0, nb: 1 }, { _id: 90, nb: 1 }, { _id: &quot;long&quot;, nb: 2 } ; l'_id est la borne basse, ou la valeur de default." style="display:block; width:84%; margin:0 auto;">
+<img src="assets/schemas/s3-bucket.svg" alt="Mécanisme de $bucket: { groupBy: &quot;$duree&quot;, boundaries: [0, 90, 120], default: &quot;long&quot;, output: { nb: { $sum: 1 } } }. Les bornes découpent l'axe des durées en deux tranches, de 0 inclus à 90 exclu et de 90 inclus à 120 exclu ; default reçoit le reste. Les Glaneurs, 82 minutes, tombent dans la tranche de 0 à 90 ; La Haine, 98, dans celle de 90 à 120 ; Amélie, 122, et Chihiro, 125, dans default. En sortie, un document par tranche : { _id: 0, nb: 1 }, { _id: 90, nb: 1 }, { _id: &quot;long&quot;, nb: 2 } ; l'_id est la borne basse, ou la valeur de default." style="display:block; width:100%; margin:0 auto;">
 
 <div class="dense">
 
@@ -2401,7 +2401,7 @@ C'est la question posée par l'exercice 10 : pourquoi le nombre de documents exa
 
 </div>
 
-<img src="assets/schemas/s3-esr.svg" alt="L'index composé { annee: 1, titre: 1 } range ses clés par annee, puis par titre à annee égale : (1995, La Haine), (2000, Les Glaneurs et la Glaneuse), (2001, Amélie Poulain), (2001, Le Voyage de Chihiro). À gauche, une égalité, find({ annee: 2001 }).sort({ titre: 1 }) : les clés 2001 forment un seul bloc, déjà trié par titre ; plan FETCH ← IXSCAN, pas de tri. À droite, un intervalle, find({ annee: { $gte: 2000 } }).sort({ titre: 1 }) : deux blocs, 2000 puis 2001, chacun trié à part ; l'ordre de lecture n'est pas l'ordre des titres ; plan FETCH ← SORT ← IXSCAN, un tri en mémoire." style="display:block; width:88%; margin:0.2rem auto 0;">
+<img src="assets/schemas/s3-esr.svg" alt="L'index composé { annee: 1, titre: 1 } range ses clés par annee, puis par titre à annee égale : (1995, La Haine), (2000, Les Glaneurs et la Glaneuse), (2001, Amélie Poulain), (2001, Le Voyage de Chihiro). À gauche, une égalité, find({ annee: 2001 }).sort({ titre: 1 }) : les clés 2001 forment un seul bloc, déjà trié par titre ; plan FETCH ← IXSCAN, pas de tri. À droite, un intervalle, find({ annee: { $gte: 2000 } }).sort({ titre: 1 }) : deux blocs, 2000 puis 2001, chacun trié à part ; l'ordre de lecture n'est pas l'ordre des titres ; plan FETCH ← SORT ← IXSCAN, un tri en mémoire." style="display:block; width:100%; margin:0.2rem auto 0;">
 
 <div class="bandeau" style="margin-top: 0.4rem; font-size: 0.8em; padding-top: 0.5em; padding-bottom: 0.5em;">
 
@@ -2477,7 +2477,7 @@ memLimit vaut 104857600 octets dans l'étape SORT ; au-delà, le tri passe par l
 
 </div>
 
-<img src="assets/schemas/s3-couverte.svg" alt="Avec l'index { annee: 1, titre: 1, duree: 1 }, la requête find({ annee: 2001, duree: { $gt: 100 } }, projection).sort({ titre: 1 }) lit la clé (2001, Amélie Poulain, 122). À gauche, projection { _id: 0, titre: 1, duree: 1 } : titre et duree sont pris dans la clé, le résultat se construit sans document ; plan PROJECTION_COVERED ← IXSCAN, totalDocsExamined 0. À droite, projection { titre: 1, duree: 1 } : _id, projeté par défaut, est absent de la clé ; MongoDB lit le document (FETCH) pour le prendre ; plan PROJECTION_SIMPLE ← FETCH ← IXSCAN, totalDocsExamined 2." style="display:block; width:86%; margin:0.3rem auto 0;">
+<img src="assets/schemas/s3-couverte.svg" alt="Avec l'index { annee: 1, titre: 1, duree: 1 }, la requête find({ annee: 2001, duree: { $gt: 100 } }, projection).sort({ titre: 1 }) lit la clé (2001, Amélie Poulain, 122). À gauche, projection { _id: 0, titre: 1, duree: 1 } : titre et duree sont pris dans la clé, le résultat se construit sans document ; plan PROJECTION_COVERED ← IXSCAN, totalDocsExamined 0. À droite, projection { titre: 1, duree: 1 } : _id, projeté par défaut, est absent de la clé ; MongoDB lit le document (FETCH) pour le prendre ; plan PROJECTION_SIMPLE ← FETCH ← IXSCAN, totalDocsExamined 2." style="display:block; width:100%; margin:0.3rem auto 0;">
 
 <div class="g2">
 <div class="carte vert">
@@ -2779,7 +2779,7 @@ Début du second temps : à projeter quand la majorité du groupe attaque la par
 
 </div>
 
-<img src="assets/schemas/s3-geojson.svg" alt="Décrire un lieu en GeoJSON, sur les lieux inventés d'Aix-en-Provence. À gauche, une carte : la longitude en abscisse (x), la latitude en ordonnée (y). La zone Centre est un rectangle, de longitude 5.440 à 5.455 et de latitude 43.525 à 43.535, coins numérotés de 1 à 4. La Mairie est dedans, la Gare juste au sud, l'IUT plus au sud. À droite, les documents : dans lieux, { nom: &quot;Mairie&quot;, position: { type: &quot;Point&quot;, coordinates: [5.4474, 43.5297] } }, la longitude d'abord ; dans zones, { nom: &quot;Centre&quot;, contour: { type: &quot;Polygon&quot;, coordinates: [ [ cinq points ] ] } }, le cinquième point répète le premier." style="display:block; width:90%; margin:0.1rem auto 0;">
+<img src="assets/schemas/s3-geojson.svg" alt="Décrire un lieu en GeoJSON, sur les lieux inventés d'Aix-en-Provence. À gauche, une carte : la longitude en abscisse (x), la latitude en ordonnée (y). La zone Centre est un rectangle, de longitude 5.440 à 5.455 et de latitude 43.525 à 43.535, coins numérotés de 1 à 4. La Mairie est dedans, la Gare juste au sud, l'IUT plus au sud. À droite, les documents : dans lieux, { nom: &quot;Mairie&quot;, position: { type: &quot;Point&quot;, coordinates: [5.4474, 43.5297] } }, la longitude d'abord ; dans zones, { nom: &quot;Centre&quot;, contour: { type: &quot;Polygon&quot;, coordinates: [ [ cinq points ] ] } }, le cinquième point répète le premier." style="display:block; width:100%; margin:0.1rem auto 0;">
 
 <div class="g2" style="margin-top: 0.3rem; align-items: stretch; font-size: 0.85em;">
 <div class="box">

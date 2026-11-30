@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 330" font-family="sans-serif" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260.9 330" font-family="sans-serif" role="img" aria-labelledby="t">
   <title id="t">Trois sortes de relations, dont la 1-N en deux cas, et le choix le plus courant : 1-1, une personne et son adresse postale, embarquer le document ; 1-N avec peu d'éléments, un client et ses adresses de livraison, embarquer un tableau ; 1-N sans limite, un capteur et ses mesures, référencer avec l'_id du capteur dans chaque mesure ; N-N, des étudiants et des cours C1, C2 et C3, un tableau d'_id de cours d'un côté ou des deux.</title>
   <defs>
     <marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
@@ -16,85 +16,85 @@
 
   <!-- ===== 1-1 ===== -->
   <g transform="translate(0,0)">
-    <rect x="1" y="1" width="276" height="328" rx="10" fill="#f0f4f8" stroke="#cfd8e0" stroke-width="2"/>
-    <path d="M1,11 a10,10 0 0 1 10,-10 h256 a10,10 0 0 1 10,10 v31 h-276 z" fill="#13aa52"/>
-    <text class="rel" x="139" y="30" text-anchor="middle">1-1</text>
-    <text class="ex" x="139" y="68" text-anchor="middle">une personne</text>
-    <text class="ex" x="139" y="90" text-anchor="middle">et son adresse postale</text>
-    <rect class="doc" x="34" y="112" width="210" height="130" rx="8"/>
-    <text class="bb" x="48" y="138">personne</text>
-    <rect x="52" y="156" width="174" height="66" rx="6" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
-    <text class="b" x="139" y="195" text-anchor="middle">adresse</text>
-    <rect x="10" y="250" width="258" height="72" rx="8" fill="#e3f4ee"/>
-    <text class="ch" x="139" y="293" text-anchor="middle" fill="#00684a">embarquer le document</text>
+    <rect x="1.1" y="1" width="300" height="328" rx="10" fill="#f0f4f8" stroke="#cfd8e0" stroke-width="2"/>
+    <path d="M1.1 11a10 10 0 0 1 10 -10h278.3a10 10 0 0 1 10 10v31h-300z" fill="#13aa52"/>
+    <text class="rel" x="151.1" y="30" text-anchor="middle">1-1</text>
+    <text class="ex" x="151.1" y="68" text-anchor="middle">une personne</text>
+    <text class="ex" x="151.1" y="90" text-anchor="middle">et son adresse postale</text>
+    <rect class="doc" x="37" y="112" width="228.3" height="130" rx="8"/>
+    <text class="bb" x="52.2" y="138">personne</text>
+    <rect x="56.5" y="156" width="189.1" height="66" rx="6" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
+    <text class="b" x="151.1" y="195" text-anchor="middle">adresse</text>
+    <rect x="10.9" y="250" width="280.4" height="72" rx="8" fill="#e3f4ee"/>
+    <text class="ch" x="151.1" y="293" text-anchor="middle" fill="#00684a">embarquer le document</text>
   </g>
 
   <!-- ===== 1-N borné ===== -->
-  <g transform="translate(294,0)">
-    <rect x="1" y="1" width="276" height="328" rx="10" fill="#f0f4f8" stroke="#cfd8e0" stroke-width="2"/>
-    <path d="M1,11 a10,10 0 0 1 10,-10 h256 a10,10 0 0 1 10,10 v31 h-276 z" fill="#13aa52"/>
-    <text class="rel" x="139" y="30" text-anchor="middle">1-N, petit et borné</text>
-    <text class="ex" x="139" y="68" text-anchor="middle">un client et ses</text>
-    <text class="ex" x="139" y="90" text-anchor="middle">adresses de livraison</text>
-    <rect class="doc" x="34" y="112" width="210" height="130" rx="8"/>
-    <text class="bb" x="48" y="138">client</text>
-    <rect x="52" y="150" width="174" height="80" rx="6" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
-    <rect x="62" y="160" width="154" height="18" rx="4" fill="#ffffff" stroke="#e8a838"/>
-    <rect x="62" y="183" width="154" height="18" rx="4" fill="#ffffff" stroke="#e8a838"/>
-    <rect x="62" y="206" width="154" height="18" rx="4" fill="#ffffff" stroke="#e8a838"/>
-    <rect x="10" y="250" width="258" height="72" rx="8" fill="#e3f4ee"/>
-    <text class="ch" x="139" y="293" text-anchor="middle" fill="#00684a">embarquer un tableau</text>
+  <g transform="translate(319.6,0)">
+    <rect x="1.1" y="1" width="300" height="328" rx="10" fill="#f0f4f8" stroke="#cfd8e0" stroke-width="2"/>
+    <path d="M1.1 11a10 10 0 0 1 10 -10h278.3a10 10 0 0 1 10 10v31h-300z" fill="#13aa52"/>
+    <text class="rel" x="151.1" y="30" text-anchor="middle">1-N, petit et borné</text>
+    <text class="ex" x="151.1" y="68" text-anchor="middle">un client et ses</text>
+    <text class="ex" x="151.1" y="90" text-anchor="middle">adresses de livraison</text>
+    <rect class="doc" x="37" y="112" width="228.3" height="130" rx="8"/>
+    <text class="bb" x="52.2" y="138">client</text>
+    <rect x="56.5" y="150" width="189.1" height="80" rx="6" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
+    <rect x="67.4" y="160" width="167.4" height="18" rx="4" fill="#ffffff" stroke="#e8a838"/>
+    <rect x="67.4" y="183" width="167.4" height="18" rx="4" fill="#ffffff" stroke="#e8a838"/>
+    <rect x="67.4" y="206" width="167.4" height="18" rx="4" fill="#ffffff" stroke="#e8a838"/>
+    <rect x="10.9" y="250" width="280.4" height="72" rx="8" fill="#e3f4ee"/>
+    <text class="ch" x="151.1" y="293" text-anchor="middle" fill="#00684a">embarquer un tableau</text>
   </g>
 
   <!-- ===== 1-N sans limite ===== -->
-  <g transform="translate(588,0)">
-    <rect x="1" y="1" width="276" height="328" rx="10" fill="#f0f4f8" stroke="#cfd8e0" stroke-width="2"/>
-    <path d="M1,11 a10,10 0 0 1 10,-10 h256 a10,10 0 0 1 10,10 v31 h-276 z" fill="#8e44ad"/>
-    <text class="rel" x="139" y="30" text-anchor="middle">1-N, sans limite</text>
-    <text class="ex" x="139" y="68" text-anchor="middle">un capteur et toutes</text>
-    <text class="ex" x="139" y="90" text-anchor="middle">ses mesures</text>
-    <rect class="doc" x="16" y="142" width="92" height="50" rx="8"/>
-    <text class="bb" x="62" y="173" text-anchor="middle">capteur</text>
-    <rect class="doc" x="156" y="106" width="106" height="36" rx="6"/>
-    <text class="b" x="209" y="130" text-anchor="middle">mesure</text>
-    <rect class="doc" x="156" y="149" width="106" height="36" rx="6"/>
-    <text class="b" x="209" y="173" text-anchor="middle">mesure</text>
-    <rect class="doc" x="156" y="192" width="106" height="36" rx="6"/>
-    <text class="b" x="209" y="216" text-anchor="middle">mesure</text>
-    <text class="bb" x="209" y="244" text-anchor="middle">…</text>
-    <line x1="151" y1="124" x2="116.73" y2="154.67" stroke="#555" stroke-width="1.8" marker-end="url(#fl)"/>
-    <line x1="151" y1="167" x2="118" y2="167" stroke="#555" stroke-width="1.8" marker-end="url(#fl)"/>
-    <line x1="151" y1="210" x2="116.73" y2="179.33" stroke="#555" stroke-width="1.8" marker-end="url(#fl)"/>
-    <rect x="10" y="250" width="258" height="72" rx="8" fill="#f3eaf8"/>
-    <text class="ch" x="139" y="270" text-anchor="middle" fill="#8e44ad">référencer :</text>
-    <text class="ch" x="139" y="292" text-anchor="middle" fill="#8e44ad">l'<tspan font-family="monospace">_id</tspan> du capteur</text>
-    <text class="ch" x="139" y="314" text-anchor="middle" fill="#8e44ad">dans chaque mesure</text>
+  <g transform="translate(639.1,0)">
+    <rect x="1.1" y="1" width="300" height="328" rx="10" fill="#f0f4f8" stroke="#cfd8e0" stroke-width="2"/>
+    <path d="M1.1 11a10 10 0 0 1 10 -10h278.3a10 10 0 0 1 10 10v31h-300z" fill="#8e44ad"/>
+    <text class="rel" x="151.1" y="30" text-anchor="middle">1-N, sans limite</text>
+    <text class="ex" x="151.1" y="68" text-anchor="middle">un capteur et toutes</text>
+    <text class="ex" x="151.1" y="90" text-anchor="middle">ses mesures</text>
+    <rect class="doc" x="17.4" y="142" width="100" height="50" rx="8"/>
+    <text class="bb" x="67.4" y="173" text-anchor="middle">capteur</text>
+    <rect class="doc" x="169.6" y="106" width="115.2" height="36" rx="6"/>
+    <text class="b" x="227.2" y="130" text-anchor="middle">mesure</text>
+    <rect class="doc" x="169.6" y="149" width="115.2" height="36" rx="6"/>
+    <text class="b" x="227.2" y="173" text-anchor="middle">mesure</text>
+    <rect class="doc" x="169.6" y="192" width="115.2" height="36" rx="6"/>
+    <text class="b" x="227.2" y="216" text-anchor="middle">mesure</text>
+    <text class="bb" x="227.2" y="244" text-anchor="middle">…</text>
+    <line x1="164.1" y1="124" x2="126.9" y2="154.67" stroke="#555" stroke-width="1.8" marker-end="url(#fl)"/>
+    <line x1="164.1" y1="167" x2="128.3" y2="167" stroke="#555" stroke-width="1.8" marker-end="url(#fl)"/>
+    <line x1="164.1" y1="210" x2="126.9" y2="179.33" stroke="#555" stroke-width="1.8" marker-end="url(#fl)"/>
+    <rect x="10.9" y="250" width="280.4" height="72" rx="8" fill="#f3eaf8"/>
+    <text class="ch" x="151.1" y="270" text-anchor="middle" fill="#8e44ad">référencer :</text>
+    <text class="ch" x="151.1" y="292" text-anchor="middle" fill="#8e44ad">l'<tspan font-family="monospace">_id</tspan> du capteur</text>
+    <text class="ch" x="151.1" y="314" text-anchor="middle" fill="#8e44ad">dans chaque mesure</text>
   </g>
 
   <!-- ===== N-N ===== -->
-  <g transform="translate(882,0)">
-    <rect x="1" y="1" width="276" height="328" rx="10" fill="#f0f4f8" stroke="#cfd8e0" stroke-width="2"/>
-    <path d="M1,11 a10,10 0 0 1 10,-10 h256 a10,10 0 0 1 10,10 v31 h-276 z" fill="#8e44ad"/>
-    <text class="rel" x="139" y="30" text-anchor="middle">N-N</text>
-    <text class="ex" x="139" y="68" text-anchor="middle">des étudiants</text>
-    <text class="ex" x="139" y="90" text-anchor="middle">et des cours</text>
-    <rect class="doc" x="6" y="106" width="180" height="60" rx="8"/>
-    <text class="bb" x="16" y="130">étudiant</text>
-    <text class="b" x="14" y="156" font-family="monospace">cours: [C1,C2]</text>
-    <rect class="doc" x="6" y="178" width="180" height="60" rx="8"/>
-    <text class="bb" x="16" y="202">étudiant</text>
-    <text class="b" x="14" y="228" font-family="monospace">cours: [C2]</text>
-    <rect class="doc" x="206" y="104" width="62" height="36" rx="6"/>
-    <text class="b" x="237" y="129" text-anchor="middle">C1</text>
-    <rect class="doc" x="206" y="154" width="62" height="36" rx="6"/>
-    <text class="b" x="237" y="179" text-anchor="middle">C2</text>
-    <rect class="doc" x="206" y="204" width="62" height="36" rx="6"/>
-    <text class="b" x="237" y="229" text-anchor="middle">C3</text>
-    <line x1="188" y1="128" x2="198" y2="124" stroke="#555" stroke-width="1.8" marker-end="url(#fl)"/>
-    <line x1="188" y1="148" x2="198" y2="162" stroke="#555" stroke-width="1.8" marker-end="url(#fl)"/>
-    <line x1="188" y1="214" x2="198" y2="184" stroke="#555" stroke-width="1.8" marker-end="url(#fl)"/>
-    <rect x="10" y="250" width="258" height="72" rx="8" fill="#f3eaf8"/>
-    <text class="ch" x="139" y="281" text-anchor="middle" fill="#8e44ad">un tableau d'<tspan font-family="monospace">_id</tspan></text>
-    <text class="ch" x="139" y="305" text-anchor="middle" fill="#8e44ad">d'un côté, ou des deux</text>
+  <g transform="translate(958.7,0)">
+    <rect x="1.1" y="1" width="300" height="328" rx="10" fill="#f0f4f8" stroke="#cfd8e0" stroke-width="2"/>
+    <path d="M1.1 11a10 10 0 0 1 10 -10h278.3a10 10 0 0 1 10 10v31h-300z" fill="#8e44ad"/>
+    <text class="rel" x="151.1" y="30" text-anchor="middle">N-N</text>
+    <text class="ex" x="151.1" y="68" text-anchor="middle">des étudiants</text>
+    <text class="ex" x="151.1" y="90" text-anchor="middle">et des cours</text>
+    <rect class="doc" x="6.5" y="106" width="195.7" height="60" rx="8"/>
+    <text class="bb" x="17.4" y="130">étudiant</text>
+    <text class="b" x="15.2" y="156" font-family="monospace">cours: [C1,C2]</text>
+    <rect class="doc" x="6.5" y="178" width="195.7" height="60" rx="8"/>
+    <text class="bb" x="17.4" y="202">étudiant</text>
+    <text class="b" x="15.2" y="228" font-family="monospace">cours: [C2]</text>
+    <rect class="doc" x="223.9" y="104" width="67.4" height="36" rx="6"/>
+    <text class="b" x="257.6" y="129" text-anchor="middle">C1</text>
+    <rect class="doc" x="223.9" y="154" width="67.4" height="36" rx="6"/>
+    <text class="b" x="257.6" y="179" text-anchor="middle">C2</text>
+    <rect class="doc" x="223.9" y="204" width="67.4" height="36" rx="6"/>
+    <text class="b" x="257.6" y="229" text-anchor="middle">C3</text>
+    <line x1="204.3" y1="128" x2="215.2" y2="124" stroke="#555" stroke-width="1.8" marker-end="url(#fl)"/>
+    <line x1="204.3" y1="148" x2="215.2" y2="162" stroke="#555" stroke-width="1.8" marker-end="url(#fl)"/>
+    <line x1="204.3" y1="214" x2="215.2" y2="184" stroke="#555" stroke-width="1.8" marker-end="url(#fl)"/>
+    <rect x="10.9" y="250" width="280.4" height="72" rx="8" fill="#f3eaf8"/>
+    <text class="ch" x="151.1" y="281" text-anchor="middle" fill="#8e44ad">un tableau d'<tspan font-family="monospace">_id</tspan></text>
+    <text class="ch" x="151.1" y="305" text-anchor="middle" fill="#8e44ad">d'un côté, ou des deux</text>
   </g>
 </svg>

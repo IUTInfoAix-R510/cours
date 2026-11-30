@@ -264,7 +264,7 @@ Demander à la salle : combien de lignes pour un film qui a trois genres ? (troi
 
 ## Rangé entier : un document
 
-<img src="assets/schemas/s1-relationnel-vers-document.svg" alt="À gauche, en SQL, trois tables : films (F01, Le Voyage de Chihiro, 2001, realisateur_id R1), realisateurs (R1, Miyazaki, Japon) et films_genres (F01 animation, F01 fantastique), reliées par des clés étrangères. À droite, le document MongoDB F01 : la table realisateurs devient le document imbriqué realisation, la table films_genres devient le tableau genres. Le document se lit en une fois, sans jointure." style="display: block; margin: 0 auto; width: 96%;">
+<img src="assets/schemas/s1-relationnel-vers-document.svg" alt="À gauche, en SQL, trois tables : films (F01, Le Voyage de Chihiro, 2001, realisateur_id R1), realisateurs (R1, Miyazaki, Japon) et films_genres (F01 animation, F01 fantastique), reliées par des clés étrangères. À droite, le document MongoDB F01 : la table realisateurs devient le document imbriqué realisation, la table films_genres devient le tableau genres. Le document se lit en une fois, sans jointure." style="display: block; margin: 0 auto; width:100%;">
 
 <p style="font-size: 0.76em; margin-top: 0.3rem;">Notation des objets JavaScript : champs sans guillemets (et, dans le TP, sans accent : <code>prenom</code>), chaînes avec ; <code>{ }</code> imbrique un document, <code>[ ]</code> range un tableau. Stocké en BSON.</p>
 <p class="note" style="margin-top: 0.2rem;">🧪 Aujourd'hui, nos films gardent la partie plate et les genres ; la réalisation imbriquée revient en S2.</p>
@@ -290,7 +290,7 @@ table { font-size: 0.74em; }
 td { white-space: nowrap; }
 </style>
 
-<img src="assets/schemas/s1-vocabulaire-sql-mongodb.svg" alt="À gauche, la table SQL films : colonnes id, titre et duree ; ligne F06 Le Dîner de cons avec duree à NULL, ligne F03 La Haine avec duree 98. À droite, la collection films : le document du Dîner de cons, à l'_id généré, n'a pas de champ duree ; le document F03 a duree: 98. Correspondances : table → collection, ligne → document, colonne → champ, clé primaire → _id." style="display: block; margin: 0 auto; width: 94%;">
+<img src="assets/schemas/s1-vocabulaire-sql-mongodb.svg" alt="À gauche, la table SQL films : colonnes id, titre et duree ; ligne F06 Le Dîner de cons avec duree à NULL, ligne F03 La Haine avec duree 98. À droite, la collection films : le document du Dîner de cons, à l'_id généré, n'a pas de champ duree ; le document F03 a duree: 98. Correspondances : table → collection, ligne → document, colonne → champ, clé primaire → _id." style="display: block; margin: 0 auto; width:100%;">
 
 <div class="g2" style="grid-template-columns: 1.25fr 1fr; align-items: start; margin-top: 0.5rem;">
 <div>
@@ -1255,7 +1255,7 @@ db.capteurs.findOne({ piece: "Garage" }, { _id: 0 })
 
 </div>
 
-<img src="assets/schemas/s1-upsert-organigramme.svg" alt="Upsert : un document correspond-il au filtre { piece: &quot;Garage&quot;, type: &quot;temperature&quot; } ? Non, à la 1re exécution : insertion d'un nouveau document, avec piece et type venus du filtre, derniere: 19.5 venu du $set, installe venu du $setOnInsert ; résultat upsertedCount: 1 et un _id ObjectId créé par MongoDB. Oui, à la 2e exécution : mise à jour du document trouvé, $set écrase derniere et $setOnInsert est ignoré ; résultat matchedCount: 1, modifiedCount: 0, car 19.5 y était déjà." style="display: block; width: 92%; margin: 0.4rem auto 0;">
+<img src="assets/schemas/s1-upsert-organigramme.svg" alt="Upsert : un document correspond-il au filtre { piece: &quot;Garage&quot;, type: &quot;temperature&quot; } ? Non, à la 1re exécution : insertion d'un nouveau document, avec piece et type venus du filtre, derniere: 19.5 venu du $set, installe venu du $setOnInsert ; résultat upsertedCount: 1 et un _id ObjectId créé par MongoDB. Oui, à la 2e exécution : mise à jour du document trouvé, $set écrase derniere et $setOnInsert est ignoré ; résultat matchedCount: 1, modifiedCount: 0, car 19.5 y était déjà." style="display: block; width:100%; margin: 0.4rem auto 0;">
 
 <p style="font-size: 0.74em; margin: 0.3rem 0 0;">Rejouée, la requête laisse le même état : elle est <b>idempotente</b>.</p>
 
