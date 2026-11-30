@@ -2092,7 +2092,7 @@ Le dernier encadré est l'idée du TIP de l'exercice 7, sans ses chiffres : ne p
 
 <p class="etiquette" style="margin-top: 0.5rem;">Avec <code>&#36;bucket</code> : des bornes découpent les durées en tranches</p>
 
-<img src="assets/schemas/s3-bucket.svg" alt="Mécanisme de $bucket: { groupBy: &quot;$duree&quot;, boundaries: [0, 90, 120], default: &quot;long&quot;, output: { nb: { $sum: 1 } } }. Les bornes découpent l'axe des durées en deux tranches, de 0 inclus à 90 exclu et de 90 inclus à 120 exclu ; default reçoit le reste. Les Glaneurs, 82 minutes, tombent dans la tranche de 0 à 90 ; La Haine, 98, dans celle de 90 à 120 ; Amélie, 122, et Chihiro, 125, dans default. En sortie, un document par tranche : { _id: 0, nb: 1 }, { _id: 90, nb: 1 }, { _id: &quot;long&quot;, nb: 2 } ; l'_id est la borne basse, ou la valeur de default." style="display:block; width:88%; margin:0 auto;">
+<img src="assets/schemas/s3-bucket.svg" alt="Mécanisme de $bucket: { groupBy: &quot;$duree&quot;, boundaries: [0, 90, 120], default: &quot;long&quot;, output: { nb: { $sum: 1 } } }. Les bornes découpent l'axe des durées en deux tranches, de 0 inclus à 90 exclu et de 90 inclus à 120 exclu ; default reçoit le reste. Les Glaneurs, 82 minutes, tombent dans la tranche de 0 à 90 ; La Haine, 98, dans celle de 90 à 120 ; Amélie, 122, et Chihiro, 125, dans default. En sortie, un document par tranche : { _id: 0, nb: 1 }, { _id: 90, nb: 1 }, { _id: &quot;long&quot;, nb: 2 } ; l'_id est la borne basse, ou la valeur de default." style="display:block; width:84%; margin:0 auto;">
 
 <div class="dense">
 
@@ -2130,7 +2130,7 @@ Règles en annexe : une tranche vide n'apparaît pas ; sans default, un document
 
 <p class="etiquette" style="margin-top: 0.4rem; margin-bottom: 0;">Avec <code>&#36;facet</code> : un sous-pipeline par résumé, un seul document en sortie</p>
 
-<img src="assets/schemas/s3-facet.svg" alt="Mécanisme de $facet sur les 4 films. Le $facet donne une copie des 4 films à chacune de ses deux facettes. par_annee applique $group par année puis $sort ; plus_long applique $sort par durée décroissante, $limit 1, puis $project du titre. En sortie, un seul document, un champ par facette, chacun un tableau : par_annee vaut [ { _id: 1995, nb: 1 }, { _id: 2000, nb: 1 }, { _id: 2001, nb: 2 } ] et plus_long vaut [ { titre: 'Le Voyage de Chihiro' } ]." style="display:block; width:82%; margin:0 auto;">
+<img src="assets/schemas/s3-facet.svg" alt="Mécanisme de $facet sur les 4 films. Le $facet donne une copie des 4 films à chacune de ses deux facettes. par_annee applique $group par année puis $sort ; plus_long applique $sort par durée décroissante, $limit 1, puis $project du titre. En sortie, un seul document, un champ par facette, chacun un tableau : par_annee vaut [ { _id: 1995, nb: 1 }, { _id: 2000, nb: 1 }, { _id: 2001, nb: 2 } ] et plus_long vaut [ { titre: 'Le Voyage de Chihiro' } ]." style="display:block; width:80%; margin:0 auto;">
 
 <div class="dense">
 
@@ -2139,8 +2139,7 @@ db.films.aggregate([ { $facet: {
     par_annee: [ { $group: { _id: "$annee", nb: { $sum: 1 } } },
                  { $sort: { _id: 1 } } ],
     plus_long: [ { $sort: { duree: -1 } }, { $limit: 1 },
-                 { $project: { _id: 0, titre: 1 } } ] } } ])
-// le document du schéma, à droite
+                 { $project: { _id: 0, titre: 1 } } ] } } ])   // → le document du schéma
 ```
 
 </div>
@@ -2209,7 +2208,7 @@ Même titre que la partie 4 de l'énoncé (ex. 10 à 12) : explain() et règle E
 
 <p class="petit" style="margin: 0 0 0.2rem; font-size: 0.8em;">🗽 Sur 4 films, rien n'est lent. Pour cette diapo seulement, on mesure sur les données du TP : les <b>25 359 restaurants de New York</b>, dont 2 338 dans le Bronx. Retour aux films ensuite.</p>
 
-<img src="assets/schemas/s3-explain.svg" alt="Extraits de db.restaurants.find({ borough: &quot;Bronx&quot; }).explain(&quot;executionStats&quot;). Sans index, winningPlan n'a qu'une étape, COLLSCAN ; nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 : 23 021 documents lus pour rien. Avec l'index { borough: 1 }, winningPlan a pour étape FETCH, dont l'entrée (inputStage) est IXSCAN sur l'index borough_1, exécutée en premier ; nReturned 2338, totalKeysExamined 2338, totalDocsExamined 2338 : aucun document lu pour rien." style="display:block; width:84%; margin:0 auto;">
+<img src="assets/schemas/s3-explain.svg" alt="Extraits de db.restaurants.find({ borough: &quot;Bronx&quot; }).explain(&quot;executionStats&quot;). Sans index, winningPlan n'a qu'une étape, COLLSCAN ; nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 : 23 021 documents lus pour rien. Avec l'index { borough: 1 }, winningPlan a pour étape FETCH, dont l'entrée (inputStage) est IXSCAN sur l'index borough_1, exécutée en premier ; nReturned 2338, totalKeysExamined 2338, totalDocsExamined 2338 : aucun document lu pour rien." style="display:block; width:86%; margin:0 auto;">
 
 <div class="dense">
 
