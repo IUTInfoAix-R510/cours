@@ -65,6 +65,8 @@ section.aere {
 section.aere > * { margin-top: 0 !important; margin-bottom: 0 !important; }
 section.aere > h2 { margin-bottom: auto !important; }
 section.aere > :last-child { margin-bottom: auto !important; }
+/* Le renvoi (hors du flux) ne compte pas comme dernier bloc */
+section.aere > :has(+ p.renvoi:last-child) { margin-bottom: auto !important; }
 
 /* Colonnes de même hauteur : <div class="cols egal"> (ou g2, cols-62). Chaque colonne
  * devient une pile, et son dernier bloc de code s'étire jusqu'au bas de la plus haute. */

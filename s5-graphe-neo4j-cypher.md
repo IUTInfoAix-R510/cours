@@ -203,6 +203,8 @@ Ne pas compter ici les requêtes de Q4 pour 10 niveaux : c'est une question ✍�
 
 <div class="warn" style="margin-top: 0.3rem; font-size: 0.72em;">Sur un ou deux sauts, une base relationnelle bien indexée fait <b>aussi bien</b>. Et au-delà ? Réponse à la clôture, mesures à l'appui.</div>
 
+<p class="renvoi">En annexe : <a href="#ancre-annexe-cout-mesures">nos mesures</a>.</p>
+
 <!--
 (1 min 10)
 
@@ -908,7 +910,7 @@ Remise en état : relancer le chargement de l'exemple d'essai.
 
 <!-- _class: aere -->
 
-## Une contrainte : le doublon devient une erreur, la recherche passe par l'index
+## Une contrainte : le doublon devient une erreur, la recherche passe par l'index<span id="ancre-contrainte"></span>
 
 <style scoped>
 h2 { font-size: 1.1em; }
@@ -945,6 +947,8 @@ with label `Personne` and property `nom` = 'Ana'.
 | la même, contrainte posée | `NodeUniqueIndexSeek` : l'index | 3 |
 
 <p class="petit" style="margin-top: 0.3rem;">Neo4j Community : contraintes d'<b>unicité</b> seulement. L'index ne sert qu'au <b>départ</b> d'un motif.</p>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-profile">PROFILE, trois plans</a>.</p>
 
 <!--
 (1 min 10)
@@ -1124,7 +1128,7 @@ Début du second temps : à projeter quand la majorité du groupe attaque la par
 
 <!-- _class: aere -->
 
-## Q4 : un motif par longueur ? Un quantificateur
+## Q4 : un motif par longueur ? Un quantificateur<span id="ancre-quantificateur"></span>
 
 <pre style="font-size: 0.62em; margin: 0 0 0.4rem;">(:Personne {nom: 'Ana'})-[:SUIT]->(p)                           1 saut
 (:Personne {nom: 'Ana'})-[:SUIT]->()-[:SUIT]->(p)               2 sauts
@@ -1153,6 +1157,8 @@ Nommer le **chemin**, `c = …`, donne `length(c)` et `nodes(c)`.
 
 </div>
 </div>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-gql">GQL et l'ancienne syntaxe</a>.</p>
 
 <!--
 (1 min 15)
@@ -1266,6 +1272,8 @@ RETURN [x IN [1, 2, 3] | x * 10] AS dizaines;
 </div>
 </div>
 
+<p class="renvoi">En annexe : <a href="#ancre-annexe-gql">l'ancienne syntaxe</a>.</p>
+
 <!--
 (1 min 20)
 
@@ -1301,7 +1309,7 @@ Même titre que la partie 6 de l'énoncé du TP4 (exercices 11 et 12, sur la mé
 
 <!-- _class: aere -->
 
-## La médiathèque en graphe : suivre les flèches
+## La médiathèque en graphe : suivre les flèches<span id="ancre-mediatheque-graphe"></span>
 
 <img src="assets/schemas/s5-mediatheque-graphe.svg" alt="La médiathèque du TP1 en graphe, dans la base du TP4. Trois chaînes en couleur : (:Membre)-[:PARRAINE]->(:Membre), une boucle, du parrain vers son filleul, 7 parrainages ; (:Membre)-[:EMPRUNTE {date_emprunt, date_retour_prevue, date_retour}]->(:Exemplaire), 48 emprunts ; (:Exemplaire)-[:DE]->(:Livre), 43 exemplaires. En gris, le reste : (:Membre)-[:A_NOTE {note}]->(:Livre), (:Livre)-[:ECRIT_PAR]->(:Auteur), (:Livre)-[:DANS]->(:Categorie), (:Categorie)-[:SOUS_CATEGORIE_DE]->(:Categorie) et (:Livre)-[:SUITE_DE]->(:Livre). Le titre n'est écrit que dans le livre." style="display:block; width:100%; margin:0.1rem auto 0;">
 
@@ -1309,6 +1317,8 @@ Même titre que la partie 6 de l'énoncé du TP4 (exercices 11 et 12, sur la mé
 <div class="carte vert"><b class="t">✅ Q4 : les parrainages</b> <code>PARRAINE</code>, répétée autant qu'il faut : un quantificateur (exercice 11).</div>
 <div class="carte vert"><b class="t">✅ Q5 : les lecteurs de Dune</b> <code>EMPRUNTE</code> puis <code>DE</code> : on emprunte un <b>exemplaire</b>, le titre n'est que dans le livre (exercice 12).</div>
 </div>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-load-csv">LOAD CSV</a>.</p>
 
 <!--
 (1 min 15)
@@ -1402,7 +1412,7 @@ Fin du second temps : diapos 32 à 41, 9 min 15.
 
 <!-- _class: aere -->
 
-## Le même parcours, trois langages ; deux modèles
+## Le même parcours, trois langages ; deux modèles<span id="ancre-trois-langages"></span>
 
 <style scoped>
 table { display: table; font-size: 0.68em; width: 100%; }
@@ -1452,6 +1462,8 @@ RETURN DISTINCT p.nom AS nom ORDER BY nom;
 </div>
 </div>
 
+<p class="renvoi">En annexe : <a href="#ancre-annexe-cout-cite">le chiffre souvent cité</a> · <a href="#ancre-annexe-cout-mesures">nos mesures</a>.</p>
+
 <!--
 (2 min 30)
 
@@ -1468,11 +1480,13 @@ Réponses à faire trouver :
 
 ---
 
-## Quand prendre un graphe ? Retour à la carte de S1
+## Quand prendre un graphe ? Retour à la carte de S1<span id="ancre-quand-graphe"></span>
 
 <img src="assets/schemas/s1-familles-nosql.svg" alt="Six familles NoSQL. Clé-valeur : une clé donne une valeur opaque, pour le cache et les sessions (Redis). Document : des documents structurés, interrogés champ par champ (MongoDB ; TP1 à TP3 et projet ; carte encadrée : premier modèle étudié). Colonnes (wide-column) : des lignes aux colonnes variables, regroupées en familles, sur de nombreuses machines (Cassandra, HBase). Graphe : des nœuds et des relations, pour parcourir des chemins (Neo4j ; TP4 ; carte encadrée : second modèle étudié, en S5). Vectoriel : des embeddings et la recherche des plus proches voisins, pour l'IA (Qdrant, Milvus, pgvector). Multi-modèle : document, graphe et clé-valeur dans un même moteur (ArangoDB)." style="display:block; margin:0 auto; height:455px;">
 
 <div class="bandeau" style="margin-top: 0.2rem; font-size: 0.76em; padding-top: 0.3rem; padding-bottom: 0.3rem;">❔ Pour quelles questions un graphe aide-t-il, et pour lesquelles n'aide-t-il pas ?</div>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-java">Cypher depuis Java</a>.</p>
 
 <!--
 (2 min)
@@ -1553,11 +1567,13 @@ Tout y a été exécuté sur Neo4j 2026.10.1 Community, sauf les mesures (11/11/
 
 ---
 
-## PROFILE : trois plans, lus de bas en haut
+## PROFILE : trois plans, lus de bas en haut<span id="ancre-annexe-profile"></span>
 
 <img src="assets/schemas/s5-profile.svg" alt="Trois plans d'exécution, affichés par PROFILE, pour trouver Elif par son nom sur une base de 232 nœuds ; chaque plan se lit de bas en haut. (a) Sans label : AllNodesScan (232 lignes, 233 db hits), puis Filter p.nom = 'Elif' (232 db hits), Projection (1 db hit), ProduceResults : 466 db hits au total, en rouge. (b) Avec le label :Personne : NodeByLabelScan p:Personne (6 lignes, 7 db hits), puis Filter (6 db hits), Projection (1 db hit), ProduceResults : 14 db hits, en orange. (c) Avec la contrainte d'unicité : NodeUniqueIndexSeek UNIQUE p:Personne(nom) (2 db hits), puis Projection (1 db hit), ProduceResults : 3 db hits, en vert." style="display:block; width:100%; margin:0.2rem auto 0;">
 
 <div class="box" style="margin-top: 0.3rem; font-size: 0.72em;">Le planificateur estime aussi le nombre de lignes ; on compare les <b>db hits</b> réellement faits, pas les estimations. Bonus 4 du TP.</div>
+
+<p class="renvoi"><a href="#ancre-contrainte">↩ Retour à « Une contrainte »</a></p>
 
 <!--
 Les chiffres sont mesurés dans une base qui contient les données du TP et l'exemple d'essai (232 nœuds) ; vérifiés de nouveau le 13/11/2026 avec cypher-shell --format verbose : (a) AllNodesScan 232 lignes, 233 db hits, Filter 232, Projection 1, ProduceResults 0 ; (b) NodeByLabelScan 10 lignes estimées, 6 lues, 7 db hits, Filter 6, Projection 1 ; (c) NodeUniqueIndexSeek 2, Projection 1. Les nombres changent un peu avec le RETURN (renvoyer le nœud entier coûte un accès de plus) : comparer des requêtes qui ne diffèrent que par le label ou la contrainte.
@@ -1565,7 +1581,7 @@ Les chiffres sont mesurés dans une base qui contient les données du TP et l'ex
 
 ---
 
-## Le coût d'un parcours : le chiffre souvent cité
+## Le coût d'un parcours : le chiffre souvent cité<span id="ancre-annexe-cout-cite"></span>
 
 <div class="warn" style="font-size: 0.8em;">
 
@@ -1579,13 +1595,15 @@ Mais le SGBD et ses réglages ne sont pas donnés, et Neo4j y est interrogé en 
 
 </div>
 
+<p class="renvoi"><a href="#ancre-trois-langages">↩ Retour à « Le même parcours, trois langages »</a></p>
+
 <!--
 L'écart du livre (un facteur 1 000) ne se reproduit pas avec une base relationnelle réglée : c'est l'objet de la diapo suivante.
 -->
 
 ---
 
-## Le coût d'un parcours : nos mesures
+## Le coût d'un parcours : nos mesures<span id="ancre-annexe-cout-mesures"></span>
 
 <div style="font-size: 0.7em;">
 
@@ -1601,6 +1619,8 @@ L'écart du livre (un facteur 1 000) ne se reproduit pas avec une base relationn
 
 <div class="box" style="font-size: 0.72em; margin-top: 0.4rem;">100 000 personnes, 20 liens chacune, médiane de 10 départs ; mêmes personnes trouvées par les trois moteurs. <b>Ce qui coûte, c'est le volume parcouru, pas le paradigme</b> : Neo4j et un PostgreSQL indexé font jeu égal ; <code>&#36;graphLookup</code> décroche dès 4 sauts.</div>
 
+<p class="renvoi"><a href="#ancre-trois-langages">↩ Retour à « Le même parcours, trois langages »</a></p>
+
 <!--
 Mesures faites le 11/11/2026 sur un portable (Core Ultra 7, 30 Gio), un conteneur Docker par moteur limité à 4 Go ; Neo4j 2026.10.1, PostgreSQL 18.4 (index sur la source), MongoDB 9.0.4. Protocole complet, requêtes exactes et plans dans tp4/grading/mesures/README.md. Chaque case : médiane de 10 départs, après une exécution de chauffe ; les maxima sont du même ordre (Neo4j 0,17 s à 4 sauts, PostgreSQL 0,13 s).
 
@@ -1615,7 +1635,7 @@ Une nuance Cypher : Neo4j n'élague (chaque personne développée une fois) que 
 
 ---
 
-## LOAD CSV : tout arrive en chaînes
+## LOAD CSV : tout arrive en chaînes<span id="ancre-annexe-load-csv"></span>
 
 ```cypher
 LOAD CSV WITH HEADERS FROM 'file:///emprunts-decembre.csv' AS ligne
@@ -1631,13 +1651,15 @@ RETURN ligne LIMIT 2;
 <div class="carte orange"><b class="t">file:///</b> Le dossier <code>data/</code> du dépôt. Lire d'abord, écrire ensuite.</div>
 </div>
 
+<p class="renvoi"><a href="#ancre-mediatheque-graphe">↩ Retour à « La médiathèque en graphe »</a></p>
+
 <!--
 LOAD CSV lit un fichier ligne par ligne ; avec WITH HEADERS, chaque ligne est une map. On regarde toujours quelques lignes avant de les écrire dans le graphe. Le CASE WHEN '' qu'on trouve dans beaucoup de tutoriels est inutile : vérifié sur Neo4j 2026.10.1, un champ vide arrive déjà à null. Avec MERGE, en revanche, une valeur null dans le motif est une erreur, 22N31 (cause 22G03) : dans le motif, seulement ce qui identifie. C'est le fichier du bonus 9 ; l'énoncé montre la même lecture (trois lignes). La seconde ligne est abrégée ici (...).
 -->
 
 ---
 
-## Une norme, GQL ; l'ancienne syntaxe
+## Une norme, GQL ; l'ancienne syntaxe<span id="ancre-annexe-gql"></span>
 
 <style scoped>
 table { display: table; font-size: 0.66em; width: 100%; }
@@ -1654,6 +1676,8 @@ table { display: table; font-size: 0.66em; width: 100%; }
 | `size((n)-->())` | `COUNT { (n)-->() }` | erreur `42I52` |
 | `RETURN j.titre AS jeu, count(p) AS fans` | la même, ou `… GROUP BY jeu` | les deux |
 
+<p class="renvoi"><a href="#ancre-quantificateur">↩ Retour à « Q4 : un quantificateur »</a></p>
+
 <!--
 Exécuté sur l'exemple d'essai : MATCH (:Personne {nom: 'Ana'})-[:SUIT*1..3]->(p:Personne) RETURN p.nom AS nom ORDER BY nom; donne les mêmes 6 lignes que -[:SUIT]->{1,3} ; MATCH c = shortestPath((:Personne {nom: 'Ana'})-[:SUIT*]->(:Personne {nom: 'Farah'})) RETURN length(c) AS sauts; donne 4 ; exists(p.ville) et size() appliqué à un motif échouent en 42I52 « no longer valid syntax » (le message propose IS NOT NULL et COUNT {}) ; MATCH (p:Personne)-[a:AIME]->(j:Jeu) RETURN j.titre AS jeu, count(p) AS fans GROUP BY jeu ORDER BY jeu; donne le même résultat que la forme implicite ("Archipel", 3 ; "Comète", 3 ; "Marée haute", 3 ; "Sortilège", 2). GROUP BY explicite est arrivé dans Neo4j 2026.07.
 
@@ -1662,7 +1686,7 @@ Cypher a inspiré GQL, comme SEQUEL a inspiré SQL. Savoir lire l'ancienne synta
 
 ---
 
-## Cypher depuis Java : des paramètres, jamais de concaténation
+## Cypher depuis Java : des paramètres, jamais de concaténation<span id="ancre-annexe-java"></span>
 
 <style scoped>
 h2 { font-size: 1.3em; }
@@ -1710,6 +1734,8 @@ driver.executableQuery(
 </div>
 
 <div class="box" style="margin-top: 0.4rem; font-size: 0.72em;">La valeur ne touche jamais au texte de la requête : comme une requête préparée en JDBC. C'est la forme du bonus 12 et du module graphe du projet.</div>
+
+<p class="renvoi"><a href="#ancre-quand-graphe">↩ Retour à « Quand prendre un graphe ? »</a></p>
 
 <!--
 Exécuté le 13/11/2026 avec le pilote Java de Neo4j du TP4 (graphe-java, compilé avec ./mvnw -q compile dans une copie temporaire), Java 25, contre une base Neo4j 2026.10.1 avec l'exemple d'essai : les quatre appels, dans l'ordre, ont affiché [Archipel, Comète], [], [Archipel, Comète], [Archipel, Comète, Marée haute, Sortilège]. Avec la concaténation, la valeur piégée ferme la chaîne et ajoute « OR true » : le filtre ne filtre plus, la requête renvoie les jeux de tout le monde. Une valeur piégée pourrait aussi bien écrire ou supprimer.

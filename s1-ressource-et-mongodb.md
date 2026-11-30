@@ -322,11 +322,13 @@ _id est unique dans sa collection : deux documents d'une même collection ne peu
 
 ---
 
-## Le document, une famille NoSQL parmi six
+## Le document, une famille NoSQL parmi six<span id="ancre-familles"></span>
 
 <img src="assets/schemas/s1-familles-nosql.svg" alt="Six familles NoSQL. Clé-valeur : une clé donne une valeur opaque, pour le cache et les sessions (Redis). Document : des documents structurés, interrogés champ par champ (MongoDB ; TP1 à TP3 et projet ; carte encadrée : premier modèle étudié). Colonnes (wide-column) : des lignes aux colonnes variables, regroupées en familles, sur de nombreuses machines (Cassandra, HBase). Graphe : des nœuds et des relations, pour parcourir des chemins (Neo4j ; TP4 ; carte encadrée : second modèle étudié, en S5). Vectoriel : des embeddings et la recherche des plus proches voisins, pour l'IA (Qdrant, Milvus, pgvector). Multi-modèle : document, graphe et clé-valeur dans un même moteur (ArangoDB)." style="display: block; margin: 0 auto; height: 455px;">
 
 <p style="font-size: 0.76em; margin: 0.5rem 0 0;">Ce module en pratique deux : le <b>document</b> (S1 à S4, projet), puis le <b>graphe</b> (S5), où l'on reviendra sur cette carte. Plusieurs familles sont nées pour répartir les données sur plusieurs machines : un objet rangé entier s'y lit sans jointure par le réseau.</p>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-limites">les limites du relationnel</a> · <a href="#ancre-annexe-cap">le théorème CAP</a> · <a href="#ancre-annexe-cap-pratique">CAP en pratique</a>.</p>
 
 <!--
 (45 s)
@@ -1574,7 +1576,7 @@ Les adresses sont celles du syllabus. Questions sur le cours : en séance, ou pa
 
 ---
 
-## Crédits
+## Crédits<span id="ancre-credits"></span>
 
 <div class="petit">
 
@@ -1583,6 +1585,8 @@ Les adresses sont celles du syllabus. Questions sur le cours : en séance, ou pa
 **Pour aller plus loin** : [MongoDB Manual](https://www.mongodb.com/docs/manual/) · [correspondance SQL et MongoDB](https://www.mongodb.com/docs/manual/reference/sql-comparison/) · [opérations CRUD](https://www.mongodb.com/docs/manual/crud/) · [types BSON](https://www.mongodb.com/docs/manual/reference/bson-types/) · [opérateurs de requête](https://www.mongodb.com/docs/manual/reference/operator/query/) · [opérateurs de mise à jour](https://www.mongodb.com/docs/manual/reference/operator/update/)
 
 </div>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-erreurs-1">les erreurs relevées (1/2)</a> · <a href="#ancre-annexe-erreurs-2">(2/2)</a>.</p>
 
 <!--
 (Hors minutage : diapo de référence.)
@@ -1609,7 +1613,7 @@ Pourquoi d'autres modèles que le relationnel, et ce qu'ils sacrifient
 
 ---
 
-## Les limites du relationnel
+## Les limites du relationnel<span id="ancre-annexe-limites"></span>
 
 <img src="assets/schemas/s1-passage-echelle.svg" alt="Passage à l'échelle. Vertical : une petite machine remplacée par une plus grosse, le relationnel s'y prête. Horizontal : trois machines, les données réparties entre elles : le film, son réalisateur et ses genres ; la fiche de Chihiro doit joindre des lignes des trois machines, par le réseau." style="display: block; margin: 0.2rem auto 0; height: 330px;">
 
@@ -1618,6 +1622,8 @@ Pourquoi d'autres modèles que le relationnel, et ce qu'ils sacrifient
 <p style="margin: 0.4rem 0 0; font-size: 0.75em;"><b>1970</b> : modèle relationnel (Codd) <span style="color: var(--vert-mongo);">→</span> <b>années 1990</b> : le Web <span style="color: var(--vert-mongo);">→</span> <b>années 2000</b> : Bigtable, Dynamo, puis MongoDB (2009)</p>
 
 <p style="margin-top: 0.6rem; font-size: 0.8em;">« NoSQL » se lit aujourd'hui <i>Not only SQL</i> : schéma flexible, structures variables, répartition sur plusieurs machines.</p>
+
+<p class="renvoi"><a href="#ancre-familles">↩ Retour à « Une famille NoSQL parmi six »</a></p>
 
 <!--
 Le relationnel reste le bon choix dans beaucoup de cas : transactions sur plusieurs tables, données très liées, requêtes imprévues. Ce que la ressource demande : choisir le modèle selon les requêtes.
@@ -1629,7 +1635,7 @@ La frise, en détail : 1970, le modèle relationnel de Codd, puis SQL ; années 
 
 ---
 
-## Le théorème CAP : un choix forcé
+## Le théorème CAP : un choix forcé<span id="ancre-annexe-cap"></span>
 
 <p style="margin: 0 0 0.3rem 0; font-size: 0.82em;">Deux copies de la même base, à Paris et à Marseille. Le livre <i>Dune</i> a <b>1</b> exemplaire disponible. Le réseau entre les deux se coupe.</p>
 
@@ -1639,6 +1645,8 @@ La frise, en détail : 1970, le modèle relationnel de Codd, puis SQL ; années 
 <div class="carte"><b class="t">Refuser : « réessayez plus tard »</b>Pas de réponse fausse : <b>cohérent (C)</b>. Mais Bob n'obtient rien : <b>pas disponible (A)</b>.</div>
 <div class="carte"><b class="t">Répondre : « oui, 1 exemplaire »</b>Bob a une réponse : <b>disponible (A)</b>. Mais elle est périmée, le livre sera prêté deux fois : <b>pas cohérent (C)</b>.</div>
 </div>
+
+<p class="renvoi"><a href="#ancre-familles">↩ Retour à « Une famille NoSQL parmi six »</a></p>
 
 <!--
 Raconter la scène dans l'ordre : deux copies de la même base, le réseau entre elles se coupe, Alice emprunte à Paris, Bob interroge Marseille.
@@ -1650,7 +1658,7 @@ Pour une banque, on refuserait ; pour un fil d'actualité ou un panier d'achat, 
 
 ---
 
-## CAP en pratique
+## CAP en pratique<span id="ancre-annexe-cap-pratique"></span>
 
 <div class="g2" style="grid-template-columns: 1.1fr 1fr; align-items: center; margin-top: 0.2rem;">
 <img src="assets/schemas/s1-cap-triangle.svg" alt="Triangle CAP : sommets Cohérence, Disponibilité, Tolérance aux partitions. Côté CP : MongoDB avec les réglages par défaut. Côté AP : Cassandra. Côté CA : les SGBD relationnels sur un seul serveur, comme PostgreSQL ou MySQL. Une flèche indique que lire sur un secondaire rapproche MongoDB de AP." style="width: 100%;">
@@ -1662,6 +1670,8 @@ Pour une banque, on refuserait ; pour un fil d'actualité ou un panier d'achat, 
 </div>
 
 <p class="note" style="margin-top: 0.3rem;">Conjecture d'Eric Brewer (2000), démontrée par Seth Gilbert et Nancy Lynch (2002).</p>
+
+<p class="renvoi"><a href="#ancre-familles">↩ Retour à « Une famille NoSQL parmi six »</a></p>
 
 <!--
 CAP n'interdit pas d'être cohérent et disponible au quotidien : il dit ce qu'on sacrifie le jour où le réseau se coupe.
@@ -1677,7 +1687,7 @@ Ce point n'est dans aucune des présentations MongoDB for Academia. Il servira �
 
 ---
 
-## Les présentations officielles : erreurs relevées (1/2)
+## Les présentations officielles : erreurs relevées (1/2)<span id="ancre-annexe-erreurs-1"></span>
 
 <style scoped>
 table { font-size: 0.76em; }
@@ -1694,13 +1704,15 @@ td:first-child { white-space: nowrap; }
 | 24 | clés entre guillemets obligatoires | faux dans mongosh et le playground |
 | 28 | deux documents d'une collection au même `_id` | impossible : `_id` est unique |
 
+<p class="renvoi"><a href="#ancre-credits">↩ Retour à « Crédits »</a></p>
+
 <!--
 Pour l'enseignant, si un étudiant cite ces présentations. Elles sont listées, avec leurs liens, dans le README du dépôt cours. Elles supposent Atlas et l'ancien shell (invite >>>), et utilisent des méthodes dépréciées : count(), update(), remove().
 -->
 
 ---
 
-## Les présentations officielles : erreurs relevées (2/2)
+## Les présentations officielles : erreurs relevées (2/2)<span id="ancre-annexe-erreurs-2"></span>
 
 <style scoped>
 table { font-size: 0.76em; }
@@ -1714,6 +1726,8 @@ td:first-child { white-space: nowrap; }
 | MQL, 73 | upsert avec `update()` | déprécié : `updateOne(…, { upsert: true })` |
 | Inserting and Updating, 23 | delete : « Always! » idempotent | faux pour `deleteOne` quand le filtre désigne plusieurs documents |
 | Deleting Data, 11 | le code de la diapo 7 au lieu de `drop()` | `db.collection.drop()` |
+
+<p class="renvoi"><a href="#ancre-credits">↩ Retour à « Crédits »</a></p>
 
 <!--
 MQL : « The MongoDB Query Language (MQL) ». Inserting and Updating : « Inserting and Updating Data in MongoDB ». Deleting Data : « Deleting Data in MongoDB ».

@@ -527,7 +527,7 @@ Renvoi : ex. 41 (son conseil renvoie à cette section).
 
 <p class="etiquette">🎯 Cible 2 · un élément quelconque d'un tableau</p>
 
-## Dans un tableau, un élément qui convient suffit
+## Dans un tableau, un élément qui convient suffit<span id="ancre-tableau-element"></span>
 
 <p class="petit" style="margin: 0 0 0.3rem;"><b>Ce qu'on veut</b> : les films qui ont une séance complète, ou les deux genres « fantastique » et « animation ».</p>
 
@@ -552,6 +552,8 @@ db.films.find({ genres: ["fantastique", "animation"] })            // piège : [
 
 </div>
 </div>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-op-lire">les opérateurs pour interroger et projeter</a>.</p>
 
 <!--
 (1 min 15)
@@ -761,7 +763,7 @@ Renvoi : ex. 51 (un champ d'un document imbriqué, dans plusieurs documents).
 
 <p class="etiquette">🎯 Cible 2 · un élément quelconque d'un tableau</p>
 
-## Programmer une séance, retirer les séances passées
+## Programmer une séance, retirer les séances passées<span id="ancre-push-pull"></span>
 
 <p class="petit" style="margin: 0 0 0.2rem;">Films rechargés. Chihiro passe aussi le 30 en salle 3 ; le 29 au matin, on retire les séances déjà passées.</p>
 
@@ -779,6 +781,8 @@ db.films.updateOne({ _id: "F01" },
 <img src="assets/schemas/s2-push-pull.svg" alt="Le tableau seances du Voyage de Chihiro : au départ, les séances du 27/11 en salle 1, du 28/11 en salle 2 et du 29/11 en salle 1. Après $push : la séance du 30/11 en salle 3 est ajoutée à la fin. Après $pull avec une date antérieure au 29 novembre : les séances du 27 et du 28 sont retirées toutes les deux, il reste celles du 29 et du 30." style="display: block; margin: 0.5em auto 0.3em; width: 100%;">
 
 <p class="petit">Vus en séance 1 sur des valeurs : <code>&#36;push</code> ajoute aussi un <b>document entier</b> ; <code>&#36;pull</code> accepte une <b>condition</b>, écrite comme un filtre, et retire <b>tous</b> les éléments qui la vérifient.</p>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-op-modifier">les opérateurs pour modifier et agréger</a>.</p>
 
 <!--
 (45 s)
@@ -1381,7 +1385,7 @@ Pas d'erreur, un résultat faux : c'est l'erreur la plus fréquente en agrégati
 
 <p class="etiquette">⚙️ Étape 2 · découper · 4 → 9 documents</p>
 
-## `$unwind` : un document par élément du tableau
+## `$unwind` : un document par élément du tableau<span id="ancre-unwind"></span>
 
 <div class="cols" style="grid-template-columns: 0.62fr 1.38fr; align-items: center;">
 <div>
@@ -1410,6 +1414,8 @@ db.capteurs.aggregate([
 
 </div>
 </div>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-unwind-vide">&#36;unwind et les tableaux vides</a>.</p>
 
 <!--
 (1 min 15)
@@ -1668,7 +1674,7 @@ Pour la pagination d'une API (projet), $skip: n saute les n premiers documents :
 
 <p class="etiquette">⚙️ Le pipeline complet · 5 → 4 → 9 → 3 → 3 → 3 documents</p>
 
-## Le pipeline complet, et son équivalent SQL
+## Le pipeline complet, et son équivalent SQL<span id="ancre-pipeline-complet"></span>
 
 <div class="cols egal" style="grid-template-columns: 1.15fr 1fr;">
 <div class="dense" style="display: flex; flex-direction: column;">
@@ -1715,6 +1721,8 @@ En SQL, l'ordre des clauses est fixé ; un pipeline exécute ses étapes **dans 
 </div>
 
 <p class="petit centre"><code>HAVING</code> et <code>LIMIT</code> n'y sont pas : ce sont deux des variantes qui suivent.</p>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-pipeline-docs">le pipeline, document par document</a>.</p>
 
 <!--
 (1 min)
@@ -1809,7 +1817,7 @@ Renvoi : ex. 64 (« le seuil porte sur les groupes »). Ne pas en dire plus.
 
 <p class="etiquette">🔀 Variante B · une moyenne par capteur</p>
 
-## Par document ou par groupe ?
+## Par document ou par groupe ?<span id="ancre-variante-b"></span>
 
 <div class="cols egal">
 <div class="dense" style="display: flex; flex-direction: column;">
@@ -1868,6 +1876,8 @@ db.capteurs.aggregate([
 Le Salon : 21 pour C1 et 20 pour C4, mais **20.75** pour la pièce, la moyenne de ses 4 mesures.
 
 </div>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-size">&#36;size dans find et dans un pipeline</a>.</p>
 
 <!--
 (1 min 15)
@@ -2128,7 +2138,7 @@ Référence, non projetée : opérateurs de tableaux, `$size`, `preserveNullAndE
 
 ---
 
-## Les opérateurs sur les tableaux : interroger et projeter
+## Les opérateurs sur les tableaux : interroger et projeter<span id="ancre-annexe-op-lire"></span>
 
 <div class="recap">
 <div class="carte"><b class="t">Interroger : filtre de find</b>
@@ -2150,6 +2160,8 @@ Référence, non projetée : opérateurs de tableaux, `$size`, `preserveNullAndE
 
 <p class="legende">Vérifiés sur MongoDB 9.0.4. Manuel : <a href="https://www.mongodb.com/docs/manual/reference/operator/query-array/">opérateurs de requête</a> et <a href="https://www.mongodb.com/docs/manual/reference/operator/projection/">de projection</a> sur les tableaux.</p>
 
+<p class="renvoi"><a href="#ancre-tableau-element">↩ Retour à « Dans un tableau »</a></p>
+
 <!--
 Diapo de référence : les étudiants la retrouvent en ligne pendant le TP.
 
@@ -2158,7 +2170,7 @@ Rappeler les deux pièges : un tableau écrit dans le filtre demande une égalit
 
 ---
 
-## Les opérateurs sur les tableaux : modifier et agréger
+## Les opérateurs sur les tableaux : modifier et agréger<span id="ancre-annexe-op-modifier"></span>
 
 <div class="recap">
 <div class="carte"><b class="t">Modifier : updateOne, updateMany</b>
@@ -2180,6 +2192,8 @@ Rappeler les deux pièges : un tableau écrit dans le filtre demande une égalit
 
 <p class="legende">Vérifiés sur MongoDB 9.0.4. Manuel : <a href="https://www.mongodb.com/docs/manual/reference/operator/update-array/">opérateurs de mise à jour</a> sur les tableaux.</p>
 
+<p class="renvoi"><a href="#ancre-push-pull">↩ Retour à « Programmer une séance »</a></p>
+
 <!--
 Diapo de référence.
 
@@ -2188,7 +2202,7 @@ $push ajoute même si la valeur est déjà là ; $addToSet non. $pull retire sel
 
 ---
 
-## `$size` : filtrer dans `find`, calculer dans un pipeline
+## `$size` : filtrer dans `find`, calculer dans un pipeline<span id="ancre-annexe-size"></span>
 
 <div class="cols">
 <div class="dense">
@@ -2247,6 +2261,8 @@ type: missing
 </div>
 </div>
 
+<p class="renvoi"><a href="#ancre-variante-b">↩ Retour à « Par document ou par groupe ? »</a></p>
+
 <!--
 Exécuté sur MongoDB 9.0.4, sur les films et les capteurs rechargés ; l'erreur de droite a été obtenue après avoir ajouté un capteur sans champ mesures : db.capteurs.insertOne({ _id: "C6", piece: "Garage", etage: 0, type: "temperature" }).
 
@@ -2255,7 +2271,7 @@ L'expression $size se combine avec une comparaison dans un $match avec $expr : {
 
 ---
 
-## `$unwind` et les tableaux vides
+## `$unwind` et les tableaux vides<span id="ancre-annexe-unwind-vide"></span>
 
 <div class="cols">
 <div class="dense">
@@ -2295,6 +2311,8 @@ Un document dont le tableau est **vide ou absent** ne sort pas de `$unwind` : ap
 
 </div>
 
+<p class="renvoi"><a href="#ancre-unwind">↩ Retour à « $unwind »</a></p>
+
 <!--
 Exécuté sur MongoDB 9.0.4, sur les films rechargés. Le même comportement vaut pour un champ absent ou à null.
 
@@ -2303,11 +2321,13 @@ Piège classique dans un tableau de bord : une pièce sans mesure, un film sans 
 
 ---
 
-## Le pipeline, document par document
+## Le pipeline, document par document<span id="ancre-annexe-pipeline-docs"></span>
 
 <img src="assets/schemas/s2-pipeline.svg" alt="Pipeline d'agrégation de gauche à droite. La collection capteurs contient 5 documents : C1 Salon, C2 Salon, C3 Cuisine, C4 Salon et C5 Chambre ; C2, encadré en rouge, est un capteur d'humidité, les autres mesurent la température. L'étape $match filtre sur le type (WHERE) : C2 est écarté, il reste 4 documents. L'étape $unwind crée un document par mesure (JOIN) : 3 pour C1, 2 pour C3, 1 pour C4 et 3 pour C5, soit 9 documents. L'étape $group crée un document par pièce (GROUP BY), 3 documents dans un ordre quelconque : Cuisine étage 0, moyenne 20.5, nb 2 ; Salon étage 0, moyenne 20.75, nb 4 ; Chambre étage 1, moyenne 17.5, nb 3. L'étape $sort trie par moyenne décroissante (ORDER BY) : le résultat contient toujours 3 documents, dans l'ordre Salon, Cuisine, Chambre." style="display:block; width:100%; margin:0.2em auto 0;">
 
 <p class="petit centre" style="margin-top: 0.5rem;">Le nombre de documents change à chaque étape : <b>5 → 4 → 9 → 3 → 3</b>. <code>&#36;project</code> est omis : il change la forme, pas le nombre.</p>
+
+<p class="renvoi"><a href="#ancre-pipeline-complet">↩ Retour à « Le pipeline complet »</a></p>
 
 <!--
 Diapo de référence (hors minutage).

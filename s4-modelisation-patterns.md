@@ -798,7 +798,7 @@ Exercice 4 : deux stations par trajet (départ et arrivée), et la durée du tra
 
 <!-- _class: aere -->
 
-## Une panne entre deux écritures : qui garantit les deux ?
+## Une panne entre deux écritures : qui garantit les deux ?<span id="ancre-panne"></span>
 
 <style scoped>
 .cols { align-items: stretch; }
@@ -819,6 +819,8 @@ Tout ou rien, sur plusieurs documents. Elle demande un *replica set* : le serveu
 
 </div>
 </div>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-transaction">une transaction, exécutée</a>.</p>
 
 <!--
 (1 min)
@@ -1047,7 +1049,7 @@ Les deux extrêmes échouent, comme pour le Subset : ni un document par mesure, 
 
 ---
 
-## Un document par épisode et par jour
+## Un document par épisode et par jour<span id="ancre-episode-jour"></span>
 
 <img src="assets/schemas/s4-bucket.svg" alt="Le pattern Bucket sur les écoutes. À gauche, la collection ecoutes, une mesure par document : E1 le 7 septembre à 23 h 50 (40 auditeurs), E1 le 8 à 0 h 10 (35), E1 le 8 à 7 h 30 (52), E4 le 10 à 19 h (18), E4 le 10 à 19 h 30 (21). À droite, un document par épisode et par jour UTC : E1-2026-09-07 avec 1 mesure (nb 1, max 40), E1-2026-09-08 avec 2 mesures (nb 2, max 52), E4-2026-09-10 avec 2 mesures (nb 2, max 21). Chaque bucket a un _id lisible (épisode et jour), l'épisode, le jour, le nombre de mesures nb, le maximum max, et le tableau mesures trié par heure. Les deux premières écoutes de E1 ne vont pas dans le même bucket : le jour UTC change à minuit." style="display:block; width:100%; margin:0.2rem auto 0;">
 
@@ -1056,6 +1058,8 @@ Les deux extrêmes échouent, comme pour le Subset : ni un document par mesure, 
 « Bucket » a **trois sens** : l'étape `$bucket` du TP2 (des tranches de valeurs) ; le **pattern** Bucket (ici) ; les **buckets internes** d'une collection time series (partie 5).
 
 </div>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-trois-sens">un mot, trois sens</a>.</p>
 
 <!--
 (50 s)
@@ -1294,7 +1298,7 @@ Même titre que la partie 5 de l'énoncé du TP3 (exercices 7 à 9).
 
 <!-- _class: aere -->
 
-## Le bucket que le serveur écrit : une collection time series
+## Le bucket que le serveur écrit : une collection time series<span id="ancre-time-series"></span>
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.7em; }
@@ -1322,6 +1326,8 @@ db.getCollectionInfos({ name: "ecoutes_ts" })[0].options
 | `"hours"` | quelques heures | 30 jours (2 592 000 s) |
 
 <p class="petit">On écrit et on lit <b>une mesure par document</b> ; le serveur les range en <b>buckets internes</b>, par <code>metaField</code> et par tranche de temps. « Au plus » : un bucket interne n'est pas un jour du calendrier.</p>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-ts-interieur">vue de l'intérieur</a> · <a href="#ancre-annexe-ts-refuse">ce qu'elle refuse</a> · <a href="#ancre-annexe-buckets">les buckets internes</a>.</p>
 
 <!--
 (1 min)
@@ -1640,7 +1646,7 @@ Troisième temps, court : à projeter quand la majorité du groupe attaque la pa
 
 <!-- _class: aere -->
 
-## Décider : cinq façons de ranger une relation
+## Décider : cinq façons de ranger une relation<span id="ancre-decider"></span>
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.66em; }
@@ -1660,6 +1666,8 @@ td, th { padding: 0.2em 0.6em; }
 🚲 **Exercice 10** : un choix par relation du tableau de l'énoncé, à partir des questions de la partie 1 (fréquence, lecture conjointe, taille, croissance, partage). Tout ou rien.
 
 </div>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-cinq-facons">les cinq façons, dessinées</a>.</p>
 
 <!--
 (40 s)
@@ -1744,7 +1752,7 @@ C'est aussi un bon quiz à demander au tuteur : « Fais-moi un quiz pour choisir
 
 <!-- _class: aere -->
 
-## Et les autres patterns ? Un symptôme, un nom, un bonus
+## Et les autres patterns ? Un symptôme, un nom, un bonus<span id="ancre-autres-patterns"></span>
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.7em; }
@@ -1760,6 +1768,8 @@ table { display: table; width: 100%; font-size: 0.7em; }
 
 <div class="bandeau" style="margin-top: 0.6rem; font-size: 0.88em;">Chacun a sa fiche en <b>annexe</b>, après les Crédits : avant, après, prix.</div>
 
+<p class="renvoi">En annexe : <a href="#ancre-annexe-ref-etendue">Référence étendue</a> · <a href="#ancre-annexe-attribute">Attribute</a> · <a href="#ancre-annexe-outlier">Outlier</a> · <a href="#ancre-annexe-polymorphic">Polymorphic</a> · <a href="#ancre-annexe-versioning">Schema Versioning</a> · <a href="#ancre-annexe-tableau-complet">le tableau complet</a>.</p>
+
 <!--
 (30 s)
 
@@ -1772,11 +1782,13 @@ Archive est fusionné avec « supprimer ou déplacer » (partie 5). CQRS est cou
 
 <!-- _class: aere -->
 
-## La fiche : un document, trois patterns
+## La fiche : un document, trois patterns<span id="ancre-fiche"></span>
 
 <img src="assets/schemas/s4-synthese.svg" alt="La fiche d'un épisode, lue par la page à chaque ouverture, assemble trois patterns dans un seul document. Le titre et l'émission viennent de l'épisode. nbCommentaires vient du pattern Computed (compté à l'écriture). derniersCommentaires vient du pattern Subset (les plus récents). derniereJournee (le jour, le maximum d'auditeurs) vient du pattern Bucket (le résumé du dernier bucket). Trois flèches partent des collections episodes, commentaires et ecoutes_par_jour vers la fiche. En bas : une lecture, un document, aucune jointure ; trois sources à tenir à jour." style="display:block; width:100%; margin:0.2rem auto 0;">
 
 <p class="petit" style="margin-top: 0.3rem;">Un document fait pour <b>une page</b> : tout ce qu'elle affiche, rien d'autre, sans jointure. 🚲 <b>Exercice 11</b> : la fiche d'une station, en une seule agrégation.</p>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-first-slice">&#36;first et &#36;slice</a>.</p>
 
 <!--
 (35 s)
@@ -1891,11 +1903,13 @@ Tout y a été exécuté sur MongoDB 9.0.4, sur les podcasts, sauf la transactio
 
 ---
 
-## Un mot, trois sens
+## Un mot, trois sens<span id="ancre-annexe-trois-sens"></span>
 
 <img src="assets/schemas/s4-trois-buckets.svg" alt="Trois sens du mot bucket, en trois colonnes. 1, l'étape $bucket du TP2 : elle répartit des documents en tranches de valeurs (les films de 0 à 90 minutes, de 90 à 120) ; c'est une étape de pipeline, elle ne change pas la base. 2, le pattern Bucket (cette partie) : un document par entité et par période (un épisode, un jour) contient les mesures de cette période ; c'est un modèle que l'on écrit soi-même. 3, les buckets internes d'une collection time series (partie 5) : MongoDB regroupe lui-même les mesures, sans qu'on les voie ; c'est un rangement du serveur." style="display:block; width:100%; margin:0.2rem auto 0;">
 
 <div class="bandeau" style="margin-top: 0.5rem;">Dans ce cours, « bucket » seul désigne le pattern. Les deux autres disent toujours « l'étape <code>&#36;bucket</code> » ou « les buckets internes ».</div>
+
+<p class="renvoi"><a href="#ancre-episode-jour">↩ Retour à « Un document par épisode et par jour »</a></p>
 
 <!--
 La confusion est fréquente et légitime : les trois parlent de « ranger dans des seaux ». L'étape $bucket du TP2 range des documents existants dans des tranches au moment d'une requête ; le pattern change la forme des documents stockés ; les buckets internes sont invisibles et gérés par le serveur. L'énoncé a le même encadré (« Trois sens du mot bucket »).
@@ -1903,7 +1917,7 @@ La confusion est fréquente et légitime : les trois parlent de « ranger dans d
 
 ---
 
-## Cinq façons de ranger une relation, dessinées
+## Cinq façons de ranger une relation, dessinées<span id="ancre-annexe-cinq-facons"></span>
 
 <img src="assets/schemas/s4-rangements.svg" alt="Cinq façons de ranger une relation, chacune avec la forme de document qu'elle produit, sur les podcasts. Embarquer : l'épisode contient un document imbriqué (ses intervenants). Référencer : le commentaire contient episode: &quot;E1&quot;, l'_id de l'épisode, rangé ailleurs. Sous-ensemble : l'épisode contient ses 2 derniers commentaires, et tous les commentaires restent dans leur collection. Calcul : l'épisode contient nbCommentaires: 3, calculé à chaque écriture. Bucket : un document par épisode et par jour contient le tableau des mesures d'écoute de ce jour." style="display:block; width:100%; margin:0.2rem auto 0;">
 
@@ -1913,13 +1927,15 @@ Les deux premières viennent de S2. Les trois suivantes sont les **patterns** de
 
 </div>
 
+<p class="renvoi"><a href="#ancre-decider">↩ Retour à « Décider »</a></p>
+
 <!--
 Chaque façon de ranger, avec la forme de document qu'elle produit, sur les podcasts : E1 avec ses intervenants (embarquer), un commentaire et l'_id de son épisode (référencer), E1 et ses 2 derniers commentaires (sous-ensemble), son compteur (calcul), un bucket d'écoutes par jour (bucket). Le tableau de la synthèse dit quand choisir chacune.
 -->
 
 ---
 
-## Une collection time series, vue de l'intérieur
+## Une collection time series, vue de l'intérieur<span id="ancre-annexe-ts-interieur"></span>
 
 <img src="assets/schemas/s4-timeseries.svg" alt="Une collection time series. À gauche, ce que l'on écrit et ce que l'on lit : une mesure par document, comme dans une collection ordinaire (E1 le 7 septembre à 23 h 50, 40 auditeurs ; E1 le 8 à 0 h 10, 35 ; E1 le 8 à 7 h 30, 52 ; E4 le 10 à 19 h, 18 ; E4 le 10 à 19 h 30, 21). À droite, ce que MongoDB range en interne : des buckets, un par valeur du metaField (l'épisode) et par tranche de temps, avec la granularité hours. Le bucket de E1 garde ses 3 mesures : control.min { t: 7 septembre 0 h, auditeurs: 35 }, control.max { t: 8 septembre 7 h 30, auditeurs: 52 }, count: 3, et data, les mesures rangées par colonne et compressées. Le bucket de E4 garde 2 mesures : min { t: 10 septembre 0 h, auditeurs: 18 }, max { t: 10 septembre 19 h 30, auditeurs: 21 }, count: 2. Au milieu : MongoDB regroupe seul, à l'écriture ; il découpe à la lecture." style="display:block; width:100%; margin:0.2rem auto 0;">
 
@@ -1929,13 +1945,15 @@ On écrit et on lit **une mesure par document** ; MongoDB les range lui-même en
 
 </div>
 
+<p class="renvoi"><a href="#ancre-time-series">↩ Retour à « Le bucket que le serveur écrit »</a></p>
+
 <!--
 Les deux buckets du schéma sont ceux obtenus sur MongoDB 9.0.4 avec la collection ecoutes_ts (granularité hours) : les 3 écoutes de E1 tiennent dans un seul bucket interne, là où le pattern en faisait deux (un par jour). La diapo « Les buckets internes, vus de près » les montre tels que MongoDB les range (rawData). La documentation de MongoDB le dit : ne pas utiliser le pattern Bucket dans une collection time series.
 -->
 
 ---
 
-## Lire dans un tableau : `$first`, `$slice`
+## Lire dans un tableau : `$first`, `$slice`<span id="ancre-annexe-first-slice"></span>
 
 <div class="dense">
 
@@ -1957,13 +1975,15 @@ Des **opérateurs d'expression**, sur un tableau déjà dans le document : `$fir
 
 </div>
 
+<p class="renvoi"><a href="#ancre-fiche">↩ Retour à « La fiche »</a></p>
+
 <!--
 Sur le sous-ensemble de E3 (diapo « $push borné »). Vérifié sur MongoDB 9.0.4 : le résultat affiché (mis en forme sur moins de lignes). L'indice de l'exercice 11 cite ces opérateurs.
 -->
 
 ---
 
-## Référence étendue : recopier ce qui ne bouge pas
+## Référence étendue : recopier ce qui ne bouge pas<span id="ancre-annexe-ref-etendue"></span>
 
 <div class="cols dense" style="grid-template-columns: 1fr 1fr; align-items: start;">
 <div>
@@ -1997,13 +2017,15 @@ On garde l'`_id` (la référence) et on recopie **un ou deux champs** lus souven
 
 </div>
 
+<p class="renvoi"><a href="#ancre-autres-patterns">↩ Retour à « Et les autres patterns ? »</a></p>
+
 <!--
 Le TP1 l'utilisait sans la nommer : le titre du livre recopié dans l'historique des emprunts d'un membre. Ne jamais recopier un champ qui change souvent (un stock, un nombre d'écoutes). Pas de bonus dans le TP3.
 -->
 
 ---
 
-## Attribute : des champs rares en paires `{ k, v }`
+## Attribute : des champs rares en paires `{ k, v }`<span id="ancre-annexe-attribute"></span>
 
 <div class="cols dense" style="grid-template-columns: 0.85fr 1.15fr; align-items: start;">
 <div>
@@ -2041,13 +2063,15 @@ db.episodes.find({ proprietes:
 
 <p class="petit">Le plan utilise l'index <code>proprietes.k_1_proprietes.v_1</code> (IXSCAN). <code>&#36;elemMatch</code> (S2) garantit que <code>k</code> et <code>v</code> viennent du même élément.</p>
 
+<p class="renvoi"><a href="#ancre-autres-patterns">↩ Retour à « Et les autres patterns ? »</a></p>
+
 <!--
 E4 a de même proprietes: [ { k: "langue", v: "fr" }, { k: "narrateur", v: "Inès Valcourt" } ]. Vérifié sur MongoDB 9.0.4 : le résultat et le plan (IXSCAN sur l'index composé, isMultiKey: true, bornes ["langue", "langue"] et ["fr", "fr"]). Bonus 1 : les caractéristiques variables des vélos électriques et cargos.
 -->
 
 ---
 
-## Outlier : ne pas modéliser pour l'exception
+## Outlier : ne pas modéliser pour l'exception<span id="ancre-annexe-outlier"></span>
 
 <div class="dense">
 
@@ -2065,13 +2089,15 @@ Le modèle embarque les commentaires de chaque épisode, 50 au plus : il convien
 
 </div>
 
+<p class="renvoi"><a href="#ancre-autres-patterns">↩ Retour à « Et les autres patterns ? »</a></p>
+
 <!--
 Exemple classique des sources : le livre à succès dont la liste d'acheteurs dépasserait 16 Mo. Le drapeau est un booléen, pas une chaîne. Forme seule, non exécutée. Bonus 2 : les stations très commentées des données du TP.
 -->
 
 ---
 
-## Polymorphic : des formes voisines dans une collection
+## Polymorphic : des formes voisines dans une collection<span id="ancre-annexe-polymorphic"></span>
 
 <div class="dense">
 
@@ -2095,13 +2121,15 @@ Une **seule** collection, un champ **discriminant** (`type`) : « tous les conte
 
 </div>
 
+<p class="renvoi"><a href="#ancre-autres-patterns">↩ Retour à « Et les autres patterns ? »</a></p>
+
 <!--
 Pour essayer : contenus n'est pas dans le script des podcasts ; un insertMany des trois documents affichés la crée. Vérifié sur MongoDB 9.0.4 : le résultat affiché. Bonus 3 : les vélos mécaniques, électriques et cargos, dans la même collection.
 -->
 
 ---
 
-## Schema Versioning : faire évoluer sans tout migrer
+## Schema Versioning : faire évoluer sans tout migrer<span id="ancre-annexe-versioning"></span>
 
 <div class="dense">
 
@@ -2123,6 +2151,8 @@ Un champ `versionSchema` dit la forme du document ; l'application lit **toutes**
 
 </div>
 
+<p class="renvoi"><a href="#ancre-autres-patterns">↩ Retour à « Et les autres patterns ? »</a></p>
+
 <!--
 S1 l'annonçait : faire évoluer un schéma reste du travail, même sans ALTER TABLE. Le travail est dans l'application, qui doit comprendre chaque version.
 
@@ -2131,7 +2161,7 @@ Pour essayer : auditeurs n'est pas dans le script des podcasts ; un insertMany d
 
 ---
 
-## Ce qu'une collection time series refuse
+## Ce qu'une collection time series refuse<span id="ancre-annexe-ts-refuse"></span>
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.68em; }
@@ -2151,13 +2181,15 @@ table { display: table; width: 100%; font-size: 0.68em; }
 
 </div>
 
+<p class="renvoi"><a href="#ancre-time-series">↩ Retour à « Le bucket que le serveur écrit »</a></p>
+
 <!--
 Tous les messages sont recopiés de MongoDB 9.0.4 ; le dernier, sur la collection ecoutes_recentes, créée dans les notes de la diapo « Les mesures s'accumulent : supprimer (TTL) ou déplacer ? ». Une collection time series est faite pour des mesures qu'on ajoute et qu'on ne touche plus. C'est la même liste que dans l'énoncé (partie 5).
 -->
 
 ---
 
-## Les buckets internes, vus de près
+## Les buckets internes, vus de près<span id="ancre-annexe-buckets"></span>
 
 <div class="dense">
 
@@ -2182,6 +2214,8 @@ table { display: table; width: 100%; font-size: 0.72em; }
 |---|---|---|---|---|---|
 | Pattern Bucket (partie 4) | `episode` | `jour` (arrondi) | `nb` | `max` | `mesures` (en colonnes compressées) |
 
+<p class="renvoi"><a href="#ancre-time-series">↩ Retour à « Le bucket que le serveur écrit »</a></p>
+
 <!--
 La commande find avec rawData: true lit les buckets internes tels que MongoDB les range ; c'est un outil d'observation, pas une requête d'application. L'ancien accès par system.buckets.ecoutes_ts est refusé en 9.0 (« Direct access to timeseries buckets namespaces is not allowed anymore… Use the rawData API »).
 
@@ -2190,7 +2224,7 @@ Vérifié sur MongoDB 9.0.4 : la sortie affichée, abrégée (les « … » remp
 
 ---
 
-## Une transaction, sur un *replica set*
+## Une transaction, sur un *replica set*<span id="ancre-annexe-transaction"></span>
 
 <div class="dense">
 
@@ -2227,6 +2261,8 @@ Please add retryWrites=false to your connection string.
 
 </div>
 
+<p class="renvoi"><a href="#ancre-panne">↩ Retour à « Une panne entre deux écritures »</a></p>
+
 <!--
 Le schéma « Une panne entre deux écritures » (partie 3) montre le problème ; voici la transaction qui le résout.
 
@@ -2237,7 +2273,7 @@ En rouge : la réponse du MongoDB du codespace (un serveur seul), dès la premi�
 
 ---
 
-## Quel pattern, pour quel symptôme ? Le tableau complet
+## Quel pattern, pour quel symptôme ? Le tableau complet<span id="ancre-annexe-tableau-complet"></span>
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.66em; }
@@ -2257,6 +2293,8 @@ td, th { padding: 0.16em 0.6em; }
 | quelques documents énormes imposent un modèle mauvais pour tous | **Outlier** |
 | des objets proches mais pas identiques, interrogés ensemble | **Polymorphic** |
 | le schéma doit évoluer sans tout migrer d'un coup | **Schema Versioning** |
+
+<p class="renvoi"><a href="#ancre-autres-patterns">↩ Retour à « Et les autres patterns ? »</a></p>
 
 <!--
 Se lit de gauche à droite : on part toujours du symptôme. Pour réviser, cacher la colonne de droite et retrouver la réponse ; c'est aussi un bon quiz à demander au tuteur du codespace.
