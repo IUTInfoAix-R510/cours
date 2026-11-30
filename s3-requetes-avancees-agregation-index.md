@@ -36,8 +36,8 @@ Séance 3 · TP2 · semaine du 30 novembre 2026
 Question directrice de la séance, posée ici, reprise en sous-titre de chaque intercalaire et conclue dans les deux « À retenir ». Ses trois morceaux suivent le TP : quelles questions (parties 1 à 3), y répondre vite (partie 4), le servir (partie 6, en Java). La partie 5 (« où ? ») ajoute une question de plus au tableau de bord.
 
 Le point cours se fait en deux temps (somme des durées notées en tête de chaque diapo) :
-- premier temps, en début de séance, 39 min 50 en tout : ouverture (diapos 1 et 2), rattrapage du pipeline de la séance 2 (diapos 3 à 19, 15 min 30), puis le tableau de bord : intercalaire, films, grille, parties 1 à 4 et « À retenir » (diapos 20 à 48, 20 min 55), enfin les restaurants du TP et les deux diapos « À vous » (diapos 49 à 51, 2 min 5) ;
-- second temps, quand la majorité du groupe attaque la partie 5 : diapos 52 à 62 (géospatial, Java et Javalin, « À retenir », « Des questions ? ») en 7 min 30. Les diapos Java servent aussi de référence pour la partie 6, faite en autonomie.
+- premier temps, en début de séance, 43 min 15 en tout : ouverture (diapos 1 et 2), rattrapage du pipeline de la séance 2 (diapos 3 à 19, 15 min 40), puis le tableau de bord : intercalaire, films, grille, parties 1 à 4 et « À retenir » (diapos 20 à 48, 24 min 10), enfin les restaurants du TP et les deux diapos « À vous » (diapos 49 à 51, 2 min 5) ;
+- second temps, quand la majorité du groupe attaque la partie 5 : diapos 52 à 62 (géospatial, Java et Javalin, « À retenir », « Des questions ? ») en 7 min 50. Les diapos Java servent aussi de référence pour la partie 6, faite en autonomie.
 
 Si le temps manque : les diapos 16 (variante B, une moyenne par capteur), 49 (les restaurants, décrits dans l'énoncé) et 45 (le schéma de l'index composé, que la règle ESR reprend) se lisent vite.
 
@@ -130,9 +130,9 @@ Comment calculer une **moyenne** sur des mesures rangées dans un tableau ?
 </div>
 
 <!--
-(10 s)
+(20 s)
 
-Le second temps de la séance 2, qui n'a pas pu être fait : diapos 3 à 19, 15 min 30, reprises du support S2 (diapos 25 à 41). C'est la partie 7 de l'énoncé du TP1 (ex. 60 à 67), à rendre au plus tard le dimanche 6 décembre ; c'est aussi le socle de toute la séance 3.
+Le second temps de la séance 2, qui n'a pas pu être fait : diapos 3 à 19, 15 min 40, reprises du support S2 (diapos 25 à 41). C'est la partie 7 de l'énoncé du TP1 (ex. 60 à 67), à rendre au plus tard le dimanche 6 décembre ; c'est aussi le socle de toute la séance 3.
 
 Le fil : une seule question (la température moyenne de chaque pièce, triée), à laquelle le pipeline répond une étape à la fois (diapos 5 à 14). Chaque diapo de cette ligne porte une étiquette « Étape N » avec le nombre de documents qui entrent et qui sortent : 5 → 4 → 9 → 3 → 3 → 3. Viennent ensuite trois variantes de la question, sur les mêmes capteurs (diapos 15 à 17) : filtrer les groupes, une moyenne par capteur, les deux mesures les plus chaudes. La suite de la séance garde ce compte « N → M documents » sur chaque nouvelle étape.
 -->
@@ -1102,7 +1102,7 @@ Quelles **questions** lui poser, comment y répondre **vite**, comment le **serv
 </div>
 
 <!--
-(10 s)
+(20 s)
 
 Fin du pipeline de la séance 2, début de la séance 3 proprement dite : la question directrice de la diapo 2 revient. Les exemples quittent les capteurs pour les films de la cinémathèque, que la grille de la diapo 22 interroge onze fois. Les restaurants du TP ne viennent qu'à la fin du premier temps, avant « À vous ».
 -->
@@ -1248,7 +1248,7 @@ Quels films la presse a-t-elle préférés au public ? Quelles fiches sont mal s
 </div>
 
 <!--
-(10 s)
+(20 s)
 
 Même titre que la partie 1 de l'énoncé du TP2 (ex. 1 à 3). Deux premières questions au tableau de bord : elles demandent de comparer le document à lui-même, puis de repérer des données sales.
 -->
@@ -1328,7 +1328,7 @@ db.films.find(
 </div>
 
 <!--
-(30 s)
+(1 min)
 
 Le besoin d'abord, avec le résultat attendu : 2 films (Chihiro, 5 contre 4 ; La Haine, 5 contre 2) ; les Glaneurs n'ont qu'une note, Amélie aucune. La traduction naïve de WHERE a > b : notes.0.note (la note d'indice 0, notation pointée du TP1) comparée à "$notes.1.note". Résultat obtenu sur MongoDB 9.0.4 : [], sans erreur. La même requête avec une constante, { "notes.0.note": { $gt: 4 } }, renvoie bien Chihiro et La Haine : c'est la comparaison à un autre champ qui ne marche pas. Avec $lt à la place de $gt, le résultat est aussi [] (vérifié sur 9.0.4) : MongoDB ne compare une valeur qu'aux valeurs du même type, un nombre n'est donc ni plus grand ni plus petit qu'une chaîne.
 
@@ -1426,7 +1426,7 @@ td:nth-child(2), td:nth-child(3) { text-align: center; }
 </div>
 
 <!--
-(20 s)
+(45 s)
 
 Prédiction de la partie 1. Commencer par le pourquoi (l'encadré du haut) : le tableau de bord calcule des moyennes et des comptes ; une fiche mal saisie les fausse sans qu'aucune erreur ne s'affiche. Puis laisser la salle répondre. Réponses fréquentes : 1, 1, 1, et « oui, 1999 ≥ 1990 ».
 
@@ -1526,7 +1526,7 @@ Pour chaque film : combien de notes, quel rang dans son année ? Et la tendance,
 </div>
 
 <!--
-(10 s)
+(20 s)
 
 Même titre que la partie 2 de l'énoncé (ex. 4 à 6) : $addFields et fenêtres. Le dire à voix haute : on quitte find (partie 1) et on revient au pipeline d'agrégation du début de séance, avec la même lecture, étape par étape, en comptant les documents qui entrent et qui sortent.
 -->
@@ -1655,7 +1655,7 @@ db.films.aggregate([
 </div>
 
 <!--
-(30 s)
+(1 min)
 
 Prédiction de la partie 2 : l'erreur de référence, la plus fréquente (lire la forme du document qui sort de l'étape, comme au rattrapage). Lire d'abord l'objectif, puis faire regarder la colonne de droite : chaque document qui sort n'a que deux champs, _id et moyenne ; source est rangé dans _id. Après le premier $group, il n'y a plus de champ source : il est dans _id. Compte des documents : 4 films, 5 après $unwind (une note chacun), 5 groupes (presse 1995, 2000, 2001 ; public 1995, 2001).
 
@@ -1789,7 +1789,7 @@ db.films.aggregate([
 </div>
 
 <!--
-(30 s)
+(45 s)
 
 Le besoin d'abord, avec le résultat attendu (exemple de l'énoncé) : 4 films, Amélie 2e de 2001 derrière Chihiro. Le réflexe, un $group par année, rend 3 documents (obtenu sur MongoDB 9.0.4) : le titre a disparu, et Amélie aussi. On veut un calcul sur le groupe sans fusionner les documents : c'est ce que fait la diapo suivante.
 -->
@@ -1880,7 +1880,7 @@ L'exercice 5 demande $rank : deux ex aequo ont le même rang.
 </div>
 
 <!--
-(50 s)
+(1 min)
 
 Le lien avec la question 5 : la même étape, $setWindowFields, mais sans partitionBy (une seule partition, tous les films) et avec une fenêtre qui avance avec le document courant. Le besoin d'abord : combien de minutes de projection compte le catalogue, à mesure que les films sortent ?
 
@@ -1922,7 +1922,7 @@ Le lien avec la question 5 : la même étape, $setWindowFields, mais sans partit
 </div>
 
 <!--
-(50 s)
+(1 min)
 
 Le lien avec la question 6 : après le fil des sorties, le fil des notes. Et avec la question 4 : c'est un $group, mais sur une clé calculée. Le besoin : combien de notes chaque mois ?
 
@@ -1966,7 +1966,7 @@ De quel pays sont les réalisateurs ? Combien de films courts, moyens, longs ? E
 </div>
 
 <!--
-(10 s)
+(20 s)
 
 Même titre que la partie 3 de l'énoncé (ex. 7 à 9) : les briques d'un tableau de bord.
 -->
@@ -2196,7 +2196,7 @@ Le tableau de bord rame : comment savoir ce qu'une requête **lit**, et lui évi
 </div>
 
 <!--
-(10 s)
+(20 s)
 
 Même titre que la partie 4 de l'énoncé (ex. 10 à 12) : explain() et règle ESR. Deuxième morceau de la question directrice : répondre vite.
 -->
@@ -2298,7 +2298,7 @@ db.films.find({ annee: 2001, realisateur: "Jeunet" })
 </div>
 
 <!--
-(20 s)
+(45 s)
 
 Prédiction de la partie 4. Faire lire le tableau de gauche : l'index range les clés dans l'ordre, chacune pointe vers son film ; le réalisateur n'y est pas. Laisser répondre. Réponse fréquente : 1 et 1, « puisqu'un seul film est renvoyé ».
 -->
@@ -2606,11 +2606,11 @@ Partie 6, Java et Javalin (1 h à 1 h 15). Quatre bonus, hors barème.
 <!--
 (50 s)
 
-Fin du premier temps : diapos 1 à 49 en 38 min 30 (dont le rattrapage, 15 min 30, et les restaurants du TP, diapo 49), plus les deux diapos « À vous » (50 s + 30 s), soit 39 min 50. Second temps (diapos 52 à 62) : 7 min 30.
+Fin du premier temps : diapos 1 à 49 en 41 min 55 (dont le rattrapage, 15 min 40, et les restaurants du TP, diapo 49), plus les deux diapos « À vous » (50 s + 30 s), soit 43 min 15. Second temps (diapos 52 à 62) : 7 min 50.
 
 Trois rendus au plus : fin de séance 3, un rendu intermédiaire facultatif, puis le rendu final au plus tard le dimanche 13 décembre 2026 à 23 h 59. r510-sauver sauvegarde sans noter ; seul r510-rendre déclenche la correction.
 
-Le minutage suppose le premier temps du point cours déjà fait (39 min 50, rattrapage compris) : 15 + 50 + 35 + 30 + 30 + 10 = 2 h 50 de travail, plus le point cours ; il reste un peu plus d'une demi-heure de marge sur les 4 heures. La partie 6 (exercices 15 à 18) se termine en autonomie ; les diapos 57 à 60 et l'annexe servent de référence. Le bonus 4 ($merge) sera vu au point cours S4.
+Le minutage suppose le premier temps du point cours déjà fait (43 min 15, rattrapage compris) : 15 + 50 + 35 + 30 + 30 + 10 = 2 h 50 de travail, plus le point cours ; il reste un peu moins d'une demi-heure de marge sur les 4 heures (26 min 45, second temps de 7 min 50 compris dans le travail). La partie 6 (exercices 15 à 18) se termine en autonomie ; les diapos 57 à 60 et l'annexe servent de référence. Le bonus 4 ($merge) sera vu au point cours S4.
 
 Lancer ./mvnw -q compile dès la mise en place : le premier lancement télécharge Maven et les dépendances (une à deux minutes).
 -->
@@ -2718,9 +2718,9 @@ Une question de plus au tableau de bord : **où** ?
 </div>
 
 <!--
-(10 s)
+(20 s)
 
-Début du second temps : à projeter quand la majorité du groupe attaque la partie 5. Diapos 52 à 62, 7 min 30. Même titre que la partie 5 de l'énoncé (ex. 13 et 14).
+Début du second temps : à projeter quand la majorité du groupe attaque la partie 5. Diapos 52 à 62, 7 min 50. Même titre que la partie 5 de l'énoncé (ex. 13 et 14).
 -->
 
 ---
@@ -2878,7 +2878,7 @@ Comment **servir** le tableau de bord : une URL, une requête Java, une réponse
 </div>
 
 <!--
-(10 s)
+(20 s)
 
 Même titre que la partie 6 de l'énoncé (ex. 15 à 18), faite en autonomie. Troisième morceau de la question directrice : le servir. Les exemples portent sur les films ; ces routes et ces méthodes, écrites pour le cours, ne sont pas dans requetes-java/.
 -->
