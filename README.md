@@ -144,6 +144,7 @@ Tous les supports utilisent `theme: r510` (fichier `themes/r510.css`, déclaré 
 | `dense` | code au plus petit corps admis (0,62 em), sur le `pre` ou sur son conteneur |
 | `box` (+ `vert`, `violet`), `warn`, `alerte` | remarque à bordure gauche : bleue (neutre), verte, violette, orange, rouge (dans une grille, sans marge haute : inutile d'écrire `margin-top: 0`) |
 | `aere`, `egal` | diapo qui répartit son espace libre (`<!-- _class: aere -->`) ; colonnes de même hauteur (`<div class="cols egal">`) |
+| `renvoi` | lien vers une autre diapo (« En annexe : … », « ↩ Retour à … »), en haut à droite, hors du flux : `<p class="renvoi">…</p>` |
 | `question`, `a-trouver`, `surligne` | question directrice de la page de titre ; « ? » d'une prédiction ; ligne de tableau mise en évidence (`<tr class="surligne">`) |
 | `bandeau` | bandeau bleu nuit : lien, appel à l'action, message à retenir |
 | `err` | bloc de code d'erreur (fond rouge) |

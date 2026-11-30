@@ -1468,7 +1468,7 @@ Ce n'est pas une question de l'énoncé : on montre les briques (null, absent, t
 
 <p class="etiquette">🎯 Question 2 · fiches mal saisies · 6 → 2 ou 1 document</p>
 
-## Fiches mal saisies : `null`, absent, ou d'un autre type
+## Fiches mal saisies : `null`, absent, ou d'un autre type<span id="ancre-fiches"></span>
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.68em; margin: 0; }
@@ -1506,6 +1506,8 @@ td:nth-child(1), td:nth-child(4) { text-align: center; }
 MongoDB enregistre ces fiches **sans erreur**, et les calculs se trompent **sans rien dire**.<br>Avant de calculer, on repère les **fiches mal saisies** : filtres **A à C** pour la durée, **E** pour l'année.
 
 </div>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-bson" style="white-space: nowrap;">les noms des types BSON</a>.</p>
 
 <!--
 (1 min)
@@ -1692,7 +1694,7 @@ Résultat obtenu sur MongoDB 9.0.4. Laisser répondre : beaucoup choisissent "$s
 
 <p class="etiquette">🎯 Question 4 · chaque source · 5 → 2 documents</p>
 
-## Regrouper deux fois : la source est dans `_id`
+## Regrouper deux fois : la source est dans `_id`<span id="ancre-regrouper-id"></span>
 
 <style scoped>
 .cols pre { margin: 0; }
@@ -1748,6 +1750,8 @@ Résultat obtenu sur MongoDB 9.0.4. Laisser répondre : beaucoup choisissent "$s
 Après un `$group`, **la clé est rangée dans `_id`** : l'étape suivante lit `"$_id.source"`.
 
 </div>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-champs" style="white-space: nowrap;">quels champs, combien de documents</a>.</p>
 
 <!--
 (50 s)
@@ -2139,7 +2143,7 @@ db.films.aggregate([ { $bucket: { groupBy: "$duree", boundaries: [0, 90, 120],
 
 </div>
 
-<p class="petit">Borne <b>basse incluse</b>, borne <b>haute exclue</b> : « de 90 à 119 min » s'écrit avec 90 et 120. Les autres règles : <a href="#ancre-annexe-bucket">en annexe</a>.</p>
+<p class="petit">Borne <b>basse incluse</b>, borne <b>haute exclue</b> : « de 90 à 119 min » s'écrit avec 90 et 120. Les autres règles, et compter sans <code>&#36;bucket</code> : <a href="#ancre-annexe-bucket">en annexe</a>, <a href="#ancre-annexe-cond" style="white-space: nowrap;">et ici</a>.</p>
 
 <!--
 (1 min)
@@ -2240,7 +2244,7 @@ Même titre que la partie 4 de l'énoncé (ex. 10 à 12) : explain() et règle E
 
 <p class="etiquette">🎯 Question 11 · mesurer d'abord</p>
 
-## Mesurer d'abord : `explain("executionStats")`
+## Mesurer d'abord : `explain("executionStats")`<span id="ancre-explain"></span>
 
 <p class="petit" style="margin: 0 0 0.2rem; font-size: 0.8em;">🗽 Sur 4 films, rien n'est lent. Pour cette diapo seulement, on mesure sur les données du TP : les <b>25 359 restaurants de New York</b>, dont 2 338 dans le Bronx. Retour aux films ensuite.</p>
 
@@ -2265,6 +2269,8 @@ db.restaurants.find({ borough: "Bronx" }).explain("executionStats")   // avec l'
 Un **index** : les valeurs du champ, **triées**, chacune avec l'adresse de son document. `IXSCAN` parcourt l'index, `FETCH` lit les documents pointés.
 
 </div>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-index" style="white-space: nowrap;">ce que fait un index, sur les films</a>.</p>
 
 <!--
 (1 min 5)
@@ -2463,7 +2469,7 @@ memLimit vaut 104857600 octets dans l'étape SORT ; au-delà, le tri passe par l
 
 <p class="etiquette">🎯 Question 11 · 0 document lu</p>
 
-## Requête couverte : répondre sans lire aucun document
+## Requête couverte : répondre sans lire aucun document<span id="ancre-couverte"></span>
 
 <style scoped>
 .g2 { gap: 0.8rem; margin-top: 0.5rem; align-items: stretch; font-size: 0.72em; }
@@ -2489,6 +2495,8 @@ memLimit vaut 104857600 octets dans l'étape SORT ; au-delà, le tri passe par l
 <p>Le correcteur automatique lit aussi le <b>plan</b>. Créez l'index, <b>puis</b> la requête, dans la même réponse. Pas de <code>Ctrl+Alt+R</code>.</p>
 </div>
 </div>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-plan" style="white-space: nowrap;">lire un plan, bon ou mauvais signe</a>.</p>
 
 <!--
 (1 min 10)
@@ -2969,7 +2977,7 @@ Dans le TP : 3 méthodes à écrire dans RequetesRestaurants.java (exercices 15 
 
 <!-- _class: aere -->
 
-## Servir le tableau de bord : un appel Java par étape du shell
+## Servir le tableau de bord : un appel Java par étape du shell<span id="ancre-pilote"></span>
 
 <p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : écrire en Java les requêtes du playground, sans rien changer à leur logique.</p>
 
@@ -3025,6 +3033,8 @@ films.aggregate(List.of(
 </div>
 </div>
 
+<p class="renvoi">En annexe : <a href="#ancre-annexe-classes" style="white-space: nowrap;">les classes d'aide</a> · <a href="#ancre-annexe-shell-pilote" style="white-space: nowrap;">du shell au pilote, appel par appel</a>.</p>
+
 <!--
 (1 min 15)
 
@@ -3041,7 +3051,7 @@ Méthode à conseiller pour les exercices 15 à 17 : écrire la requête dans es
 
 <!-- _class: aere -->
 
-## Une route Javalin : lire l'URL, choisir le statut
+## Une route Javalin : lire l'URL, choisir le statut<span id="ancre-route"></span>
 
 <p class="petit" style="margin: 0 0 0.3rem;"><b>Ce qu'on veut</b> : une même route pour n'importe quelle durée ou n'importe quel titre. Elle lit l'URL, et répond même quand la demande est mauvaise.</p>
 
@@ -3070,6 +3080,8 @@ config.routes.get("/api/films/{titre}", ctx -> {               // GET /api/films
 
 </div>
 
+<p class="renvoi">En annexe : <a href="#ancre-annexe-parametres" style="white-space: nowrap;">paramètres de chemin et de requête</a>.</p>
+
 <!--
 (50 s)
 
@@ -3084,7 +3096,7 @@ Prédiction de la partie 6 : laisser répondre. Réponses fréquentes : une erre
 
 <!-- _class: aere -->
 
-## Une route Javalin : ce qu'elle renvoie, statut et corps
+## Une route Javalin : ce qu'elle renvoie, statut et corps<span id="ancre-statuts"></span>
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.74em; }
@@ -3112,6 +3124,8 @@ Pour Javalin, une liste vide est une **réponse normale** (200). Le **404** est 
 Dans `requetes-java/` : `./mvnw -q compile exec:java`, puis l'onglet **Ports** (7070) : `/api/sante`
 
 </div>
+
+<p class="renvoi">En annexe : <a href="#ancre-annexe-statuts" style="white-space: nowrap;">les autres statuts</a>.</p>
 
 <!--
 (50 s)
@@ -3231,7 +3245,9 @@ Référence, non projetée : champs et documents, rangs, fenêtre, index et plan
 
 ---
 
-## Quels champs, combien de documents ?
+<!-- _class: aere -->
+
+## Quels champs, combien de documents ?<span id="ancre-annexe-champs"></span>
 
 <img src="assets/schemas/s3-champs-documents.svg" alt="Deux questions à se poser à chaque étape. À gauche, quels champs restent : le film Chihiro, avec ses 6 champs, passe dans $project, qui ne garde que les champs cités (titre et nb_notes), ou dans $addFields, qui garde les 6 champs et ajoute nb_notes. À droite, combien de documents restent : les 4 films passent dans $group par année, qui rend 3 documents, un par année, ou dans $setWindowFields partitionné par année, qui rend les 4 films, chacun avec un champ calculé sur son année." style="display:block; width:100%; margin:0.4rem auto 0;">
 
@@ -3241,7 +3257,12 @@ Référence, non projetée : champs et documents, rangs, fenêtre, index et plan
 Diapo de référence : elle résume la partie 2 (questions 3 à 5 de la grille). Le schéma reprend Chihiro et les 4 films de la partie 2.
 -->
 
+<p class="renvoi"><a href="#ancre-regrouper-id">↩ Retour à « Regrouper deux fois »</a></p>
+
+
 ---
+
+<!-- _class: aere -->
 
 ## `$rank`, `$denseRank`, `$documentNumber` : les égalités<span id="ancre-annexe-rangs"></span>
 
@@ -3260,7 +3281,7 @@ table { display: table; width: 100%; font-size: 0.76em; }
 
 <p class="petit">F2 et F3 ont la même durée. <code>&#36;rank</code> leur donne le même rang, puis saute un rang ; <code>&#36;denseRank</code> ne saute pas ; <code>&#36;documentNumber</code> numérote sans égalité (l'ordre entre F2 et F3 n'est alors pas garanti). Ces trois opérateurs exigent un <code>sortBy</code>, et n'ont pas de <code>window</code>.</p>
 
-<p class="petit" style="text-align: right; margin-top: 0.4rem;"><a href="#ancre-rang-fenetre">↩ Retour au rang dans l'année</a></p>
+<p class="renvoi"><a href="#ancre-rang-fenetre">↩ Retour au rang dans l'année</a></p>
 
 <!--
 Diapo de référence. Tableau obtenu sur MongoDB 9.0.4, sur une collection d'essai de quatre films (F1 125, F2 122, F3 122, F4 98), sans partitionBy. L'exercice 5 demande $rank.
@@ -3268,13 +3289,15 @@ Diapo de référence. Tableau obtenu sur MongoDB 9.0.4, sur une collection d'ess
 
 ---
 
+<!-- _class: aere -->
+
 ## Une fenêtre en image : le cumul<span id="ancre-annexe-cumul"></span>
 
 <img src="assets/schemas/s3-fenetre-cumul.svg" alt="Les 4 films triés par année puis titre ont pour durée 98 (La Haine), 82 (Glaneurs), 122 (Amélie) et 125 (Chihiro). Pour Amélie, document courant, la fenêtre documents: [&quot;unbounded&quot;, &quot;current&quot;] va du premier film jusqu'à elle : 98 + 82 + 122 = 302. Les durées cumulées valent 98, 180, 302 et 427." style="display:block; width:100%; margin:0.4rem auto 0;">
 
 <p class="petit" style="margin-top: 0.6rem;">La fenêtre se définit par rapport au document <b>courant</b>, dans l'ordre de <code>sortBy</code>. Sans <code>window</code>, <code>&#36;sum</code> porte sur tout le groupe : 427 pour chaque film.</p>
 
-<p class="petit" style="text-align: right; margin-top: 0.4rem;"><a href="#ancre-fenetre-cumul">↩ Retour à « Minutes au catalogue »</a></p>
+<p class="renvoi"><a href="#ancre-fenetre-cumul">↩ Retour à « Minutes au catalogue »</a></p>
 
 <!--
 Diapo de référence. L'exemple de l'énoncé : { $setWindowFields: { sortBy: { annee: 1, titre: 1 }, output: { duree_cumulee: { $sum: "$duree", window: { documents: ["unbounded", "current"] } } } } } donne 98, 180, 302, 427 sur MongoDB 9.0.4 ; sans window, 427 pour chaque film. window accepte aussi range avec une unité de temps (range: [-2, 0], unit: "month") quand sortBy porte sur une date.
@@ -3282,7 +3305,9 @@ Diapo de référence. L'exemple de l'énoncé : { $setWindowFields: { sortBy: { 
 
 ---
 
-## Ce que fait un index, sur les films
+<!-- _class: aere -->
+
+## Ce que fait un index, sur les films<span id="ancre-annexe-index"></span>
 
 <img src="assets/schemas/s3-collscan-ixscan.svg" alt="La requête db.films.find({ annee: 2001 }) exécutée de deux façons. Sans index, COLLSCAN : MongoDB lit les quatre films et teste annee sur chacun ; Chihiro et Amélie sont renvoyés, Glaneurs et La Haine lus pour rien : 4 documents lus, 2 renvoyés. Avec l'index { annee: 1 }, les clés sont rangées 1995, 2000, 2001, 2001 ; IXSCAN saute 1995 et 2000 et lit les deux clés 2001, puis FETCH lit seulement Chihiro et Amélie : 2 clés lues, 2 documents lus, 2 renvoyés." style="display:block; width:100%; margin:0.2rem auto 0;">
 
@@ -3292,9 +3317,14 @@ Diapo de référence. L'exemple de l'énoncé : { $setWindowFields: { sortBy: { 
 Diapo de référence. Vérifié sur MongoDB 9.0.4 : sans index, COLLSCAN, totalDocsExamined 4, nReturned 2 ; avec { annee: 1 }, FETCH ← IXSCAN, totalKeysExamined 2, totalDocsExamined 2, nReturned 2.
 -->
 
+<p class="renvoi"><a href="#ancre-explain">↩ Retour à « Mesurer d'abord »</a></p>
+
+
 ---
 
-## Lire un plan : bon ou mauvais signe ?
+<!-- _class: aere -->
+
+## Lire un plan : bon ou mauvais signe ?<span id="ancre-annexe-plan"></span>
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.8em; }
@@ -3312,9 +3342,14 @@ table { display: table; width: 100%; font-size: 0.8em; }
 Diapo de référence (ancienne diapo « Vérifier un plan avant de rendre »). Exercice 11 : index utilisé, pas de SORT, documents lus = renvoyés. Exercice 12 : index utilisé, pas de SORT, totalDocsExamined à 0.
 -->
 
+<p class="renvoi"><a href="#ancre-couverte">↩ Retour à « Requête couverte »</a></p>
+
+
 ---
 
-## Compter par tranches, avec ce qu'on sait
+<!-- _class: aere -->
+
+## Compter par tranches, avec ce qu'on sait<span id="ancre-annexe-cond"></span>
 
 <div class="cols" style="grid-template-columns: 0.9fr 1.1fr; align-items: start;">
 <div class="dense">
@@ -3367,7 +3402,12 @@ Diapo de référence. Le besoin : combien de films courts (moins de 90 min), moy
 $sum + $cond reste utile pour compter sous condition dans un groupe (bonus 4 du TP2, projet).
 -->
 
+<p class="renvoi"><a href="#ancre-tranches">↩ Retour à « Courts, moyens, longs »</a></p>
+
+
 ---
+
+<!-- _class: aere -->
 
 ## `$bucket` : quatre règles à connaître<span id="ancre-annexe-bucket"></span>
 
@@ -3429,7 +3469,7 @@ boundaries: [0, 26, 30], default: "plus"
 </div>
 </div>
 
-<p class="petit" style="text-align: right; margin-top: 0.4rem;"><a href="#ancre-tranches">↩ Retour à « Courts, moyens, longs »</a></p>
+<p class="renvoi"><a href="#ancre-tranches">↩ Retour à « Courts, moyens, longs »</a></p>
 
 <!--
 Diapo de référence. Tout est vérifié sur MongoDB 9.0.4, sur les 4 films : les résultats et le message d'erreur affichés (précédé de « Executor error during aggregate command on namespace: tp2.films :: caused by :: ») ; sans output, les tranches sont { _id: 0, count: 1 }, { _id: 90, count: 1 }, { _id: 'long', count: 2 }. Des bornes non triées sont refusées, et default doit être hors des bornes.
@@ -3438,6 +3478,8 @@ Exercice 8 : groupBy y est une valeur calculée pour chaque restaurant (l'énonc
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Lire le résultat d'un `$facet`<span id="ancre-annexe-facet"></span>
 
@@ -3463,7 +3505,7 @@ Le résultat du `$facet` est **un document**, que les étapes suivantes peuvent 
 
 </div>
 
-<p class="petit" style="text-align: right; margin-top: 0.4rem;"><a href="#ancre-facet">↩ Retour à « Écran d'accueil »</a></p>
+<p class="renvoi"><a href="#ancre-facet">↩ Retour à « Écran d'accueil »</a></p>
 
 <!--
 Diapo de référence. Résultat obtenu sur MongoDB 9.0.4 ; le $facet seul rend { par_annee: [ { _id: 1995, nb: 1 }, { _id: 2000, nb: 1 }, { _id: 2001, nb: 2 } ], plus_long: [ { titre: 'Le Voyage de Chihiro' } ] }. Avec un $match qui ne garde aucun film avant le $facet : { par_annee: [], plus_long: [] }.
@@ -3471,7 +3513,9 @@ Diapo de référence. Résultat obtenu sur MongoDB 9.0.4 ; le $facet seul rend {
 
 ---
 
-## Les classes d'aide fabriquent le document
+<!-- _class: aere -->
+
+## Les classes d'aide fabriquent le document<span id="ancre-annexe-classes"></span>
 
 <img src="assets/schemas/s3-shell-vers-java.svg" alt="Le code Java Filters.and( Filters.gte(&quot;annee&quot;, 2000), Filters.gt(&quot;duree&quot;, 100) ) fabrique, appel par appel, le document { &quot;$and&quot;: [ { &quot;annee&quot;: { &quot;$gte&quot;: 2000 } }, { &quot;duree&quot;: { &quot;$gt&quot;: 100 } } ] }, de même sens que { annee: { $gte: 2000 }, duree: { $gt: 100 } } en mongosh. MongoDB l'applique aux 4 films : Chihiro et Amélie retenus, Glaneurs écarté par la durée, La Haine par l'année. Une classe d'aide par rôle : Filters, Projections, Sorts, Aggregates, Accumulators." style="display:block; width:100%; margin:0.2rem auto 0;">
 
@@ -3481,9 +3525,14 @@ Diapo de référence. Résultat obtenu sur MongoDB 9.0.4 ; le $facet seul rend {
 Diapo de référence. Le document du milieu est celui qu'affiche toBsonDocument().toJson() avec le pilote 5.14.0 : {"$and": [{"annee": {"$gte": 2000}}, {"duree": {"$gt": 100}}]}. En mongosh, le « et » est implicite ; le pilote écrit $and : même sens. Exécutée sur MongoDB 9.0.4, la requête renvoie Le Voyage de Chihiro et Amélie Poulain.
 -->
 
+<p class="renvoi"><a href="#ancre-pilote">↩ Retour à « Servir le tableau de bord »</a></p>
+
+
 ---
 
-## Du shell au pilote, appel par appel
+<!-- _class: aere -->
+
+## Du shell au pilote, appel par appel<span id="ancre-annexe-shell-pilote"></span>
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.74em; }
@@ -3513,9 +3562,14 @@ Aggregates.project(Projections.computed("titre_maj",
 Diapo de référence. Vérifié avec le pilote 5.14.0 sur MongoDB 9.0.4 : Projections.computed("titre_maj", new Document("$toUpper", "$titre")) compile et donne LE VOYAGE DE CHIHIRO, LES GLANEURS ET LA GLANEUSE, LA HAINE... mais « AMéLIE POULAIN » : $toUpper ne passe en majuscule que les lettres sans accent (ASCII). L'énoncé (partie 6, « Du shell au pilote ») donne d'autres équivalents : Filters.size, Aggregates.lookup, Sorts.orderBy.
 -->
 
+<p class="renvoi"><a href="#ancre-pilote">↩ Retour à « Servir le tableau de bord »</a></p>
+
+
 ---
 
-## Une route Javalin : paramètres de chemin et de requête
+<!-- _class: aere -->
+
+## Une route Javalin : paramètres de chemin et de requête<span id="ancre-annexe-parametres"></span>
 
 <img src="assets/schemas/s3-javalin-route.svg" alt="Comment une route Javalin lit les paramètres d'une URL. À gauche, un paramètre de chemin, sur la route des films /api/annees/{annee}/films : le motif est comparé à l'URL /api/annees/2001/films, {annee} capte le segment 2001 ; ctx.pathParam(&quot;annee&quot;) renvoie la chaîne &quot;2001&quot;, que Integer.parseInt convertit en l'entier 2001. À droite, un paramètre de requête, sur la route fournie du TP /api/boroughs/{borough}/restaurants, appelée avec /api/boroughs/Bronx/restaurants?cuisine=Pizza : ctx.pathParam(&quot;borough&quot;) renvoie &quot;Bronx&quot;, ctx.queryParam(&quot;cuisine&quot;) renvoie &quot;Pizza&quot;, et null si l'URL n'a pas de ?cuisine=." style="display:block; width:100%; margin:0.2rem auto 0;">
 
@@ -3525,9 +3579,14 @@ Diapo de référence. Vérifié avec le pilote 5.14.0 sur MongoDB 9.0.4 : Projec
 Diapo de référence. À gauche, la route des films de la diapo « Servir le tableau de bord : du navigateur à la base, et retour » ; à droite, la route fournie dans ApiRestaurants.java. Vérifié avec Javalin 7.2.4 sur MongoDB 9.0.4 : pathParam("annee") renvoie la chaîne "2001" ; queryParam("cuisine") renvoie "Pizza", ou null quand l'URL n'a pas de ?cuisine=.
 -->
 
+<p class="renvoi"><a href="#ancre-route">↩ Retour à « Une route Javalin »</a></p>
+
+
 ---
 
-## Ce que renvoie une route : les autres statuts
+<!-- _class: aere -->
+
+## Ce que renvoie une route : les autres statuts<span id="ancre-annexe-statuts"></span>
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.7em; }
@@ -3552,9 +3611,14 @@ td code { white-space: nowrap; }
 Diapo de référence. Les lignes ont été exécutées avec Javalin 7.2.4 et le pilote 5.14.0 sur MongoDB 9.0.4 : la route des films par année écrite pour le cours, puis une URL sans route, puis la route fournie (ApiRestaurants.java). Avec ?cuisine=Pizza, cette dernière renvoie les pizzerias du Bronx ; sans, ctx.queryParam renvoie null et Filters.eq("cuisine", null) ne trouve aucun restaurant. Statuts du projet (201, 204, écriture) : séances 6 et 7.
 -->
 
+<p class="renvoi"><a href="#ancre-statuts">↩ Retour à « Une route Javalin »</a></p>
+
+
 ---
 
-## Types BSON : les noms que `$type` connaît
+<!-- _class: aere -->
+
+## Types BSON : les noms que `$type` connaît<span id="ancre-annexe-bson"></span>
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.74em; }
@@ -3586,3 +3650,6 @@ table { display: table; width: 100%; font-size: 0.74em; }
 <!--
 Diapo de référence. Vérifié sur MongoDB 9.0.4 : une valeur 1995 insérée depuis mongosh est un int, 124.5 un double ($type en expression : 'int', 'double') ; sur les films (plus « Film sans durée » et « Film inconnu »), { annee: { $type: "int" } } en trouve 5, "number" 5, "string" 1 ; { genres: { $type: "array" } } 4, { genres: { $type: "string" } } 4 ; { "notes.date": { $type: "date" } } 3 (les films qui ont au moins une note datée).
 -->
+
+<p class="renvoi"><a href="#ancre-fiches">↩ Retour à « Fiches mal saisies »</a></p>
+

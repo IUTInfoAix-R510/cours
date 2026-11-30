@@ -333,6 +333,17 @@ p.question {
   font-weight: bold;
 }
 
+/* Renvoi vers une autre diapo (annexe, retour) : en haut à droite, hors du flux,
+ * à la hauteur de l'en-tête ; ne prend aucune place dans la diapo. */
+p.renvoi {
+  position: absolute;
+  top: 16px;
+  right: 60px;
+  margin: 0;
+  font-size: 18px;
+  color: var(--gris);
+}
+
 /* Ligne de tableau mise en évidence (la ligne modifiée, la ligne prédite) */
 tr.surligne td {
   background: var(--surligne) !important;
