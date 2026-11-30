@@ -276,7 +276,7 @@ Renvoi : l'exercice 1 traduit une ligne de paquet, l'exercice 2 deux lignes de l
 <img src="assets/schemas/s5-vocabulaire.svg" alt="Le vocabulaire d'un graphe, sur deux nœuds de l'exemple d'essai. Le nœud Ana, de label :Personne, a les propriétés nom: 'Ana' et ville: 'Aix'. Le nœud Archipel, de label :Jeu, a les propriétés titre: 'Archipel' et joueurs: 4, un entier. Une relation va d'Ana vers Archipel : son type est AIME, son sens est donné par la flèche, et elle porte la propriété note: 5." style="display:block; width:100%; margin:0.1rem auto 0;">
 
 <div class="cols-62" style="margin-top: 0.3rem; align-items: stretch;">
-<div class="dense">
+<div>
 
 ```cypher
 CREATE (:Personne {nom: 'Gaspard', ville: 'Nice',
@@ -773,7 +773,7 @@ Exercice 8, sur les paquets.
 <div class="cols" style="align-items: stretch;">
 <div>
 <p class="etiquette">S1 : un upsert</p>
-<div class="dense">
+<div>
 
 ```js
 db.capteurs.updateOne(
@@ -853,7 +853,7 @@ Faire voter. Réponse : C, sur la diapo suivante.
 <div class="cols" style="margin-top: 0.3rem; align-items: stretch;">
 <div>
 <p class="etiquette">Gaspard à Lyon n'existe pas : il est créé</p>
-<div class="dense">
+<div>
 
 ```cypher
 MATCH (p:Personne {nom: 'Gaspard'})
@@ -866,7 +866,7 @@ RETURN p.ville AS ville ORDER BY ville;
 </div>
 <div>
 <p class="etiquette">❌ Sur une relation : Ana aime Comète, note 3</p>
-<div class="dense">
+<div>
 
 ```cypher
 MATCH (a:Personne {nom: 'Ana'})
@@ -931,7 +931,7 @@ table { display: table; font-size: 0.7em; width: 100%; }
 </style>
 
 <div class="cols" style="align-items: stretch;">
-<div class="dense">
+<div>
 
 ```cypher
 CREATE CONSTRAINT personne_nom
@@ -940,7 +940,7 @@ CREATE (:Personne {nom: 'Ana'});
 ```
 
 </div>
-<div class="err dense">
+<div class="err">
 
 ```
 22N80: data exception - index entry conflict.
@@ -1221,7 +1221,7 @@ Faire voter. Indice : par combien de chemins arrive-t-on à Dario ? Réponse : C
 
 <img src="assets/schemas/s5-parcours.svg" alt="Un parcours de longueur variable, (:Personne {nom: 'Ana'})-[:SUIT]->{1,3}(p), sur le graphe SUIT de l'exemple d'essai, une colonne par distance. Départ : Ana. 1 saut : Bilal et Camille, un chemin chacun. 2 sauts : Dario, atteint par deux chemins (par Bilal et par Camille), d'où la pastille ×2. 3 sauts : Elif, atteint par deux chemins, ×2. 4 sauts : Farah, en gris, hors de {1,3}. Une ligne par chemin : Bilal, Camille, Dario, Dario, Elif, Elif." style="display:block; width:100%; margin:0.1rem auto 0;">
 
-<div class="dense">
+<div>
 
 ```cypher
 MATCH c = (:Personne {nom: 'Ana'})-[:SUIT]->{1,3}(p:Personne)
@@ -1259,7 +1259,7 @@ Dans un même chemin, Neo4j ne repasse jamais par la même relation : un cycle n
 <img src="assets/schemas/s5-shortest.svg" alt="Les plus courts chemins d'Ana à Farah sur le graphe SUIT de l'exemple d'essai. Deux chemins de 4 relations chacun, à égalité : en bleu, Ana, Bilal, Dario, Elif, Farah ; en violet, Ana, Camille, Dario, Elif, Farah ; les relations de Dario à Elif et d'Elif à Farah sont communes aux deux. SHORTEST 1 en renvoie un seul, choisi par Neo4j ; ALL SHORTEST renvoie les deux. Plus court compte les relations, pas une distance ou une durée." style="display:block; width:100%; margin:0.1rem auto 0;">
 
 <div class="cols" style="margin-top: 0.3rem; align-items: stretch;">
-<div class="dense">
+<div>
 
 ```cypher
 MATCH c = SHORTEST 1 (:Personne {nom: 'Ana'})
@@ -1276,7 +1276,7 @@ RETURN count(c) AS chemins;
 <div>
 
 <p class="petit" style="margin: 0 0 0.3rem;"><code>nodes(c)</code> donne des nœuds <b>entiers</b> ; on renvoie des propriétés. Une <b>compréhension de liste</b> applique une expression à chaque élément d'une liste, comme <code>&#36;map</code> :</p>
-<div class="dense">
+<div>
 
 ```cypher
 RETURN [x IN [1, 2, 3] | x * 10] AS dizaines;
@@ -1441,7 +1441,7 @@ td:nth-child(2), td:nth-child(3) { text-align: center; }
 <div class="cols" style="align-items: stretch;">
 <div>
 <p class="etiquette">PostgreSQL : <code>WITH RECURSIVE</code></p>
-<div class="dense">
+<div>
 
 ```sql
 WITH RECURSIVE r(nom, sauts) AS (
@@ -1457,7 +1457,7 @@ SELECT DISTINCT nom FROM r ORDER BY nom;
 
 </div>
 <p class="etiquette" style="margin-top: 0.3rem;">Cypher : un quantificateur</p>
-<div class="dense">
+<div>
 
 ```cypher
 MATCH (:Personne {nom: 'Ana'})-[:SUIT]->{1,3}
@@ -1728,7 +1728,7 @@ h2 { font-size: 1.3em; }
 <div class="cols" style="align-items: stretch;">
 <div>
 <p class="etiquette">✅ Un paramètre <code>&#36;nom</code></p>
-<div class="dense">
+<div>
 
 ```java
 driver.executableQuery("""
@@ -1746,7 +1746,7 @@ driver.executableQuery("""
 </div>
 <div>
 <p class="etiquette">❌ Une valeur collée dans la chaîne</p>
-<div class="dense">
+<div>
 
 ```java
 driver.executableQuery(

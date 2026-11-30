@@ -1242,7 +1242,7 @@ Pour rejouer la diapo suivante : retirer d'abord ce capteur, db.capteurs.deleteO
 
 ## Le capteur du garage : une date écrite à la création
 
-<div class="dense">
+<div>
 
 ```js
 db.capteurs.updateOne(

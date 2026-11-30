@@ -190,7 +190,7 @@ table { display: table; width: 100%; font-size: 0.74em; }
 
 <p class="petit" style="margin: 0 0 0.3rem;">La route sert déjà la note d'un film. On ajoute l'outil MCP <code>note_film</code>, écrit à part :</p>
 
-<div class="dense">
+<div>
 
 ```java
 // l'outil note_film, écrit à part : il recalcule en Java
@@ -385,7 +385,7 @@ td code { white-space: nowrap; }
 | `GET /api/realisateurs/stats` | aucun | 200 `{"resultats": […]}`, lu dans `stats_realisateurs`, construite par `seed` | |
 
 <div class="cols-62" style="margin-top: 0.4rem; align-items: start;">
-<div class="dense">
+<div>
 
 ```text
 $ curl -i 'http://localhost:7070/api/films/La%20Haine/note'
@@ -534,7 +534,7 @@ S6 ne montre que des lectures et un précalcul (sceaux P1 à P3). Les écritures
 ## Le pipeline du playground, en Java : deux écritures
 
 <div class="cols" style="align-items: start;">
-<div class="dense">
+<div>
 
 <p class="etiquette">le playground</p>
 
@@ -552,7 +552,7 @@ db.films.aggregate([
 ```
 
 </div>
-<div class="dense">
+<div>
 
 <p class="etiquette">le même <code>&#36;group</code>, deux fois</p>
 
@@ -598,7 +598,7 @@ Les deux se valent ; on peut les mélanger dans un même pipeline. Pour une expr
 .carte { font-size: 0.78em; text-align: center; }
 </style>
 
-<div class="dense">
+<div>
 
 ```java
 films.aggregate(List.of(                          // stats_realisateurs n'existe pas encore
@@ -631,7 +631,7 @@ Faire voter à main levée, sans commenter. Rappel de S4 : $merge, en dernière 
 
 ## Réponse : 0. Rien n'est parti
 
-<div class="dense">
+<div>
 
 ```java
 // sans .toCollection()
@@ -720,7 +720,7 @@ Renvoi : issue 00, « Les tests d'acceptation » ; guide docs/guides/tests.md ; 
 .g3 > .carte { font-size: 0.76em; text-align: center; }
 </style>
 
-<div class="err dense">
+<div class="err">
 
 ```text
 Cas F-2001 (GET /api/films?annee=2001) : 4 écarts, dont $.resultats[0].duree : attendu 122, obtenu 125
@@ -758,7 +758,7 @@ Laisser lire le message, puis voter. Réponse : B, sur la diapo suivante.
 .g3 > .carte { font-size: 0.82em; }
 </style>
 
-<div class="dense">
+<div>
 
 ```java
 .sort(Sorts.descending("duree"))    // la faute : les mêmes films, dans un autre ordre

@@ -256,7 +256,7 @@ mongosh accepte une étape isolée, aggregate({ $match: ... }), mais la document
 ## Regrouper par pièce avec `$group`
 
 <div class="cols" style="grid-template-columns: 1fr 1.15fr; align-items: stretch;">
-<div class="dense">
+<div>
 
 ```js
 db.capteurs.aggregate([
@@ -367,7 +367,7 @@ Réponses fréquentes à la prédiction : 20.75, le GROUP BY du SQL, (19.5 + 21 
 ## Moyenne par pièce : `null`, `$avg` n'a reçu aucun nombre
 
 <div class="cols" style="grid-template-columns: 1fr 1fr; align-items: stretch;">
-<div class="dense">
+<div>
 
 ```js
 // étapes $match, $group :
@@ -603,7 +603,7 @@ Renvoi au TP1 : ex. 64 (« gardez son nom avec un accumulateur »). Ne pas en di
 <p class="petit" style="margin: 0 0 0.2rem;">Après <code>&#36;group</code>, la pièce s'appelle <code>_id</code> et la moyenne du Salon vaut 20.75 : on veut <code>piece</code>, et une décimale.</p>
 
 <div class="cols" style="grid-template-columns: 1.45fr 1fr; align-items: stretch;">
-<div class="dense">
+<div>
 
 ```js
   { $project: {
@@ -717,7 +717,7 @@ Pour la pagination d'une API (projet), $skip: n saute les n premiers documents :
 ## Le pipeline complet, et son équivalent SQL
 
 <div class="cols egal" style="grid-template-columns: 1.15fr 1fr;">
-<div class="dense" style="display: flex; flex-direction: column;">
+<div style="display: flex; flex-direction: column;">
 
 ```js
 db.capteurs.aggregate([
@@ -738,7 +738,7 @@ db.capteurs.aggregate([
 ```
 
 </div>
-<div class="dense" style="display: flex; flex-direction: column;">
+<div style="display: flex; flex-direction: column;">
 
 ```sql
 SELECT c.piece, c.etage,
@@ -2872,7 +2872,7 @@ table { display: table; width: 100%; font-size: 0.74em; }
 
 <p class="petit" style="margin: 0 0 0.3rem;"><b>Réponse</b> : <code>[]</code>, sans erreur, car inversée, la Mairie tombe en Éthiopie. Pour ne pas recopier les coordonnées à la main, on lit la forme dans le document qui la contient.</p>
 
-<div class="dense">
+<div>
 
 ```js
 const centre = db.zones.findOne({ nom: "Centre" }).contour       // une zone, lue dans zones
@@ -3352,7 +3352,7 @@ Diapo de référence (ancienne diapo « Vérifier un plan avant de rendre »). E
 ## Compter par tranches, avec ce qu'on sait<span id="ancre-annexe-cond"></span>
 
 <div class="cols" style="grid-template-columns: 0.9fr 1.1fr; align-items: start;">
-<div class="dense">
+<div>
 
 **Un `$group` sur la durée**
 
@@ -3366,7 +3366,7 @@ db.films.aggregate([
 ```
 
 </div>
-<div class="dense">
+<div>
 
 **Un compteur par tranche : `$sum` et `$cond`**
 
@@ -3483,7 +3483,7 @@ Exercice 8 : groupBy y est une valeur calculée pour chaque restaurant (l'énonc
 
 ## Lire le résultat d'un `$facet`<span id="ancre-annexe-facet"></span>
 
-<div class="dense">
+<div>
 
 ```js
 db.films.aggregate([

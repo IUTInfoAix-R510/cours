@@ -267,7 +267,7 @@ Lien avec l'exercice 1 : il mesure la charge réelle du réseau de vélos (avis 
 
 La page affiche l'épisode et ses commentaires, sans index sur `commentaires.episode` (5 commentaires, dont 3 sur E1) :
 
-<div class="dense">
+<div>
 
 ```js
 db.episodes.aggregate([
@@ -298,7 +298,7 @@ Faire voter à main levée, sans commenter. La réponse est sur la diapo suivant
 
 ## Réponse : sans index, toute la collection jointe
 
-<div class="dense">
+<div>
 
 ```js
 db.episodes.explain("executionStats").aggregate([ /* le même pipeline */ ]).stages[1]
@@ -429,7 +429,7 @@ K1 n'est pas dans le sous-ensemble : c'est le plus ancien. Lien avec l'exercice 
 
 Remplir le sous-ensemble de **tous** les documents d'un coup, c'est garder les N premiers de chaque groupe. Les 2 épisodes les plus longs de chaque émission :
 
-<div class="dense">
+<div>
 
 ```js
 db.episodes.aggregate([
@@ -468,7 +468,7 @@ La question en bas amène $merge : un pipeline ne fait que lire.
 .cols { align-items: stretch; }
 </style>
 
-<div class="dense">
+<div>
 
 ```js
 db.resumes.insertMany([                                   // deux fiches existent déjà
@@ -515,7 +515,7 @@ table { display: table; width: 100%; font-size: 0.68em; }
 td, th { padding: 0.18em 0.6em; }
 </style>
 
-<div class="dense">
+<div>
 
 ```js
 db.resumes.find()
@@ -684,7 +684,7 @@ Pour rejouer : le compteur de départ se pose une fois, db.episodes.updateOne({ 
 
 Deux nouveaux commentaires sont enregistrés d'un coup : K7 sur E1, K8 sur E3. Puis, pour chacun, le compteur de son épisode :
 
-<div class="dense">
+<div>
 
 ```js
 db.commentaires.insertMany([
@@ -720,7 +720,7 @@ Exercices 3, 4 et 6 : la boucle sur trajets_nouveaux ou releves_nouveaux est dan
 
 ## Un message reçu deux fois
 
-<div class="dense">
+<div>
 
 ```js
 // une panne réseau : l'application renvoie le $inc de K6,
@@ -756,7 +756,7 @@ Faire répondre la salle. Rappel de S1 : $set se rejoue sans dommage (même rés
 
 ## Personne ne voit la dérive : un recalcul la révèle
 
-<div class="cols dense" style="grid-template-columns: 0.8fr 1.2fr; align-items: start;">
+<div class="cols" style="grid-template-columns: 0.8fr 1.2fr; align-items: start;">
 <div>
 
 <p class="etiquette">Le compteur ment</p>
@@ -1030,7 +1030,7 @@ Début du second temps : à projeter quand la majorité du groupe attaque la par
 .carte { font-size: 0.76em; }
 </style>
 
-<div class="dense">
+<div>
 
 ```js
 // S2 : un capteur, une journée de mesures, embarquée parce que bornée
@@ -1093,7 +1093,7 @@ Trois sens du mot : l'étape $bucket range des documents existants dans des tran
 
 ## Fabriquer la clé d'un bucket, trier ses mesures
 
-<div class="dense">
+<div>
 
 ```js
 db.episodes.aggregate([
@@ -1133,7 +1133,7 @@ Vérifié sur MongoDB 9.0.4 : les deux résultats affichés (mis en forme sur mo
 table { display: table; width: 100%; font-size: 0.8em; }
 </style>
 
-<div class="dense">
+<div>
 
 ```js
 db.ecoutes.aggregate([
@@ -1218,7 +1218,7 @@ Vérifié sur MongoDB 9.0.4 : les deux états « après » du schéma sont ceux 
 
 ## Créer le document s'il manque : `$setOnInsert`
 
-<div class="dense">
+<div>
 
 ```js
 // la fiche d'une émission, créée au premier épisode publié
@@ -1322,7 +1322,7 @@ table { display: table; width: 100%; font-size: 0.7em; }
 td, th { padding: 0.18em 0.6em; }
 </style>
 
-<div class="dense">
+<div>
 
 ```js
 // pour l'exemple : des écoutes relevées toutes les quelques heures
@@ -1415,7 +1415,7 @@ Pour essayer : db.brouillons.insertOne({ _id: "B1", episode: "E4", modifie: new 
 ## La page suppose une forme de document : qui la garantit ?
 
 <div class="cols-62" style="align-items: start;">
-<div class="dense">
+<div>
 
 ```js
 db.nouveautes.insertOne({ titre: 12, format: "podcast" })
@@ -1469,7 +1469,7 @@ Ne pas montrer, même sur les podcasts, comment interdire un champ ni comment d�
 
 ## Quatre insertions : lesquelles passent ?
 
-<div class="dense">
+<div>
 
 ```js
 db.nouveautes.insertOne({ titre: "Les comètes",                   // 1
@@ -1501,7 +1501,7 @@ Faire voter insertion par insertion. La quatrième est le piège : un champ que 
 
 ## Réponse : deux acceptées, deux refusées
 
-<div class="dense">
+<div>
 
 ```js
 // 1 { acknowledged: true, insertedId: ObjectId('…') }
@@ -1984,7 +1984,7 @@ Les deux buckets du schéma sont ceux obtenus sur MongoDB 9.0.4 avec la collecti
 
 ## Lire dans un tableau : `$first`, `$slice`<span id="ancre-annexe-first-slice"></span>
 
-<div class="dense">
+<div>
 
 ```js
 db.episodes.aggregate([ { $match: { _id: "E3" } },
@@ -2016,7 +2016,7 @@ Sur le sous-ensemble de E3 (diapo « $push borné »). Vérifié sur MongoDB 9.0
 
 ## Référence étendue : recopier ce qui ne bouge pas<span id="ancre-annexe-ref-etendue"></span>
 
-<div class="cols dense" style="grid-template-columns: 1fr 1fr; align-items: start;">
+<div class="cols" style="grid-template-columns: 1fr 1fr; align-items: start;">
 <div>
 
 <p class="etiquette">Avant : la référence seule</p>
@@ -2060,7 +2060,7 @@ Le TP1 l'utilisait sans la nommer : le titre du livre recopié dans l'historique
 
 ## Attribute : des champs rares en paires `{ k, v }`<span id="ancre-annexe-attribute"></span>
 
-<div class="cols dense" style="grid-template-columns: 0.85fr 1.15fr; align-items: start;">
+<div class="cols" style="grid-template-columns: 0.85fr 1.15fr; align-items: start;">
 <div>
 
 <p class="etiquette">Avant : un champ par propriété</p>
@@ -2108,7 +2108,7 @@ E4 a de même proprietes: [ { k: "langue", v: "fr" }, { k: "narrateur", v: "Inè
 
 ## Outlier : ne pas modéliser pour l'exception<span id="ancre-annexe-outlier"></span>
 
-<div class="dense">
+<div>
 
 ```js
 { _id: "E1", titre: "Les trous noirs", commentaires: [ /* au plus 50 */ ] }
@@ -2136,7 +2136,7 @@ Exemple classique des sources : le livre à succès dont la liste d'acheteurs d�
 
 ## Polymorphic : des formes voisines dans une collection<span id="ancre-annexe-polymorphic"></span>
 
-<div class="dense">
+<div>
 
 ```js
 // contenus : trois types, des champs communs (titre) et propres (duree, debut, places)
@@ -2170,7 +2170,7 @@ Pour essayer : contenus n'est pas dans le script des podcasts ; un insertMany de
 
 ## Schema Versioning : faire évoluer sans tout migrer<span id="ancre-annexe-versioning"></span>
 
-<div class="dense">
+<div>
 
 ```js
 // auditeurs : deux versions du schéma cohabitent
@@ -2234,7 +2234,7 @@ Tous les messages sont recopiés de MongoDB 9.0.4 ; le dernier, sur la collectio
 
 ## Les buckets internes, vus de près<span id="ancre-annexe-buckets"></span>
 
-<div class="dense">
+<div>
 
 ```js
 db.runCommand({ find: "ecoutes_ts", rawData: true, filter: { meta: "E4" } }).cursor.firstBatch

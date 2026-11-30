@@ -397,7 +397,7 @@ Sans sort, l'ordre des résultats n'est pas garanti : ceux des diapos suivantes 
 
 <p class="petit" style="margin: 0 0 0.3rem;"><b>Réponse : aucun film.</b> Un document écrit en entier dans un filtre demande une égalité <b>exacte</b>. Pour viser un seul champ : <code>"realisation.nom"</code>, la <b>notation pointée</b>.</p>
 
-<div class="dense">
+<div>
 
 ```js
 db.films.find({ "realisation.nom": "Miyazaki" })                    // titres : Chihiro, Totoro
@@ -583,7 +583,7 @@ Renvoi : ex. 45 à 47.
 </style>
 
 <div class="cols">
-<div class="dense">
+<div>
 
 <p class="petit"><b>Ce qu'on veut</b> : un film qui a <b>une</b> séance en salle 1 <b>avec</b> des places.</p>
 
@@ -731,7 +731,7 @@ Même titre que la partie 6 de l'énoncé du TP1 (ex. 51 à 59). Les mêmes cibl
 
 ## Ajouter le prénom du réalisateur : la notation pointée
 
-<div class="dense">
+<div>
 
 ```js
 db.films.updateOne({ _id: "F03" }, { $set: { "realisation.prenom": "Mathieu" } })
@@ -903,7 +903,7 @@ td, th { padding: 0.15em 0.5em; }
 </style>
 
 <div class="cols">
-<div class="dense">
+<div>
 
 **Deux conditions séparées** : seances relu
 
@@ -917,7 +917,7 @@ td, th { padding: 0.15em 0.5em; }
 <p class="petit">Aucune erreur, <code>modifiedCount: 1</code> : <code>&#36;</code> a pris la position trouvée par <code>salle: 1</code>, la <b>0</b>.</p>
 
 </div>
-<div class="dense">
+<div>
 
 **`$elemMatch` : un même élément**
 
@@ -1218,7 +1218,7 @@ mongosh accepte une étape isolée, aggregate({ $match: ... }), mais la document
 ## Regrouper par pièce avec `$group`
 
 <div class="cols" style="grid-template-columns: 1fr 1.15fr; align-items: stretch;">
-<div class="dense">
+<div>
 
 ```js
 db.capteurs.aggregate([
@@ -1264,6 +1264,8 @@ Le $ en tête d'une chaîne désigne la valeur d'un champ du document entrant : 
 -->
 
 ---
+
+<!-- _class: aere -->
 
 <p class="etiquette">⚙️ Premier essai · regrouper, suite · 4 → 3 documents</p>
 
@@ -1327,7 +1329,7 @@ Réponses fréquentes à la prédiction : 20.75, le GROUP BY du SQL, (19.5 + 21 
 ## Moyenne par pièce : `null`, `$avg` n'a reçu aucun nombre
 
 <div class="cols" style="grid-template-columns: 1fr 1fr; align-items: stretch;">
-<div class="dense">
+<div>
 
 ```js
 // étapes $match, $group :
@@ -1428,6 +1430,8 @@ Renvoi : ex. 60, 63 et 64 (« il faut d'abord un document par couple... »).
 -->
 
 ---
+
+<!-- _class: aere -->
 
 <p class="etiquette">⚙️ Étape 3 · regrouper · 9 → 3 documents</p>
 
@@ -1563,7 +1567,7 @@ Renvoi : ex. 64 (« gardez son nom avec un accumulateur »). Ne pas en dire plus
 <p class="petit" style="margin: 0 0 0.2rem;">Après <code>&#36;group</code>, la pièce s'appelle <code>_id</code> et la moyenne du Salon vaut 20.75 : on veut <code>piece</code>, et une décimale.</p>
 
 <div class="cols" style="grid-template-columns: 1.45fr 1fr; align-items: stretch;">
-<div class="dense">
+<div>
 
 ```js
   { $project: {
@@ -1677,7 +1681,7 @@ Pour la pagination d'une API (projet), $skip: n saute les n premiers documents :
 ## Le pipeline complet, et son équivalent SQL<span id="ancre-pipeline-complet"></span>
 
 <div class="cols egal" style="grid-template-columns: 1.15fr 1fr;">
-<div class="dense" style="display: flex; flex-direction: column;">
+<div style="display: flex; flex-direction: column;">
 
 ```js
 db.capteurs.aggregate([
@@ -1698,7 +1702,7 @@ db.capteurs.aggregate([
 ```
 
 </div>
-<div class="dense" style="display: flex; flex-direction: column;">
+<div style="display: flex; flex-direction: column;">
 
 ```sql
 SELECT c.piece, c.etage,
@@ -2205,7 +2209,7 @@ $push ajoute même si la valeur est déjà là ; $addToSet non. $pull retire sel
 ## `$size` : filtrer dans `find`, calculer dans un pipeline<span id="ancre-annexe-size"></span>
 
 <div class="cols">
-<div class="dense">
+<div>
 
 **Dans `find`, `$size` filtre : exactement n**
 
@@ -2235,7 +2239,7 @@ db.films.find({ "seances.2": { $exists: true } },
 ```
 
 </div>
-<div class="dense">
+<div>
 
 **Dans un pipeline, `$size` calcule**
 
@@ -2274,7 +2278,7 @@ L'expression $size se combine avec une comparaison dans un $match avec $expr : {
 ## `$unwind` et les tableaux vides<span id="ancre-annexe-unwind-vide"></span>
 
 <div class="cols">
-<div class="dense">
+<div>
 
 **Par défaut, le document disparaît**
 
@@ -2287,7 +2291,7 @@ db.films.aggregate([
 ```
 
 </div>
-<div class="dense">
+<div>
 
 **Avec l'option, il reste, sans le champ**
 
