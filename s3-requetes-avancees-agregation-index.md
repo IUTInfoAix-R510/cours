@@ -105,7 +105,30 @@ Les objectifs 2 à 5 reprennent les « Objectif » des parties de l'énoncé. $e
 
 # ⚙️ Premiers pipelines d'agrégation
 
+<style scoped>
+.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
+.g2 p { margin: 0.3em 0; }
+</style>
+
 Comment calculer une **moyenne** sur des mesures rangées dans un tableau ?
+
+
+<div class="box" style="font-size: 0.85em;">
+
+**Le second temps de la séance 2**, repris ici : `find` rend les documents tels qu'ils sont rangés ; un **pipeline** les fait passer par des étapes, pour calculer.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu en séance 2</b>
+<p><code>find</code> · notation pointée · <code>&#36;elemMatch</code> · tableaux de documents</p>
+</div>
+<div class="carte vert">
+<b class="t">Nouvelles étapes</b>
+<p><code>&#36;match</code> · <code>&#36;group</code> · <code>&#36;unwind</code> · <code>&#36;project</code> · <code>&#36;sort</code> · <code>&#36;limit</code></p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -1049,7 +1072,30 @@ Transition vers la séance 3 : les nouvelles étapes ($expr dans un filtre, $add
 
 # 📊 Le tableau de bord d'une cinémathèque
 
+<style scoped>
+.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
+.g2 p { margin: 0.3em 0; }
+</style>
+
 Quelles **questions** lui poser, comment y répondre **vite**, comment le **servir** ?
+
+
+<div class="box" style="font-size: 0.85em;">
+
+**La séance 3 commence** : les capteurs laissent la place aux films de la cinémathèque. Onze questions au tableau de bord, une étape nouvelle pour chacune.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>le pipeline d'agrégation, et pour chaque étape le compte « N → M documents »</p>
+</div>
+<div class="carte vert">
+<b class="t">Au programme de la séance 3</b>
+<p>parties 1 à 4 : filtrer, calculer, joindre, indexer<br>partie 5 : où ? · partie 6 : servir en Java</p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -1172,7 +1218,30 @@ Les questions suivent les parties de l'énoncé (1 et 2 : partie 1 ; 3 à 7 : pa
 
 # Partie 1 - 🔎 Requêtes avancées
 
+<style scoped>
+.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
+.g2 p { margin: 0.3em 0; }
+</style>
+
 Quels films la presse a-t-elle préférés au public ? Quelles fiches sont mal saisies ?
+
+
+<div class="box" style="font-size: 0.85em;">
+
+**D'abord `find`**, sans pipeline : un filtre compare un champ à une **constante**. Il faut maintenant comparer deux champs du même film, et repérer les fiches mal saisies.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p><code>find</code> · <code>&#36;gt</code>, <code>&#36;gte</code> · notation pointée · <code>&#36;exists</code></p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p><code>&#36;expr</code> : comparer deux champs du même document<br><code>&#36;type</code> : tester le type d'un champ</p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -1863,7 +1932,30 @@ L'exercice 6 a besoin de $dateTrunc et d'une fenêtre, sur une autre question : 
 
 # Partie 3 - 🔗 Joindre, classer, résumer
 
+<style scoped>
+.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
+.g2 p { margin: 0.3em 0; }
+</style>
+
 De quel pays sont les réalisateurs ? Combien de films courts, moyens, longs ? Et tout le tableau de bord en une requête ?
+
+
+<div class="box" style="font-size: 0.85em;">
+
+**Toujours dans le pipeline** : la partie 2 calculait sur chaque film ; la partie 3 va chercher dans une **autre collection**, range en **tranches**, et fait **plusieurs résumés** à la fois.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Étapes déjà vues</b>
+<p><code>&#36;match</code> · <code>&#36;unwind</code> · <code>&#36;group</code> · <code>&#36;project</code> · <code>&#36;sort</code> · <code>&#36;addFields</code> · <code>&#36;setWindowFields</code></p>
+</div>
+<div class="carte vert">
+<b class="t">Nouvelles étapes</b>
+<p><code>&#36;lookup</code> : joindre une autre collection<br><code>&#36;bucket</code> : ranger par tranches<br><code>&#36;facet</code> : plusieurs résumés en une requête</p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -2038,7 +2130,30 @@ Lien avec l'exercice 9, le tableau de bord de Brooklyn : un filtre commun avant 
 
 # Partie 4 - ⚡ Index
 
+<style scoped>
+.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
+.g2 p { margin: 0.3em 0; }
+</style>
+
 Le tableau de bord rame : comment savoir ce qu'une requête **lit**, et lui éviter de tout lire ?
+
+
+<div class="box" style="font-size: 0.85em;">
+
+**Même résultat, autre coût** : on ne change plus ce que la requête rend, mais ce qu'elle lit. Sur 4 films, rien n'est lent ; sur les 25 359 restaurants du TP, si.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>les requêtes des parties 1 à 3 : <code>find</code>, <code>aggregate</code>, avec leurs filtres et leurs tris</p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p><code>explain("executionStats")</code> : mesurer ce qui est lu<br><code>createIndex</code> : index simple, puis composé<br>la règle ESR : l'ordre des champs</p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -2442,12 +2557,35 @@ Les quiz de fin de partie restent dans l'énoncé (« Fais-moi un quiz sur… »
 
 # Reprise : partie 5 - 🗺️ Géospatial
 
+<style scoped>
+.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
+.g2 p { margin: 0.3em 0; }
+</style>
+
 Une question de plus au tableau de bord : **où** ?
+
+
+<div class="box" style="font-size: 0.85em;">
+
+**Second temps de la séance** : la position devient une donnée comme une autre, décrite dans un format standard et interrogée par des opérateurs dédiés.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p><code>find</code> et ses filtres · notation pointée · les index de la partie 4</p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p>GeoJSON : <code>Point</code>, <code>Polygon</code><br><code>&#36;geoWithin</code> : les lieux dans une zone<br><code>&#36;geoIntersects</code> : les zones qui touchent un lieu</p>
+</div>
+</div>
 
 <!--
 (10 s)
 
-Début du second temps : à projeter quand la majorité du groupe attaque la partie 5. Diapos 50 à 60, 7 min 30. Même titre que la partie 5 de l'énoncé (ex. 13 et 14).
+Début du second temps : à projeter quand la majorité du groupe attaque la partie 5. Diapos 52 à 62, 7 min 30. Même titre que la partie 5 de l'énoncé (ex. 13 et 14).
 -->
 
 ---
@@ -2553,7 +2691,30 @@ $geoWithin et $geoIntersects fonctionnent sans index ; un index 2dsphere les acc
 
 # Partie 6 - ☕ Du shell au code
 
+<style scoped>
+.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
+.g2 p { margin: 0.3em 0; }
+</style>
+
 Comment **servir** le tableau de bord : une URL, une requête Java, une réponse JSON ?
+
+
+<div class="box" style="font-size: 0.85em;">
+
+**Les mêmes requêtes, depuis Java** : le pilote MongoDB traduit chaque étape du shell en un appel de méthode, et une route Javalin les sert sur une URL.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>les requêtes du shell : <code>find</code>, <code>aggregate</code> · Java</p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p>le pilote : <code>Filters</code>, <code>Aggregates</code>, <code>into(…)</code><br>une route Javalin : URL → requête → statut et JSON</p>
+</div>
+</div>
 
 <!--
 (10 s)
