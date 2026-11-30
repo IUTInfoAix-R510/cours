@@ -60,7 +60,7 @@ Tout a été exécuté le 16/11/2026 : mongosh sur mongo:9.0.4 ; le Java avec le
 
 <!-- header: Séance 6 · objectifs -->
 
-<!-- _class: aere -->
+<!-- _class: aere z120 -->
 
 ## Une réponse, trois clients : ce que la séance construit
 
@@ -104,7 +104,7 @@ Ce qu'on ne remontre pas : l'aller-retour navigateur, Javalin, pilote, MongoDB (
 
 <!-- header: Séance 6 · les données -->
 
-<!-- _class: aere -->
+<!-- _class: aere z115 -->
 
 ## Le projet, et le ciné-club du cours
 
@@ -113,7 +113,7 @@ table { display: table; width: 100%; font-size: 0.92em; }
 td, th { padding: 0.2em 0.5em; }
 </style>
 
-<div class="cols" style="grid-template-columns: 0.85fr 1.15fr; align-items: stretch; font-size: 0.8em;">
+<div class="cols" style="grid-template-columns: 0.72fr 1.28fr; align-items: stretch; font-size: 0.8em;">
 <div class="carte">
 <b class="t">📜 Le projet</b>
 
@@ -183,6 +183,7 @@ La règle « une vérité, quatre fenêtres » de l'issue 00, et la Definition o
 ## Une même note, calculée deux fois
 
 <style scoped>
+pre { font-size: 0.82em !important; }
 table { display: table; width: 100%; font-size: 0.74em; }
 .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8em; align-items: stretch; }
 .g4 .carte { font-size: 0.76em; text-align: center; }
@@ -205,8 +206,8 @@ long moyenne = Math.round(somme / notes.size());
 
 | Film | la route `GET /api/films/{titre}/note` | l'outil `note_film` |
 |---|---|---|
-| La Haine | `3.5` | **?** |
-| Amélie Poulain, sans note | `null` | **?** |
+| La Haine | `3.5` | <span class="a-trouver">?</span> |
+| Amélie Poulain, sans note | `null` | <span class="a-trouver">?</span> |
 
 <p style="font-size: 0.78em; margin: 0.4rem 0 0.3rem;">Que répond l'outil pour La Haine ? Pour Amélie, sans note ?</p>
 
@@ -227,7 +228,7 @@ Faire voter : d'abord La Haine (3.5 ou 4 ?), puis Amélie, à main levée, parmi
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Réponse : 4 et 0. Deux calculs, deux réponses
 
@@ -264,6 +265,8 @@ Pont avec le Codex (D16) : null, jamais NaN ni Infinity ; une division par zéro
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Un calcul, quatre fenêtres
 
@@ -415,7 +418,7 @@ Renvoi : les contrats des issues P1 à P3, sections « Contrat » et « Routes �
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Quel statut pour chacune de ces URL ?
 
@@ -448,7 +451,7 @@ Faire voter URL par URL, à main levée, sans commenter. Rappel du contrat (diap
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Réponse : le contrat, puis les données, puis l'existence
 
@@ -715,7 +718,7 @@ Renvoi : issue 00, « Les tests d'acceptation » ; guide docs/guides/tests.md ; 
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Le service n'a qu'une faute : laquelle ?
 
@@ -754,7 +757,7 @@ Laisser lire le message, puis voter. Réponse : B, sur la diapo suivante.
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Réponse : le tri. La première ligne dit presque tout
 
@@ -883,7 +886,7 @@ La note (issue 00, « Comment le projet est noté ») : note individuelle = min(
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z125 -->
 
 ## Nouveau dans le projet : douze guides
 
