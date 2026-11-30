@@ -36,16 +36,16 @@ Séance 3 · TP2 · semaine du 30 novembre 2026
 Question directrice de la séance, posée ici, reprise en sous-titre de chaque intercalaire et conclue dans les deux « À retenir ». Ses trois morceaux suivent le TP : quelles questions (parties 1 à 3), y répondre vite (partie 4), le servir (partie 6, en Java). La partie 5 (« où ? ») ajoute une question de plus au tableau de bord.
 
 Le point cours se fait en deux temps (somme des durées notées en tête de chaque diapo) :
-- premier temps, en début de séance, 39 min 5 en tout : ouverture (diapos 1 et 2), rattrapage du pipeline de la séance 2 (diapos 3 à 19, 15 min 30), puis le tableau de bord : intercalaire, films, grille, parties 1 à 4 et « À retenir » (diapos 20 à 46, 20 min 10), enfin les restaurants du TP et les deux diapos « À vous » (diapos 47 à 49, 2 min 5) ;
-- second temps, quand la majorité du groupe attaque la partie 5 : diapos 50 à 60 (géospatial, Java et Javalin, « À retenir », « Des questions ? ») en 7 min 30. Les diapos Java servent aussi de référence pour la partie 6, faite en autonomie.
+- premier temps, en début de séance, 39 min 20 en tout : ouverture (diapos 1 et 2), rattrapage du pipeline de la séance 2 (diapos 3 à 19, 15 min 30), puis le tableau de bord : intercalaire, films, grille, parties 1 à 4 et « À retenir » (diapos 20 à 47, 20 min 25), enfin les restaurants du TP et les deux diapos « À vous » (diapos 48 à 50, 2 min 5) ;
+- second temps, quand la majorité du groupe attaque la partie 5 : diapos 51 à 61 (géospatial, Java et Javalin, « À retenir », « Des questions ? ») en 7 min 30. Les diapos Java servent aussi de référence pour la partie 6, faite en autonomie.
 
-Si le temps manque : les diapos 16 (variante B, une moyenne par capteur), 47 (les restaurants, décrits dans l'énoncé) et 43 (le schéma de l'index composé, que la règle ESR reprend) se lisent vite.
+Si le temps manque : les diapos 16 (variante B, une moyenne par capteur), 48 (les restaurants, décrits dans l'énoncé) et 44 (le schéma de l'index composé, que la règle ESR reprend) se lisent vite.
 
 Le rattrapage est le second temps de la séance 2, qui n'a pas pu être fait : ses diapos sont celles du support S2 (diapos 25 à 41), reprises telles quelles sur les capteurs, avec leurs renvois aux exercices 60 à 67 du TP1. Il installe la lecture qui sert ensuite toute la séance : avant chaque étape, combien de documents entrent, combien sortent, de quelle forme.
 
-Le fil du premier temps est la grille de la diapo 22 : onze questions du tableau de bord, chacune résolue par une étape nouvelle. Chaque diapo des parties 1 à 4 porte une étiquette « 🎯 Question N », avec le nombre de documents qui entrent et qui sortent ; « À retenir » (diapo 46) est la grille remplie.
+Le fil du premier temps est la grille de la diapo 22 : onze questions du tableau de bord, chacune résolue par une étape nouvelle. Chaque diapo des parties 1 à 4 porte une étiquette « 🎯 Question N », avec le nombre de documents qui entrent et qui sortent ; « À retenir » (diapo 47) est la grille remplie.
 
-Une prédiction par partie (diapo question, puis diapo réponse) : diapos 7-8 au rattrapage, 26-27, 30-31, 35-36, 41-42, puis 52-53 et 57-58 au second temps.
+Une prédiction par partie (diapo question, puis diapo réponse) : diapos 7-8 au rattrapage, 26-27, 30-31, 36-37, 42-43, puis 53-54 et 58-59 au second temps.
 
 L'annexe, après les Crédits, n'est pas projetée : champs et documents, rangs ($denseRank), fenêtre en image, index et lecture d'un plan, comptage par $cond, règles secondaires de $bucket, lecture d'un $facet, pilote Java, paramètres et statuts d'une route, types BSON. $merge (bonus 4 du TP2) et $jsonSchema (TP3) sont enseignés au point cours S4 : ils ne sont plus dans ce support.
 
@@ -1103,9 +1103,9 @@ p.note-dates { font-size: 0.62em; margin: 0.35rem 0 0; }
 
 La même collection films qu'en S1 et S2, troisième état : plate en S1, imbriquée en S2 (realisation: { nom, pays }), référencée en S3 (realisateur: "Miyazaki", et le pays dans realisateurs). Ce sont aussi les films d'entraînement de l'énoncé et des skills du tuteur (approfondir-une-notion, quiz-thematique) ; Totoro n'y est pas. Chaque film a un _id ObjectId généré, que les diapos masquent.
 
-Kassovitz manque exprès dans realisateurs : c'est le film sans correspondance de la jointure (diapo 35, « La Haine » reçoit un tableau vide). Le dire ici évite qu'on le prenne pour un oubli.
+Kassovitz manque exprès dans realisateurs : c'est le film sans correspondance de la jointure (diapo 36, « La Haine » reçoit un tableau vide). Le dire ici évite qu'on le prenne pour un oubli.
 
-Les notes sont rangées de la plus ancienne à la plus récente (presse, puis public). Les dates ne servent qu'à la diapo 33 (« la tendance ») ; le bloc de l'énoncé, sans dates, suffit pour toutes les autres, et leurs résultats sont identiques.
+Les notes sont rangées de la plus ancienne à la plus récente (presse, puis public). Les dates ne servent qu'à la diapo 34 (« la tendance ») ; le bloc de l'énoncé, sans dates, suffit pour toutes les autres, et leurs résultats sont identiques.
 
 Script à coller dans essais.mongodb.js pour rejouer toutes les diapos (il vide d'abord les deux collections) :
 
@@ -1636,23 +1636,86 @@ La clé à plusieurs champs a été vue en début de séance (diapo 11, « Garde
 
 ---
 
+<p class="etiquette">🎯 Question 5 · rang dans l'année · 4 → 3 documents</p>
+
+## Le rang de chaque film dans son année : `$group` ne suffit pas
+
+<style scoped>
+.cols pre { margin: 0; }
+.cols p.etiquette { margin-top: 0; }
+.cols > div { display: flex; flex-direction: column; }
+.cols > div > pre { flex: 1; }
+table { display: table; width: 100%; font-size: 0.72em; margin: 0; }
+td:nth-child(2), td:nth-child(3), td:nth-child(4) { text-align: center; }
+</style>
+
+<div class="box" style="margin-top: 0; font-size: 0.8em;">
+
+**Ce qu'on veut** : pour chaque film, son **rang** dans son année de sortie, du plus long au plus court. Les **4 films**, chacun avec son rang.
+
+</div>
+
+<div class="cols" style="margin-top: 0.5rem; align-items: stretch;">
+<div>
+<p class="etiquette">Ce qu'on attend : 4 films</p>
+
+| titre | annee | duree | rang |
+|---|---|---|---|
+| La Haine | 1995 | 98 | 1 |
+| Les Glaneurs et la Glaneuse | 2000 | 82 | 1 |
+| Le Voyage de Chihiro | 2001 | 125 | 1 |
+| Amélie Poulain | 2001 | 122 | **2** |
+
+</div>
+<div>
+<p class="etiquette">Le réflexe : un regroupement par année</p>
+
+```js
+db.films.aggregate([
+  { $group: { _id: "$annee",              // 4 → 3
+              plus_long: { $max: "$duree" } } },
+  { $sort: { _id: 1 } } ])
+// { _id: 1995, plus_long: 98 }
+// { _id: 2000, plus_long: 82 }
+// { _id: 2001, plus_long: 125 }
+```
+
+</div>
+</div>
+
+<div class="warn" style="margin-top: 0.6rem; font-size: 0.8em;">
+
+**3 documents au lieu de 4.** Un regroupement **fusionne** les films d'une même année : les titres ont disparu, et Amélie avec eux. Il faut calculer **sur le groupe**, sans fusionner les films.
+
+</div>
+
+<!--
+(30 s)
+
+Le besoin d'abord, avec le résultat attendu (exemple de l'énoncé) : 4 films, Amélie 2e de 2001 derrière Chihiro. Le réflexe, un $group par année, rend 3 documents (obtenu sur MongoDB 9.0.4) : le titre a disparu, et Amélie aussi. On veut un calcul sur le groupe sans fusionner les documents : c'est ce que fait la diapo suivante.
+-->
+
+---
+
 <p class="etiquette">🎯 Question 5 · rang dans l'année · 4 → 4 documents</p>
 
-## `$setWindowFields` : partitionner, trier, calculer
+## Le rang de chaque film dans son année : `$setWindowFields`
+
+<p class="petit" style="margin: 0 0 0.2rem;">Une <b>fenêtre</b> calcule sur le groupe <b>sans fusionner</b> les films, en trois temps : partitionner, trier, calculer.</p>
 
 <img src="assets/schemas/s3-fenetre-rang.svg" alt="$setWindowFields en trois temps sur les 4 films. 1, partitionBy: &quot;$annee&quot; : trois groupes, 1995 (La Haine), 2000 (Glaneurs), 2001 (Amélie et Chihiro, dans un ordre quelconque). 2, sortBy: { duree: -1 } : en 2001, Chihiro (125 min) passe avant Amélie (122 min). 3, output: { rang: { $rank: {} } } : chaque film reçoit son rang dans son groupe, La Haine 1, Glaneurs 1, Chihiro 1, Amélie 2. En SQL : RANK() OVER (PARTITION BY annee ORDER BY duree DESC)." style="display:block; width:100%; margin:0.1rem auto 0;">
 
 ```js
-{ $setWindowFields: { partitionBy: "$annee", sortBy: { duree: -1 },
+{ $setWindowFields: { partitionBy: "$annee", sortBy: { duree: -1 },     // 4 → 4
                       output: { rang: { $rank: {} } } } }
 ```
 
-<p class="petit">Un <code>&#36;group</code> par année rendrait 3 documents, sans les titres. Ici, les 4 films ressortent, avec tous leurs champs et <code>rang</code>. Deux ex aequo ont le même rang, puis un rang est sauté (annexe : <code>&#36;denseRank</code>).</p>
+<p class="petit">Les 4 films ressortent, avec tous leurs champs et <code>rang</code>. Deux ex aequo ont le même rang, puis un rang est sauté (annexe : <code>&#36;denseRank</code>).</p>
 
 <!--
-(1 min 15)
+(1 min)
 
-Le besoin : le rang de chaque film dans son année. Le réflexe, un $group par année (avec $max: "$duree"), rend 3 documents, { _id: 1995, plus_long: 98 }, { _id: 2000, plus_long: 82 }, { _id: 2001, plus_long: 125 } (obtenu sur MongoDB 9.0.4) : le titre a disparu, et Amélie aussi. On veut un calcul sur le groupe sans fusionner les documents : en SQL, RANK() OVER (PARTITION BY annee ORDER BY duree DESC), les fonctions de fenêtre de R4.03.
+La réponse à la diapo précédente : un calcul sur le groupe, sans fusionner les documents. En SQL, RANK() OVER (PARTITION BY annee ORDER BY duree DESC), les fonctions de fenêtre de R4.03.
 
 Dérouler les trois temps de gauche à droite : partitionBy découpe en groupes (sans lui, un seul groupe), sortBy ordonne chaque groupe (avant le tri, Amélie et Chihiro arrivent dans un ordre quelconque), output nomme le champ ajouté et dit comment le calculer.
 
@@ -1959,7 +2022,7 @@ Un index coûte de la place et du travail à chaque écriture. Il **reste** d'un
 <!--
 (1 min 5)
 
-Ici les vraies données, comme dans l'énoncé (Exemple C du playground) : sur 4 films, rien ne se voit ; sur 25 359 restaurants, si. La collection restaurants n'est présentée qu'à la diapo 47, avant « À vous » : ici, dire seulement qu'il s'agit des 25 359 restaurants de New York du TP. Chiffres obtenus sur MongoDB 9.0.4, base tp2 : sans index, COLLSCAN, nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 ; avec { borough: 1 }, FETCH ← IXSCAN (index borough_1), 2338 partout. Plus de 90 % du travail était perdu sans index.
+Ici les vraies données, comme dans l'énoncé (Exemple C du playground) : sur 4 films, rien ne se voit ; sur 25 359 restaurants, si. La collection restaurants n'est présentée qu'à la diapo 48, avant « À vous » : ici, dire seulement qu'il s'agit des 25 359 restaurants de New York du TP. Chiffres obtenus sur MongoDB 9.0.4, base tp2 : sans index, COLLSCAN, nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 ; avec { borough: 1 }, FETCH ← IXSCAN (index borough_1), 2338 partout. Plus de 90 % du travail était perdu sans index.
 
 "executionStats" exécute la requête et compte ; explain() seul ne donne que le plan (vérifié : pas de champ executionStats). Lire le plan de l'intérieur vers l'extérieur : l'étape la plus imbriquée (inputStage) s'exécute en premier. executionTimeMillis varie d'une exécution à l'autre ; les compteurs, non.
 
@@ -2235,11 +2298,11 @@ Partie 6, Java et Javalin (1 h à 1 h 15). Quatre bonus, hors barème.
 <!--
 (50 s)
 
-Fin du premier temps : diapos 1 à 47 en 37 min 45 (dont le rattrapage, 15 min 30, et les restaurants du TP, diapo 47), plus les deux diapos « À vous » (50 s + 30 s), soit 39 min 5. Second temps (diapos 50 à 60) : 7 min 30.
+Fin du premier temps : diapos 1 à 48 en 38 min (dont le rattrapage, 15 min 30, et les restaurants du TP, diapo 48), plus les deux diapos « À vous » (50 s + 30 s), soit 39 min 20. Second temps (diapos 51 à 61) : 7 min 30.
 
 Trois rendus au plus : fin de séance 3, un rendu intermédiaire facultatif, puis le rendu final au plus tard le dimanche 13 décembre 2026 à 23 h 59. r510-sauver sauvegarde sans noter ; seul r510-rendre déclenche la correction.
 
-Le minutage suppose le premier temps du point cours déjà fait (39 min 5, rattrapage compris) : 15 + 50 + 35 + 30 + 30 + 10 = 2 h 50 de travail, plus le point cours ; il reste un peu plus d'une demi-heure de marge sur les 4 heures. La partie 6 (exercices 15 à 18) se termine en autonomie ; les diapos 55 à 58 et l'annexe servent de référence. Le bonus 4 ($merge) sera vu au point cours S4.
+Le minutage suppose le premier temps du point cours déjà fait (39 min 20, rattrapage compris) : 15 + 50 + 35 + 30 + 30 + 10 = 2 h 50 de travail, plus le point cours ; il reste un peu plus d'une demi-heure de marge sur les 4 heures. La partie 6 (exercices 15 à 18) se termine en autonomie ; les diapos 56 à 59 et l'annexe servent de référence. Le bonus 4 ($merge) sera vu au point cours S4.
 
 Lancer ./mvnw -q compile dès la mise en place : le premier lancement télécharge Maven et les dépendances (une à deux minutes).
 -->
