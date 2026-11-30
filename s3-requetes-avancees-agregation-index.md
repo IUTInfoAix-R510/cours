@@ -60,7 +60,7 @@ Les exemples portent sur les capteurs de la séance 2 (rattrapage, base demo) pu
 
 <div class="bandeau" style="font-size: 0.9em;">
 
-❓ Quelles **questions** lui poser, comment y répondre **vite**, comment le **servir** ?
+❔ Quelles **questions** lui poser, comment y répondre **vite**, comment le **servir** ?
 
 </div>
 
@@ -105,8 +105,9 @@ Les objectifs 1 à 4 reprennent les « Objectif » des parties de l'énoncé, re
 # ⚙️ Premiers pipelines d'agrégation
 
 <style scoped>
-.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
-.g2 p { margin: 0.3em 0; }
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
 </style>
 
 Comment calculer une **moyenne** sur des mesures rangées dans un tableau ?
@@ -1094,8 +1095,9 @@ Transition vers la séance 3 : les nouvelles étapes ($expr dans un filtre, $add
 # 📊 Le tableau de bord d'une cinémathèque
 
 <style scoped>
-.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
-.g2 p { margin: 0.3em 0; }
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
 </style>
 
 Quelles **questions** lui poser, comment y répondre **vite**, comment le **servir** ?
@@ -1240,8 +1242,9 @@ Les questions suivent les parties de l'énoncé (1 et 2 : partie 1 ; 3 à 7 : pa
 # Partie 1 - 🔎 Requêtes avancées
 
 <style scoped>
-.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
-.g2 p { margin: 0.3em 0; }
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
 </style>
 
 Quels films la presse a-t-elle préférés au public ? Quelles fiches sont mal saisies ?
@@ -1279,18 +1282,14 @@ Même titre que la partie 1 de l'énoncé du TP2 (ex. 1 à 3). Deux premières q
 <style scoped>
 table { display: table; width: 100%; font-size: 0.66em; margin: 0; }
 td:nth-child(2), td:nth-child(3), td:nth-child(4) { text-align: center; }
-.cols pre { margin: 0 0 0.4rem; }
-.cols p.etiquette { margin-top: 0; }
+.cols p.etiquette { margin: 0 0 0.25em; }
+.cols table { flex: 1; }
 .warn ul { margin: 0.2em 0 0; }
-.cols > div:last-child { display: flex; flex-direction: column; justify-content: space-between; }
-.cols > div:last-child > div > p.etiquette, .cols > div:last-child > div > pre { margin-top: 0; margin-bottom: 0.25em; }
-.cols > div:last-child > div:last-child > pre, .cols > div:first-child > pre:last-of-type { margin-bottom: 0; }
 .warn p { margin: 0; }
 </style>
 
-<div class="cols" style="align-items: stretch;">
+<div class="cols egal">
 <div>
-
 <p class="etiquette">Ce qu'on attend : 2 films</p>
 
 | titre | presse | public | attendu |
@@ -1300,16 +1299,7 @@ td:nth-child(2), td:nth-child(3), td:nth-child(4) { text-align: center; }
 | La Haine | 5 | 2 | **oui** |
 | Amélie Poulain | | | non |
 
-<p class="etiquette" style="margin-top: 0.6rem;">En SQL : deux colonnes de la même ligne</p>
-
-```sql
-SELECT titre FROM films
-WHERE note_presse > note_public;   -- 2 lignes
-```
-
 </div>
-<div>
-
 <div>
 <p class="etiquette">Le filtre du TP1, avec la notation pointée</p>
 
@@ -1318,6 +1308,18 @@ db.films.find(
   { "notes.0.note": { $gt: "$notes.1.note" } },
   { _id: 0, titre: 1 })
 // []
+```
+
+</div>
+</div>
+
+<div class="cols egal" style="margin-top: 0.6rem;">
+<div>
+<p class="etiquette">En SQL : deux colonnes de la même ligne</p>
+
+```sql
+SELECT titre FROM films
+WHERE note_presse > note_public;   -- 2 lignes
 ```
 
 </div>
@@ -1330,11 +1332,9 @@ db.films.find(
 ```
 
 </div>
-
-</div>
 </div>
 
-<div class="warn" style="margin-top: 0.8rem; padding-top: 0.5rem; padding-bottom: 0.5rem;">
+<div class="warn" style="margin-top: 0.7rem; padding-top: 0.5rem; padding-bottom: 0.5rem;">
 
 **Ni erreur, ni résultat.**
 
@@ -1358,7 +1358,7 @@ Le $ n'est interprété comme « valeur du champ » que dans une expression d'ag
 
 ## Comparer deux notes du même film : `$expr`
 
-<img src="assets/schemas/s3-expr.svg" alt="Sur le même film, La Haine. À gauche, le filtre de la diapo 24, { &quot;notes.0.note&quot;: { $gt: &quot;$notes.1.note&quot; } }, compare une valeur du document (la première note, 5) à une constante écrite dans la requête, le texte &quot;$notes.1.note&quot; : faux, le film est écarté. À droite, { $expr: { $gt: [A, B] } } compare deux valeurs du même document : A, la première note (5), et B, la dernière (2) ; 5 > 2, vrai, le film est retenu." style="display:block; width:88%; margin:0 auto;">
+<img src="assets/schemas/s3-expr.svg" alt="Sur le même film, La Haine. À gauche, le filtre de la diapo 24, { &quot;notes.0.note&quot;: { $gt: &quot;$notes.1.note&quot; } }, compare une valeur du document (la première note, 5) à une constante écrite dans la requête, le texte &quot;$notes.1.note&quot; : faux, le film est écarté. À droite, { $expr: { $gt: [A, B] } } compare deux valeurs du même document : A, la première note (5), et B, la dernière (2) ; 5 > 2, vrai, le film est retenu." style="display:block; width:100%; margin:0 auto;">
 
 <div class="dense">
 
@@ -1381,12 +1381,7 @@ db.films.find(
 
 <div class="warn" style="font-size: 0.74em; padding-top: 0.4em; padding-bottom: 0.4em;">
 
-**Piège** : pas d'indice dans un chemin d'**expression**. Pour un élément, `$arrayElemAt` (`0` le premier, `-1` le dernier).
-
-```js
-"$notes.0.note"                        // [], sans erreur
-{ $arrayElemAt: ["$notes.note", 0] }   // 5, pour La Haine
-```
+**Piège** : pas d'indice dans un chemin d'**expression** : `"$notes.0.note"` y vaut `[]`, sans erreur. Pour un élément, `$arrayElemAt` (`0` le premier, `-1` le dernier).
 
 </div>
 
@@ -1519,8 +1514,9 @@ C'est l'exercice 3 : une consigne qui dit « enregistré à null (le champ exist
 # Partie 2 - 🧮 Calculer
 
 <style scoped>
-.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
-.g2 p { margin: 0.3em 0; }
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
 </style>
 
 Pour chaque film : combien de notes, quel rang dans son année ? Et la tendance, mois après mois ?
@@ -1561,7 +1557,7 @@ Même titre que la partie 2 de l'énoncé (ex. 4 à 6) : $addFields et fenêtres
 
 <p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : le nombre de notes de chaque film, sans perdre ses autres champs.</p>
 
-<img src="assets/schemas/s3-addfields.svg" alt="Le film Chihiro avant et après $addFields: { nb_notes: { $size: &quot;$notes&quot; } }. L'expression &quot;$notes&quot; donne la valeur du champ notes, un tableau de 2 documents ; $size donne sa taille, 2. Après l'étape, les champs du film sont toujours là, et nb_notes: 2 est ajouté à la fin." style="display:block; width:92%; margin:0 auto;">
+<img src="assets/schemas/s3-addfields.svg" alt="Le film Chihiro avant et après $addFields: { nb_notes: { $size: &quot;$notes&quot; } }. L'expression &quot;$notes&quot; donne la valeur du champ notes, un tableau de 2 documents ; $size donne sa taille, 2. Après l'étape, les champs du film sont toujours là, et nb_notes: 2 est ajouté à la fin." style="display:block; width:100%; margin:0 auto;">
 
 <div class="dense">
 
@@ -1614,13 +1610,13 @@ table { display: table; width: 100%; font-size: 0.72em; margin: 0; }
 td:nth-child(2) { text-align: center; font-weight: bold; color: #c0392b; }
 </style>
 
-<div class="box" style="margin-top: 0; font-size: 0.8em;">
+<div class="box" style="font-size: 0.8em;">
 
 **Ce qu'on veut**, pour la presse et pour le public : combien d'années de sortie sont notées, et la meilleure moyenne d'une année. Il faut **deux regroupements** : par source et par année, puis par source.
 
 </div>
 
-<div class="cols" style="margin-top: 0.5rem; align-items: stretch;">
+<div class="cols egal">
 <div>
 <p class="etiquette">Premier regroupement : par source et par année</p>
 
@@ -1649,10 +1645,9 @@ db.films.aggregate([
 </div>
 </div>
 
-<p class="etiquette" style="margin-top: 0.6rem;">Second regroupement, par source : quelle clé ? Que rend chacune ?</p>
-
-<div class="cols" style="grid-template-columns: 1.5fr 1fr; align-items: center;">
+<div class="cols egal">
 <div>
+<p class="etiquette">Second regroupement, par source : quelle clé ?</p>
 
 ```js
 { $group: { _id: /* ? */,
@@ -1661,7 +1656,8 @@ db.films.aggregate([
 ```
 
 </div>
-<div>
+<div style="justify-content: flex-end;">
+<p class="etiquette">Que rend chacune ?</p>
 
 | `_id` | Prédiction |
 |---|---|
@@ -1752,6 +1748,8 @@ La clé à plusieurs champs a été vue en début de séance (diapo 11, « Garde
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">🎯 Question 5 · rang dans l'année · 4 → 3 documents</p>
 
 ## Le rang de chaque film dans son année : `$group` ne suffit pas
@@ -1812,6 +1810,8 @@ Le besoin d'abord, avec le résultat attendu (exemple de l'énoncé) : 4 films, 
 -->
 
 ---
+
+<!-- _class: aere -->
 
 <p class="etiquette">🎯 Question 5 · rang dans l'année · 4 → 4 documents</p>
 
@@ -1906,6 +1906,8 @@ Le lien avec la question 5 : la même étape, $setWindowFields, mais sans partit
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">🎯 Question 7 · notes par mois · 5 → 4 documents</p>
 
 ## Notes par mois : regrouper avec `$dateTrunc`
@@ -1958,8 +1960,9 @@ L'exercice 6 a besoin de $dateTrunc et d'une fenêtre, sur une autre question : 
 # Partie 3 - 🔗 Joindre, classer, résumer
 
 <style scoped>
-.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
-.g2 p { margin: 0.3em 0; }
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
 </style>
 
 De quel pays sont les réalisateurs ? Combien de films courts, moyens, longs ? Et tout le tableau de bord en une requête ?
@@ -2147,7 +2150,7 @@ Règles en annexe : une tranche vide n'apparaît pas ; sans default, un document
 
 <p class="etiquette" style="margin-top: 0.4rem; margin-bottom: 0;">Avec <code>&#36;facet</code> : un sous-pipeline par résumé, un seul document en sortie</p>
 
-<img src="assets/schemas/s3-facet.svg" alt="Mécanisme de $facet sur les 4 films. Le $facet donne une copie des 4 films à chacune de ses deux facettes. par_annee applique $group par année puis $sort ; plus_long applique $sort par durée décroissante, $limit 1, puis $project du titre. En sortie, un seul document, un champ par facette, chacun un tableau : par_annee vaut [ { _id: 1995, nb: 1 }, { _id: 2000, nb: 1 }, { _id: 2001, nb: 2 } ] et plus_long vaut [ { titre: 'Le Voyage de Chihiro' } ]." style="display:block; width:80%; margin:0 auto;">
+<img src="assets/schemas/s3-facet.svg" alt="Mécanisme de $facet sur les 4 films. Le $facet donne une copie des 4 films à chacune de ses deux facettes. par_annee applique $group par année puis $sort ; plus_long applique $sort par durée décroissante, $limit 1, puis $project du titre. En sortie, un seul document, un champ par facette, chacun un tableau : par_annee vaut [ { _id: 1995, nb: 1 }, { _id: 2000, nb: 1 }, { _id: 2001, nb: 2 } ] et plus_long vaut [ { titre: 'Le Voyage de Chihiro' } ]." style="display:block; width:100%; margin:0 auto;">
 
 <div class="dense">
 
@@ -2187,8 +2190,9 @@ Lien avec l'exercice 9, le tableau de bord de Brooklyn : un filtre commun avant 
 # Partie 4 - ⚡ Index
 
 <style scoped>
-.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
-.g2 p { margin: 0.3em 0; }
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
 </style>
 
 Le tableau de bord rame : comment savoir ce qu'une requête **lit**, et lui éviter de tout lire ?
@@ -2225,7 +2229,7 @@ Même titre que la partie 4 de l'énoncé (ex. 10 à 12) : explain() et règle E
 
 <p class="petit" style="margin: 0 0 0.2rem; font-size: 0.8em;">🗽 Sur 4 films, rien n'est lent. Pour cette diapo seulement, on mesure sur les données du TP : les <b>25 359 restaurants de New York</b>, dont 2 338 dans le Bronx. Retour aux films ensuite.</p>
 
-<img src="assets/schemas/s3-explain.svg" alt="Extraits de db.restaurants.find({ borough: &quot;Bronx&quot; }).explain(&quot;executionStats&quot;). Sans index, winningPlan n'a qu'une étape, COLLSCAN ; nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 : 23 021 documents lus pour rien. Avec l'index { borough: 1 }, winningPlan a pour étape FETCH, dont l'entrée (inputStage) est IXSCAN sur l'index borough_1, exécutée en premier ; nReturned 2338, totalKeysExamined 2338, totalDocsExamined 2338 : aucun document lu pour rien." style="display:block; width:86%; margin:0 auto;">
+<img src="assets/schemas/s3-explain.svg" alt="Extraits de db.restaurants.find({ borough: &quot;Bronx&quot; }).explain(&quot;executionStats&quot;). Sans index, winningPlan n'a qu'une étape, COLLSCAN ; nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 : 23 021 documents lus pour rien. Avec l'index { borough: 1 }, winningPlan a pour étape FETCH, dont l'entrée (inputStage) est IXSCAN sur l'index borough_1, exécutée en premier ; nReturned 2338, totalKeysExamined 2338, totalDocsExamined 2338 : aucun document lu pour rien." style="display:block; width:100%; margin:0 auto;">
 
 <div class="dense">
 
@@ -2241,7 +2245,7 @@ db.restaurants.find({ borough: "Bronx" }).explain("executionStats")   // avec l'
 .g2 > div { padding-top: 0.4em; padding-bottom: 0.4em; margin: 0; }
 </style>
 
-<div class="box" style="font-size: 0.8em; margin-top: 0.4rem;">
+<div class="box" style="font-size: 0.76em; margin-top: 0.3rem; padding-top: 0.4em; padding-bottom: 0.4em;">
 
 Un **index** : les valeurs du champ, **triées**, chacune avec l'adresse de son document. `IXSCAN` parcourt l'index, `FETCH` lit les documents pointés.
 
@@ -2259,28 +2263,31 @@ Le mécanisme, dessiné sur les films (COLLSCAN contre IXSCAN puis FETCH), est e
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">🎯 Question 11 · lus contre renvoyés</p>
 
 ## Une condition hors de l'index : combien de documents lus ?
 
 <style scoped>
 .cols { align-items: stretch; }
-.cols pre { margin: 0 0 0.5rem; }
 .cols p.etiquette { margin-top: 0; }
 table { display: table; width: 100%; font-size: 0.74em; margin: 0; }
 th, td { white-space: nowrap; }
 .cols td, .cols th { padding-top: 0.45em; padding-bottom: 0.45em; }
-.predire td:nth-child(2) { text-align: center; font-weight: bold; }
-.predire tr:nth-child(n+2) td:nth-child(2) { color: #c0392b; }
+.predire td, .predire th { text-align: center; }
+.predire td { font-weight: bold; }
+.predire td:nth-child(n+3) { color: #c0392b; }
+.cols pre { margin: 0; }
 </style>
 
-<div class="box" style="margin-top: 0; font-size: 0.8em;">
+<div class="box" style="font-size: 0.8em;">
 
 **Ce qu'on cherche** : l'index ne porte que sur l'année, mais la requête filtre sur l'année **et** le réalisateur. Pour renvoyer un seul film, que lit MongoDB ?
 
 </div>
 
-<div class="cols" style="margin-top: 0.5rem;">
+<div class="cols egal">
 <div>
 <p class="etiquette">Les 4 films, dans l'ordre de l'index <code>annee</code></p>
 
@@ -2293,24 +2300,25 @@ th, td { white-space: nowrap; }
 
 </div>
 <div>
-<p class="etiquette">La requête, et ses compteurs</p>
+<p class="etiquette">La requête</p>
 
 ```js
 db.films.createIndex({ annee: 1 })
-db.films.find({ annee: 2001, realisateur: "Jeunet" })
-  .explain("executionStats").executionStats
+db.films.find({ annee: 2001,
+                realisateur: "Jeunet" })
+  .explain("executionStats")
+  .executionStats
 ```
+
+</div>
+</div>
 
 <div class="predire">
 
-| Compteur | Prédiction |
-|---|---|
-| `nReturned` (renvoyés) | 1 |
-| `totalKeysExamined` (clés lues) | ? |
-| `totalDocsExamined` (documents lus) | ? |
+| Compteur | `nReturned` (renvoyés) | `totalKeysExamined` (clés lues) | `totalDocsExamined` (documents lus) |
+|---|---|---|---|
+| Prédiction | 1 | ? | ? |
 
-</div>
-</div>
 </div>
 
 <!--
@@ -2709,8 +2717,9 @@ Les quiz de fin de partie restent dans l'énoncé (« Fais-moi un quiz sur… »
 # Reprise : partie 5 - 🗺️ Géospatial
 
 <style scoped>
-.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
-.g2 p { margin: 0.3em 0; }
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
 </style>
 
 Une question de plus au tableau de bord : **où** ?
@@ -2869,8 +2878,9 @@ $geoWithin et $geoIntersects fonctionnent sans index ; un index 2dsphere les acc
 # Partie 6 - ☕ Du shell au code
 
 <style scoped>
-.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
-.g2 p { margin: 0.3em 0; }
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
 </style>
 
 Comment **servir** le tableau de bord : une URL, une requête Java, une réponse JSON ?

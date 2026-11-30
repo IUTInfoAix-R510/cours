@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 258" font-family="sans-serif" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1151 258" font-family="sans-serif" role="img" aria-labelledby="t">
   <title id="t">Extraits de db.restaurants.find({ borough: "Bronx" }).explain("executionStats"). Sans index, winningPlan n'a qu'une étape, COLLSCAN, qui parcourt toute la collection ; nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 : 23 021 documents lus pour rien. Avec l'index { borough: 1 }, winningPlan a pour étape FETCH, qui lit les documents pointés, et pour entrée (inputStage) IXSCAN sur l'index borough_1, exécutée en premier : le plan se lit de l'intérieur vers l'extérieur. nReturned 2338, totalKeysExamined 2338, totalDocsExamined 2338 : aucun document lu pour rien.</title>
 
   <!-- sans index -->
-  <rect x="2" y="2" width="380" height="254" rx="10" fill="#f0f4f8" stroke="#b8c4cf" stroke-width="2"/>
+  <rect x="2" y="2" width="420" height="254" rx="10" fill="#f0f4f8" stroke="#b8c4cf" stroke-width="2"/>
   <text x="16" y="30" font-size="20" font-weight="bold" fill="#c0392b">Sans index</text>
   <g font-family="monospace" font-size="18" fill="#333">
     <text x="16" y="64">winningPlan: {</text>
@@ -17,23 +17,23 @@
   </g>
 
   <!-- avec index -->
-  <rect x="398" y="2" width="590" height="254" rx="10" fill="#f0f4f8" stroke="#b8c4cf" stroke-width="2"/>
-  <text x="412" y="30" font-size="20" font-weight="bold" fill="#00684a">Avec l'index <tspan font-family="monospace">{ borough: 1 }</tspan></text>
+  <rect x="498" y="2" width="651" height="254" rx="10" fill="#f0f4f8" stroke="#b8c4cf" stroke-width="2"/>
+  <text x="512" y="30" font-size="20" font-weight="bold" fill="#00684a">Avec l'index <tspan font-family="monospace">{ borough: 1 }</tspan></text>
   <g font-family="monospace" font-size="18" fill="#333">
-    <text x="412" y="64">winningPlan: {</text>
-    <text x="432" y="90">stage: <tspan font-weight="bold" fill="#00684a">'FETCH'</tspan>,</text>
-    <text x="432" y="116">inputStage: {</text>
-    <text x="452" y="142">stage: <tspan font-weight="bold" fill="#00684a">'IXSCAN'</tspan>,</text>
-    <text x="452" y="168">indexName: 'borough_1' } }</text>
-    <text x="412" y="198">nReturned: 2338</text>
-    <text x="412" y="222">totalKeysExamined: 2338</text>
-    <text x="412" y="246">totalDocsExamined: <tspan font-weight="bold" fill="#00684a">2338</tspan></text>
+    <text x="512" y="64">winningPlan: {</text>
+    <text x="532" y="90">stage: <tspan font-weight="bold" fill="#00684a">'FETCH'</tspan>,</text>
+    <text x="532" y="116">inputStage: {</text>
+    <text x="552" y="142">stage: <tspan font-weight="bold" fill="#00684a">'IXSCAN'</tspan>,</text>
+    <text x="552" y="168">indexName: 'borough_1' } }</text>
+    <text x="512" y="198">nReturned: 2338</text>
+    <text x="512" y="222">totalKeysExamined: 2338</text>
+    <text x="512" y="246">totalDocsExamined: <tspan font-weight="bold" fill="#00684a">2338</tspan></text>
   </g>
   <g font-size="18" fill="#555">
-    <text x="706" y="90"><tspan font-weight="bold" fill="#00684a">2.</tspan> lit les documents pointés</text>
-    <text x="706" y="142"><tspan font-weight="bold" fill="#00684a">1.</tspan> parcourt l'index, en premier</text>
-    <text x="706" y="246"><tspan font-weight="bold" fill="#00684a">aucun</tspan> document lu pour rien</text>
+    <text x="846" y="90"><tspan font-weight="bold" fill="#00684a">2.</tspan> lit les documents pointés</text>
+    <text x="846" y="142"><tspan font-weight="bold" fill="#00684a">1.</tspan> parcourt l'index, en premier</text>
+    <text x="846" y="246"><tspan font-weight="bold" fill="#00684a">aucun</tspan> document lu pour rien</text>
   </g>
-  <path d="M696,136 V96" fill="none" stroke="#00684a" stroke-width="2"/>
-  <path d="M690,104 L696,94 L702,104" fill="none" stroke="#00684a" stroke-width="2"/>
+  <path d="M836,136V96" fill="none" stroke="#00684a" stroke-width="2"/>
+  <path d="M830,104L836,94L842,104" fill="none" stroke="#00684a" stroke-width="2"/>
 </svg>
