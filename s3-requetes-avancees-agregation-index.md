@@ -68,11 +68,10 @@ Les exemples portent sur les capteurs de la séance 2 (rattrapage, base demo) pu
 <div class="carte vert">
 <b class="t">🎯 À la fin de la séance, vous saurez</b>
 
-1. **construire** un pipeline une étape à la fois (partie 7 du TP1) ;
-2. **filtrer** en comparant deux valeurs d'un document, sur des données sales (partie 1) ;
-3. **calculer** sans perdre les documents : champs ajoutés, rangs, tendances (partie 2) ;
-4. **joindre**, répartir en tranches, résumer en une requête (partie 3) ;
-5. **mesurer** une requête et choisir son index (partie 4), puis la **servir** en Java (partie 6).
+1. **construire** un pipeline (rattrapage du TP1), puis **filtrer**, **calculer** et **joindre** (parties 1 à 3) ;
+2. **mesurer** une requête et choisir son index (partie 4) ;
+3. **localiser** : des lieux dans une zone, la zone d'un lieu (partie 5) ;
+4. **servir** le tableau de bord en Java (partie 6).
 
 </div>
 <div class="carte">
@@ -93,7 +92,7 @@ Lire la question directrice : elle donne l'ordre de la séance. Le tableau de bo
 
 Le pipeline d'agrégation (partie 7 du TP1) n'a pas pu être présenté en séance 2 : on commence par lui (objectif 1), tel qu'il était prévu, sur les capteurs. Le reste de la séance ajoute des étapes à ce pipeline, et chacune se lit de la même façon : combien de documents entrent, combien sortent, de quelle forme.
 
-Les objectifs 2 à 5 reprennent les « Objectif » des parties de l'énoncé. $elemMatch revient tel quel à l'exercice 1 : sur les films, { "notes.source": "public", "notes.note": 5 } en trouve 2, $elemMatch 0 (énoncé, partie 1).
+Les objectifs 1 à 4 reprennent les « Objectif » des parties de l'énoncé, regroupés en quatre verbes : construire puis filtrer, calculer et joindre ; mesurer ; localiser ; servir. $elemMatch revient tel quel à l'exercice 1 : sur les films, { "notes.source": "public", "notes.note": 5 } en trouve 2, $elemMatch 0 (énoncé, partie 1).
 -->
 
 ---
@@ -121,12 +120,12 @@ Comment calculer une **moyenne** sur des mesures rangées dans un tableau ?
 
 <div class="g2">
 <div class="carte">
-<b class="t">Déjà vu en séance 2</b>
+<b class="t">Déjà vu</b>
 <p><code>find</code> · notation pointée · <code>&#36;elemMatch</code> · tableaux de documents</p>
 </div>
 <div class="carte vert">
-<b class="t">Nouvelles étapes</b>
-<p><code>&#36;match</code> · <code>&#36;group</code> · <code>&#36;unwind</code> · <code>&#36;project</code> · <code>&#36;sort</code> · <code>&#36;limit</code></p>
+<b class="t">Nouveau</b>
+<p>les étapes <code>&#36;match</code> · <code>&#36;group</code> · <code>&#36;unwind</code> · <code>&#36;project</code> · <code>&#36;sort</code> · <code>&#36;limit</code><br>les accumulateurs <code>&#36;sum</code>, <code>&#36;avg</code>, <code>&#36;first</code> · <code>&#36;round</code></p>
 </div>
 </div>
 
@@ -206,7 +205,7 @@ Montrer la démarche en direct : on écrit l'étape 1, on sélectionne, Ctrl+Alt
 
 ## Un pipeline enchaîne des étapes
 
-<img src="assets/schemas/s2-pipeline-principe.svg" alt="Dans le serveur MongoDB, les documents d'une collection traversent des étapes successives : étape 1, filtrer, il en reste moins ; étape 2, découper, il y en a plus ; étape 3, regrouper, il en reste deux, le résultat. Chaque étape reçoit les documents de la précédente et en produit de nouveaux." style="display:block; width:88%; margin:0.2em auto 0;">
+<img src="assets/schemas/s2-pipeline-principe.svg" alt="Dans le serveur MongoDB, les documents d'une collection traversent des étapes successives. L'étape 1, $match, filtre : il en reste moins. Les étapes suivantes restent à trouver, marquées d'un point d'interrogation, jusqu'au résultat. Chaque étape reçoit les documents de la précédente et en produit de nouveaux." style="display:block; width:88%; margin:0.2em auto 0;">
 
 <div class="cols-62" style="margin-top: 0.4rem; align-items: center;">
 <div class="dense">
@@ -294,7 +293,7 @@ Le $ en tête d'une chaîne désigne la valeur d'un champ du document entrant : 
 
 <p class="etiquette">⚙️ Étape 2 · regrouper, suite · 4 → 3 documents</p>
 
-## Et la température moyenne de chaque pièce ?
+## Moyenne par pièce : que vaut `moyenne` ?
 
 <div class="dense">
 
@@ -349,7 +348,7 @@ Réponses fréquentes à la prédiction : 20.75, le GROUP BY du SQL, (19.5 + 21 
 
 <p class="etiquette">⚙️ Étape 2 · regrouper, suite · 4 → 3 documents</p>
 
-## `moyenne: null` : `$avg` n'a reçu aucun nombre
+## Moyenne par pièce : `null`, `$avg` n'a reçu aucun nombre
 
 <div class="cols" style="grid-template-columns: 1fr 1fr; align-items: stretch;">
 <div class="dense">
@@ -484,7 +483,7 @@ Renvoi au TP1 : ex. 60, 63 et 64 (« il faut d'abord un document par couple... �
 <!--
 (1 min 15)
 
-Après $match et $unwind (étapes inchangées, non recopiées). La fin du piège : c'est le $group de la diapo « Et la température moyenne de chaque pièce ? », qui reçoit maintenant des mesures. Le Salon a 4 mesures : 3 du capteur C1 et 1 du capteur C4, soit (19.5 + 21 + 22.5 + 20) / 4 = 20.75. C'est la valeur de la carte verte de la diapo « moyenne: null ». Le même $sum: 1 donnait 2 pour le Salon avant $unwind (nb_capteurs, diapo « Regrouper par pièce ») : ce qu'il compte dépend des documents qui entrent. Le capteur d'humidité C2 a été écarté par le $match. Les documents d'entrée du schéma sont abrégés (champs h, etage et type omis).
+Après $match et $unwind (étapes inchangées, non recopiées). La fin du piège : c'est le $group de la diapo « Moyenne par pièce : que vaut `moyenne` ? », qui reçoit maintenant des mesures. Le Salon a 4 mesures : 3 du capteur C1 et 1 du capteur C4, soit (19.5 + 21 + 22.5 + 20) / 4 = 20.75. C'est la valeur de la carte verte de la diapo « moyenne: null ». Le même $sum: 1 donnait 2 pour le Salon avant $unwind (nb_capteurs, diapo « Regrouper par pièce ») : ce qu'il compte dépend des documents qui entrent. Le capteur d'humidité C2 a été écarté par le $match. Les documents d'entrée du schéma sont abrégés (champs h, etage et type omis).
 
 Sortie obtenue sur MongoDB 9.0.4 ; l'ordre des groupes change d'une exécution à l'autre (on y revient avec $sort).
 
@@ -616,7 +615,7 @@ etage: "$_id.etage"
 
 Après les étapes $match, $unwind et $group (avec $first). "$_id" désigne la valeur du champ _id produit par $group, ici le nom de la pièce : piece: "$_id" la recopie sous un nom parlant ; _id: 0 retire le champ d'origine, sinon la pièce apparaîtrait deux fois.
 
-À droite, la clé à plusieurs champs de la diapo précédente, _id: { piece: "$piece", etage: "$etage" } : vérifié sur MongoDB 9.0.4, { $project: { _id: 0, piece: "$_id.piece", etage: "$_id.etage", moyenne: { $round: ["$moyenne", 1] }, nb: 1 } } donne { piece: 'Salon', etage: 0, moyenne: 20.8, nb: 4 } (nb, inclus, sort en tête). C'est le chemin "$_id.x" qui revient avec les films en partie 2 de la séance 3.
+À droite, la clé à plusieurs champs de la diapo précédente, _id: { piece: "$piece", etage: "$etage" } : vérifié sur MongoDB 9.0.4, { $project: { _id: 0, piece: "$_id.piece", etage: "$_id.etage", moyenne: { $round: ["$moyenne", 1] }, nb: 1 } } donne { nb: 4, piece: 'Salon', etage: 0, moyenne: 20.8 } (nb, inclus, sort en tête). C'est le chemin "$_id.x" qui revient avec les films en partie 2 de la séance 3.
 
 $round arrondit 20.75 à 20.8. Les moyennes de $group restent exactes ; l'arrondi ne sert qu'à l'affichage, d'où sa place en fin de pipeline.
 
@@ -668,7 +667,7 @@ Sortie obtenue sur MongoDB 9.0.4 (trois documents, dans un ordre quelconque ; le
 </div>
 <div class="warn">
 
-Sans `$sort`, l'ordre des groupes **change d'une exécution à l'autre**. Un exercice qui impose un tri et reçoit le mauvais ordre : 🟡, la moitié des points.
+Sans `$sort`, l'ordre des groupes **change d'une exécution à l'autre**. Les bons documents dans le mauvais ordre : 🟡, la moitié des points au TP1, 2 sur 5 au TP2.
 
 </div>
 </div>
@@ -678,7 +677,7 @@ Sans `$sort`, l'ordre des groupes **change d'une exécution à l'autre**. Un exe
 
 Dernière étape : l'ordre des groupes de $group change d'une exécution à l'autre (sorties obtenues sur MongoDB 9.0.4 : Chambre, Salon, Cuisine, puis Cuisine, Salon, Chambre) ; { $sort: { moyenne: -1 } } le fixe : Salon, Cuisine, Chambre. Même convention 1 / -1 que sort() dans find : ORDER BY … ASC, DESC ; avec { moyenne: 1 }, Chambre, Cuisine, Salon (vérifié sur 9.0.4).
 
-Lien avec le TP : un exercice qui impose un tri et qui reçoit les bons documents dans le mauvais ordre ne rapporte que la moitié des points (🟡 dans r510-verifier).
+Lien avec le TP : pour un exercice qui impose un tri, les bons documents dans le mauvais ordre ne rapportent que la moitié des points au TP1, et 2 points sur 5 au TP2 (🟡 dans r510-verifier ; voir « Comment vous êtes évalués » dans l'énoncé du TP2).
 
 Pour la pagination d'une API (projet), $skip: n saute les n premiers documents : $sort, puis $skip, puis $limit.
 -->
@@ -902,7 +901,9 @@ Renvoi au TP1 : ex. 61 et 62 (« Ici, pas besoin de $group : chaque livre porte 
 
 <p class="etiquette">🔀 Variante C · les deux mesures les plus chaudes</p>
 
-## `$sort` et `$limit` : l'ordre des étapes compte
+## Les deux mesures les plus chaudes : trier, puis limiter
+
+<p class="petit" style="margin: 0 0 0.3rem;"><b>Ce qu'on veut</b> : les deux mesures les plus chaudes, toutes pièces confondues. Deux étapes, dans quel ordre ?</p>
 
 <div class="cols" style="align-items: start;">
 <div class="dense">
@@ -974,7 +975,7 @@ Renvoi au TP1 : ex. 62 (« Les 3 plus gros emprunteurs »).
 
 ---
 
-## Un résultat faux, sans erreur : que vérifier ?
+## Un résultat faux, sans erreur : que vérifier ?<span id="ancre-resultat-faux"></span>
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.78em; margin: 0.8rem 0 0; }
@@ -992,7 +993,7 @@ td:nth-child(1) { white-space: nowrap; }
 | `moyenne: null` | le tableau n'a pas été découpé : il manque `$unwind` | étape 2 |
 | `[]` | un `$match` sur un champ qui n'existe pas encore, placé avant `$group` | variante A |
 | pas les bons documents | `$limit` placé avant `$sort` | variante C |
-| `[]` | `"$piece"` dans un `$match` : une chaîne, pas la valeur du champ | `$expr`, TP2 |
+| `[]` | `"$piece"` dans un `$match` : une chaîne, pas la valeur du champ | partie 1, juste après |
 
 <div class="warn" style="margin-top: 0.8rem;">
 
@@ -1092,7 +1093,7 @@ Quelles **questions** lui poser, comment y répondre **vite**, comment le **serv
 <p>le pipeline d'agrégation, et pour chaque étape le compte « N → M documents »</p>
 </div>
 <div class="carte vert">
-<b class="t">Au programme de la séance 3</b>
+<b class="t">Nouveau</b>
 <p>parties 1 à 4 : filtrer, calculer, joindre, indexer<br>partie 5 : où ? · partie 6 : servir en Java</p>
 </div>
 </div>
@@ -1239,7 +1240,7 @@ Quels films la presse a-t-elle préférés au public ? Quelles fiches sont mal s
 </div>
 <div class="carte vert">
 <b class="t">Nouveau</b>
-<p><code>&#36;expr</code> : comparer deux champs du même document<br><code>&#36;type</code> : tester le type d'un champ</p>
+<p><code>&#36;expr</code> : comparer deux champs du même document<br><code>&#36;arrayElemAt</code> : un élément d'un tableau, dans une expression<br><code>&#36;type</code> : tester le type d'un champ</p>
 </div>
 </div>
 
@@ -1319,7 +1320,7 @@ db.films.find(
 
 - Dans un filtre, après `$gt`, on écrit une **valeur fixe** : `"$notes.1.note"` y reste un texte.
 - Une note n'est jamais comparée à du texte : avec `$lt`, c'est aussi `[]`.
-- Même piège que `"$piece"` dans un `$match` (diapo 18).
+- Même piège que `"$piece"` dans un `$match` (<a href="#ancre-resultat-faux">au rattrapage</a>).
 
 </div>
 
@@ -1501,12 +1502,12 @@ Pour chaque film : combien de notes, quel rang dans son année ? Et la tendance,
 
 <div class="g2">
 <div class="carte">
-<b class="t">Étapes déjà vues</b>
+<b class="t">Déjà vu</b>
 <p><code>&#36;match</code> · <code>&#36;unwind</code> · <code>&#36;group</code> · <code>&#36;project</code> · <code>&#36;sort</code> · <code>&#36;limit</code></p>
 </div>
 <div class="carte vert">
-<b class="t">Nouvelles étapes</b>
-<p><code>&#36;addFields</code> : ajouter un calcul<br><code>&#36;setWindowFields</code> : calculer sans regrouper</p>
+<b class="t">Nouveau</b>
+<p><code>&#36;addFields</code> : ajouter un calcul<br><code>&#36;setWindowFields</code> : calculer sans regrouper<br><code>window</code> : une fenêtre qui avance · <code>&#36;dateTrunc</code> : le mois d'une date</p>
 </div>
 </div>
 
@@ -1527,7 +1528,7 @@ Même titre que la partie 2 de l'énoncé (ex. 4 à 6) : $addFields et fenêtres
 .warn p { margin: 0; }
 </style>
 
-<p class="petit" style="margin: 0 0 0.3rem;">Une étape de pipeline : elle <b>ajoute</b> un champ calculé à chaque film, et garde tous les autres.</p>
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : le nombre de notes de chaque film, sans perdre ses autres champs.</p>
 
 <img src="assets/schemas/s3-addfields.svg" alt="Le film Chihiro avant et après $addFields: { nb_notes: { $size: &quot;$notes&quot; } }. L'expression &quot;$notes&quot; donne la valeur du champ notes, un tableau de 2 documents ; $size donne sa taille, 2. Après l'étape, les champs du film sont toujours là, et nb_notes: 2 est ajouté à la fin." style="display:block; width:92%; margin:0 auto;">
 
@@ -1948,7 +1949,7 @@ De quel pays sont les réalisateurs ? Combien de films courts, moyens, longs ? E
 
 <div class="g2">
 <div class="carte">
-<b class="t">Étapes déjà vues</b>
+<b class="t">Déjà vu</b>
 <p><code>&#36;match</code> · <code>&#36;unwind</code> · <code>&#36;group</code> · <code>&#36;project</code> · <code>&#36;sort</code> · <code>&#36;addFields</code> · <code>&#36;setWindowFields</code></p>
 </div>
 <div class="carte vert">
@@ -1969,7 +1970,9 @@ Même titre que la partie 3 de l'énoncé (ex. 7 à 9) : les briques d'un tablea
 
 ## Pays du réalisateur : `$lookup` le range dans un tableau
 
-<img src="assets/schemas/s3-lookup.svg" alt="Mécanisme de $lookup: { from: &quot;realisateurs&quot;, localField: &quot;realisateur&quot;, foreignField: &quot;nom&quot;, as: &quot;r&quot; }, sur deux films. 1, la valeur du champ realisateur du film est comparée au champ nom de chaque document de realisateurs ; 2, les documents égaux sont rangés dans le tableau r, ajouté au film. Le Voyage de Chihiro, &quot;Miyazaki&quot; : r contient { nom: &quot;Miyazaki&quot;, pays: &quot;Japon&quot; }. La Haine, &quot;Kassovitz&quot; : aucun nom égal, r est vide. r reçoit 0, 1 ou plusieurs documents, toujours dans un tableau." style="display:block; width:100%; margin:0.2rem auto 0;">
+<p class="petit" style="margin: 0 0 0.1rem;"><b>Ce qu'on veut</b> : le pays du réalisateur de chaque film, rangé dans une <b>autre collection</b>.</p>
+
+<img src="assets/schemas/s3-lookup.svg" alt="Mécanisme de $lookup: { from: &quot;realisateurs&quot;, localField: &quot;realisateur&quot;, foreignField: &quot;nom&quot;, as: &quot;r&quot; }, sur deux films. 1, la valeur du champ realisateur du film est comparée au champ nom de chaque document de realisateurs ; 2, les documents égaux sont rangés dans le tableau r, ajouté au film. Le Voyage de Chihiro, &quot;Miyazaki&quot; : r contient { nom: &quot;Miyazaki&quot;, pays: &quot;Japon&quot; }. La Haine, &quot;Kassovitz&quot; : aucun nom égal, r est vide. r reçoit 0, 1 ou plusieurs documents, toujours dans un tableau." style="display:block; width:94%; margin:0.2rem auto 0;">
 
 <style scoped>
 .g2 { gap: 0.8rem; margin-top: 0.7rem; align-items: stretch; font-size: 0.82em; }
@@ -2054,7 +2057,7 @@ db.films.aggregate([
 
 <div class="warn" style="font-size: 0.78em; margin-top: 0.5rem; padding-top: 0.5em; padding-bottom: 0.5em;">
 
-`$lookup` cherche dans `from` **pour chaque document** qui lui arrive. S'il suffit d'une valeur par groupe, **regrouper d'abord**, joindre ensuite : 6 recherches au lieu de 25 359.
+`$lookup` cherche dans `from` **pour chaque document** qui lui arrive. S'il suffit d'une valeur par groupe, **regrouper d'abord**, joindre ensuite : une recherche par groupe, au lieu d'une par document.
 
 </div>
 
@@ -2065,7 +2068,7 @@ Le lien avec la diapo précédente : r est un tableau, "$r.pays" aussi ; $unwind
 
 Vérifié sur MongoDB 9.0.4 : le résultat affiché ; avec { $unwind: { path: "$r", preserveNullAndEmptyArrays: true } }, La Haine revient sans champ pays (LEFT OUTER JOIN).
 
-Le dernier encadré est le TIP de l'exercice 7, en mots : compter d'abord (5 boroughs, plus « Missing »), joindre ensuite. Le borough « Missing » n'a pas de correspondance dans boroughs : il disparaît au $unwind, comme La Haine.
+Le dernier encadré est l'idée du TIP de l'exercice 7, sans ses chiffres : ne pas donner le nombre de groupes ni de restaurants. Le borough « Missing » n'a pas de correspondance dans boroughs : il disparaît au $unwind, comme La Haine.
 -->
 
 ---
@@ -2180,7 +2183,7 @@ Le tableau de bord rame : comment savoir ce qu'une requête **lit**, et lui évi
 </div>
 <div class="carte vert">
 <b class="t">Nouveau</b>
-<p><code>explain("executionStats")</code> : mesurer ce qui est lu<br><code>createIndex</code> : index simple, puis composé<br>la règle ESR : l'ordre des champs</p>
+<p><code>explain("executionStats")</code> : mesurer ce qui est lu<br><code>createIndex</code> : index simple, puis composé<br>la règle ESR : l'ordre des champs<br>la requête couverte : répondre avec l'index seul</p>
 </div>
 </div>
 
@@ -2376,7 +2379,7 @@ Plans obtenus sur MongoDB 9.0.4, avec les 4 films et le seul index { annee: 1, t
 
 <p class="etiquette">🎯 Question 11 · l'ordre des champs, 2 : filtrer et trier</p>
 
-## Ordre des champs d'un index : la règle ESR
+## Ordre des champs d'un index : filtrer et trier à la fois
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.7em; }
@@ -2384,7 +2387,9 @@ td:nth-child(1) code, td:nth-child(3) code { white-space: nowrap; }
 td code { font-size: 0.95em; }
 </style>
 
-<p class="centre" style="margin-top: 0;"><b>Égalité</b>, puis <b>tri</b> (<i>Sort</i>), puis <b>intervalle</b> (<i>Range</i>), sur une requête qui fait les trois :<br><code>db.films.find({ annee: 2001, duree: { &#36;gt: 100 } }).sort({ titre: 1 })</code><br><span class="petit"><b style="color: var(--bleu-fonce)">E</b> : <code>annee</code> · <b style="color: var(--vert-mongo)">S</b> : <code>titre</code> · <b style="color: var(--orange-fonce)">R</b> : <code>duree</code></span></p>
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : une requête qui filtre par égalité, par intervalle, et qui trie. Dans quel ordre ranger les trois champs dans l'index ?</p>
+
+<p class="centre" style="margin-top: 0;"><code>db.films.find({ annee: 2001, duree: { &#36;gt: 100 } }).sort({ titre: 1 })</code><br><span class="petit"><b style="color: var(--bleu-fonce)">E</b> : <code>annee</code> · <b style="color: var(--vert-mongo)">S</b> : <code>titre</code> · <b style="color: var(--orange-fonce)">R</b> : <code>duree</code></span></p>
 
 | Index essayé | Ordre | Plan obtenu | Clés lues | Pourquoi |
 |---|---|---|---|---|
@@ -2395,7 +2400,7 @@ td code { font-size: 0.95em; }
 
 <div class="bandeau" style="margin-top: 0.6rem; font-size: 0.8em; text-align: left;">
 
-**E** isole un seul bloc de clés, sans lecture pour rien · **S** vient ensuite, déjà trié dans ce bloc : pas de `SORT` · **R** en dernier : un intervalle placé avant le tri obligerait à retrier.
+La règle **ESR** : <b>É</b>galité, puis tri (<i><b>S</b>ort</i>), puis intervalle (<i><b>R</b>ange</i>).<br>**E** isole un seul bloc de clés · **S** vient ensuite, déjà trié dans ce bloc : pas de `SORT` · **R** en dernier, sinon il faut retrier.
 
 </div>
 
@@ -2474,14 +2479,14 @@ td:nth-child(1), td:nth-child(4) { text-align: center; }
 | 1 | Presse contre public | `$expr` | 4 → 2 | dans un filtre, `"$b"` est une chaîne |
 | 2 | Fiches mal saisies | `$type`, `$exists` | 6 → 2 ou 1 | `null` trouve aussi l'absent |
 | 3 | Notes par film | `$addFields` | 4 → 4 | ajoute un champ, garde les autres |
-| 4 | Chaque source | `$group`, puis `$group` | 5 → 5 → 2 | la clé est dans `_id` : `"$_id.source"` |
+| 4 | Chaque source | `$group`, puis `$group` | 4 → 5 → 5 → 2 | la clé est dans `_id` : `"$_id.source"` |
 | 5 | Rang dans l'année | `$setWindowFields` | 4 → 4 | `$group` aurait fusionné : 4 → 3 |
 | 6 | Minutes au catalogue | `window` | 4 → 4 | du premier document au courant |
 | 7 | Notes par mois | `$dateTrunc` | 5 → 4 | la date ramenée au 1<sup>er</sup> du mois |
 | 8 | Pays du réalisateur | `$lookup` | 4 → 4 | un tableau ; `$unwind` ensuite : 4 → 3 |
 | 9 | Courts, moyens, longs | `$bucket` | 4 → 3 | borne basse incluse |
 | 10 | Écran d'accueil | `$facet` | 4 → 1 | un seul document, un tableau par facette |
-| 11 | Pourquoi c'est lent | un index | lus = renvoyés | mesurer ; **E**, **S**, **R** ; couverte : `_id: 0` |
+| 11 | Pourquoi c'est lent | un index | lus = renvoyés, puis 0 lu | mesurer ; **E**, **S**, **R** ; couverte : `_id: 0` |
 
 <div class="bandeau" style="margin-top: 0.5rem; font-size: 0.8em;">
 
@@ -2723,13 +2728,13 @@ Début du second temps : à projeter quand la majorité du groupe attaque la par
 
 <div class="box" style="margin-top: 0; font-size: 0.78em; padding-top: 0.5em; padding-bottom: 0.5em;">
 
-**Ce qu'on veut** : savoir dans quel quartier est un lieu, et quels lieux sont dans un quartier. Un quartier n'est pas un rectangle : des `$gt` sur les coordonnées n'y suffisent pas. Il faut un format que MongoDB comprend.
+**Ce qu'on veut** : dans quel quartier est un lieu, quels lieux sont dans un quartier. Un quartier n'est pas un rectangle : il faut un format que MongoDB comprend.<br>🧪 Données d'essai : trois lieux et une zone d'Aix-en-Provence, inventés.
 
 </div>
 
-<img src="assets/schemas/s3-geojson.svg" alt="Décrire un lieu en GeoJSON, sur les lieux inventés d'Aix-en-Provence. À gauche, une carte : la longitude en abscisse (x), la latitude en ordonnée (y). La zone Centre est un rectangle, de longitude 5.440 à 5.455 et de latitude 43.525 à 43.535, coins numérotés de 1 à 4. La Mairie est dedans, la Gare juste au sud, l'IUT plus au sud. À droite, les documents : dans lieux, { nom: &quot;Mairie&quot;, position: { type: &quot;Point&quot;, coordinates: [5.4474, 43.5297] } }, la longitude d'abord ; dans zones, { nom: &quot;Centre&quot;, contour: { type: &quot;Polygon&quot;, coordinates: [ [ cinq points ] ] } }, le cinquième point répète le premier." style="display:block; width:100%; margin:0.1rem auto 0;">
+<img src="assets/schemas/s3-geojson.svg" alt="Décrire un lieu en GeoJSON, sur les lieux inventés d'Aix-en-Provence. À gauche, une carte : la longitude en abscisse (x), la latitude en ordonnée (y). La zone Centre est un rectangle, de longitude 5.440 à 5.455 et de latitude 43.525 à 43.535, coins numérotés de 1 à 4. La Mairie est dedans, la Gare juste au sud, l'IUT plus au sud. À droite, les documents : dans lieux, { nom: &quot;Mairie&quot;, position: { type: &quot;Point&quot;, coordinates: [5.4474, 43.5297] } }, la longitude d'abord ; dans zones, { nom: &quot;Centre&quot;, contour: { type: &quot;Polygon&quot;, coordinates: [ [ cinq points ] ] } }, le cinquième point répète le premier." style="display:block; width:90%; margin:0.1rem auto 0;">
 
-<div class="g2" style="margin-top: 0.4rem; align-items: stretch;">
+<div class="g2" style="margin-top: 0.3rem; align-items: stretch; font-size: 0.85em;">
 <div class="box">
 
 Un `type` (`Point`, `Polygon`, `MultiPolygon`) et des `coordinates` en degrés.
@@ -2749,7 +2754,21 @@ Le besoin, à l'écran : « dans quel quartier est ce restaurant ? » et « quel
 
 Lire la carte comme un repère : la longitude est l'abscisse (est-ouest), la latitude l'ordonnée (nord-sud). D'où [longitude, latitude], l'inverse de l'habitude « latitude, longitude » des cartes en ligne. Un Polygon est une liste d'anneaux : le premier est le contour, les suivants seraient des trous ; d'où les doubles crochets.
 
-Ce sont les lieux inventés de l'énoncé (collections lieux et zones, script dans la partie 5 du README). Vérifié sur MongoDB 9.0.4 : un Polygon sans le 5e point, passé à $geometry, fait échouer la requête (« Loop is not closed, first vertex does not equal last vertex »).
+Ce sont les lieux inventés de l'énoncé (partie 5). Script à coller dans essais.mongodb.js pour rejouer les diapos de la partie 5 :
+
+use('tp2');
+db.lieux.deleteMany({});
+db.lieux.insertMany([
+  { nom: "Mairie", position: { type: "Point", coordinates: [5.4474, 43.5297] } },
+  { nom: "Gare", position: { type: "Point", coordinates: [5.4458, 43.5236] } },
+  { nom: "IUT", position: { type: "Point", coordinates: [5.4401, 43.5141] } }
+]);
+db.zones.deleteMany({});
+db.zones.insertOne({
+  nom: "Centre",
+  contour: { type: "Polygon", coordinates: [[[5.440, 43.525], [5.455, 43.525], [5.455, 43.535], [5.440, 43.535], [5.440, 43.525]]] }
+});
+ Vérifié sur MongoDB 9.0.4 : un Polygon sans le 5e point, passé à $geometry, fait échouer la requête (« Loop is not closed, first vertex does not equal last vertex »).
 
 Dans les vraies données : neighborhoods.geometry est un Polygon (168 quartiers) ou un MultiPolygon (27) ; address.coord des restaurants est un couple [longitude, latitude] seul, que MongoDB accepte comme un point.
 -->
@@ -2980,7 +2999,7 @@ config.routes.get("/api/films", ctx -> {                       // GET /api/films
 config.routes.get("/api/films/{titre}", ctx -> {               // GET /api/films/La%20Haine
     Document film = requetes.film(ctx.pathParam("titre"));
     if (film == null) {
-        ctx.status(404).json(Map.of("erreur", "film inconnu"));  // décidé par la route
+        ctx.status(404).json(Map.of("message", "aucun film de ce titre"));  // décidé par la route
     } else {
         ctx.json(film);
     }
@@ -2998,7 +3017,7 @@ config.routes.get("/api/films/{titre}", ctx -> {               // GET /api/films
 <!--
 (50 s)
 
-Deux routes écrites pour le cours. filmsPlusLongsQue(n) est un find sur { duree: { $gte: n } }, trié par durée décroissante ; film(titre) un find(...).first(), qui renvoie null si aucun film n'a ce titre.
+Deux routes écrites pour le cours. filmsPlusLongsQue(n) est un find sur { duree: { $gte: n } }, trié par durée décroissante ; film(titre) un find(...) avec la projection { _id: 0, titre: 1, annee: 1, realisateur: 1 }, puis first(), qui renvoie null si aucun film n'a ce titre (d'où le corps de La Haine, diapo suivante).
 
 Un paramètre de chemin ({titre}) désigne ce qu'on demande ; un paramètre de requête (?duree_min=) précise la demande et peut manquer. Les deux arrivent en String : queryParamAsClass le convertit, getOrDefault donne la valeur quand il manque.
 
@@ -3022,7 +3041,7 @@ td code { white-space: nowrap; }
 | `/api/films` | **200** | les 4 films : `duree_min` vaut 0 par défaut |
 | `/api/films?duree_min=long` | **400** | conversion refusée par Javalin (`TYPE_CONVERSION_FAILED`) |
 | `/api/films/La%20Haine` | **200** | `{"titre":"La Haine","annee":1995,"realisateur":"Kassovitz"}` |
-| `/api/films/Titanic` | **404** | `{"erreur":"film inconnu"}` |
+| `/api/films/Titanic` | **404** | `{"message":"aucun film de ce titre"}` |
 
 <div class="warn" style="margin-top: 0.7rem;">
 

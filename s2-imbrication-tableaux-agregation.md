@@ -1097,7 +1097,7 @@ Montrer la démarche en direct : on écrit l'étape 1, on sélectionne, Ctrl+Alt
 
 ## Un pipeline enchaîne des étapes
 
-<img src="assets/schemas/s2-pipeline-principe.svg" alt="Dans le serveur MongoDB, les documents d'une collection traversent des étapes successives : étape 1, filtrer, il en reste moins ; étape 2, découper, il y en a plus ; étape 3, regrouper, il en reste deux, le résultat. Chaque étape reçoit les documents de la précédente et en produit de nouveaux." style="display:block; width:88%; margin:0.2em auto 0;">
+<img src="assets/schemas/s2-pipeline-principe.svg" alt="Dans le serveur MongoDB, les documents d'une collection traversent des étapes successives. L'étape 1, $match, filtre : il en reste moins. Les étapes suivantes restent à trouver, marquées d'un point d'interrogation, jusqu'au résultat. Chaque étape reçoit les documents de la précédente et en produit de nouveaux." style="display:block; width:88%; margin:0.2em auto 0;">
 
 <div class="cols-62" style="margin-top: 0.4rem; align-items: center;">
 <div class="dense">
@@ -1185,7 +1185,7 @@ Le $ en tête d'une chaîne désigne la valeur d'un champ du document entrant : 
 
 <p class="etiquette">⚙️ Étape 2 · regrouper, suite · 4 → 3 documents</p>
 
-## Et la température moyenne de chaque pièce ?
+## Moyenne par pièce : que vaut `moyenne` ?
 
 <div class="dense">
 
@@ -1240,7 +1240,7 @@ Réponses fréquentes à la prédiction : 20.75, le GROUP BY du SQL, (19.5 + 21 
 
 <p class="etiquette">⚙️ Étape 2 · regrouper, suite · 4 → 3 documents</p>
 
-## `moyenne: null` : `$avg` n'a reçu aucun nombre
+## Moyenne par pièce : `null`, `$avg` n'a reçu aucun nombre
 
 <div class="cols" style="grid-template-columns: 1fr 1fr; align-items: stretch;">
 <div class="dense">
@@ -1375,7 +1375,7 @@ Renvoi : ex. 60, 63 et 64 (« il faut d'abord un document par couple... »).
 <!--
 (1 min 15)
 
-Après $match et $unwind (étapes inchangées, non recopiées). La fin du piège : c'est le $group de la diapo « Et la température moyenne de chaque pièce ? », qui reçoit maintenant des mesures. Le Salon a 4 mesures : 3 du capteur C1 et 1 du capteur C4, soit (19.5 + 21 + 22.5 + 20) / 4 = 20.75. C'est la valeur de la carte verte de la diapo « moyenne: null ». Le même $sum: 1 donnait 2 pour le Salon avant $unwind (nb_capteurs, diapo « Regrouper par pièce ») : ce qu'il compte dépend des documents qui entrent. Le capteur d'humidité C2 a été écarté par le $match. Les documents d'entrée du schéma sont abrégés (champs h, etage et type omis).
+Après $match et $unwind (étapes inchangées, non recopiées). La fin du piège : c'est le $group de la diapo « Moyenne par pièce : que vaut `moyenne` ? », qui reçoit maintenant des mesures. Le Salon a 4 mesures : 3 du capteur C1 et 1 du capteur C4, soit (19.5 + 21 + 22.5 + 20) / 4 = 20.75. C'est la valeur de la carte verte de la diapo « moyenne: null ». Le même $sum: 1 donnait 2 pour le Salon avant $unwind (nb_capteurs, diapo « Regrouper par pièce ») : ce qu'il compte dépend des documents qui entrent. Le capteur d'humidité C2 a été écarté par le $match. Les documents d'entrée du schéma sont abrégés (champs h, etage et type omis).
 
 Sortie obtenue sur MongoDB 9.0.4 ; l'ordre des groupes change d'une exécution à l'autre (on y revient avec $sort).
 
@@ -1507,7 +1507,7 @@ etage: "$_id.etage"
 
 Après les étapes $match, $unwind et $group (avec $first). "$_id" désigne la valeur du champ _id produit par $group, ici le nom de la pièce : piece: "$_id" la recopie sous un nom parlant ; _id: 0 retire le champ d'origine, sinon la pièce apparaîtrait deux fois.
 
-À droite, la clé à plusieurs champs de la diapo précédente, _id: { piece: "$piece", etage: "$etage" } : vérifié sur MongoDB 9.0.4, { $project: { _id: 0, piece: "$_id.piece", etage: "$_id.etage", moyenne: { $round: ["$moyenne", 1] }, nb: 1 } } donne { piece: 'Salon', etage: 0, moyenne: 20.8, nb: 4 } (nb, inclus, sort en tête). C'est le chemin "$_id.x" qui revient avec les films en partie 2 de la séance 3.
+À droite, la clé à plusieurs champs de la diapo précédente, _id: { piece: "$piece", etage: "$etage" } : vérifié sur MongoDB 9.0.4, { $project: { _id: 0, piece: "$_id.piece", etage: "$_id.etage", moyenne: { $round: ["$moyenne", 1] }, nb: 1 } } donne { nb: 4, piece: 'Salon', etage: 0, moyenne: 20.8 } (nb, inclus, sort en tête). C'est le chemin "$_id.x" qui revient avec les films en partie 2 de la séance 3.
 
 $round arrondit 20.75 à 20.8. Les moyennes de $group restent exactes ; l'arrondi ne sert qu'à l'affichage, d'où sa place en fin de pipeline.
 
@@ -1793,7 +1793,9 @@ Renvoi : ex. 61 et 62 (« Ici, pas besoin de $group : chaque livre porte ses avi
 
 <p class="etiquette">🔀 Variante C · les deux mesures les plus chaudes</p>
 
-## `$sort` et `$limit` : l'ordre des étapes compte
+## Les deux mesures les plus chaudes : trier, puis limiter
+
+<p class="petit" style="margin: 0 0 0.3rem;"><b>Ce qu'on veut</b> : les deux mesures les plus chaudes, toutes pièces confondues. Deux étapes, dans quel ordre ?</p>
 
 <div class="cols" style="align-items: start;">
 <div class="dense">
