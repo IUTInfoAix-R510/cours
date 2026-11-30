@@ -2964,12 +2964,14 @@ Dans le TP : 3 méthodes à écrire dans RequetesRestaurants.java (exercices 15 
 
 ---
 
+<!-- _class: aere -->
+
 ## Servir le tableau de bord : un appel Java par étape du shell
 
 <p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : écrire en Java les requêtes du playground, sans rien changer à leur logique.</p>
 
-<div class="cols" style="align-items: start;">
-<div class="dense">
+<div class="cols egal">
+<div class="dense" style="display: flex; flex-direction: column;">
 
 <p class="etiquette">find</p>
 
@@ -2989,7 +2991,7 @@ public List<Document> filmsDeLAnnee(int annee) {
 ```
 
 </div>
-<div class="dense">
+<div class="dense" style="display: flex; flex-direction: column;">
 
 <p class="etiquette">aggregate</p>
 
@@ -3007,7 +3009,7 @@ films.aggregate(List.of(
 </div>
 </div>
 
-<div class="g2" style="margin-top: 0.3rem; align-items: stretch;">
+<div class="g2" style="align-items: stretch; font-size: 0.9em;">
 <div class="warn">
 
 **`find(…)` ne lance rien** : `into(…)` envoie. Le compilateur ne vérifie ni les noms de champs ni les types : `Filters.eq("annee", "2001")` ne trouve **rien**.
