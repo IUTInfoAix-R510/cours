@@ -9,7 +9,7 @@
   <!-- Quels champs -->
   <rect x="2" y="2" width="566" height="228" rx="10" fill="#f0f4f8" stroke="#b8c4cf" stroke-width="2"/>
   <text x="18" y="32" font-size="21" font-weight="bold" fill="#333">Quels champs restent ?</text>
-  <rect x="18" y="104" width="150" height="64" rx="8" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="18" y="104" width="150" height="64" rx="8" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <text x="93" y="132" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Chihiro</text>
   <text x="93" y="157" font-size="18" fill="#555" text-anchor="middle">6 champs</text>
   <path d="M170,124 C210,124 210,84 250,84" fill="none" stroke="#555" stroke-width="2.2" marker-end="url(#fl)"/>
@@ -25,7 +25,7 @@
   <!-- Combien de documents -->
   <rect x="590" y="2" width="568" height="228" rx="10" fill="#f0f4f8" stroke="#b8c4cf" stroke-width="2"/>
   <text x="606" y="32" font-size="21" font-weight="bold" fill="#333">Combien de documents restent ?</text>
-  <rect x="606" y="104" width="120" height="64" rx="8" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="606" y="104" width="120" height="64" rx="8" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <text x="666" y="132" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">4 films</text>
   <text x="666" y="157" font-size="18" fill="#555" text-anchor="middle">par année</text>
   <path d="M728,124 C768,124 768,84 808,84" fill="none" stroke="#555" stroke-width="2.2" marker-end="url(#fl)"/>

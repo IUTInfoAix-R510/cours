@@ -19,7 +19,6 @@ section {
   background-size: 340px;
 }
 h1 { font-size: 1.9em; }
-p.question { font-size: 0.85em; color: #5c6c75; font-style: italic; margin-top: 0.8em; }
 </style>
 
 # Du relationnel au graphe
@@ -62,10 +61,12 @@ Trois jeux de données, comme dans l'énoncé : 📦 les paquets du registre Ruc
 
 <!-- header: Séance 5 · objectifs -->
 
+<!-- _class: aere -->
+
 ## Suivre des liens : ce que la séance construit
 
 <div class="bandeau" style="font-size: 0.82em; text-align: left;">
-❓ Que faut-il à une base pour suivre des liens, sans recopier et sans une requête par niveau ?
+❔ Que faut-il à une base pour suivre des liens, sans recopier et sans une requête par niveau ?
 </div>
 
 <div class="g2" style="margin-top: 0.8rem; font-size: 0.74em; align-items: stretch;">
@@ -157,19 +158,21 @@ Résultat : noeuds_essai = 10.
 
 <!-- header: Séance 5 · le besoin -->
 
+<!-- _class: aere -->
+
 ## Deux questions restées sans bonne réponse
 
 <div class="cols" style="align-items: stretch; font-size: 0.8em;">
-<div class="carte orange">
-<b class="t">❓ Question 4 : les parrainages</b>
+<div class="carte">
+<b class="t">Question 4 : les parrainages</b>
 
 Les filleuls de Marie Dupont (M01), puis les leurs, **et ainsi de suite**.
 
 Avec `parrain_id` : **une requête par niveau**, jusqu'à un niveau vide. Combien de niveaux ? On ne le sait **pas d'avance**.
 
 </div>
-<div class="carte orange">
-<b class="t">❓ Question 5 : les lecteurs de Dune</b>
+<div class="carte">
+<b class="t">Question 5 : les lecteurs de Dune</b>
 
 Les livres empruntés par **les lecteurs de Dune**.
 
@@ -258,6 +261,8 @@ Renvoi : l'exercice 1 traduit une ligne de paquet, l'exercice 2 deux lignes de l
 
 ---
 
+<!-- _class: aere -->
+
 ## Nœuds, relations, propriétés : les créer
 
 <img src="assets/schemas/s5-vocabulaire.svg" alt="Le vocabulaire d'un graphe, sur deux nœuds de l'exemple d'essai. Le nœud Ana, de label :Personne, a les propriétés nom: 'Ana' et ville: 'Aix'. Le nœud Archipel, de label :Jeu, a les propriétés titre: 'Archipel' et joueurs: 4, un entier. Une relation va d'Ana vers Archipel : son type est AIME, son sens est donné par la flèche, et elle porte la propriété note: 5." style="display:block; width:100%; margin:0.1rem auto 0;">
@@ -293,7 +298,9 @@ Renvoi : exercices 1 (un nœud, avec ses types) et 2 (deux relations avec une pr
 
 ---
 
-## ❓ Hugo suit Ana : combien d'Ana ?
+<!-- _class: aere -->
+
+## Hugo suit Ana : combien d'Ana ?
 
 <style scoped>
 .g3 { gap: 0.8em; align-items: stretch; }
@@ -309,9 +316,9 @@ MATCH (a:Personne {nom: 'Ana'}) RETURN count(a) AS ana;
 <p style="font-size: 0.8em;">Que renvoie la seconde requête ?</p>
 
 <div class="g3" style="margin-top: 0.4rem;">
-<div class="carte"><b class="t">A</b>1 : Hugo suit l'Ana qui existe</div>
-<div class="carte"><b class="t">B</b>2 : une nouvelle Ana</div>
-<div class="carte"><b class="t">C</b>une erreur : Ana existe déjà</div>
+<div class="carte violet"><b class="t">A</b>1 : Hugo suit l'Ana qui existe</div>
+<div class="carte violet"><b class="t">B</b>2 : une nouvelle Ana</div>
+<div class="carte violet"><b class="t">C</b>une erreur : Ana existe déjà</div>
 </div>
 
 <!--
@@ -321,6 +328,8 @@ Faire voter à main levée, sans commenter. Réponse : B, sur la diapo suivante.
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Réponse : deux Ana, la nouvelle sans ville
 
@@ -392,6 +401,8 @@ Le correspondant MongoDB : MATCH ressemble à un find avec des $lookup déjà é
 
 ---
 
+<!-- _class: aere -->
+
 ## Un motif se pose sur le graphe
 
 <img src="assets/schemas/s5-motif-pose.svg" alt="Un motif se pose sur le graphe. À gauche, le motif dessiné comme un gabarit en pointillés : un nœud ana dont le nom est Ana, une flèche SUIT, un nœud p qui peut être n'importe quelle personne. À droite, le graphe SUIT de l'exemple d'essai : Ana suit Bilal et Camille, Bilal et Camille suivent Dario, Dario suit Elif, Elif suit Farah. Le motif s'y pose deux fois : pose 1, Ana vers Bilal, en bleu ; pose 2, Ana vers Camille, en violet ; les autres relations sont grisées. Deux lignes sont renvoyées : p = Bilal et p = Camille." style="display:block; width:100%; margin:0.1rem auto 0;">
@@ -422,7 +433,9 @@ Le réflexe du TP : dessiner le motif avant de l'écrire. Les études sur les er
 
 ---
 
-## ❓ Dario, avec ou sans pointe de flèche
+<!-- _class: aere -->
+
+## Dario, avec ou sans pointe de flèche
 
 <style scoped>
 .g3 { gap: 0.8em; align-items: stretch; }
@@ -440,9 +453,9 @@ RETURN p.nom AS nom ORDER BY nom;
 <p style="font-size: 0.8em;">Que renvoient-elles ? (graphe : diapo 3)</p>
 
 <div class="g3" style="margin-top: 0.3rem;">
-<div class="carte"><b class="t">A</b>Elif, puis Elif</div>
-<div class="carte"><b class="t">B</b>Elif, puis Bilal, Camille, Elif</div>
-<div class="carte"><b class="t">C</b>Bilal et Camille, puis Elif</div>
+<div class="carte violet"><b class="t">A</b>Elif, puis Elif</div>
+<div class="carte violet"><b class="t">B</b>Elif, puis Bilal, Camille, Elif</div>
+<div class="carte violet"><b class="t">C</b>Bilal et Camille, puis Elif</div>
 </div>
 
 <!--
@@ -452,6 +465,8 @@ Faire voter, sans commenter. Réponse : B, sur la diapo suivante.
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Réponse : sans flèche, une autre question
 
@@ -479,6 +494,8 @@ Renvoi : exercice 3 (« qui dépend de lui ? ») : où est le paquet, et d'où p
 
 ---
 
+<!-- _class: aere -->
+
 ## Filtrer, tester l'existence d'un motif
 
 ```cypher
@@ -495,7 +512,7 @@ RETURN p.nom AS nom ORDER BY nom;
 
 <p class="petit">On filtre sur une propriété de la <b>relation</b> (<code>a.note</code>) comme sur un nœud. <code>EXISTS { motif }</code> : vrai si le motif existe au moins une fois.</p>
 
-<div class="bandeau" style="margin-top: 0.3rem; font-size: 0.8em; text-align: left;">✔ <b>Question 5</b> : un livre, ses lecteurs, leurs livres. Un motif de <b>longueur fixe</b>, sans titre recopié : vous savez l'écrire (exercice 12).</div>
+<div class="bandeau" style="margin-top: 0.3rem; font-size: 0.8em; text-align: left;">✅ <b>Question 5</b> : un livre, ses lecteurs, leurs livres. Un motif de <b>longueur fixe</b>, sans titre recopié : vous savez l'écrire (exercice 12).</div>
 
 <!--
 (1 min)
@@ -557,6 +574,8 @@ Renvoi : exercice 5 (compter et collecter).
 
 ---
 
+<!-- _class: aere -->
+
 ## Filtrer après l'agrégation : WITH
 
 <div class="cols" style="align-items: stretch;">
@@ -609,6 +628,8 @@ Renvoi : exercice 7 (filtrer après avoir compté).
 
 ---
 
+<!-- _class: aere -->
+
 ## Zéro compris : OPTIONAL MATCH
 
 <img src="assets/schemas/s5-optional.svg" alt="MATCH et OPTIONAL MATCH sur le graphe SUIT de l'exemple d'essai, pour chaque personne p et ses abonnés a. À gauche, MATCH (p)<-[:SUIT]-(a), comme un JOIN : six lignes (p ← a) : Bilal ← Ana, Camille ← Ana, Dario ← Bilal, Dario ← Camille, Elif ← Dario, Farah ← Elif ; Ana, que personne ne suit, disparaît. À droite, OPTIONAL MATCH (p)<-[:SUIT]-(a), comme un LEFT JOIN : les mêmes six lignes, plus la ligne Ana ← null, surlignée : Ana est gardée, et a vaut null. count(a) ne compte pas null : 0 pour Ana ; count(*) compte la ligne : 1." style="display:block; width:100%; margin:0.2rem auto 0;">
@@ -630,7 +651,9 @@ Renvoi : exercice 6 (zéro compris). Son astuce renvoie à count(DISTINCT …), 
 
 ---
 
-## ❓ Dario : 2 jeux aimés, 2 abonnés. Et ici ?
+<!-- _class: aere -->
+
+## Dario : 2 jeux aimés, 2 abonnés. Et ici ?
 
 <style scoped>
 .g3 { gap: 0.8em; align-items: stretch; }
@@ -645,9 +668,9 @@ RETURN count(j) AS jeux, count(a) AS abonnes;
 ```
 
 <div class="g3" style="margin-top: 0.6rem;">
-<div class="carte"><b class="t">A</b>2, 2</div>
-<div class="carte"><b class="t">B</b>4, 4</div>
-<div class="carte"><b class="t">C</b>2, 4</div>
+<div class="carte violet"><b class="t">A</b>2, 2</div>
+<div class="carte violet"><b class="t">B</b>4, 4</div>
+<div class="carte violet"><b class="t">C</b>2, 4</div>
 </div>
 
 <!--
@@ -657,6 +680,8 @@ Faire voter. Indice si la salle hésite : combien de lignes arrivent au RETURN ?
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Réponse : 4 et 4, les lignes se multiplient
 
@@ -724,6 +749,8 @@ Exercice 8, sur les paquets.
 
 ---
 
+<!-- _class: aere -->
+
 ## MERGE : l'upsert de Cypher
 
 <p style="font-size: 0.78em; margin: 0 0 0.4rem;">Relancer un <code>CREATE</code>, c'est créer un doublon (les deux Ana, diapo 10). Il faut <b>chercher, sinon créer</b> : l'upsert de S1.</p>
@@ -771,7 +798,9 @@ Ne pas dire encore ce que MERGE compare : c'est la prédiction suivante. L'état
 
 ---
 
-## ❓ Gaspard existe : que fait ce MERGE ?
+<!-- _class: aere -->
+
+## Gaspard existe : que fait ce MERGE ?
 
 <style scoped>
 .g3 { gap: 0.8em; align-items: stretch; }
@@ -787,9 +816,9 @@ MATCH (p:Personne {nom: 'Gaspard'}) RETURN p.ville AS ville ORDER BY ville;
 ```
 
 <div class="g3" style="margin-top: 0.6rem;">
-<div class="carte"><b class="t">A</b>"Nice" : rien ne change</div>
-<div class="carte"><b class="t">B</b>"Lyon" : sa ville change</div>
-<div class="carte"><b class="t">C</b>"Lyon", "Nice" : deux Gaspard</div>
+<div class="carte violet"><b class="t">A</b>"Nice" : rien ne change</div>
+<div class="carte violet"><b class="t">B</b>"Lyon" : sa ville change</div>
+<div class="carte violet"><b class="t">C</b>"Lyon", "Nice" : deux Gaspard</div>
 </div>
 
 <!--
@@ -799,6 +828,8 @@ Faire voter. Réponse : C, sur la diapo suivante.
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Réponse : deux Gaspard. MERGE compare tout son motif
 
@@ -819,7 +850,7 @@ RETURN p.ville AS ville ORDER BY ville;
 </div>
 </div>
 <div>
-<p class="etiquette">✘ Sur une relation : Ana aime Comète, note 3</p>
+<p class="etiquette">❌ Sur une relation : Ana aime Comète, note 3</p>
 <div class="dense">
 
 ```cypher
@@ -853,6 +884,8 @@ Remise en état : relancer le chargement de l'exemple d'essai, puis CREATE (:Per
 
 ---
 
+<!-- _class: aere -->
+
 ## Le piège : un motif à moitié présent est créé en entier
 
 <img src="assets/schemas/s5-merge.svg" alt="Le piège de MERGE, sur l'exemple d'essai, en trois colonnes. Avant : le nœud Gaspard, à Nice, sans aucune relation, et le nœud Comète, qui a déjà trois fans. Au milieu, en rouge, à éviter : MERGE (:Personne {nom: 'Gaspard'})-[:AIME]->(:Jeu {titre: 'Comète'}). Gaspard n'aime pas encore Comète, le motif entier n'existe pas : MERGE crée un nouveau Gaspard et un nouveau Comète, reliés par AIME : 2 Gaspard, 2 Comète. À droite, en vert, à suivre : MATCH (g:Personne {nom: 'Gaspard'}), MATCH (j:Jeu {titre: 'Comète'}), puis MERGE (g)-[:AIME]->(j) : les deux nœuds existants sont retrouvés, une seule relation AIME est créée entre eux ; relancée, la requête ne change rien." style="display:block; width:100%; margin:0.3rem auto 0;">
@@ -872,6 +905,8 @@ Remise en état : relancer le chargement de l'exemple d'essai.
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Une contrainte : le doublon devient une erreur, la recherche passe par l'index
 
@@ -929,16 +964,18 @@ Remise en état : DROP CONSTRAINT personne_nom; (r510-recharger supprime aussi l
 
 <!-- header: Séance 5 · premier temps -->
 
+<!-- _class: aere -->
+
 ## À retenir : ranger les liens, puis les dessiner
 
 <div class="g2" style="font-size: 0.74em; align-items: stretch;">
-<div class="carte vert"><b class="t">Le modèle</b> Des nœuds (labels, propriétés) et des relations (type, sens, propriétés). Une jointure devient une relation.</div>
-<div class="carte vert"><b class="t">Lire</b> Dessiner le motif, puis <code>MATCH … WHERE … RETURN … AS</code>. Une ligne par façon de poser le motif.</div>
-<div class="carte orange"><b class="t">Agréger</b> Clé de groupe implicite ; <code>WITH … WHERE</code> pour filtrer après ; <code>OPTIONAL MATCH</code> pour le zéro ; deux comptes : <code style="white-space: nowrap;">COUNT { … }</code>.</div>
-<div class="carte orange"><b class="t">Écrire</b> <code>MERGE</code> sur ce qui identifie ; la relation entre des nœuds déjà retrouvés ; <code>DETACH DELETE</code> ; contrainte d'unicité.</div>
+<div class="carte"><b class="t">Le modèle</b> Des nœuds (labels, propriétés) et des relations (type, sens, propriétés). Une jointure devient une relation.</div>
+<div class="carte"><b class="t">Lire</b> Dessiner le motif, puis <code>MATCH … WHERE … RETURN … AS</code>. Une ligne par façon de poser le motif.</div>
+<div class="carte"><b class="t">Agréger</b> Clé de groupe implicite ; <code>WITH … WHERE</code> pour filtrer après ; <code>OPTIONAL MATCH</code> pour le zéro ; deux comptes : <code style="white-space: nowrap;">COUNT { … }</code>.</div>
+<div class="carte"><b class="t">Écrire</b> <code>MERGE</code> sur ce qui identifie ; la relation entre des nœuds déjà retrouvés ; <code>DETACH DELETE</code> ; contrainte d'unicité.</div>
 </div>
 
-<div class="bandeau" style="margin-top: 0.7rem; font-size: 0.82em; text-align: left;">✔ Q5 : un motif de longueur fixe, sans recopie. Reste Q4 : une longueur <b>inconnue</b>, au second temps.</div>
+<div class="bandeau" style="margin-top: 0.7rem; font-size: 0.82em; text-align: left;">✅ Q5 : un motif de longueur fixe, sans recopie. Reste Q4 : une longueur <b>inconnue</b>, au second temps.</div>
 
 <!--
 (35 s)
@@ -949,6 +986,8 @@ Première moitié de la réponse à la question directrice : une base qui range 
 ---
 
 <!-- header: "" -->
+
+<!-- _class: aere -->
 
 ## À vous : la séance 5
 
@@ -978,7 +1017,7 @@ dimanche 20 décembre 2026, 23&nbsp;h&nbsp;59. Trois rendus au plus.
 </div>
 <div>
 
-<div class="carte vert">
+<div class="carte">
 <b class="t">Les points</b>
 12 exercices à 5 points : 60 points, 8&nbsp;% de la note. 12 bonus.
 </div>
@@ -988,7 +1027,7 @@ dimanche 20 décembre 2026, 23&nbsp;h&nbsp;59. Trois rendus au plus.
 Le <b>label</b> dans chaque nœud ; lire les <b>avertissements</b> (<code>01N51</code> : type inconnu, zéro ligne) ; renvoyer des <b>propriétés</b>, nommées par <code>AS</code>.
 </div>
 
-<div class="carte orange">
+<div class="carte">
 <b class="t">Dans l'extension</b>
 <b>Ctrl+Entrée</b> : la requête sous le curseur. Jamais Ctrl+Alt+Entrée (tout le fichier). Pas d'émoji dans un <code>.cypher</code>.
 </div>
@@ -1012,6 +1051,8 @@ Trois rendus au plus : fin de séance 5, un rendu intermédiaire facultatif, pui
 
 ---
 
+<!-- _class: aere -->
+
 ## Nouveau dans ce TP : le tuteur lit vos motifs
 
 <style scoped>
@@ -1020,7 +1061,7 @@ Trois rendus au plus : fin de séance 5, un rendu intermédiaire facultatif, pui
 </style>
 
 <div class="g3" style="align-items: stretch;">
-<div class="carte vert">
+<div class="carte">
 <b class="t">✏️ dessiner-mon-motif</b>
 
 Redessine **votre** requête en ASCII, telle qu'elle est écrite, sans dire si elle est juste.
@@ -1028,7 +1069,7 @@ Redessine **votre** requête en ASCII, telle qu'elle est écrite, sans dire si e
 « Dessine ma requête. »
 
 </div>
-<div class="carte orange">
+<div class="carte">
 <b class="t">⚠️ lire-une-erreur</b>
 
 Un code Neo4j (`42I24`, `G1001`, `01N51`), un plan `PROFILE`, une erreur de `./mvnw`.
@@ -1081,6 +1122,8 @@ Début du second temps : à projeter quand la majorité du groupe attaque la par
 
 ---
 
+<!-- _class: aere -->
+
 ## Q4 : un motif par longueur ? Un quantificateur
 
 <pre style="font-size: 0.62em; margin: 0 0 0.4rem;">(:Personne {nom: 'Ana'})-[:SUIT]->(p)                           1 saut
@@ -1123,7 +1166,9 @@ Ancienne syntaxe, qu'on trouve partout sur le Web : [:SUIT*1..3]. Elle fonctionn
 
 ---
 
-## ❓ Ana, à 1, 2 ou 3 sauts : combien de lignes ?
+<!-- _class: aere -->
+
+## Ana, à 1, 2 ou 3 sauts : combien de lignes ?
 
 <style scoped>
 .g3 { gap: 0.8em; align-items: stretch; }
@@ -1138,9 +1183,9 @@ RETURN p.nom AS nom ORDER BY nom;
 <p style="font-size: 0.8em;">Ana atteint Bilal, Camille, Dario et Elif (graphe : diapo 3).</p>
 
 <div class="g3" style="margin-top: 0.4rem;">
-<div class="carte"><b class="t">A</b>4 lignes</div>
-<div class="carte"><b class="t">B</b>5 lignes</div>
-<div class="carte"><b class="t">C</b>6 lignes</div>
+<div class="carte violet"><b class="t">A</b>4 lignes</div>
+<div class="carte violet"><b class="t">B</b>5 lignes</div>
+<div class="carte violet"><b class="t">C</b>6 lignes</div>
 </div>
 
 <!--
@@ -1150,6 +1195,8 @@ Faire voter. Indice : par combien de chemins arrive-t-on à Dario ? Réponse : C
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Réponse : 6 lignes, une par chemin
 
@@ -1252,13 +1299,15 @@ Même titre que la partie 6 de l'énoncé du TP4 (exercices 11 et 12, sur la mé
 
 ---
 
+<!-- _class: aere -->
+
 ## La médiathèque en graphe : suivre les flèches
 
 <img src="assets/schemas/s5-mediatheque-graphe.svg" alt="La médiathèque du TP1 en graphe, dans la base du TP4. Trois chaînes en couleur : (:Membre)-[:PARRAINE]->(:Membre), une boucle, du parrain vers son filleul, 7 parrainages ; (:Membre)-[:EMPRUNTE {date_emprunt, date_retour_prevue, date_retour}]->(:Exemplaire), 48 emprunts ; (:Exemplaire)-[:DE]->(:Livre), 43 exemplaires. En gris, le reste : (:Membre)-[:A_NOTE {note}]->(:Livre), (:Livre)-[:ECRIT_PAR]->(:Auteur), (:Livre)-[:DANS]->(:Categorie), (:Categorie)-[:SOUS_CATEGORIE_DE]->(:Categorie) et (:Livre)-[:SUITE_DE]->(:Livre). Le titre n'est écrit que dans le livre." style="display:block; width:100%; margin:0.1rem auto 0;">
 
 <div class="cols" style="margin-top: 0.3rem; font-size: 0.72em; align-items: stretch;">
-<div class="carte violet"><b class="t">✔ Q4 : les parrainages</b> <code>PARRAINE</code>, répétée autant qu'il faut : un quantificateur (exercice 11).</div>
-<div class="carte"><b class="t">✔ Q5 : les lecteurs de Dune</b> <code>EMPRUNTE</code> puis <code>DE</code> : on emprunte un <b>exemplaire</b>, le titre n'est que dans le livre (exercice 12).</div>
+<div class="carte vert"><b class="t">✅ Q4 : les parrainages</b> <code>PARRAINE</code>, répétée autant qu'il faut : un quantificateur (exercice 11).</div>
+<div class="carte vert"><b class="t">✅ Q5 : les lecteurs de Dune</b> <code>EMPRUNTE</code> puis <code>DE</code> : on emprunte un <b>exemplaire</b>, le titre n'est que dans le livre (exercice 12).</div>
 </div>
 
 <!--
@@ -1273,7 +1322,9 @@ Le modèle document choisit un ordre de lecture (le membre et ses emprunts) ; le
 
 ---
 
-## ❓ Ceux qui aiment Archipel aiment aussi quoi ?
+<!-- _class: aere -->
+
+## Ceux qui aiment Archipel aiment aussi quoi ?
 
 ```cypher
 MATCH (:Jeu {titre: 'Archipel'})<-[:AIME]-(p:Personne)-[:AIME]->(autre:Jeu)
@@ -1281,8 +1332,8 @@ RETURN autre.titre AS jeu, count(p) AS score ORDER BY score DESC, jeu;
 ```
 
 <div class="cols" style="margin-top: 0.6rem; font-size: 0.8em; align-items: stretch;">
-<div class="carte"><b class="t">1</b> Quel jeu arrive en tête, avec quel score ?</div>
-<div class="carte orange"><b class="t">2</b> Archipel lui-même peut-il sortir ?</div>
+<div class="carte violet"><b class="t">1</b> Quel jeu arrive en tête, avec quel score ?</div>
+<div class="carte violet"><b class="t">2</b> Archipel lui-même peut-il sortir ?</div>
 </div>
 
 <p class="petit" style="margin-top: 0.6rem;">Le tableau AIME est sur la diapo 3.</p>
@@ -1302,9 +1353,9 @@ Laisser chercher sur le tableau de la diapo 3 (les fans d'Archipel : Ana, Bilal,
 <p class="petit" style="margin: 0.1rem 0 0.3rem;">Résultat : <code>"Marée haute", 2</code> puis <code>"Comète", 1</code>.</p>
 
 <div class="g3" style="font-size: 0.7em; align-items: stretch;">
-<div class="carte vert"><b class="t">Exclure le départ</b> Une relation ne sert qu'une fois par motif : Archipel ne revient pas par la même. Par un <b>autre</b> chemin, si : excluez-le explicitement.</div>
-<div class="carte orange"><b class="t">Déjà aimé ?</b> Pour recommander à quelqu'un, retirer ce qu'il aime déjà : <code>NOT EXISTS { … }</code>.</div>
-<div class="carte rouge"><b class="t">Popularité</b> Un jeu que tout le monde aime ressort partout : le score ignore notes et popularité.</div>
+<div class="carte"><b class="t">Exclure le départ</b> Une relation ne sert qu'une fois par motif : Archipel ne revient pas par la même. Par un <b>autre</b> chemin, si : excluez-le explicitement.</div>
+<div class="carte"><b class="t">Déjà aimé ?</b> Pour recommander à quelqu'un, retirer ce qu'il aime déjà : <code>NOT EXISTS { … }</code>.</div>
+<div class="carte orange"><b class="t">Popularité</b> Un jeu que tout le monde aime ressort partout : le score ignore notes et popularité.</div>
 </div>
 
 <!--
@@ -1321,17 +1372,19 @@ Les limites sont celles de toute recommandation simple : biais de popularité, o
 
 <!-- header: Séance 5 · second temps -->
 
+<!-- _class: aere -->
+
 ## À retenir : des chemins, et ce qu'on en tire
 
 <div class="g3" style="font-size: 0.72em; align-items: stretch;">
-<div class="carte vert"><b class="t">Répéter</b> Un quantificateur (<code>{1,3}</code>, <code>+</code>) suit une relation autant qu'il faut. Une ligne <b>par chemin</b> ; bornez.</div>
+<div class="carte"><b class="t">Répéter</b> Un quantificateur (<code>{1,3}</code>, <code>+</code>) suit une relation autant qu'il faut. Une ligne <b>par chemin</b> ; bornez.</div>
 <div class="carte"><b class="t">Le plus court</b> <code>SHORTEST 1</code>, <code>ALL SHORTEST</code> ; <code>length(c)</code>, <code>nodes(c)</code>. Plus court compte les relations.</div>
-<div class="carte orange"><b class="t">Recommander</b> Un motif aller-retour, puis un compte. Exclure le départ.</div>
+<div class="carte"><b class="t">Recommander</b> Un motif aller-retour, puis un compte. Exclure le départ.</div>
 </div>
 
 <div class="bandeau" style="margin-top: 0.8rem; font-size: 0.82em; text-align: left;">
 
-Pour suivre des liens sans recopier ni requête par niveau, une base **range les liens** (des relations), la requête les **dessine** (un motif) et les **répète** (un quantificateur). ✔ Q4, ✔ Q5.
+Pour suivre des liens sans recopier ni requête par niveau, une base **range les liens** (des relations), la requête les **dessine** (un motif) et les **répète** (un quantificateur). ✅ Q4, ✅ Q5.
 
 </div>
 
@@ -1346,6 +1399,8 @@ Fin du second temps : diapos 32 à 41, 9 min 15.
 ---
 
 <!-- header: Séance 5 · clôture -->
+
+<!-- _class: aere -->
 
 ## Le même parcours, trois langages ; deux modèles
 
@@ -1392,7 +1447,7 @@ RETURN DISTINCT p.nom AS nom ORDER BY nom;
 | Q5 : faut-il recopier ? | ❓ | ❓ |
 | Changer un titre : où ? | ❓ | ❓ |
 
-<div class="bandeau" style="margin-top: 0.5rem; font-size: 0.74em; text-align: left;">❓ Le graphe gagne-t-il en <b>vitesse</b>, ou à l'<b>écriture</b> de la requête ?</div>
+<div class="bandeau" style="margin-top: 0.5rem; font-size: 0.74em; text-align: left;">❔ Le graphe gagne-t-il en <b>vitesse</b>, ou à l'<b>écriture</b> de la requête ?</div>
 
 </div>
 </div>
@@ -1417,7 +1472,7 @@ Réponses à faire trouver :
 
 <img src="assets/schemas/s1-familles-nosql.svg" alt="Six familles NoSQL. Clé-valeur : une clé donne une valeur opaque, pour le cache et les sessions (Redis). Document : des documents structurés, interrogés champ par champ (MongoDB ; TP1 à TP3 et projet ; carte encadrée : premier modèle étudié). Colonnes (wide-column) : des lignes aux colonnes variables, regroupées en familles, sur de nombreuses machines (Cassandra, HBase). Graphe : des nœuds et des relations, pour parcourir des chemins (Neo4j ; TP4 ; carte encadrée : second modèle étudié, en S5). Vectoriel : des embeddings et la recherche des plus proches voisins, pour l'IA (Qdrant, Milvus, pgvector). Multi-modèle : document, graphe et clé-valeur dans un même moteur (ArangoDB)." style="display:block; margin:0 auto; height:455px;">
 
-<div class="bandeau" style="margin-top: 0.2rem; font-size: 0.76em; padding-top: 0.3rem; padding-bottom: 0.3rem;">❓ Pour quelles questions un graphe aide-t-il, et pour lesquelles n'aide-t-il pas ?</div>
+<div class="bandeau" style="margin-top: 0.2rem; font-size: 0.76em; padding-top: 0.3rem; padding-bottom: 0.3rem;">❔ Pour quelles questions un graphe aide-t-il, et pour lesquelles n'aide-t-il pas ?</div>
 
 <!--
 (2 min)
@@ -1615,7 +1670,7 @@ h2 { font-size: 1.3em; }
 
 <div class="cols" style="align-items: stretch;">
 <div>
-<p class="etiquette">✔ Un paramètre <code>&#36;nom</code></p>
+<p class="etiquette">✅ Un paramètre <code>&#36;nom</code></p>
 <div class="dense">
 
 ```java
@@ -1633,7 +1688,7 @@ driver.executableQuery("""
 </div>
 </div>
 <div>
-<p class="etiquette">✘ Une valeur collée dans la chaîne</p>
+<p class="etiquette">❌ Une valeur collée dans la chaîne</p>
 <div class="dense">
 
 ```java

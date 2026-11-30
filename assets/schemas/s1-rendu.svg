@@ -38,7 +38,7 @@
   <text x="750" y="128" font-size="21" fill="#555" text-anchor="middle">ouvrir</text>
 
   <!-- Codespace -->
-  <rect x="810" y="80" width="300" height="150" rx="14" fill="#e6f4ee" stroke="#13aa52" stroke-width="3"/>
+  <rect x="810" y="80" width="300" height="150" rx="14" fill="#e3f4ee" stroke="#13aa52" stroke-width="3"/>
   <text x="960" y="118" font-size="24" font-weight="bold" fill="#00684a" text-anchor="middle">Codespace</text>
   <text x="960" y="148" font-size="21" fill="#333" text-anchor="middle">MongoDB 9.0.4, mongosh</text>
   <text x="960" y="175" font-size="21" fill="#333" text-anchor="middle">VS Code, 2 cœurs</text>
@@ -62,11 +62,11 @@
 
   <!-- Release -->
   <rect x="10" y="270" width="280" height="110" rx="14" fill="#fdf3e1" stroke="#e8a838" stroke-width="3"/>
-  <text x="150" y="312" font-size="23" font-weight="bold" fill="#9a6a0e" text-anchor="middle">Release</text>
+  <text x="150" y="312" font-size="23" font-weight="bold" fill="#9a6400" text-anchor="middle">Release</text>
   <text x="150" y="342" font-size="21" fill="#555" text-anchor="middle">score, détail</text>
   <text x="150" y="366" font-size="21" fill="#555" text-anchor="middle">exercice par exercice</text>
 
   <!-- score visible dans Classroom 50 -->
   <line x1="150" y1="264" x2="150" y2="211.1" stroke="#e8a838" stroke-width="4" stroke-dasharray="8 4.53" marker-end="url(#flo)"/>
-  <text x="164" y="243" font-size="21" fill="#9a6a0e">score aussi ici</text>
+  <text x="164" y="243" font-size="21" fill="#9a6400">score aussi ici</text>
 </svg>

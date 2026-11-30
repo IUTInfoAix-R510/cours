@@ -10,7 +10,7 @@
   </defs>
 
   <!-- Document -->
-  <rect x="10" y="10" width="330" height="260" rx="14" fill="#e6f4ee" stroke="#13aa52" stroke-width="3"/>
+  <rect x="10" y="10" width="330" height="260" rx="14" fill="#e3f4ee" stroke="#13aa52" stroke-width="3"/>
   <path d="M10,24 a14,14 0 0 1 14,-14 h302 a14,14 0 0 1 14,14 v42 h-330 z" fill="#13aa52"/>
   <text x="30" y="49" font-size="27" font-weight="bold" fill="#fff">Document</text>
   <text x="320" y="49" font-size="22" font-weight="bold" fill="#fff" text-anchor="end">S1 à S4</text>
@@ -26,7 +26,7 @@
   <line x1="346" y1="140" x2="385" y2="140" stroke="#555" stroke-width="4" marker-end="url(#fl)"/>
 
   <!-- Graphe -->
-  <rect x="395" y="10" width="330" height="260" rx="14" fill="#f4ecf8" stroke="#8e44ad" stroke-width="3"/>
+  <rect x="395" y="10" width="330" height="260" rx="14" fill="#ede5f7" stroke="#8e44ad" stroke-width="3"/>
   <path d="M395,24 a14,14 0 0 1 14,-14 h302 a14,14 0 0 1 14,14 v42 h-330 z" fill="#8e44ad"/>
   <text x="415" y="49" font-size="27" font-weight="bold" fill="#fff">Graphe</text>
   <text x="705" y="49" font-size="22" font-weight="bold" fill="#fff" text-anchor="end">S5</text>
@@ -56,7 +56,7 @@
   <text x="800" y="49" font-size="27" font-weight="bold" fill="#3b2a05">Projet</text>
   <text x="1090" y="49" font-size="22" font-weight="bold" fill="#3b2a05" text-anchor="end">S6 à S8</text>
   <!-- icône : équipe -->
-  <g fill="#fff" stroke="#b07a12" stroke-width="3">
+  <g fill="#fff" stroke="#9a6400" stroke-width="3">
     <circle cx="912" cy="104" r="11"/>
     <path d="M893,150 a19,19 0 0 1 38,0 z"/>
     <circle cx="978" cy="104" r="11"/>
@@ -64,7 +64,7 @@
     <circle cx="945" cy="96" r="13"/>
     <path d="M922,150 a23,23 0 0 1 46,0 z"/>
   </g>
-  <text x="945" y="196" font-size="24" font-weight="bold" fill="#9a6a0e" text-anchor="middle">Java, Javalin, MongoDB</text>
+  <text x="945" y="196" font-size="24" font-weight="bold" fill="#9a6400" text-anchor="middle">Java, Javalin, MongoDB</text>
   <text x="945" y="227" font-size="20" fill="#555" text-anchor="middle">API REST en équipe,</text>
   <text x="945" y="253" font-size="20" fill="#555" text-anchor="middle">bonus Neo4j</text>
 

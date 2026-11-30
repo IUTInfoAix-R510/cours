@@ -7,7 +7,7 @@
 
   <!-- gauche : un document, une écriture -->
   <text x="285" y="20" font-size="19" text-anchor="middle" fill="#555">une seule écriture</text>
-  <rect x="10" y="32" width="550" height="118" rx="10" fill="#e6f4ee" stroke="#13aa52" stroke-width="3"/>
+  <rect x="10" y="32" width="550" height="118" rx="10" fill="#e3f4ee" stroke="#13aa52" stroke-width="3"/>
   <text x="28" y="62" font-size="20" font-weight="bold" fill="#00684a">films · F01</text>
   <use href="#ok" x="30" y="80"/>
   <text x="62" y="97" font-family="monospace" font-size="19" fill="#333">"seances.$.salle": 2</text>
@@ -17,7 +17,7 @@
 
   <!-- droite : deux documents, deux écritures -->
   <text x="718" y="20" font-size="19" text-anchor="middle" fill="#555">écriture 1</text>
-  <rect x="590" y="32" width="256" height="118" rx="10" fill="#e6f4ee" stroke="#13aa52" stroke-width="3"/>
+  <rect x="590" y="32" width="256" height="118" rx="10" fill="#e3f4ee" stroke="#13aa52" stroke-width="3"/>
   <text x="606" y="62" font-size="20" font-weight="bold" fill="#00684a">livres</text>
   <use href="#ok" x="604" y="98"/>
   <text x="630" y="115" font-family="monospace" font-size="19" fill="#333">disponible: false</text>
@@ -27,7 +27,7 @@
   <text x="874" y="20" font-size="19" text-anchor="middle" font-weight="bold" fill="#c0392b">panne</text>
 
   <text x="1030" y="20" font-size="19" text-anchor="middle" fill="#555">écriture 2</text>
-  <rect x="902" y="32" width="256" height="118" rx="10" fill="#fdeeee" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <rect x="902" y="32" width="256" height="118" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="8 6"/>
   <text x="918" y="62" font-size="20" font-weight="bold" fill="#00684a">membres</text>
   <use href="#ko" x="920" y="99"/>
   <text x="948" y="115" font-family="monospace" font-size="19" fill="#333">emprunts: <tspan font-family="sans-serif">+ …</tspan></text>

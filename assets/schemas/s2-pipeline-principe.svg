@@ -27,7 +27,7 @@
   <line x1="42.0" y1="231.5" x2="62.0" y2="231.5" stroke="#9fb3c6" stroke-width="2"/>
   <text x="60.0" y="286" font-size="22" fill="#555" text-anchor="middle">collection</text>
   <line x1="83" y1="156" x2="135.45" y2="156" stroke="#555" stroke-width="2.5" marker-end="url(#fl)"/>
-  <rect x="145.7" y="56" width="170" height="200" rx="10" fill="#e6f4ee" stroke="#13aa52" stroke-width="2.5"/>
+  <rect x="145.7" y="56" width="170" height="200" rx="10" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
   <text x="230.7" y="150.0" font-size="25" font-weight="bold" fill="#00684a" text-anchor="middle">étape 1</text>
   <text x="230.7" y="184.0" font-size="23" fill="#333" text-anchor="middle"><tspan font-family="monospace" font-weight="bold">$match</tspan></text>
   <text x="230.7" y="214.0" font-size="22" fill="#333" text-anchor="middle">filtrer</text>
@@ -45,13 +45,13 @@
   <line x1="391.3" y1="196.5" x2="419.3" y2="196.5" stroke="#9fb3c6" stroke-width="2"/>
   <line x1="391.3" y1="202.5" x2="411.3" y2="202.5" stroke="#9fb3c6" stroke-width="2"/>
   <line x1="432.3" y1="156" x2="484.75" y2="156" stroke="#555" stroke-width="2.5" marker-end="url(#fl)"/>
-  <rect x="495.0" y="56" width="170" height="200" rx="10" fill="#e6f4ee" stroke="#13aa52" stroke-width="2.5"/>
+  <rect x="495.0" y="56" width="170" height="200" rx="10" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
   <text x="580.0" y="150.0" font-size="25" font-weight="bold" fill="#00684a" text-anchor="middle">étape 2</text>
   <text x="580.0" y="198.0" font-size="40" font-weight="bold" fill="#00684a" text-anchor="middle">?</text>
   <line x1="670.25" y1="156" x2="722.7" y2="156" stroke="#555" stroke-width="2.5" marker-end="url(#fl)"/>
   <text x="754.7" y="170" font-size="40" font-weight="bold" fill="#555" text-anchor="middle">?</text>
   <line x1="781.7" y1="156" x2="834.05" y2="156" stroke="#555" stroke-width="2.5" marker-end="url(#fl)"/>
-  <rect x="844.3" y="56" width="170" height="200" rx="10" fill="#e6f4ee" stroke="#13aa52" stroke-width="2.5"/>
+  <rect x="844.3" y="56" width="170" height="200" rx="10" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
   <text x="929.3" y="150.0" font-size="25" font-weight="bold" fill="#00684a" text-anchor="middle">étape 3</text>
   <text x="929.3" y="198.0" font-size="40" font-weight="bold" fill="#00684a" text-anchor="middle">?</text>
   <line x1="1019.55" y1="156" x2="1072" y2="156" stroke="#555" stroke-width="2.5" marker-end="url(#fl)"/>

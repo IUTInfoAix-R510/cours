@@ -49,6 +49,8 @@ Les exemples portent sur deux jeux de données, pas sur ceux du TP : les films d
 
 <!-- header: Séance 2 · objectifs -->
 
+<!-- _class: aere -->
+
 ## Tout un livre tient dans un document
 
 <div class="bandeau" style="font-size: 0.9em;">
@@ -239,7 +241,7 @@ Puis laisser vraiment les 5 minutes aux questions de modélisation de l'énoncé
 <style scoped>
 table { width: 100%; font-size: 0.86em; }
 td, th { padding: 0.55em 0.7em; }
-td:nth-child(3), td:nth-child(4) { color: #9aa5b1; text-align: center; width: 17%; }
+td:nth-child(3), td:nth-child(4) { color: var(--gris); text-align: center; width: 17%; }
 </style>
 
 | 🎯 Ce que je vise | Dans la médiathèque | 🔎 Interroger | 🔧 Modifier |
@@ -308,6 +310,8 @@ Même titre que la partie 5 de l'énoncé du TP1 (ex. 41 à 50). Cibles 1 à 3 d
 
 ---
 
+<!-- _class: aere -->
+
 ## Les films de la séance 1, rangés comme vos livres
 
 <p class="petit" style="margin: 0 0 0.2rem;">🧪 Données rechargées : les cinq films de la séance 1 (sans le Dîner de cons), avec deux champs de plus.</p>
@@ -338,7 +342,7 @@ td, th { padding: 0.15em 0.6em; }
 | F04 | Les Glaneurs et la Glaneuse | Varda, France | aucune : `[]` |
 | F05 | Amélie Poulain | Jeunet, France | 1 (28/11, 0) · 3 (29/11, 25) |
 
-<div class="box" style="font-size: 0.74em;">
+<div class="box violet" style="font-size: 0.74em;">
 
 ❓ **Les films de Miyazaki, à vous de prédire** : que renvoie `db.films.find({ realisation: { nom: "Miyazaki" } })` ?
 
@@ -419,6 +423,8 @@ L'encadré « Attention » de la partie 5 de l'énoncé signale ce piège ; c'es
 -->
 
 ---
+
+<!-- _class: aere -->
 
 <p class="etiquette">🎯 Cible 1 · un champ d'un document imbriqué</p>
 
@@ -517,6 +523,8 @@ Renvoi : ex. 41 (son conseil renvoie à cette section).
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">🎯 Cible 2 · un élément quelconque d'un tableau</p>
 
 ## Dans un tableau, un élément qui convient suffit
@@ -560,6 +568,8 @@ Renvoi : ex. 45 à 47.
 -->
 
 ---
+
+<!-- _class: aere -->
 
 <p class="etiquette">🎯 Cible 3 · un élément précis d'un tableau</p>
 
@@ -861,7 +871,7 @@ table { font-size: 0.72em; }
 </div>
 </div>
 
-<div class="box" style="font-size: 0.9em; margin-top: 2rem;">
+<div class="box violet" style="font-size: 0.9em; margin-top: 2rem;">
 
 ❓ **À vous de prédire** : quelle séance de Chihiro passe en salle 2 ?
 
@@ -877,6 +887,8 @@ Ce n'est pas une question de l'énoncé : on montre la brique ($elemMatch dans l
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">🎯 Cible 3 · un élément précis d'un tableau</p>
 
 ## La séance du 29 passe en salle 2 : `$elemMatch`
@@ -884,7 +896,6 @@ Ce n'est pas une question de l'énoncé : on montre la brique ($elemMatch dans l
 <style scoped>
 table { font-size: 0.66em; }
 td, th { padding: 0.15em 0.5em; }
-tr.modif td { background: #fde2dd; font-weight: bold; }
 </style>
 
 <div class="cols">
@@ -894,7 +905,7 @@ tr.modif td { background: #fde2dd; font-weight: bold; }
 
 <table>
 <tr><th>pos.</th><th>salle</th><th>date</th><th>libres</th><th>evenement</th></tr>
-<tr class="modif"><td>0</td><td>1 → 2</td><td>27/11</td><td>0</td><td></td></tr>
+<tr class="surligne"><td>0</td><td>1 → 2</td><td>27/11</td><td>0</td><td></td></tr>
 <tr><td>1</td><td>2</td><td>28/11</td><td>12</td><td></td></tr>
 <tr><td>2</td><td>1</td><td>29/11</td><td>40</td><td>ciné-débat</td></tr>
 </table>
@@ -934,6 +945,8 @@ Règle à retenir : deux conditions sur le même élément, c'est $elemMatch, en
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">🎯 Cible 4 · deux documents</p>
 
 ## L'emprunt de Dune : deux documents, deux écritures
@@ -969,6 +982,8 @@ C'est aussi la réponse à la deuxième moitié de la question de modélisation 
 
 <!-- header: Séance 2 · premier temps -->
 
+<!-- _class: aere -->
+
 ## À retenir : que vise-t-on ?
 
 <style scoped>
@@ -1002,6 +1017,8 @@ Faire relire une ligne à voix haute, en demandant à la salle l'exemple de la m
 
 <!-- header: "" -->
 
+<!-- _class: aere -->
+
 ## À vous : la séance 2
 
 <style scoped>
@@ -1031,17 +1048,17 @@ dimanche 6 décembre 2026, 23&nbsp;h&nbsp;59
 </div>
 <div>
 
-<div class="carte vert">
+<div class="carte">
 <b class="t">Les points</b>
 Parties 5 à 7 : 27 exercices, 162 des 322 points du TP1, qui compte pour 16 % de la note.
 </div>
 
-<div class="carte vert">
+<div class="carte">
 <b class="t">🧪 Les essais</b>
 Dans <code>essais.mongodb.js</code>, base <code>demo</code> ou collection <code>brouillon</code>. Jamais sous un <code>// Votre réponse :</code>.
 </div>
 
-<div class="carte orange">
+<div class="carte">
 <b class="t">Base abîmée ?</b>
 <code>r510-recharger --avant N</code> la répare.
 </div>
@@ -1081,6 +1098,8 @@ Le fil du second temps : une seule question (la température moyenne de chaque p
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Cinq capteurs, une journée, une question
 
@@ -1188,6 +1207,8 @@ mongosh accepte une étape isolée, aggregate({ $match: ... }), mais la document
 
 ---
 
+<!-- _class: aere -->
+
 <p class="etiquette">⚙️ Premier essai · regrouper · 4 → 3 documents</p>
 
 ## Regrouper par pièce avec `$group`
@@ -1279,7 +1300,7 @@ db.capteurs.aggregate([
 </div>
 </div>
 
-<div class="box" style="margin-top: 0.6rem;">
+<div class="box violet" style="margin-top: 0.6rem;">
 
 ❓ **À vous de prédire** : que vaut `moyenne` pour le Salon ?
 
@@ -1294,6 +1315,8 @@ Réponses fréquentes à la prédiction : 20.75, le GROUP BY du SQL, (19.5 + 21 
 -->
 
 ---
+
+<!-- _class: aere -->
 
 <p class="etiquette">⚙️ Premier essai · regrouper, suite · 4 → 3 documents</p>
 
@@ -2117,7 +2140,7 @@ Référence, non projetée : opérateurs de tableaux, `$size`, `preserveNullAndE
 <tr><td><code>&#36;elemMatch</code></td><td>un même élément vérifie toutes les conditions</td></tr>
 <tr><td><code>"tab.champ"</code> · <code>"tab.0"</code></td><td>un élément quelconque · l'élément d'indice 0</td></tr>
 </table></div>
-<div class="carte vert"><b class="t">Projeter : second argument de find</b>
+<div class="carte"><b class="t">Projeter : second argument de find</b>
 <table>
 <tr><td><code>{ "tab.champ": 1 }</code></td><td>ce champ dans chaque élément</td></tr>
 <tr><td><code>&#36;slice: n</code></td><td>les n premiers éléments (n négatif : les n derniers)</td></tr>
@@ -2138,7 +2161,7 @@ Rappeler les deux pièges : un tableau écrit dans le filtre demande une égalit
 ## Les opérateurs sur les tableaux : modifier et agréger
 
 <div class="recap">
-<div class="carte orange"><b class="t">Modifier : updateOne, updateMany</b>
+<div class="carte"><b class="t">Modifier : updateOne, updateMany</b>
 <table>
 <tr><td><code>&#36;push</code> (avec <code>&#36;each</code>)</td><td>ajoute à la fin (plusieurs valeurs)</td></tr>
 <tr><td><code>&#36;addToSet</code></td><td>ajoute si la valeur n'y est pas déjà</td></tr>
@@ -2147,7 +2170,7 @@ Rappeler les deux pièges : un tableau écrit dans le filtre demande une égalit
 <tr><td><code>"tab.&#36;"</code> · <code>"tab.1"</code></td><td>l'élément trouvé par le filtre · l'élément d'indice 1</td></tr>
 <tr><td><code>"tab.&#36;[]"</code> · <code>"tab.&#36;[x]"</code></td><td>tous les éléments · ceux retenus par <code>arrayFilters</code> (exercices 57 et 58)</td></tr>
 </table></div>
-<div class="carte violet"><b class="t">Agréger : dans un pipeline</b>
+<div class="carte"><b class="t">Agréger : dans un pipeline</b>
 <table>
 <tr><td><code>&#36;unwind</code></td><td>un document par élément</td></tr>
 <tr><td><code>&#36;size</code> · <code>&#36;avg</code> (expressions)</td><td>la longueur · la moyenne des éléments d'un tableau</td></tr>

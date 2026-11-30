@@ -20,13 +20,13 @@
 
   <!-- conditions séparées -->
   <rect x="2" y="144" width="556" height="126" rx="10" fill="#fff8ec" stroke="#e8a838" stroke-width="2"/>
-  <text class="t" x="18" y="172" fill="#b06f00">Deux conditions séparées</text>
+  <text class="t" x="18" y="172" fill="#9a6400">Deux conditions séparées</text>
   <text class="c" x="135" y="212" text-anchor="middle">salle: 1 <tspan class="ok">✓</tspan></text>
   <text class="c" x="425" y="212" text-anchor="middle">libres &gt; 0 <tspan class="ok">✓</tspan></text>
-  <text class="r" x="18" y="254" fill="#b06f00">→ une séance par condition : film renvoyé</text>
+  <text class="r" x="18" y="254" fill="#9a6400">→ une séance par condition : film renvoyé</text>
 
   <!-- $elemMatch -->
-  <rect x="2" y="286" width="556" height="132" rx="10" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+  <rect x="2" y="286" width="556" height="132" rx="10" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
   <text class="t" x="18" y="314" fill="#00684a"><tspan font-family="monospace">$elemMatch</tspan> : la même séance</text>
   <text class="c" x="135" y="354" text-anchor="middle">salle <tspan class="ok">✓</tspan>  libres <tspan class="ko">✗</tspan></text>
   <text class="c" x="425" y="354" text-anchor="middle">salle <tspan class="ko">✗</tspan>  libres <tspan class="ok">✓</tspan></text>

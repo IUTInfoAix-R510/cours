@@ -8,7 +8,7 @@
   <!-- fonds de couleur : tableaux (orange), document imbriqué (bleu), 3e niveau (violet) -->
   <rect x="22" y="103" width="666" height="34" rx="6" fill="#fdf1dc"/>
   <rect x="22" y="141" width="666" height="34" rx="6" fill="#fdf1dc"/>
-  <rect x="22" y="179" width="666" height="34" rx="6" fill="#e3eefa"/>
+  <rect x="22" y="179" width="666" height="34" rx="6" fill="#eaf2fb"/>
   <rect x="22" y="217" width="666" height="98" rx="6" fill="#fdf1dc"/>
   <rect x="58" y="250" width="626" height="62" rx="6" fill="#efe3f5"/>
   <rect x="22" y="319" width="666" height="34" rx="6" fill="#fdf1dc"/>
@@ -46,7 +46,7 @@
 
   <!-- Légende -->
   <g font-size="20" fill="#333">
-    <rect x="22" y="420" width="26" height="22" rx="4" fill="#e3eefa"/>
+    <rect x="22" y="420" width="26" height="22" rx="4" fill="#eaf2fb"/>
     <text x="56" y="438">document imbriqué</text>
     <rect x="240" y="420" width="26" height="22" rx="4" fill="#fdf1dc"/>
     <text x="274" y="438">tableau</text>

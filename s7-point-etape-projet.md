@@ -19,7 +19,6 @@ section {
   background-size: 340px;
 }
 h1 { font-size: 1.9em; }
-p.question { font-size: 0.85em; color: #5c6c75; font-style: italic; margin-top: 0.8em; }
 </style>
 
 # Point d'étape
@@ -42,17 +41,19 @@ Pas de point cours en S7 : un point d'étape de 5 à 10 minutes, une seule diapo
 
 <!-- header: Séance 7 · point d'étape -->
 
+<!-- _class: aere -->
+
 ## Où en êtes-vous ? Les sceaux d'abord
 
 <div class="g3" style="font-size: 0.66em; align-items: stretch;">
-<div class="carte vert"><b class="t">Où en êtes-vous ?</b>
+<div class="carte"><b class="t">Où en êtes-vous ?</b>
 
 - P1 à P3 : tests d'acceptation **verts** chez vous, `seed` relancé
 - Jalon « L'Almanach ouvert » : **P4 à P7**, mer. 16/12 au soir
 - Sous **24/40** sur les sceaux, les quêtes secondaires comptent moins : les sceaux d'abord
 
 </div>
-<div class="carte violet"><b class="t">Aujourd'hui</b>
+<div class="carte"><b class="t">Aujourd'hui</b>
 
 - P6 : le validateur est **dans MongoDB** (guide `mongodb-java.md`)
 - P7 : client JUnit ou inspecteur MCP d'abord, Copilot ensuite (crédits limités)

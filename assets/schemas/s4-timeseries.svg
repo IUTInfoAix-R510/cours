@@ -5,23 +5,23 @@
   <text x="2" y="46" font-size="18" fill="#444">une mesure par document</text>
   <text x="568" y="22" font-size="19" font-weight="bold" fill="#333">ce que MongoDB range : des buckets internes</text>
   <text x="568" y="46" font-size="18" fill="#444">par épisode (metaField) et par tranche de temps</text>
-  <rect x="2" y="64" width="350" height="42" rx="7" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="2" y="64" width="350" height="42" rx="7" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <text x="16" y="92" font-size="19" font-weight="bold" fill="#333">E1</text>
   <text x="62" y="92" font-size="18" fill="#333"><tspan font-weight="bold">7 sept.</tspan>, 23 h 50</text>
   <text x="338" y="92" font-size="18" fill="#333" text-anchor="end"><tspan font-weight="bold">40</tspan> auditeurs</text>
-  <rect x="2" y="114" width="350" height="42" rx="7" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="2" y="114" width="350" height="42" rx="7" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <text x="16" y="142" font-size="19" font-weight="bold" fill="#333">E1</text>
   <text x="62" y="142" font-size="18" fill="#333"><tspan font-weight="bold">8 sept.</tspan>, 0 h 10</text>
   <text x="338" y="142" font-size="18" fill="#333" text-anchor="end"><tspan font-weight="bold">35</tspan> auditeurs</text>
-  <rect x="2" y="164" width="350" height="42" rx="7" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="2" y="164" width="350" height="42" rx="7" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <text x="16" y="192" font-size="19" font-weight="bold" fill="#333">E1</text>
   <text x="62" y="192" font-size="18" fill="#333"><tspan font-weight="bold">8 sept.</tspan>, 7 h 30</text>
   <text x="338" y="192" font-size="18" fill="#333" text-anchor="end"><tspan font-weight="bold">52</tspan> auditeurs</text>
-  <rect x="2" y="264" width="350" height="42" rx="7" fill="#f3e8f8" stroke="#8e44ad" stroke-width="2"/>
+  <rect x="2" y="264" width="350" height="42" rx="7" fill="#ede5f7" stroke="#8e44ad" stroke-width="2"/>
   <text x="16" y="292" font-size="19" font-weight="bold" fill="#333">E4</text>
   <text x="62" y="292" font-size="18" fill="#333"><tspan font-weight="bold">10 sept.</tspan>, 19 h 00</text>
   <text x="338" y="292" font-size="18" fill="#333" text-anchor="end"><tspan font-weight="bold">18</tspan> auditeurs</text>
-  <rect x="2" y="314" width="350" height="42" rx="7" fill="#f3e8f8" stroke="#8e44ad" stroke-width="2"/>
+  <rect x="2" y="314" width="350" height="42" rx="7" fill="#ede5f7" stroke="#8e44ad" stroke-width="2"/>
   <text x="16" y="342" font-size="19" font-weight="bold" fill="#333">E4</text>
   <text x="62" y="342" font-size="18" fill="#333"><tspan font-weight="bold">10 sept.</tspan>, 19 h 30</text>
   <text x="338" y="342" font-size="18" fill="#333" text-anchor="end"><tspan font-weight="bold">21</tspan> auditeurs</text>

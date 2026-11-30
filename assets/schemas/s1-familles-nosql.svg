@@ -26,12 +26,12 @@
 
   <!-- ===== 2. Document ===== -->
   <g transform="translate(375,0)">
-    <rect x="2" y="2" width="346" height="226" rx="12" fill="#e6f4ee" stroke="#00684a" stroke-width="4"/>
+    <rect x="2" y="2" width="346" height="226" rx="12" fill="#e3f4ee" stroke="#00684a" stroke-width="4"/>
     <rect width="7" height="230" fill="#13aa52"/>
     <path d="M125,12 h80 l20,20 v74 h-100 z" fill="#ffffff" stroke="#13aa52" stroke-width="3"/>
     <text x="135" y="36" font-size="19" font-weight="bold" fill="#13aa52">{</text>
     <line x1="140" y1="48" x2="200" y2="48" stroke="#13aa52" stroke-width="3"/>
-    <rect x="140" y="58" width="68" height="26" rx="3" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+    <rect x="140" y="58" width="68" height="26" rx="3" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
     <line x1="148" y1="71" x2="198" y2="71" stroke="#13aa52" stroke-width="2"/>
     <text x="135" y="101" font-size="19" font-weight="bold" fill="#13aa52">}</text>
     <text x="175" y="136" text-anchor="middle" font-size="24" font-weight="bold" fill="#00684a">Document</text>
@@ -46,16 +46,16 @@
     <rect width="7" height="230" fill="#e8a838"/>
     <!-- en-têtes des deux familles -->
     <rect x="70" y="14" width="120" height="20" fill="#e8a838"/>
-    <rect x="194" y="14" width="86" height="20" fill="#b9771a"/>
+    <rect x="194" y="14" width="86" height="20" fill="#9a6400"/>
     <!-- ligne 1 : 4 colonnes -->
     <rect x="70" y="40" width="38" height="24" fill="#fff4dc" stroke="#e8a838" stroke-width="2"/>
     <rect x="111" y="40" width="38" height="24" fill="#fff4dc" stroke="#e8a838" stroke-width="2"/>
     <rect x="152" y="40" width="38" height="24" fill="#fff4dc" stroke="#e8a838" stroke-width="2"/>
-    <rect x="194" y="40" width="40" height="24" fill="#f6e2bf" stroke="#b9771a" stroke-width="2"/>
+    <rect x="194" y="40" width="40" height="24" fill="#fff8e1" stroke="#9a6400" stroke-width="2"/>
     <!-- ligne 2 : 2 colonnes + 2 -->
     <rect x="70" y="70" width="38" height="24" fill="#fff4dc" stroke="#e8a838" stroke-width="2"/>
-    <rect x="194" y="70" width="40" height="24" fill="#f6e2bf" stroke="#b9771a" stroke-width="2"/>
-    <rect x="237" y="70" width="43" height="24" fill="#f6e2bf" stroke="#b9771a" stroke-width="2"/>
+    <rect x="194" y="70" width="40" height="24" fill="#fff8e1" stroke="#9a6400" stroke-width="2"/>
+    <rect x="237" y="70" width="43" height="24" fill="#fff8e1" stroke="#9a6400" stroke-width="2"/>
     <text x="175" y="136" text-anchor="middle" font-size="24" font-weight="bold" fill="#00684a">Colonnes (wide-column)</text>
     <text x="175" y="164" text-anchor="middle" font-size="19">colonnes variables, en familles,</text>
     <text x="175" y="188" text-anchor="middle" font-size="19">sur de nombreuses machines</text>
@@ -112,7 +112,7 @@
     <rect width="7" height="230" fill="#00684a"/>
     <rect x="70" y="10" width="210" height="96" rx="14" fill="#ffffff" stroke="#00684a" stroke-width="3"/>
     <!-- document -->
-    <path d="M90,30 h32 l10,10 v42 h-42 z" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+    <path d="M90,30 h32 l10,10 v42 h-42 z" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
     <line x1="97" y1="50" x2="125" y2="50" stroke="#13aa52" stroke-width="2"/>
     <line x1="97" y1="62" x2="125" y2="62" stroke="#13aa52" stroke-width="2"/>
     <!-- graphe -->

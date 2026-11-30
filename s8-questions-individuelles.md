@@ -19,7 +19,6 @@ section {
   background-size: 340px;
 }
 h1 { font-size: 1.9em; }
-p.question { font-size: 0.85em; color: #5c6c75; font-style: italic; margin-top: 0.8em; }
 </style>
 
 # Questions individuelles
@@ -40,10 +39,12 @@ Pas de point cours en S8 : 5 minutes de consignes, une seule diapo. La préparat
 
 <!-- header: Séance 8 · consignes -->
 
+<!-- _class: aere -->
+
 ## Questions individuelles : 6 minutes, sur votre code
 
 <div class="g2" style="font-size: 0.68em; align-items: stretch;">
-<div class="carte vert"><b class="t">Le déroulé</b>
+<div class="carte"><b class="t">Le déroulé</b>
 
 - **6 minutes**, dans votre codespace, avec vos seules connaissances : **ni assistant IA, ni autre aide**
 - Toute fonctionnalité que vous avez **écrite ou relue** peut vous être demandée (historique arrêté le mer. 16/12 au soir)

@@ -4,69 +4,69 @@
   <circle cx="14" cy="20" r="15" fill="#00684a"/><text x="14" y="26" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
   <text x="34" y="26" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a">partitionBy: "$annee"</text>
   <text x="34" y="52" font-size="18" fill="#555">un groupe par année</text>
-  <rect x="0" y="66" width="366" height="40" rx="8" fill="#fff" stroke="#8e44ad" stroke-width="2"/>
-  <text x="10" y="92" font-family="monospace" font-size="18" font-weight="bold" fill="#8e44ad">1995</text>
-  <rect x="66" y="70" width="294" height="32" rx="6" fill="#f3e8f8"/>
+  <rect x="0" y="66" width="366" height="40" rx="8" fill="#fff" stroke="#34495e" stroke-width="2"/>
+  <text x="10" y="92" font-family="monospace" font-size="18" font-weight="bold" fill="#2c3e50">1995</text>
+  <rect x="66" y="70" width="294" height="32" rx="6" fill="#e6ebf0"/>
   <text x="76" y="93" font-size="18" font-weight="bold" fill="#333">La Haine</text>
   <text x="220" y="93" font-family="monospace" font-size="18" fill="#555" text-anchor="end">98</text>
-  <rect x="0" y="114" width="366" height="40" rx="8" fill="#fff" stroke="#b06f00" stroke-width="2"/>
-  <text x="10" y="140" font-family="monospace" font-size="18" font-weight="bold" fill="#b06f00">2000</text>
-  <rect x="66" y="118" width="294" height="32" rx="6" fill="#fdf3e0"/>
+  <rect x="0" y="114" width="366" height="40" rx="8" fill="#fff" stroke="#6b8299" stroke-width="2"/>
+  <text x="10" y="140" font-family="monospace" font-size="18" font-weight="bold" fill="#3d5468">2000</text>
+  <rect x="66" y="118" width="294" height="32" rx="6" fill="#eef2f6"/>
   <text x="76" y="141" font-size="18" font-weight="bold" fill="#333">Glaneurs</text>
   <text x="220" y="141" font-family="monospace" font-size="18" fill="#555" text-anchor="end">82</text>
-  <rect x="0" y="162" width="366" height="76" rx="8" fill="#fff" stroke="#2f6db0" stroke-width="2"/>
-  <text x="10" y="206" font-family="monospace" font-size="18" font-weight="bold" fill="#2f6db0">2001</text>
-  <rect x="66" y="166" width="294" height="32" rx="6" fill="#e3eefa"/>
+  <rect x="0" y="162" width="366" height="76" rx="8" fill="#fff" stroke="#9aabbd" stroke-width="2"/>
+  <text x="10" y="206" font-family="monospace" font-size="18" font-weight="bold" fill="#4f6578">2001</text>
+  <rect x="66" y="166" width="294" height="32" rx="6" fill="#f6f8fa"/>
   <text x="76" y="189" font-size="18" font-weight="bold" fill="#333">Amélie</text>
   <text x="220" y="189" font-family="monospace" font-size="18" fill="#555" text-anchor="end">122</text>
-  <rect x="66" y="202" width="294" height="32" rx="6" fill="#e3eefa"/>
+  <rect x="66" y="202" width="294" height="32" rx="6" fill="#f6f8fa"/>
   <text x="76" y="225" font-size="18" font-weight="bold" fill="#333">Chihiro</text>
   <text x="220" y="225" font-family="monospace" font-size="18" fill="#555" text-anchor="end">125</text>
   <line x1="368" y1="150" x2="388" y2="150" stroke="#555" stroke-width="2.2" marker-end="url(#fl)"/>
   <circle cx="406" cy="20" r="15" fill="#00684a"/><text x="406" y="26" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
   <text x="426" y="26" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a">sortBy: { duree: -1 }</text>
   <text x="426" y="52" font-size="18" fill="#555">durée décroissante</text>
-  <rect x="392" y="66" width="366" height="40" rx="8" fill="#fff" stroke="#8e44ad" stroke-width="2"/>
-  <text x="402" y="92" font-family="monospace" font-size="18" font-weight="bold" fill="#8e44ad">1995</text>
-  <rect x="458" y="70" width="294" height="32" rx="6" fill="#f3e8f8"/>
+  <rect x="392" y="66" width="366" height="40" rx="8" fill="#fff" stroke="#34495e" stroke-width="2"/>
+  <text x="402" y="92" font-family="monospace" font-size="18" font-weight="bold" fill="#2c3e50">1995</text>
+  <rect x="458" y="70" width="294" height="32" rx="6" fill="#e6ebf0"/>
   <text x="468" y="93" font-size="18" font-weight="bold" fill="#333">La Haine</text>
   <text x="612" y="93" font-family="monospace" font-size="18" fill="#555" text-anchor="end">98</text>
-  <rect x="392" y="114" width="366" height="40" rx="8" fill="#fff" stroke="#b06f00" stroke-width="2"/>
-  <text x="402" y="140" font-family="monospace" font-size="18" font-weight="bold" fill="#b06f00">2000</text>
-  <rect x="458" y="118" width="294" height="32" rx="6" fill="#fdf3e0"/>
+  <rect x="392" y="114" width="366" height="40" rx="8" fill="#fff" stroke="#6b8299" stroke-width="2"/>
+  <text x="402" y="140" font-family="monospace" font-size="18" font-weight="bold" fill="#3d5468">2000</text>
+  <rect x="458" y="118" width="294" height="32" rx="6" fill="#eef2f6"/>
   <text x="468" y="141" font-size="18" font-weight="bold" fill="#333">Glaneurs</text>
   <text x="612" y="141" font-family="monospace" font-size="18" fill="#555" text-anchor="end">82</text>
-  <rect x="392" y="162" width="366" height="76" rx="8" fill="#fff" stroke="#2f6db0" stroke-width="2"/>
-  <text x="402" y="206" font-family="monospace" font-size="18" font-weight="bold" fill="#2f6db0">2001</text>
-  <rect x="458" y="166" width="294" height="32" rx="6" fill="#e3eefa"/>
+  <rect x="392" y="162" width="366" height="76" rx="8" fill="#fff" stroke="#9aabbd" stroke-width="2"/>
+  <text x="402" y="206" font-family="monospace" font-size="18" font-weight="bold" fill="#4f6578">2001</text>
+  <rect x="458" y="166" width="294" height="32" rx="6" fill="#f6f8fa"/>
   <text x="468" y="189" font-size="18" font-weight="bold" fill="#333">Chihiro</text>
   <text x="612" y="189" font-family="monospace" font-size="18" fill="#555" text-anchor="end">125</text>
-  <rect x="458" y="202" width="294" height="32" rx="6" fill="#e3eefa"/>
+  <rect x="458" y="202" width="294" height="32" rx="6" fill="#f6f8fa"/>
   <text x="468" y="225" font-size="18" font-weight="bold" fill="#333">Amélie</text>
   <text x="612" y="225" font-family="monospace" font-size="18" fill="#555" text-anchor="end">122</text>
   <line x1="760" y1="150" x2="780" y2="150" stroke="#555" stroke-width="2.2" marker-end="url(#fl)"/>
   <circle cx="798" cy="20" r="15" fill="#00684a"/><text x="798" y="26" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
   <text x="818" y="26" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a">output: { rang: … }</text>
   <text x="818" y="52" font-size="18" fill="#555">$rank : le rang dans le groupe</text>
-  <rect x="784" y="66" width="366" height="40" rx="8" fill="#fff" stroke="#8e44ad" stroke-width="2"/>
-  <text x="794" y="92" font-family="monospace" font-size="18" font-weight="bold" fill="#8e44ad">1995</text>
-  <rect x="850" y="70" width="294" height="32" rx="6" fill="#f3e8f8"/>
+  <rect x="784" y="66" width="366" height="40" rx="8" fill="#fff" stroke="#34495e" stroke-width="2"/>
+  <text x="794" y="92" font-family="monospace" font-size="18" font-weight="bold" fill="#2c3e50">1995</text>
+  <rect x="850" y="70" width="294" height="32" rx="6" fill="#e6ebf0"/>
   <text x="860" y="93" font-size="18" font-weight="bold" fill="#333">La Haine</text>
   <text x="1004" y="93" font-family="monospace" font-size="18" fill="#555" text-anchor="end">98</text>
   <text x="1134" y="93" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="end">rang: 1</text>
-  <rect x="784" y="114" width="366" height="40" rx="8" fill="#fff" stroke="#b06f00" stroke-width="2"/>
-  <text x="794" y="140" font-family="monospace" font-size="18" font-weight="bold" fill="#b06f00">2000</text>
-  <rect x="850" y="118" width="294" height="32" rx="6" fill="#fdf3e0"/>
+  <rect x="784" y="114" width="366" height="40" rx="8" fill="#fff" stroke="#6b8299" stroke-width="2"/>
+  <text x="794" y="140" font-family="monospace" font-size="18" font-weight="bold" fill="#3d5468">2000</text>
+  <rect x="850" y="118" width="294" height="32" rx="6" fill="#eef2f6"/>
   <text x="860" y="141" font-size="18" font-weight="bold" fill="#333">Glaneurs</text>
   <text x="1004" y="141" font-family="monospace" font-size="18" fill="#555" text-anchor="end">82</text>
   <text x="1134" y="141" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="end">rang: 1</text>
-  <rect x="784" y="162" width="366" height="76" rx="8" fill="#fff" stroke="#2f6db0" stroke-width="2"/>
-  <text x="794" y="206" font-family="monospace" font-size="18" font-weight="bold" fill="#2f6db0">2001</text>
-  <rect x="850" y="166" width="294" height="32" rx="6" fill="#e3eefa"/>
+  <rect x="784" y="162" width="366" height="76" rx="8" fill="#fff" stroke="#9aabbd" stroke-width="2"/>
+  <text x="794" y="206" font-family="monospace" font-size="18" font-weight="bold" fill="#4f6578">2001</text>
+  <rect x="850" y="166" width="294" height="32" rx="6" fill="#f6f8fa"/>
   <text x="860" y="189" font-size="18" font-weight="bold" fill="#333">Chihiro</text>
   <text x="1004" y="189" font-family="monospace" font-size="18" fill="#555" text-anchor="end">125</text>
   <text x="1134" y="189" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="end">rang: 1</text>
-  <rect x="850" y="202" width="294" height="32" rx="6" fill="#e3eefa"/>
+  <rect x="850" y="202" width="294" height="32" rx="6" fill="#f6f8fa"/>
   <text x="860" y="225" font-size="18" font-weight="bold" fill="#333">Amélie</text>
   <text x="1004" y="225" font-family="monospace" font-size="18" fill="#555" text-anchor="end">122</text>
   <text x="1134" y="225" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="end">rang: 2</text>

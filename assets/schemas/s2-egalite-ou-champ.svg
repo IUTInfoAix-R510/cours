@@ -13,7 +13,7 @@
 
   <!-- ===== Panneau gauche : document entier ===== -->
   <rect x="1" y="1" width="728" height="310" rx="10" fill="#fff8ec" stroke="#e8a838" stroke-width="2"/>
-  <text class="t" x="18" y="32" fill="#b06f00">Lignes 1 à 3 : <tspan font-family="monospace">{ realisation: { … } }</tspan></text>
+  <text class="t" x="18" y="32" fill="#9a6400">Lignes 1 à 3 : <tspan font-family="monospace">{ realisation: { … } }</tspan></text>
 
   <text class="l" x="18" y="76" font-weight="bold">Chihiro</text>
   <rect class="stock" x="132" y="52" width="200" height="36" rx="6"/>
@@ -44,10 +44,10 @@
   <text class="c" x="356" y="240">nom: "Miyazaki"</text>
   <text class="ko" x="556" y="240">✗ ordre inversé</text>
 
-  <text class="regle" x="18" y="300" fill="#b06f00">Document entier : mêmes champs, mêmes valeurs, même ordre</text>
+  <text class="regle" x="18" y="300" fill="#9a6400">Document entier : mêmes champs, mêmes valeurs, même ordre</text>
 
   <!-- ===== Panneau droit : un seul champ ===== -->
-  <rect x="749" y="1" width="410" height="310" rx="10" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+  <rect x="749" y="1" width="410" height="310" rx="10" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
   <text class="t" x="766" y="32" fill="#00684a">Ligne 4 : <tspan font-family="monospace">"realisation.nom"</tspan></text>
 
   <rect x="766" y="52" width="196" height="36" rx="6" fill="#ffffff" stroke="#13aa52" stroke-width="3"/>

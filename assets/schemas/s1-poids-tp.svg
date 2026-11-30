@@ -6,10 +6,10 @@
   <rect x="10" y="36" width="208" height="54" fill="#00684a"/>
   <rect x="218" y="36" width="312" height="54" fill="#f6dfb3"/>
   <text x="114" y="71" font-size="23" font-weight="bold" fill="#fff" text-anchor="middle">TP 40 %</text>
-  <text x="374" y="71" font-size="23" font-weight="bold" fill="#9a6a0e" text-anchor="middle">Projet 60 %</text>
+  <text x="374" y="71" font-size="23" font-weight="bold" fill="#9a6400" text-anchor="middle">Projet 60 %</text>
 
   <!-- entonnoir de zoom -->
-  <path d="M10,90 L218,90 L530,150 L10,150 z" fill="#e6f4ee"/>
+  <path d="M10,90 L218,90 L530,150 L10,150 z" fill="#e3f4ee"/>
 
   <!-- barre 2 : détail des TP -->
   <rect x="10" y="150" width="208" height="76" fill="#13aa52"/>

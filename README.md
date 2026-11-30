@@ -142,11 +142,34 @@ Tous les supports utilisent `theme: r510` (fichier `themes/r510.css`, déclaré 
 | `carte` (+ `vert`, `orange`, `violet`, `rouge`) | carte à en-tête coloré : `<div class="carte vert"><b class="t">Titre</b> texte</div>` ; en-têtes foncés, texte blanc lisible au vidéoprojecteur |
 | `recap` | récapitulatif d'opérateurs : cartes empilées, chacune avec un tableau sans bordure |
 | `dense` | code au plus petit corps admis (0,62 em), sur le `pre` ou sur son conteneur |
-| `box`, `warn`, `alerte` | remarque à bordure gauche : verte, orange, rouge (dans une grille, sans marge haute : inutile d'écrire `margin-top: 0`) |
+| `box` (+ `vert`, `violet`), `warn`, `alerte` | remarque à bordure gauche : bleue (neutre), verte, violette, orange, rouge (dans une grille, sans marge haute : inutile d'écrire `margin-top: 0`) |
+| `aere`, `egal` | diapo qui répartit son espace libre (`<!-- _class: aere -->`) ; colonnes de même hauteur (`<div class="cols egal">`) |
+| `question`, `a-trouver`, `surligne` | question directrice de la page de titre ; « ? » d'une prédiction ; ligne de tableau mise en évidence (`<tr class="surligne">`) |
 | `bandeau` | bandeau bleu nuit : lien, appel à l'action, message à retenir |
 | `err` | bloc de code d'erreur (fond rouge) |
 | `res`, `res-titre` | ancien bloc de résultat : ne plus l'utiliser, le résultat va en commentaire `// …` sous la requête |
 | `etiquette`, `legende`, `note`, `petit`, `centre` | petits textes |
+
+### Charte graphique : une couleur, un usage
+
+Inspirée de R2.03. Une couleur dit le **rôle** de ce qu'elle porte, d'une diapo et d'une séance à l'autre. Jamais de couleur pour décorer ni pour distinguer des items parallèles : ceux-là restent bleus.
+
+| Couleur | Rôle | Composants | Exemples |
+|---|---|---|---|
+| bleu | neutre : besoin, fait, rappel, notion | `box`, `carte` | « Ce qu'on veut », « Déjà vu », les cartes d'un « À retenir », les skills du tuteur |
+| vert | ce qui marche | `box vert`, `carte vert` | ✅ la bonne écriture, le remède, les objectifs, « Nouveau » |
+| orange | attention | `warn`, `carte orange` | le piège, le coût d'un choix, 📅 l'échéance |
+| rouge | erreur | `alerte`, `carte rouge`, `err` | ❌ la mauvaise écriture, le résultat faux, le message d'erreur, l'action irréversible |
+| violet | à vous | `box violet`, `carte violet`, `a-trouver` | ❓ la prédiction et ses « ? », 🎤 interroge-moi, les questions individuelles |
+| bleu nuit | message structurant | `bandeau` | la question directrice, la règle à retenir en bas de diapo (un bandeau par diapo au plus) |
+
+Règles :
+
+- une paire bon / mauvais se montre en carte verte ✅ et carte rouge ❌ ; un piège seul, en `warn` ;
+- une prédiction est toujours un encadré `box violet` qui commence par ❓, et ce que la salle doit trouver est marqué `a-trouver` ;
+- émojis de rôle : ❔ pour la question directrice sur fond foncé, ❓ pour une prédiction, ✅ / ❌ pour juste / faux (pas ✔ ni ✘ ; ✓ seulement pour cocher une case de tableau), ❗ pour une consigne du correcteur automatique, 🤖 pour l'assistant IA seulement, 🧪 pour les essais, 📅 pour une échéance ;
+- pas de couleur écrite en dur dans un support : une variable du thème (`var(--violet)`), ou une classe ;
+- schémas : bleu (`#4a90d9`, fond `#eaf2fb`) pour ce qui vient des données, ambre (`#e8a838`, texte `#9a6400`, fond `#fff8e1`) pour ce qui est écrit dans la requête ou en base, vert (`#13aa52`, fond `#e3f4ee`) pour le résultat retenu, rouge (`#c0392b`, fond `#fdecea`) pour l'écarté ou l'erreur, violet (`#8e44ad`, fond `#ede5f7`) pour l'index ou la référence ; des catégories sans rôle (pièces, années, tranches, types de relation, ①②③) prennent les trois tons gris-bleu de catégorie, dans cet ordre : `#34495e` sur `#e6ebf0`, `#6b8299` sur `#eef2f6`, `#9aabbd` sur `#f6f8fa` (au-delà, le style du trait les distingue : tirets, pointillés) ; un même type de relation garde le même ton d'un graphe à l'autre.
 
 Les marges négatives s'écrivent en `em` : Marp réécrit `-1rem` en `-calc(…)`, que le navigateur ignore.
 

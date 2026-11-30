@@ -7,27 +7,27 @@
   </defs>
 
   <!-- chemin d'écriture -->
-  <text x="2" y="22" font-size="19" font-weight="bold" fill="#b06f00">chemin d'écriture</text>
-  <rect x="2" y="32" width="248" height="74" rx="8" fill="#fdf3e0" stroke="#e8a838" stroke-width="2"/>
+  <text x="2" y="22" font-size="19" font-weight="bold" fill="#9a6400">chemin d'écriture</text>
+  <rect x="2" y="32" width="248" height="74" rx="8" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
   <text x="16" y="62" font-size="19" font-weight="bold" fill="#333">nouveau commentaire</text>
   <text x="16" y="86" font-size="18" fill="#555">sur l'épisode E1</text>
 
   <path d="M254,46 H756 Q766,46 766,56 V131 Q766,141 776,141 H789" fill="none" stroke="#e8a838" stroke-width="3.5" marker-end="url(#fla)"/>
   <circle cx="300" cy="27" r="12" fill="#00684a"/>
   <text x="300" y="33" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
-  <text x="320" y="33" font-family="monospace" font-size="18" font-weight="bold" fill="#b06f00">insertOne</text>
+  <text x="320" y="33" font-family="monospace" font-size="18" font-weight="bold" fill="#9a6400">insertOne</text>
 
   <path d="M254,92 H540 Q550,92 550,102 V112" fill="none" stroke="#e8a838" stroke-width="3.5" marker-end="url(#fla)"/>
   <circle cx="300" cy="69" r="12" fill="#00684a"/>
   <text x="300" y="75" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
-  <text x="320" y="75" font-family="monospace" font-size="18" font-weight="bold" fill="#b06f00">$inc: { nbCommentaires: 1 }</text>
+  <text x="320" y="75" font-family="monospace" font-size="18" font-weight="bold" fill="#9a6400">$inc: { nbCommentaires: 1 }</text>
 
   <!-- collection commentaires -->
   <rect x="800" y="8" width="358" height="160" rx="8" fill="#f0f4f8" stroke="#b8c4cf" stroke-width="2"/>
   <text x="814" y="36" font-size="23" font-weight="bold" fill="#00684a">commentaires</text>
   <rect x="812" y="50" width="334" height="30" rx="6" fill="#ffffff" stroke="#b8c4cf" stroke-width="2"/>
   <rect x="812" y="88" width="334" height="30" rx="6" fill="#ffffff" stroke="#b8c4cf" stroke-width="2"/>
-  <rect x="812" y="126" width="334" height="30" rx="6" fill="#fdf3e0" stroke="#e8a838" stroke-width="2"/>
+  <rect x="812" y="126" width="334" height="30" rx="6" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
   <g font-family="monospace" font-size="18" fill="#333">
     <text x="822" y="71">{ _id: "K2", episode: "E1" }</text>
     <text x="822" y="109">{ _id: "K3", episode: "E1" }</text>
@@ -37,15 +37,15 @@
   <!-- collection episodes -->
   <rect x="380" y="122" width="350" height="178" rx="8" fill="#f0f4f8" stroke="#b8c4cf" stroke-width="2"/>
   <text x="394" y="150" font-size="23" font-weight="bold" fill="#00684a">episodes</text>
-  <rect x="392" y="162" width="326" height="126" rx="8" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="392" y="162" width="326" height="126" rx="8" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <text x="404" y="187" font-family="monospace" font-size="18" fill="#333">_id: <tspan font-weight="bold">"E1"</tspan>,</text>
   <text x="404" y="210" font-family="monospace" font-size="18" fill="#333">titre: "Les trous noirs", …</text>
   <rect x="400" y="224" width="310" height="46" rx="6" fill="#ffffff" stroke="#e8a838" stroke-width="2"/>
-  <text x="412" y="254" font-family="monospace" font-size="19" fill="#333">nbCommentaires: <tspan fill="#777" text-decoration="line-through">3</tspan><tspan font-family="sans-serif" fill="#555"> → </tspan><tspan font-weight="bold" fill="#b06f00">4</tspan></text>
+  <text x="412" y="254" font-family="monospace" font-size="19" fill="#333">nbCommentaires: <tspan fill="#777" text-decoration="line-through">3</tspan><tspan font-family="sans-serif" fill="#555"> → </tspan><tspan font-weight="bold" fill="#9a6400">4</tspan></text>
 
   <!-- chemin de lecture -->
   <text x="2" y="212" font-size="19" font-weight="bold" fill="#00684a">chemin de lecture</text>
-  <rect x="2" y="224" width="248" height="68" rx="8" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+  <rect x="2" y="224" width="248" height="68" rx="8" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
   <text x="16" y="252" font-size="19" font-weight="bold" fill="#333">page de l'épisode E1</text>
   <text x="16" y="276" font-size="18" fill="#555">affiche le nombre</text>
   <line x1="254" y1="258" x2="368" y2="258" stroke="#13aa52" stroke-width="3.5" marker-end="url(#flv)"/>

@@ -19,7 +19,6 @@ section {
   background-size: 340px;
 }
 h1 { font-size: 1.9em; }
-p.question { font-size: 0.85em; color: #5c6c75; font-style: italic; margin-top: 0.8em; }
 </style>
 
 # Requêtes avancées, agrégation, index
@@ -345,7 +344,7 @@ db.capteurs.aggregate([
 </div>
 </div>
 
-<div class="box" style="margin-top: 0.6rem;">
+<div class="box violet" style="margin-top: 0.6rem;">
 
 ❓ **À vous de prédire** : que vaut `moyenne` pour le Salon ?
 
@@ -1422,7 +1421,7 @@ table { display: table; width: 100%; font-size: 0.7em; margin: 0; }
 .predire table { font-size: 0.8em; }
 td:nth-child(2), td:nth-child(3) { text-align: center; }
 .predire td:nth-child(2) { text-align: left; }
-.predire td:nth-child(3) { font-weight: bold; color: #c0392b; }
+.predire td:nth-child(3) { font-weight: bold; color: var(--violet); }
 </style>
 
 <div class="box" style="margin-top: 0; font-size: 0.82em;">
@@ -1621,7 +1620,7 @@ $avg et $size calculent sur le tableau d'un document, comme dans le $project de 
 .cols > div { display: flex; flex-direction: column; }
 .cols > div > pre { flex: 1; }
 table { display: table; width: 100%; font-size: 0.72em; margin: 0; }
-td:nth-child(2) { text-align: center; font-weight: bold; color: #c0392b; }
+td:nth-child(2) { text-align: center; font-weight: bold; color: var(--violet); }
 </style>
 
 <div class="box" style="font-size: 0.8em;">
@@ -2293,7 +2292,7 @@ th, td { white-space: nowrap; }
 .cols td, .cols th { padding-top: 0.45em; padding-bottom: 0.45em; }
 .predire td, .predire th { text-align: center; }
 .predire td { font-weight: bold; }
-.predire td:nth-child(n+3) { color: #c0392b; }
+.predire td:nth-child(n+3) { color: var(--violet); }
 .cols pre { margin: 0; }
 </style>
 
@@ -2486,7 +2485,7 @@ memLimit vaut 104857600 octets dans l'étape SORT ; au-delà, le tri passe par l
 <p>L'index contient tout ce qui est <b>filtré</b>, <b>trié</b> et <b>projeté</b>. Et <code>_id: 0</code> : <code>_id</code> est projeté par défaut, et il n'est pas dans l'index.</p>
 </div>
 <div class="carte">
-<b class="t">🤖 Exercices 11 et 12</b>
+<b class="t">❗ Exercices 11 et 12</b>
 <p>Le correcteur automatique lit aussi le <b>plan</b>. Créez l'index, <b>puis</b> la requête, dans la même réponse. Pas de <code>Ctrl+Alt+R</code>.</p>
 </div>
 </div>
@@ -2629,17 +2628,17 @@ dimanche 13 décembre 2026, 23&nbsp;h&nbsp;59. Trois rendus au plus.
 </div>
 <div>
 
-<div class="carte vert">
+<div class="carte">
 <b class="t">Les points</b>
 18 exercices à 5 points, dont 4 en Java : 90 points, 8&nbsp;% de la note.
 </div>
 
-<div class="carte vert">
+<div class="carte">
 <b class="t">En autonomie</b>
 Partie 6, Java et Javalin (1 h à 1 h 15). Quatre bonus, hors barème.
 </div>
 
-<div class="carte orange">
+<div class="carte">
 <b class="t">Base abîmée ?</b>
 <code>r510-recharger</code> vide la base <code>tp2</code> et recharge les données.
 </div>
@@ -2671,7 +2670,7 @@ Lancer ./mvnw -q compile dès la mise en place : le premier lancement téléchar
 </style>
 
 <div class="g3" style="align-items: stretch;">
-<div class="carte vert">
+<div class="carte">
 <b class="t">📋 faire-le-point</b>
 
 Lit avec vous la sortie de <code style="white-space: nowrap;">r510-verifier</code>, et vous laisse choisir la suite.
@@ -2695,7 +2694,7 @@ Un exercice ✅ : c'est **vous** qui l'expliquez. Le meilleur entraînement aux 
 « Interroge-moi sur ma requête de l'exercice 7. »
 
 </div>
-<div class="carte orange">
+<div class="carte">
 <b class="t">⚡ lire-mon-explain</b>
 
 Partie 4 : apprendre à lire le plan que vous collez.
@@ -2703,7 +2702,7 @@ Partie 4 : apprendre à lire le plan que vous collez.
 « Aide-moi à lire mon explain(). »
 
 </div>
-<div class="carte rouge">
+<div class="carte">
 <b class="t">☕ lire-une-erreur-java</b>
 
 Partie 6 : où regarder, et ce que dit le message.
@@ -2835,7 +2834,7 @@ Dans les vraies données : neighborhoods.geometry est un Polygon (168 quartiers)
 
 <img src="assets/schemas/s3-geo.svg" alt="Deux opérateurs, deux questions inverses. À gauche, $geoWithin répond à « quels points sont dans la zone ? » : { position: { $geoWithin: { $geometry: centre } } } sur la collection lieux ; la zone est donnée dans la requête, la position est lue dans chaque document. La Mairie est dedans, retenue ; la Gare et l'IUT sont dehors. À droite, $geoIntersects répond à « quelles zones touchent le point ? » : { contour: { $geoIntersects: { $geometry: point } } } sur la collection zones ; le point est donné dans la requête, le contour est lu dans chaque document. Point de la Mairie : [ { nom: 'Centre' } ] ; point de la Gare : []." style="display:block; width:100%; margin:0.1rem auto 0;">
 
-<div class="box" style="font-size: 0.8em; margin-top: 0.4rem;">
+<div class="box violet" style="font-size: 0.8em; margin-top: 0.4rem;">
 
 ❓ **À vous de prédire** : la Mairie écrite `[43.5297, 5.4474]` dans `$geoIntersects`. Erreur, `[]`, ou `Centre` ?
 
@@ -3065,7 +3064,7 @@ config.routes.get("/api/films/{titre}", ctx -> {               // GET /api/films
 
 </div>
 
-<div class="box" style="font-size: 0.8em; margin-top: 0.6rem;">
+<div class="box violet" style="font-size: 0.8em; margin-top: 0.6rem;">
 
 ❓ **À vous de prédire** : quel statut, et quel corps, pour <code style="white-space: nowrap;">/api/films</code> sans paramètre ? pour <code style="white-space: nowrap;">/api/films?duree_min=long</code> ? pour <code style="white-space: nowrap;">/api/films/Titanic</code> ?
 
@@ -3133,7 +3132,7 @@ Au premier ./mvnw, Maven télécharge ses dépendances (une à deux minutes). Ct
 ## À retenir : où, et comment servir
 
 <div class="g2" style="font-size: 0.86em; align-items: stretch;">
-<div class="carte vert">
+<div class="carte">
 <b class="t">Où ?</b>
 
 - GeoJSON : **longitude d'abord**, contour refermé.
@@ -3403,7 +3402,7 @@ for an input, and no default was specified.
 </div>
 
 </div>
-<div class="carte vert"><b class="t">output choisit les champs de chaque tranche</b>
+<div class="carte"><b class="t">output choisit les champs de chaque tranche</b>
 
 Sans `output` : un seul champ, `count`.
 
@@ -3414,7 +3413,7 @@ output: { nb: { $sum: 1 }, titres: { $push: "$titre" } }
 ```
 
 </div>
-<div class="carte orange"><b class="t">groupBy accepte une expression</b>
+<div class="carte"><b class="t">groupBy accepte une expression</b>
 
 Ici, l'âge du film, calculé pour chaque film.
 

@@ -23,9 +23,9 @@
     <text class="ex" x="139" y="90" text-anchor="middle">et son adresse postale</text>
     <rect class="doc" x="34" y="112" width="210" height="130" rx="8"/>
     <text class="bb" x="48" y="138">personne</text>
-    <rect x="52" y="156" width="174" height="66" rx="6" fill="#e8f1fb" stroke="#4a90d9" stroke-width="2"/>
+    <rect x="52" y="156" width="174" height="66" rx="6" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
     <text class="b" x="139" y="195" text-anchor="middle">adresse</text>
-    <rect x="10" y="250" width="258" height="72" rx="8" fill="#e6f4ee"/>
+    <rect x="10" y="250" width="258" height="72" rx="8" fill="#e3f4ee"/>
     <text class="ch" x="139" y="293" text-anchor="middle" fill="#00684a">embarquer le document</text>
   </g>
 
@@ -38,11 +38,11 @@
     <text class="ex" x="139" y="90" text-anchor="middle">adresses de livraison</text>
     <rect class="doc" x="34" y="112" width="210" height="130" rx="8"/>
     <text class="bb" x="48" y="138">client</text>
-    <rect x="52" y="150" width="174" height="80" rx="6" fill="#fdf3e3" stroke="#e8a838" stroke-width="2"/>
+    <rect x="52" y="150" width="174" height="80" rx="6" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
     <rect x="62" y="160" width="154" height="18" rx="4" fill="#ffffff" stroke="#e8a838"/>
     <rect x="62" y="183" width="154" height="18" rx="4" fill="#ffffff" stroke="#e8a838"/>
     <rect x="62" y="206" width="154" height="18" rx="4" fill="#ffffff" stroke="#e8a838"/>
-    <rect x="10" y="250" width="258" height="72" rx="8" fill="#e6f4ee"/>
+    <rect x="10" y="250" width="258" height="72" rx="8" fill="#e3f4ee"/>
     <text class="ch" x="139" y="293" text-anchor="middle" fill="#00684a">embarquer un tableau</text>
   </g>
 

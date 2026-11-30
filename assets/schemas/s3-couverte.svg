@@ -4,12 +4,12 @@
     <marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
     <marker id="flr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
   </defs>
-  <text x="495" y="18" font-size="18" fill="#333" text-anchor="middle"><tspan font-family="monospace">index { annee: 1, titre: 1, duree: 1 }</tspan> · la même requête, deux <tspan font-weight="bold" fill="#b06f00">projections</tspan></text>
+  <text x="495" y="18" font-size="18" fill="#333" text-anchor="middle"><tspan font-family="monospace">index { annee: 1, titre: 1, duree: 1 }</tspan> · la même requête, deux <tspan font-weight="bold" fill="#9a6400">projections</tspan></text>
 
   <!-- couverte -->
   <rect x="2" y="30" width="480" height="238" rx="10" fill="#f7f9fb" stroke="#13aa52" stroke-width="2.5"/>
-  <text x="16" y="56" font-size="19" font-weight="bold" fill="#00684a">Couverte : <tspan font-family="monospace" fill="#b06f00">{ _id: 0, titre: 1, duree: 1 }</tspan></text>
-  <rect x="16" y="68" width="292" height="34" rx="6" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <text x="16" y="56" font-size="19" font-weight="bold" fill="#00684a">Couverte : <tspan font-family="monospace" fill="#9a6400">{ _id: 0, titre: 1, duree: 1 }</tspan></text>
+  <rect x="16" y="68" width="292" height="34" rx="6" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <text x="28" y="91" font-family="monospace" font-size="18" fill="#333">2001 "Amélie Poulain" 122</text>
   <text x="320" y="91" font-size="18" fill="#555">une clé</text>
   <line x1="166" y1="104" x2="166" y2="134" stroke="#13aa52" stroke-width="2.2" marker-end="url(#fl)"/>
@@ -17,17 +17,17 @@
   <rect x="16" y="140" width="440" height="34" rx="6" fill="#fff" stroke="#13aa52" stroke-width="2"/>
   <text x="28" y="163" font-family="monospace" font-size="18" fill="#333">{ titre: 'Amélie Poulain', duree: 122 }</text>
   <text x="16" y="213" font-size="18" fill="#555">Plan :</text>
-  <rect x="78" y="192" width="210" height="32" rx="6" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+  <rect x="78" y="192" width="210" height="32" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
   <text x="183" y="214" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="middle">PROJECTION_COVERED</text>
   <text x="300" y="215" font-size="18" fill="#555" text-anchor="middle">←</text>
-  <rect x="312" y="192" width="80" height="32" rx="6" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+  <rect x="312" y="192" width="80" height="32" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
   <text x="352" y="214" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="middle">IXSCAN</text>
   <text x="16" y="254" font-size="18" fill="#333"><tspan font-family="monospace" font-weight="bold" fill="#00684a">totalDocsExamined: 0</tspan> : aucun document lu</text>
 
   <!-- non couverte -->
   <rect x="496" y="30" width="492" height="238" rx="10" fill="#f7f9fb" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="7 5"/>
-  <text x="510" y="56" font-size="19" font-weight="bold" fill="#c0392b">Non couverte : <tspan font-family="monospace" fill="#b06f00">{ titre: 1, duree: 1 }</tspan></text>
-  <rect x="510" y="68" width="292" height="34" rx="6" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <text x="510" y="56" font-size="19" font-weight="bold" fill="#c0392b">Non couverte : <tspan font-family="monospace" fill="#9a6400">{ titre: 1, duree: 1 }</tspan></text>
+  <rect x="510" y="68" width="292" height="34" rx="6" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <text x="522" y="91" font-family="monospace" font-size="18" fill="#333">2001 "Amélie Poulain" 122</text>
   <line x1="804" y1="85" x2="830" y2="85" stroke="#c0392b" stroke-width="2.2" marker-end="url(#flr)"/>
   <rect x="838" y="68" width="78" height="34" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
@@ -36,13 +36,13 @@
   <rect x="510" y="140" width="404" height="34" rx="6" fill="#fff" stroke="#c0392b" stroke-width="2"/>
   <text x="522" y="163" font-family="monospace" font-size="18" fill="#333">{ _id: ObjectId(…), titre, duree }</text>
   <text x="510" y="213" font-size="18" fill="#555">Plan :</text>
-  <rect x="572" y="192" width="196" height="32" rx="6" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+  <rect x="572" y="192" width="196" height="32" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
   <text x="670" y="214" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="middle">PROJECTION_SIMPLE</text>
   <text x="780" y="215" font-size="18" fill="#555" text-anchor="middle">←</text>
   <rect x="792" y="192" width="74" height="32" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
   <text x="829" y="214" font-family="monospace" font-size="18" font-weight="bold" fill="#c0392b" text-anchor="middle">FETCH</text>
   <text x="878" y="215" font-size="18" fill="#555" text-anchor="middle">←</text>
-  <rect x="890" y="192" width="80" height="32" rx="6" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+  <rect x="890" y="192" width="80" height="32" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
   <text x="930" y="214" font-family="monospace" font-size="18" font-weight="bold" fill="#00684a" text-anchor="middle">IXSCAN</text>
   <text x="510" y="254" font-size="18" fill="#333"><tspan font-family="monospace" font-weight="bold" fill="#c0392b">totalDocsExamined: 2</tspan> : chaque film est lu</text>
 </svg>

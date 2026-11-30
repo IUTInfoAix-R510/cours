@@ -65,7 +65,7 @@
   <text x="31" y="250" font-size="19" fill="#555" text-anchor="middle" transform="rotate(-90 31 250)">clé étrangère</text>
 
   <!-- Document MongoDB -->
-  <rect x="600" y="60" width="550" height="300" rx="12" fill="#e6f4ee" stroke="#13aa52" stroke-width="3"/>
+  <rect x="600" y="60" width="550" height="300" rx="12" fill="#e3f4ee" stroke="#13aa52" stroke-width="3"/>
   <g font-family="monospace" font-size="19">
     <text x="620" y="96">{</text>
     <text x="640" y="128">_id: "F01",</text>
@@ -79,7 +79,7 @@
     <text x="620" y="340">}</text>
   </g>
   <text x="1140" y="200" text-anchor="end" font-size="19" font-weight="bold" fill="#4a90d9">document imbriqué</text>
-  <text x="1140" y="334" text-anchor="end" font-size="19" font-weight="bold" fill="#c27c0e">tableau</text>
+  <text x="1140" y="334" text-anchor="end" font-size="19" font-weight="bold" fill="#9a6400">tableau</text>
 
   <!-- Flèches des tables vers le document -->
   <path d="M 345 262 C 480 262, 500 236, 621.2 236" fill="none" stroke="#4a90d9" stroke-width="3" marker-end="url(#bleu)"/>

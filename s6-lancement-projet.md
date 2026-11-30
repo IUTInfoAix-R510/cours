@@ -19,8 +19,7 @@ section {
   background-size: 340px;
 }
 h1 { font-size: 1.9em; }
-p.question { font-size: 0.85em; color: #5c6c75; font-style: italic; margin-top: 0.8em; }
-p.clin { font-size: 0.66em; color: #9a6400; margin-top: 0.4em; }
+p.clin { font-size: 0.66em; color: var(--orange-fonce); margin-top: 0.4em; }
 </style>
 
 # Lancer le projet
@@ -61,10 +60,12 @@ Tout a été exécuté le 16/11/2026 : mongosh sur mongo:9.0.4 ; le Java avec le
 
 <!-- header: Séance 6 · objectifs -->
 
+<!-- _class: aere -->
+
 ## Une réponse, trois clients : ce que la séance construit
 
 <div class="bandeau" style="font-size: 0.82em; text-align: left;">
-❓ Où écrire le calcul pour que la réponse soit partout la même, et comment savoir qu'elle est juste ?
+❔ Où écrire le calcul pour que la réponse soit partout la même, et comment savoir qu'elle est juste ?
 </div>
 
 <div class="g2" style="margin-top: 0.8rem; font-size: 0.74em; align-items: stretch;">
@@ -103,6 +104,8 @@ Ce qu'on ne remontre pas : l'aller-retour navigateur, Javalin, pilote, MongoDB (
 
 <!-- header: Séance 6 · les données -->
 
+<!-- _class: aere -->
+
 ## Le projet, et le ciné-club du cours
 
 <style scoped>
@@ -111,7 +114,7 @@ td, th { padding: 0.2em 0.5em; }
 </style>
 
 <div class="cols" style="grid-template-columns: 0.85fr 1.15fr; align-items: stretch; font-size: 0.8em;">
-<div class="carte orange">
+<div class="carte">
 <b class="t">📜 Le projet</b>
 
 Les **prénoms** donnés en France depuis 1900, d'après le fichier de l'INSEE ; en équipe, dans un codespace.
@@ -177,7 +180,7 @@ La règle « une vérité, quatre fenêtres » de l'issue 00, et la Definition o
 
 ---
 
-## ❓ Une même note, calculée deux fois
+## Une même note, calculée deux fois
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.74em; }
@@ -208,10 +211,10 @@ long moyenne = Math.round(somme / notes.size());
 <p style="font-size: 0.78em; margin: 0.4rem 0 0.3rem;">Que répond l'outil pour La Haine ? Pour Amélie, sans note ?</p>
 
 <div class="g4">
-<div class="carte"><b class="t">A</b><code>null</code></div>
-<div class="carte"><b class="t">B</b><code>0</code></div>
-<div class="carte"><b class="t">C</b><code>NaN</code></div>
-<div class="carte"><b class="t">D</b><code>ArithmeticException</code></div>
+<div class="carte violet"><b class="t">A</b><code>null</code></div>
+<div class="carte violet"><b class="t">B</b><code>0</code></div>
+<div class="carte violet"><b class="t">C</b><code>NaN</code></div>
+<div class="carte violet"><b class="t">D</b><code>ArithmeticException</code></div>
 </div>
 
 <!--
@@ -223,6 +226,8 @@ Faire voter : d'abord La Haine (3.5 ou 4 ?), puis Amélie, à main levée, parmi
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Réponse : 4 et 0. Deux calculs, deux réponses
 
@@ -364,6 +369,8 @@ Les routes sont déjà écrites dans le gabarit : on n'apprend pas ici à écrir
 
 ---
 
+<!-- _class: aere -->
+
 ## Une ligne de contrat : verbe, chemin, paramètres, statut
 
 <style scoped>
@@ -408,7 +415,9 @@ Renvoi : les contrats des issues P1 à P3, sections « Contrat » et « Routes �
 
 ---
 
-## ❓ Quel statut pour chacune de ces URL ?
+<!-- _class: aere -->
+
+## Quel statut pour chacune de ces URL ?
 
 <style scoped>
 .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8em; align-items: stretch; }
@@ -425,10 +434,10 @@ GET /api/films/Titanic/note
 <p style="font-size: 0.8em;">À choisir pour chaque URL (un statut peut servir deux fois) :</p>
 
 <div class="g4" style="margin-top: 0.3rem;">
-<div class="carte"><b class="t">200</b>tout va bien</div>
-<div class="carte"><b class="t">400</b>refusé par le contrat</div>
-<div class="carte"><b class="t">404</b>inconnu</div>
-<div class="carte"><b class="t">422</b>valide, mais hors de ce que les données couvrent</div>
+<div class="carte violet"><b class="t">200</b>tout va bien</div>
+<div class="carte violet"><b class="t">400</b>refusé par le contrat</div>
+<div class="carte violet"><b class="t">404</b>inconnu</div>
+<div class="carte violet"><b class="t">422</b>valide, mais hors de ce que les données couvrent</div>
 </div>
 
 <!--
@@ -438,6 +447,8 @@ Faire voter URL par URL, à main levée, sans commenter. Rappel du contrat (diap
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Réponse : le contrat, puis les données, puis l'existence
 
@@ -481,6 +492,8 @@ Sans contrôle, ce qui casse donne un 500 : par exemple Integer.parseInt("deux-m
 
 ---
 
+<!-- _class: aere -->
+
 ## Qui produit chaque statut ?
 
 <img src="assets/schemas/s6-statuts.svg" alt="Qui produit chaque statut d'une réponse, dans l'ordre des contrôles du Codex (D17). Le service lève une ErreurMetier, dans cet ordre : 1, le contrat accepte-t-il la valeur (un entier de 1 à 10 pour limite) ? sinon 400, par exemple limite=0 ; 2, les données la couvrent-elles (le catalogue va de 1895 à 2026) ? sinon 422, par exemple annee=1850 ; 3, les paramètres sont-ils cohérents entre eux (debut avant fin) ? sinon 400 ; 4, la ressource existe-t-elle (le film est-il connu) ? sinon 404, par exemple Titanic. Enfin le service rend le calcul, un Document : 200, même pour une liste vide ; 201 et 204 sont posés par la route, fournie. En bas, ce que le gabarit répond sans que vous l'écriviez : 404 avec routeAbsente pour une route non déclarée, 501 quand le service n'est pas encore écrit (Sceau.aFaire), 500 pour une exception non prévue, 503 quand MongoDB refuse la requête." style="display:block; width:100%; margin:0.1rem auto 0;">
@@ -515,6 +528,8 @@ S6 ne montre que des lectures et un précalcul (sceaux P1 à P3). Les écritures
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Le pipeline du playground, en Java : deux écritures
 
@@ -574,7 +589,9 @@ Les deux se valent ; on peut les mélanger dans un même pipeline. Pour une expr
 
 ---
 
-## ❓ Le précalcul : que contient `stats_realisateurs` ?
+<!-- _class: aere -->
+
+## Le précalcul : que contient `stats_realisateurs` ?
 
 <style scoped>
 .g3 { gap: 0.8em; align-items: stretch; }
@@ -597,9 +614,9 @@ System.out.println(base.getCollection("stats_realisateurs").countDocuments());
 <p style="font-size: 0.8em;">Qu'affiche la dernière ligne ?</p>
 
 <div class="g3" style="margin-top: 0.3rem;">
-<div class="carte"><b class="t">A</b>3 : un document par réalisateur noté</div>
-<div class="carte"><b class="t">B</b>0</div>
-<div class="carte"><b class="t">C</b>une exception : il manque <code>into(…)</code></div>
+<div class="carte violet"><b class="t">A</b>3 : un document par réalisateur noté</div>
+<div class="carte violet"><b class="t">B</b>0</div>
+<div class="carte violet"><b class="t">C</b>une exception : il manque <code>into(…)</code></div>
 </div>
 
 <!--
@@ -609,6 +626,8 @@ Faire voter à main levée, sans commenter. Rappel de S4 : $merge, en dernière 
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Réponse : 0. Rien n'est parti
 
@@ -664,6 +683,8 @@ Les tests d'acceptation de l'issue 00 : « le cahier des charges exécutable ».
 
 ---
 
+<!-- _class: aere -->
+
 ## Du rouge au vert : le test d'acceptation
 
 <img src="assets/schemas/s6-rouge-vert.svg" alt="Du rouge au vert, avec un test d'acceptation. Une fois : 1, retirer @Disabled du test de la mission ; 2, construire le jar avec ./mvnw -q package -DskipTests ; 3, charger les données et construire les collections avec java -jar target/app.jar seed. Puis la boucle : 4, jouer le test avec ./mvnw test -Dgroups=P1 ; s'il est rouge, 5, lire le message et corriger le service, puis rejouer 4 si seul le service a changé. Si c'est un pipeline de construction qui a changé, repartir de 2 puis 3 avant de rejouer le test. Quand le test est vert : 6, une Pull Request relue, qui référence l'issue (Refs #N). En marge : le correcteur automatique rejoue sa propre copie des tests, sur le jeu public E et sur le jeu privé E′ : une valeur écrite en dur échoue." style="display:block; width:100%; margin:0.2rem auto 0;">
@@ -690,7 +711,9 @@ Renvoi : issue 00, « Les tests d'acceptation » ; guide docs/guides/tests.md ; 
 
 ---
 
-## ❓ Le service n'a qu'une faute : laquelle ?
+<!-- _class: aere -->
+
+## Le service n'a qu'une faute : laquelle ?
 
 <style scoped>
 .err pre { white-space: pre; }
@@ -712,9 +735,9 @@ Critère de la fiche : les films de l'année, triés par titre (contrat de GET /
 </div>
 
 <div class="g3" style="margin-top: 0.5rem; align-items: stretch;">
-<div class="carte"><b class="t">A</b>le filtre sur l'année</div>
-<div class="carte"><b class="t">B</b>le tri</div>
-<div class="carte"><b class="t">C</b>la projection des champs</div>
+<div class="carte violet"><b class="t">A</b>le filtre sur l'année</div>
+<div class="carte violet"><b class="t">B</b>le tri</div>
+<div class="carte violet"><b class="t">C</b>la projection des champs</div>
 </div>
 
 <!--
@@ -726,6 +749,8 @@ Laisser lire le message, puis voter. Réponse : B, sur la diapo suivante.
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Réponse : le tri. La première ligne dit presque tout
 
@@ -744,8 +769,8 @@ Laisser lire le message, puis voter. Réponse : B, sur la diapo suivante.
 
 <div class="g3" style="margin-top: 0.5rem; align-items: stretch;">
 <div class="carte"><b class="t">① La 1<sup>re</sup> ligne</b> Le <b>cas</b> et la <b>requête</b>, à rejouer avec <code>curl -i</code>.</div>
-<div class="carte orange"><b class="t">② Le chemin</b> <code>&#36;.resultats[0]</code> dit <b>où</b>. Films <b>échangés</b> : c'est l'ordre.</div>
-<div class="carte rouge"><b class="t">③ Le statut</b> Un 501 : « le service lève encore Sceau.aFaire(...) ». Un 500 : la trace, au-dessus.</div>
+<div class="carte"><b class="t">② Le chemin</b> <code>&#36;.resultats[0]</code> dit <b>où</b>. Films <b>échangés</b> : c'est l'ordre.</div>
+<div class="carte"><b class="t">③ Le statut</b> Un 501 : « le service lève encore Sceau.aFaire(...) ». Un 500 : la trace, au-dessus.</div>
 </div>
 
 <!--
@@ -765,16 +790,18 @@ Renvoi : ./mvnw test -Dgroups=P3, par exemple, ne joue que le test de P3.
 
 <!-- header: Séance 6 · à retenir -->
 
+<!-- _class: aere -->
+
 ## À retenir : une vérité, un contrat, un test
 
 <div class="g2" style="font-size: 0.74em; align-items: stretch;">
-<div class="carte vert"><b class="t">Une vérité</b> Le calcul dans un pipeline, exécuté par <b>un</b> service : texte en entrée, <code>Document</code> en sortie. La route et l'outil traduisent.</div>
-<div class="carte vert"><b class="t">Un contrat</b> Le service lève 400, 422, 400, 404 : forme, couverture, cohérence, existence. Le gabarit répond 501, 500, 503.</div>
-<div class="carte orange"><b class="t">Le pilote</b> Classes d'aide ou <code>Document.parse</code> : le même <code>Bson</code>. <code>toCollection()</code> lance un <code>&#36;merge</code>, rejouable.</div>
-<div class="carte orange"><b class="t">Un test</b> Retirer <code>@Disabled</code>, du rouge au vert ; <code>seed</code> d'abord ; lire la 1<sup>re</sup> ligne ; rien en dur.</div>
+<div class="carte"><b class="t">Une vérité</b> Le calcul dans un pipeline, exécuté par <b>un</b> service : texte en entrée, <code>Document</code> en sortie. La route et l'outil traduisent.</div>
+<div class="carte"><b class="t">Un contrat</b> Le service lève 400, 422, 400, 404 : forme, couverture, cohérence, existence. Le gabarit répond 501, 500, 503.</div>
+<div class="carte"><b class="t">Le pilote</b> Classes d'aide ou <code>Document.parse</code> : le même <code>Bson</code>. <code>toCollection()</code> lance un <code>&#36;merge</code>, rejouable.</div>
+<div class="carte"><b class="t">Un test</b> Retirer <code>@Disabled</code>, du rouge au vert ; <code>seed</code> d'abord ; lire la 1<sup>re</sup> ligne ; rien en dur.</div>
 </div>
 
-<div class="bandeau" style="margin-top: 0.7rem; font-size: 0.82em; text-align: left;">✔ Le calcul dans <b>un seul service</b>, appelé par la route et par l'outil. Juste quand le <b>test d'acceptation</b> est vert, sans rien en dur : le correcteur automatique rejoue tout sur E′.</div>
+<div class="bandeau" style="margin-top: 0.7rem; font-size: 0.82em; text-align: left;">✅ Le calcul dans <b>un seul service</b>, appelé par la route et par l'outil. Juste quand le <b>test d'acceptation</b> est vert, sans rien en dur : le correcteur automatique rejoue tout sur E′.</div>
 
 <!--
 (45 s)
@@ -785,6 +812,8 @@ Réponse à la question directrice : où écrire le calcul (dans MongoDB, exécu
 ---
 
 <!-- header: "" -->
+
+<!-- _class: aere -->
 
 ## À vous : la séance 6
 
@@ -813,7 +842,7 @@ dimanche 3 janvier 2027, 23&nbsp;h&nbsp;59. Cinq rendus au plus.
 </div>
 <div>
 
-<div class="carte vert">
+<div class="carte">
 <b class="t">Dès aujourd'hui</b>
 <code>Parametres</code> d'abord ; pas de <code>COLLSCAN</code> ; <code>IA.md</code> à jour.
 </div>
@@ -850,6 +879,8 @@ La note (issue 00, « Comment le projet est noté ») : note individuelle = min(
 
 ---
 
+<!-- _class: aere -->
+
 ## Nouveau dans le projet : douze guides
 
 <style scoped>
@@ -860,7 +891,7 @@ La note (issue 00, « Comment le projet est noté ») : note individuelle = min(
 <p class="petit" style="margin: 0 0 0.5rem;">Dans <code>docs/guides/</code> de votre dépôt : ce que ce point cours ne montre pas.</p>
 
 <div class="g3" style="align-items: stretch;">
-<div class="carte vert"><b class="t">Démarrer</b>
+<div class="carte"><b class="t">Démarrer</b>
 
 `lancement.md` : codespace, `seed`, `serve`
 
@@ -880,7 +911,7 @@ La note (issue 00, « Comment le projet est noté ») : note individuelle = min(
 `front.md` : le tableau de bord
 
 </div>
-<div class="carte violet"><b class="t">Approfondir</b>
+<div class="carte"><b class="t">Approfondir</b>
 
 `mcp-et-agent.md` : l'outil, Copilot
 

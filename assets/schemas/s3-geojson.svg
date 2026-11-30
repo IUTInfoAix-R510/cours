@@ -9,8 +9,8 @@
   <!-- axes -->
   <line x1="96" y1="296" x2="510" y2="296" stroke="#555" stroke-width="2.2" marker-end="url(#fl)"/>
   <line x1="96" y1="297" x2="96" y2="22" stroke="#555" stroke-width="2.2" marker-end="url(#fl)"/>
-  <text x="108" y="24" font-size="18" fill="#8e44ad" font-weight="bold">latitude (y)</text>
-  <text x="510" y="342" font-size="18" fill="#b06f00" font-weight="bold" text-anchor="end">longitude (x)</text>
+  <text x="108" y="24" font-size="18" fill="#3d5468" font-weight="bold">latitude (y)</text>
+  <text x="510" y="342" font-size="18" fill="#2c3e50" font-weight="bold" text-anchor="end">longitude (x)</text>
   <g font-family="monospace" font-size="18" fill="#555">
     <text x="164" y="320" text-anchor="middle">5.440</text>
     <text x="444" y="320" text-anchor="middle">5.455</text>
@@ -25,7 +25,7 @@
   </g>
 
   <!-- zone Centre -->
-  <rect x="164" y="68" width="280" height="93" fill="#e6f4ee" stroke="#13aa52" stroke-width="2.5"/>
+  <rect x="164" y="68" width="280" height="93" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
   <text x="184" y="94" font-size="19" font-weight="bold" fill="#00684a">Centre</text>
   <g font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">
     <circle cx="164" cy="161" r="13" fill="#13aa52"/><text x="164" y="167">1</text>
@@ -35,7 +35,7 @@
   </g>
 
   <!-- lieux -->
-  <circle cx="302" cy="117" r="7" fill="#c0392b"/>
+  <circle cx="302" cy="117" r="7" fill="#4a90d9" stroke="#2f6db0" stroke-width="2"/>
   <text x="314" y="124" font-size="18" font-weight="bold" fill="#333">Mairie</text>
   <circle cx="272" cy="174" r="6" fill="#555"/>
   <text x="284" y="190" font-size="18" fill="#333">Gare</text>
@@ -47,9 +47,9 @@
   <g font-family="monospace" font-size="18" fill="#333">
     <text x="570" y="64">{ nom: "Mairie",</text>
     <text x="590" y="90">position: { type: "Point",</text>
-    <text x="610" y="116">coordinates: [<tspan fill="#b06f00" font-weight="bold">5.4474</tspan>, <tspan fill="#8e44ad" font-weight="bold">43.5297</tspan>] } }</text>
+    <text x="610" y="116">coordinates: [<tspan fill="#2c3e50" font-weight="bold">5.4474</tspan>, <tspan fill="#3d5468" font-weight="bold">43.5297</tspan>] } }</text>
   </g>
-  <text x="776" y="142" font-size="18" fill="#b06f00">↑ la longitude d'abord</text>
+  <text x="776" y="142" font-size="18" fill="#2c3e50">↑ la longitude d'abord</text>
 
   <text x="570" y="182" font-size="18" fill="#555">collection <tspan font-family="monospace">zones</tspan></text>
   <g font-family="monospace" font-size="18" fill="#333">

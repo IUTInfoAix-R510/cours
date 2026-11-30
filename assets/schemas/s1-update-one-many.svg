@@ -3,7 +3,7 @@
   <line x1="280" y1="6" x2="280" y2="240" stroke="#bbb" stroke-width="1.5" stroke-dasharray="6 5"/>
   <text x="135" y="24" font-family="monospace" font-size="22" font-weight="bold" fill="#00684a" text-anchor="middle">updateOne</text>
   <text x="135" y="49" font-size="18" fill="#555" text-anchor="middle">le premier trouvé</text>
-  <rect x="4" y="62" width="262" height="37" rx="7" fill="#e6f4ee" stroke="#13aa52" stroke-width="2.5"/>
+  <rect x="4" y="62" width="262" height="37" rx="7" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
   <text x="14" y="87" font-size="18" fill="#333">Totoro <tspan fill="#555">(1988)</tspan></text>
   <text x="256" y="87" font-size="18" font-weight="bold" fill="#00684a" text-anchor="end">modifié</text>
   <rect x="4" y="106" width="262" height="37" rx="7" fill="#ffffff" stroke="#999" stroke-width="2" stroke-dasharray="6 4"/>
@@ -16,13 +16,13 @@
   <text x="135" y="239" font-family="monospace" font-size="18" fill="#333" text-anchor="middle">modifiedCount: 1</text>
   <text x="425" y="24" font-family="monospace" font-size="22" font-weight="bold" fill="#00684a" text-anchor="middle">updateMany</text>
   <text x="425" y="49" font-size="18" fill="#555" text-anchor="middle">tous ceux trouvés</text>
-  <rect x="294" y="62" width="262" height="37" rx="7" fill="#e6f4ee" stroke="#13aa52" stroke-width="2.5"/>
+  <rect x="294" y="62" width="262" height="37" rx="7" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
   <text x="304" y="87" font-size="18" fill="#333">Totoro <tspan fill="#555">(1988)</tspan></text>
   <text x="546" y="87" font-size="18" font-weight="bold" fill="#00684a" text-anchor="end">modifié</text>
-  <rect x="294" y="106" width="262" height="37" rx="7" fill="#e6f4ee" stroke="#13aa52" stroke-width="2.5"/>
+  <rect x="294" y="106" width="262" height="37" rx="7" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
   <text x="304" y="131" font-size="18" fill="#333">La Haine <tspan fill="#555">(1995)</tspan></text>
   <text x="546" y="131" font-size="18" font-weight="bold" fill="#00684a" text-anchor="end">modifié</text>
-  <rect x="294" y="150" width="262" height="37" rx="7" fill="#e6f4ee" stroke="#13aa52" stroke-width="2.5"/>
+  <rect x="294" y="150" width="262" height="37" rx="7" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
   <text x="304" y="175" font-size="18" fill="#333">Dîner de cons <tspan fill="#555">(1998)</tspan></text>
   <text x="546" y="175" font-size="18" font-weight="bold" fill="#00684a" text-anchor="end">modifié</text>
   <text x="425" y="214" font-family="monospace" font-size="18" fill="#333" text-anchor="middle">matchedCount: 3</text>

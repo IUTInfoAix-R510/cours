@@ -8,6 +8,14 @@
  *
  * Déclaré dans marp.config.js (themeSet) et dans .vscode/settings.json (aperçu VS Code).
  * Un support l'utilise avec « theme: r510 » dans son front matter.
+ *
+ * Charte : une couleur = un usage (détail dans cours/README.md, « Charte graphique »).
+ *   bleu    neutre : besoin, fait, rappel, notion, « Déjà vu », items parallèles
+ *   vert    ce qui marche : bonne réponse, remède, objectif, « Nouveau »
+ *   orange  attention : piège, coût, échéance
+ *   rouge   erreur : résultat faux, mauvaise écriture, danger irréversible
+ *   violet  à vous : prédiction, entraînement, questions individuelles
+ *   nuit    message structurant : question directrice, règle à retenir (un bandeau par diapo)
  */
 
 @import 'default';
@@ -31,6 +39,7 @@
   --pastel-rouge: #fdecea;
   --pastel-violet: #ede5f7;
   --pastel-gris: #f0f4f8;
+  --surligne: #fff3cd;
 }
 
 /* ---------- Page ---------- */
@@ -192,8 +201,19 @@ table tr {
 }
 
 .box {
+  background: var(--pastel-bleu);
+  border-left-color: var(--bleu);
+}
+
+/* Variantes de rôle : .box.vert (ce qui marche), .box.violet (à vous : prédiction) */
+.box.vert {
   background: var(--pastel-vert);
   border-left-color: var(--vert);
+}
+
+.box.violet {
+  background: var(--pastel-violet);
+  border-left-color: var(--violet);
 }
 
 .warn {
@@ -296,6 +316,27 @@ table tr {
 
 .petit {
   font-size: 0.8em;
+}
+
+/* Page de titre : la question directrice, sous le titre */
+p.question {
+  font-size: 0.85em;
+  color: var(--gris);
+  font-style: italic;
+  margin-top: 0.8em;
+}
+
+/* Ce que la salle doit trouver (« ? » d'une prédiction) : violet, comme « à vous » */
+.a-trouver,
+.predire td.a-trouver {
+  color: var(--violet);
+  font-weight: bold;
+}
+
+/* Ligne de tableau mise en évidence (la ligne modifiée, la ligne prédite) */
+tr.surligne td {
+  background: var(--surligne) !important;
+  font-weight: bold;
 }
 
 .centre {

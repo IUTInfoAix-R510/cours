@@ -19,7 +19,6 @@ section {
   background-size: 340px;
 }
 h1 { font-size: 1.9em; }
-p.question { font-size: 0.85em; color: #5c6c75; font-style: italic; margin-top: 0.8em; }
 </style>
 
 # Modéliser à partir des requêtes
@@ -63,10 +62,12 @@ Deux jeux de données, comme dans l'énoncé : 🚲 les vélos de Valcerise (les
 
 <!-- header: Séance 4 · objectifs -->
 
+<!-- _class: aere -->
+
 ## Une page lue cent fois plus qu'elle n'est écrite
 
 <div class="bandeau" style="font-size: 0.85em; text-align: left;">
-❓ Combien de documents doit-elle lire, et qui paie la différence ?
+❔ Combien de documents doit-elle lire, et qui paie la différence ?
 </div>
 
 <div class="g2" style="margin-top: 0.8rem; font-size: 0.74em; align-items: stretch;">
@@ -165,6 +166,8 @@ Même titre que la partie 1 de l'énoncé du TP3 (exercice 1).
 
 ---
 
+<!-- _class: aere -->
+
 ## 🚲 La fiche d'une station : 981 avis examinés pour 3 affichés
 
 <style scoped>
@@ -211,6 +214,8 @@ Conséquence : il n'y a pas un bon schéma dans l'absolu. Deux applications qui 
 
 ---
 
+<!-- _class: aere -->
+
 ## Étape 1 : le tableau de charge
 
 <style scoped>
@@ -247,7 +252,9 @@ Lien avec l'exercice 1 : il mesure la charge réelle du réseau de vélos (avis 
 
 ---
 
-## ❓ Combien de documents pour la page de E1 ?
+<!-- _class: aere -->
+
+## Combien de documents pour la page de E1 ?
 
 <style scoped>
 .g3 { gap: 0.8em; align-items: stretch; }
@@ -268,9 +275,9 @@ db.episodes.aggregate([
 </div>
 
 <div class="g3" style="margin-top: 0.6rem;">
-<div class="carte"><b class="t">A</b>1 épisode + 3 commentaires</div>
-<div class="carte"><b class="t">B</b>1 épisode + 5 commentaires</div>
-<div class="carte"><b class="t">C</b>1 seul document</div>
+<div class="carte violet"><b class="t">A</b>1 épisode + 3 commentaires</div>
+<div class="carte violet"><b class="t">B</b>1 épisode + 5 commentaires</div>
+<div class="carte violet"><b class="t">C</b>1 seul document</div>
 </div>
 
 <p class="petit" style="margin-top: 0.6rem;">Et avec un index sur <code>commentaires.episode</code> ? Et si les commentaires étaient dans l'épisode ?</p>
@@ -282,6 +289,8 @@ Faire voter à main levée, sans commenter. La réponse est sur la diapo suivant
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Réponse : sans index, toute la collection jointe
 
@@ -311,6 +320,8 @@ L'index créé ici reste pour la suite des démonstrations ; il ne change aucun 
 
 ---
 
+<!-- _class: aere -->
+
 ## Les deux réponses de S2 échouent ici
 
 <style scoped>
@@ -323,14 +334,14 @@ Les critères de S2 (ceux de l'énoncé du TP1), appliqués aux commentaires de 
 <div class="cols" style="margin-top: 0.4rem;">
 <div class="carte rouge"><b class="t">Tout embarquer</b>
 
-✔ Lus ensemble : la page les affiche.
-✘ Mais leur nombre est **sans limite**.
+✅ Lus ensemble : la page les affiche.
+❌ Mais leur nombre est **sans limite**.
 
 </div>
 <div class="carte rouge"><b class="t">Tout référencer</b>
 
-✔ Un nombre sans limite : chacun dans sa collection.
-✘ Mais la page la plus lue fait une **jointure** à chaque ouverture.
+✅ Un nombre sans limite : chacun dans sa collection.
+❌ Mais la page la plus lue fait une **jointure** à chaque ouverture.
 
 </div>
 </div>
@@ -406,6 +417,8 @@ K1 n'est pas dans le sous-ensemble : c'est le plus ancien. Lien avec l'exercice 
 
 ---
 
+<!-- _class: aere -->
+
 ## Les N premiers de chaque groupe, d'un coup : `$topN`
 
 Remplir le sous-ensemble de **tous** les documents d'un coup, c'est garder les N premiers de chaque groupe. Les 2 épisodes les plus longs de chaque émission :
@@ -441,7 +454,9 @@ La question en bas amène $merge : un pipeline ne fait que lire.
 
 ---
 
-## ❓ Enregistrer le résultat : que devient `resumes` ?
+<!-- _class: aere -->
+
+## Enregistrer le résultat : que devient `resumes` ?
 
 <style scoped>
 .cols { align-items: stretch; }
@@ -468,9 +483,9 @@ db.episodes.aggregate([
 `$merge`, en **dernière** étape, écrit chaque document du résultat dans `into` : il y cherche le même `on`, puis applique `whenMatched` s'il le trouve, `whenNotMatched` sinon.
 
 </div>
-<div class="warn">
+<div class="box violet">
 
-**Prédire** : que contient `resumes` ensuite ? Que deviennent E1, puis E2 et E3, puis E4 ?
+❓ **À vous de prédire** : que contient `resumes` ensuite ? Que deviennent E1, puis E2 et E3, puis E4 ?
 
 </div>
 </div>
@@ -485,12 +500,13 @@ Pour rejouer : db.resumes.deleteMany({}) avant l'insertMany.
 
 ---
 
+<!-- _class: aere -->
+
 ## Réponse : fusionné, insérés, laissé
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.68em; }
 td, th { padding: 0.18em 0.6em; }
-tr.predit td { background: #fff8e1 !important; font-weight: bold; }
 </style>
 
 <div class="dense">
@@ -507,7 +523,7 @@ db.resumes.find()
 <table>
 <thead><tr><th>Étape finale</th><th>E1 (déjà là)</th><th>E2, E3 (nouveaux)</th><th>E4 (absent du résultat)</th></tr></thead>
 <tbody>
-<tr class="predit"><td><code>whenMatched: "merge"</code> (par défaut)</td><td>fusionné : <code>aRevoir</code> gardé</td><td>insérés</td><td>inchangé</td></tr>
+<tr class="surligne"><td><code>whenMatched: "merge"</code> (par défaut)</td><td>fusionné : <code>aRevoir</code> gardé</td><td>insérés</td><td>inchangé</td></tr>
 <tr><td><code>whenMatched: "replace"</code></td><td>remplacé : <code>aRevoir</code> disparaît</td><td>insérés</td><td>inchangé</td></tr>
 <tr><td><code>whenMatched: "keepExisting"</code></td><td>gardé tel quel</td><td>insérés</td><td>inchangé</td></tr>
 <tr><td><code>"replace"</code>, <code>whenNotMatched: "discard"</code></td><td>remplacé</td><td><b>ignorés</b></td><td>inchangé</td></tr>
@@ -561,6 +577,8 @@ Deux temps de vie d'un sous-ensemble : on le construit une fois par une agrégat
 
 ---
 
+<!-- _class: aere -->
+
 ## Le prix du Subset
 
 <style scoped>
@@ -575,7 +593,7 @@ Insérer dans <code>commentaires</code>, puis pousser dans l'épisode. Entre les
 <div class="carte orange"><b class="t">Des données recopiées</b>
 L'auteur et la note existent deux fois.
 </div>
-<div class="carte violet"><b class="t">Quand l'utiliser</b>
+<div class="carte vert"><b class="t">Quand l'utiliser</b>
 Une liste sans fin dont une requête <b>fréquente</b> ne lit que quelques éléments, toujours les mêmes.
 </div>
 <div class="carte"><b class="t">🚲 Dans le TP</b>
@@ -650,6 +668,8 @@ Pour rejouer : le compteur de départ se pose une fois, db.episodes.updateOne({ 
 
 ---
 
+<!-- _class: aere -->
+
 ## Rejouer des événements : une boucle, un calcul
 
 Deux nouveaux commentaires sont enregistrés d'un coup : K7 sur E1, K8 sur E3. Puis, pour chacun, le compteur de son épisode :
@@ -686,7 +706,9 @@ Exercices 3, 4 et 6 : la boucle sur trajets_nouveaux ou releves_nouveaux est dan
 
 ---
 
-## ❓ Un message reçu deux fois
+<!-- _class: aere -->
+
+## Un message reçu deux fois
 
 <div class="dense">
 
@@ -698,14 +720,14 @@ db.episodes.updateOne({ _id: "E1" }, { $inc: { nbCommentaires: 1 } })
 </div>
 
 <div class="cols" style="margin-top: 0.6rem; align-items: stretch;">
-<div class="warn">
+<div class="box violet">
 
-**Prédire** : E1 a 5 commentaires. Que vaut maintenant son `nbCommentaires` ?
+❓ **À vous de prédire** : E1 a 5 commentaires. Que vaut maintenant son `nbCommentaires` ?
 
 </div>
-<div class="warn">
+<div class="box violet">
 
-**Et ensuite** : qui s'en aperçoit ? La page ? Une requête ? Personne ?
+❓ **Et ensuite** : qui s'en aperçoit ? La page ? Une requête ? Personne ?
 
 </div>
 </div>
@@ -717,6 +739,8 @@ Faire répondre la salle. Rappel de S1 : $set se rejoue sans dommage (même rés
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Personne ne voit la dérive : un recalcul la révèle
 
@@ -772,6 +796,8 @@ Exercice 4 : deux stations par trajet (départ et arrivée), et la durée du tra
 
 ---
 
+<!-- _class: aere -->
+
 ## Une panne entre deux écritures : qui garantit les deux ?
 
 <style scoped>
@@ -808,6 +834,8 @@ Dans le codespace, mongosh refuse dès la première écriture : « This MongoDB 
 
 <!-- header: Séance 4 · premier temps -->
 
+<!-- _class: aere -->
+
 ## À retenir : mesurer, puis payer à l'écriture
 
 <style scoped>
@@ -822,13 +850,13 @@ Dans le codespace, mongosh refuse dès la première écriture : « This MongoDB 
 - Une jointure lit **toujours** plus qu'un document.
 
 </div>
-<div class="carte vert"><b class="t">Subset</b>
+<div class="carte"><b class="t">Subset</b>
 
 - Quelques éléments **dans** le document, la liste complète **à part**.
 - `$topN` construit, `$push` borné entretient, `$merge` **range**.
 
 </div>
-<div class="carte orange"><b class="t">Computed</b>
+<div class="carte"><b class="t">Computed</b>
 
 - La valeur se calcule **à l'écriture** (`$inc`).
 - Une écriture rejouée la fausse : **recalculer** pour contrôler.
@@ -851,6 +879,8 @@ Première moitié de la réponse à la question directrice : combien de document
 ---
 
 <!-- header: "" -->
+
+<!-- _class: aere -->
 
 ## À vous : la séance 4
 
@@ -881,12 +911,12 @@ dimanche 13 décembre 2026, 23&nbsp;h&nbsp;59
 </div>
 <div>
 
-<div class="carte vert">
+<div class="carte">
 <b class="t">Les points</b>
 12 exercices à 5 points, dont 1 en Java : 60 points, 8 % de la note.
 </div>
 
-<div class="carte orange">
+<div class="carte">
 <b class="t">Base abîmée ?</b>
 <code>r510-recharger</code>, puis rechargez les podcasts.
 </div>
@@ -908,6 +938,8 @@ Rappeler : chaque réponse s'exécute seule, ligne use('tp3') comprise, par Ctrl
 
 ---
 
+<!-- _class: aere -->
+
 ## Nouveau dans ce TP : le tuteur passe aux patterns
 
 <style scoped>
@@ -916,14 +948,14 @@ Rappeler : chaque réponse s'exécute seule, ligne use('tp3') comprise, par Ctrl
 </style>
 
 <div class="g3" style="margin-top: 0.4rem;">
-<div class="carte vert"><b class="t">🧠 approfondir-une-notion</b>
+<div class="carte"><b class="t">🧠 approfondir-une-notion</b>
 
 Un pattern ou un opérateur, expliqué sur les podcasts, avec ses pièges.
 
 « Quelle différence entre le pattern Bucket et l'étape `$bucket` ? »
 
 </div>
-<div class="carte"><b class="t">❓ quiz-thematique</b>
+<div class="carte violet"><b class="t">❓ quiz-thematique</b>
 
 Une question à la fin de chaque partie, corrigée et expliquée.
 
@@ -974,6 +1006,8 @@ Début du second temps : à projeter quand la majorité du groupe attaque la par
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Les capteurs de S2 : une journée par document
 
@@ -1037,6 +1071,8 @@ Trois sens du mot : l'étape $bucket range des documents existants dans des tran
 
 ---
 
+<!-- _class: aere -->
+
 ## Fabriquer la clé d'un bucket, trier ses mesures
 
 <div class="dense">
@@ -1071,7 +1107,9 @@ Vérifié sur MongoDB 9.0.4 : les deux résultats affichés (mis en forme sur mo
 
 ---
 
-## ❓ Dans quel jour tombe chaque écoute ?
+<!-- _class: aere -->
+
+## Dans quel jour tombe chaque écoute ?
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.8em; }
@@ -1093,7 +1131,11 @@ db.ecoutes.aggregate([ { $match: { episode: "E1" } }, { $project: { _id: 0, t: 1
 | 8 septembre, 0 h 10 | ❓ | ❓ |
 | 8 septembre, 7 h 30 | ❓ | ❓ |
 
-<p class="petit">Paris est à UTC+2 en septembre. Combien de jours différents, en UTC ? À Paris ?</p>
+<div class="box violet">
+
+❓ Paris est à UTC+2 en septembre. Combien de jours différents, en UTC ? À Paris ?
+
+</div>
 
 <!--
 (20 s)
@@ -1102,6 +1144,8 @@ $dateTrunc a été vu en S3. Faire remplir le tableau à voix haute. Réponse su
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Réponse : le jour dépend du fuseau
 
@@ -1131,6 +1175,8 @@ Le choix du fuseau est une décision de modèle, comme la période : il faut le 
 
 ---
 
+<!-- _class: aere -->
+
 ## Écrire une mesure dans son bucket
 
 <img src="assets/schemas/s4-bucket-ecriture.svg" alt="Deux nouvelles écoutes arrivent, une à la fois. 1, E1 le 8 septembre à 12 h, 61 auditeurs : le bucket E1-2026-09-08 existe ; la mesure est ajoutée à la fin du tableau mesures, nb passe de 2 à 3, max de 52 à 61 (61 est plus grand). 2, E4 le 11 septembre à 7 h, 9 auditeurs : le bucket E4-2026-09-11 n'existe pas ; il est créé, avec episode et jour, nb: 1, max: 9 et un tableau d'une mesure. Une même écriture « trouve le bucket ou crée-le » : c'est un upsert (TP1)." style="display:block; width:100%; margin:0.2rem auto 0;">
@@ -1146,6 +1192,8 @@ Vérifié sur MongoDB 9.0.4 : les deux états « après » du schéma sont ceux 
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Créer le document s'il manque : `$setOnInsert`
 
@@ -1186,6 +1234,8 @@ $max et $min ne remplacent une valeur que si la nouvelle est plus grande, ou plu
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Le prix du Bucket
 
@@ -1242,6 +1292,8 @@ Même titre que la partie 5 de l'énoncé du TP3 (exercices 7 à 9).
 
 ---
 
+<!-- _class: aere -->
+
 ## Le bucket que le serveur écrit : une collection time series
 
 <style scoped>
@@ -1289,6 +1341,8 @@ Lien avec l'exercice 7 : choisir la granularité adaptée à des relevés toutes
 
 ---
 
+<!-- _class: aere -->
+
 ## Les mesures s'accumulent : supprimer (TTL) ou déplacer ?
 
 <style scoped>
@@ -1299,12 +1353,12 @@ Lien avec l'exercice 7 : choisir la granularité adaptée à des relevés toutes
 <img src="assets/schemas/s4-ttl.svg" alt="Un index TTL sur une frise. Un brouillon d'épisode est modifié à 10 h (champ modifie). L'index { modifie: 1 } a expireAfterSeconds: 3600 : le document expire à 11 h. Le moniteur TTL, une tâche de fond, passe environ toutes les 60 secondes (traits verticaux) ; au premier passage après 11 h, il supprime le brouillon. Entre 11 h et ce passage, le document existe encore." style="display:block; width:100%; margin:0.2rem auto 0;">
 
 <div class="cols" style="margin-top: 0.3rem;">
-<div class="carte orange"><b class="t">Supprimer : un index TTL</b>
+<div class="carte"><b class="t">Supprimer : un index TTL</b>
 
 Ce qui ne vaut plus rien une fois périmé (un brouillon, une session). Le délai est en **secondes**, le champ doit être une **date**. Time series : l'option `expireAfterSeconds`.
 
 </div>
-<div class="carte violet"><b class="t">Déplacer : archiver</b>
+<div class="carte"><b class="t">Déplacer : archiver</b>
 
 Ce qu'on lit rarement mais qu'on doit garder : `$merge` vers une collection d'archives, puis `deleteMany`. La collection chaude reste petite.
 
@@ -1332,6 +1386,8 @@ Pour essayer : db.brouillons.insertOne({ _id: "B1", episode: "E4", modifie: new 
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## La page suppose une forme de document : qui la garantit ?
 
@@ -1386,7 +1442,9 @@ Ne pas montrer, même sur les podcasts, comment interdire un champ ni comment d�
 
 ---
 
-## ❓ Quatre insertions : lesquelles passent ?
+<!-- _class: aere -->
+
+## Quatre insertions : lesquelles passent ?
 
 <div class="dense">
 
@@ -1400,9 +1458,9 @@ db.nouveautes.insertOne({ titre: "Les abysses", format: "audio", duree: 40,
 
 </div>
 
-<div class="warn" style="margin-top: 0.6rem;">
+<div class="box violet" style="margin-top: 0.6rem;">
 
-**Prédire** : pour chaque insertion, acceptée ou refusée ? Et pour les refusées, quel schéma de `oneOf` a manqué, et pourquoi ?
+❓ **À vous de prédire** : pour chaque insertion, acceptée ou refusée ? Et pour les refusées, quel schéma de `oneOf` a manqué, et pourquoi ?
 
 </div>
 
@@ -1413,6 +1471,8 @@ Faire voter insertion par insertion. La quatrième est le piège : un champ que 
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Réponse : deux acceptées, deux refusées
 
@@ -1520,6 +1580,8 @@ Exercice 12 : l'_id d'un document d'occupation se fabrique à partir de la stati
 
 <!-- header: Séance 4 · second temps -->
 
+<!-- _class: aere -->
+
 ## À retenir : regrouper, déléguer, garantir
 
 <style scoped>
@@ -1533,12 +1595,12 @@ Exercice 12 : l'_id d'un document d'occupation se fabrique à partir de la stati
 Un document par entité et par période, avec ses résumés. Le jour se coupe dans **un** fuseau ; l'upsert trouve ou crée le bucket.
 
 </div>
-<div class="carte vert"><b class="t">Time series et TTL</b>
+<div class="carte"><b class="t">Time series et TTL</b>
 
 Le serveur regroupe lui-même. Ce qui ne sert plus **expire** ; ce qu'on doit garder se **déplace**.
 
 </div>
-<div class="carte orange"><b class="t">Une règle <code>&#36;jsonSchema</code></b>
+<div class="carte"><b class="t">Une règle <code>&#36;jsonSchema</code></b>
 
 Un garde-fou posé par `collMod` : **plusieurs** formes permises, aucune autre.
 
@@ -1576,6 +1638,8 @@ Troisième temps, court : à projeter quand la majorité du groupe attaque la pa
 
 ---
 
+<!-- _class: aere -->
+
 ## Décider : cinq façons de ranger une relation
 
 <style scoped>
@@ -1607,7 +1671,9 @@ Ne donner aucun choix de l'exercice 10 : faire relire les colonnes « Ce que l'a
 
 ---
 
-## ❓ Quatre situations : quel rangement ?
+<!-- _class: aere -->
+
+## Quatre situations : quel rangement ?
 
 <style scoped>
 .g2 { gap: 0.7em; align-items: stretch; }
@@ -1615,23 +1681,23 @@ Ne donner aucun choix de l'exercice 10 : faire relire les colonnes « Ce que l'a
 </style>
 
 <div class="g2" style="margin-top: 0.3rem;">
-<div class="carte"><b class="t">A. Une messagerie</b>
+<div class="carte violet"><b class="t">A. Une messagerie</b>
 La liste des conversations affiche le <b>dernier message</b> de chacune ; une conversation en compte des milliers.
 </div>
-<div class="carte"><b class="t">B. Une émission</b>
+<div class="carte violet"><b class="t">B. Une émission</b>
 Sa page affiche sa <b>durée totale d'écoute</b>, lue 10 000 fois par jour ; elle change à chaque écoute.
 </div>
-<div class="carte"><b class="t">C. Une station météo</b>
+<div class="carte violet"><b class="t">C. Une station météo</b>
 Elle envoie la <b>température</b> chaque minute ; l'application trace la courbe d'une journée.
 </div>
-<div class="carte"><b class="t">D. Un épisode</b>
+<div class="carte violet"><b class="t">D. Un épisode</b>
 Ses <b>2 ou 3 intervenants</b> (nom, rôle), affichés sur sa page ; ils ne changent plus après la publication.
 </div>
 </div>
 
-<div class="warn" style="margin-top: 0.6rem; font-size: 0.76em;">
+<div class="box violet" style="margin-top: 0.6rem; font-size: 0.76em;">
 
-Pour chacune : **quel symptôme**, puis **quel rangement** ? Deux minutes, à deux.
+❓ Pour chacune : **quel symptôme**, puis **quel rangement** ? Deux minutes, à deux.
 
 </div>
 
@@ -1642,6 +1708,8 @@ Une discrimination entrelacée : quatre situations courtes, sur d'autres objets 
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Réponse : le symptôme désigne le pattern
 
@@ -1674,6 +1742,8 @@ C'est aussi un bon quiz à demander au tuteur : « Fais-moi un quiz pour choisir
 
 ---
 
+<!-- _class: aere -->
+
 ## Et les autres patterns ? Un symptôme, un nom, un bonus
 
 <style scoped>
@@ -1700,6 +1770,8 @@ Archive est fusionné avec « supprimer ou déplacer » (partie 5). CQRS est cou
 
 ---
 
+<!-- _class: aere -->
+
 ## La fiche : un document, trois patterns
 
 <img src="assets/schemas/s4-synthese.svg" alt="La fiche d'un épisode, lue par la page à chaque ouverture, assemble trois patterns dans un seul document. Le titre et l'émission viennent de l'épisode. nbCommentaires vient du pattern Computed (compté à l'écriture). derniersCommentaires vient du pattern Subset (les plus récents). derniereJournee (le jour, le maximum d'auditeurs) vient du pattern Bucket (le résumé du dernier bucket). Trois flèches partent des collections episodes, commentaires et ecoutes_par_jour vers la fiche. En bas : une lecture, un document, aucune jointure ; trois sources à tenir à jour." style="display:block; width:100%; margin:0.2rem auto 0;">
@@ -1722,6 +1794,8 @@ Une fiche assemblée à part est un modèle de lecture, séparé du modèle d'é
 
 <!-- header: Séance 4 · troisième temps -->
 
+<!-- _class: aere -->
+
 ## À retenir : décider, relation par relation
 
 <style scoped>
@@ -1730,10 +1804,10 @@ Une fiche assemblée à part est un modèle de lecture, séparé du modèle d'é
 </style>
 
 <div class="g2" style="margin-top: 0.3rem;">
-<div class="carte violet"><b class="t">Décider</b>
+<div class="carte"><b class="t">Décider</b>
 Partir du <b>symptôme</b> : embarquer, référencer, sous-ensemble, calcul ou bucket. Sans symptôme, pas de pattern.
 </div>
-<div class="carte vert"><b class="t">Assembler</b>
+<div class="carte"><b class="t">Assembler</b>
 Une page fréquente lit <b>un</b> document fait pour elle : plusieurs patterns dans une même fiche.
 </div>
 </div>

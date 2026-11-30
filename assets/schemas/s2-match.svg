@@ -5,38 +5,38 @@
       <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
     </marker>
   </defs>
-  <rect x="2" y="2" width="250" height="40" rx="7" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="2" y="2" width="250" height="40" rx="7" fill="#e6ebf0" stroke="#34495e" stroke-width="2"/>
   <text x="14" y="28" font-size="17" fill="#333"><tspan font-weight="bold">C1</tspan> Salon</text>
   <text x="240" y="28" font-size="16" font-family="monospace" fill="#555" text-anchor="end">temperature</text>
-  <rect x="2" y="58" width="250" height="40" rx="7" fill="#e3eefa" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="2" y="58" width="250" height="40" rx="7" fill="#e6ebf0" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
   <text x="14" y="84" font-size="17" fill="#333"><tspan font-weight="bold">C2</tspan> Salon</text>
   <text x="240" y="84" font-size="16" font-family="monospace" fill="#c0392b" text-anchor="end">humidite</text>
-  <rect x="2" y="114" width="250" height="40" rx="7" fill="#fdf3e0" stroke="#e8a838" stroke-width="2"/>
+  <rect x="2" y="114" width="250" height="40" rx="7" fill="#eef2f6" stroke="#6b8299" stroke-width="2"/>
   <text x="14" y="140" font-size="17" fill="#333"><tspan font-weight="bold">C3</tspan> Cuisine</text>
   <text x="240" y="140" font-size="16" font-family="monospace" fill="#555" text-anchor="end">temperature</text>
-  <rect x="2" y="170" width="250" height="40" rx="7" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="2" y="170" width="250" height="40" rx="7" fill="#e6ebf0" stroke="#34495e" stroke-width="2"/>
   <text x="14" y="196" font-size="17" fill="#333"><tspan font-weight="bold">C4</tspan> Salon</text>
   <text x="240" y="196" font-size="16" font-family="monospace" fill="#555" text-anchor="end">temperature</text>
-  <rect x="2" y="226" width="250" height="40" rx="7" fill="#f3e8f8" stroke="#8e44ad" stroke-width="2"/>
+  <rect x="2" y="226" width="250" height="40" rx="7" fill="#f6f8fa" stroke="#9aabbd" stroke-width="2"/>
   <text x="14" y="252" font-size="17" fill="#333"><tspan font-weight="bold">C5</tspan> Chambre</text>
   <text x="240" y="252" font-size="16" font-family="monospace" fill="#555" text-anchor="end">temperature</text>
-  <rect x="286" y="2" width="128" height="264" rx="10" fill="#e6f4ee" stroke="#13aa52" stroke-width="2.5"/>
+  <rect x="286" y="2" width="128" height="264" rx="10" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
   <text x="350" y="36" font-family="monospace" font-size="19" font-weight="bold" fill="#00684a" text-anchor="middle">$match</text>
   <text x="350" y="128" font-family="monospace" font-size="15" fill="#333" text-anchor="middle">type:</text>
   <text x="350" y="148" font-family="monospace" font-size="15" fill="#333" text-anchor="middle">"temperature"</text>
   <text x="350" y="196" font-size="16" fill="#c0392b" text-anchor="middle"><tspan font-weight="bold">C2</tspan> écarté</text>
   <line x1="257" y1="134" x2="275.75" y2="134" stroke="#555" stroke-width="2.5" marker-end="url(#fl)"/>
   <line x1="419.25" y1="134" x2="438" y2="134" stroke="#555" stroke-width="2.5" marker-end="url(#fl)"/>
-  <rect x="448" y="30.0" width="250" height="40" rx="7" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="448" y="30.0" width="250" height="40" rx="7" fill="#e6ebf0" stroke="#34495e" stroke-width="2"/>
   <text x="460" y="56.0" font-size="17" fill="#333"><tspan font-weight="bold">C1</tspan> Salon</text>
   <text x="686" y="56.0" font-size="16" font-family="monospace" fill="#555" text-anchor="end">temperature</text>
-  <rect x="448" y="86.0" width="250" height="40" rx="7" fill="#fdf3e0" stroke="#e8a838" stroke-width="2"/>
+  <rect x="448" y="86.0" width="250" height="40" rx="7" fill="#eef2f6" stroke="#6b8299" stroke-width="2"/>
   <text x="460" y="112.0" font-size="17" fill="#333"><tspan font-weight="bold">C3</tspan> Cuisine</text>
   <text x="686" y="112.0" font-size="16" font-family="monospace" fill="#555" text-anchor="end">temperature</text>
-  <rect x="448" y="142.0" width="250" height="40" rx="7" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="448" y="142.0" width="250" height="40" rx="7" fill="#e6ebf0" stroke="#34495e" stroke-width="2"/>
   <text x="460" y="168.0" font-size="17" fill="#333"><tspan font-weight="bold">C4</tspan> Salon</text>
   <text x="686" y="168.0" font-size="16" font-family="monospace" fill="#555" text-anchor="end">temperature</text>
-  <rect x="448" y="198.0" width="250" height="40" rx="7" fill="#f3e8f8" stroke="#8e44ad" stroke-width="2"/>
+  <rect x="448" y="198.0" width="250" height="40" rx="7" fill="#f6f8fa" stroke="#9aabbd" stroke-width="2"/>
   <text x="460" y="224.0" font-size="17" fill="#333"><tspan font-weight="bold">C5</tspan> Chambre</text>
   <text x="686" y="224.0" font-size="16" font-family="monospace" fill="#555" text-anchor="end">temperature</text>
 </svg>

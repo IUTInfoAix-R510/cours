@@ -1,85 +1,85 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 360" font-family="sans-serif" role="img" aria-labelledby="t">
   <title id="t">L'exemple d'essai : 10 nœuds, 17 relations. À gauche, les six nœuds :Personne {nom, ville} et les six relations SUIT : Ana (Aix) suit Bilal (Marseille) et Camille (Aix) ; Bilal et Camille suivent Dario (Toulon) ; Dario suit Elif (Marseille) ; Elif suit Farah (Aix). À droite, les quatre nœuds :Jeu {titre, joueurs} et les onze relations AIME {note}, en tableau : Archipel (4 joueurs) est aimé par Ana (note 5), Bilal (4) et Elif (3) ; Comète (2 joueurs) par Ana (3), Camille (4) et Farah (5) ; Marée haute (5 joueurs) par Bilal (5), Dario (4) et Elif (4) ; Sortilège (3 joueurs) par Camille (5) et Dario (2).</title>
-  <defs><marker id="fl-bleu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6db0"/></marker><marker id="fl-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a6400"/></marker><marker id="fl-vert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00684a"/></marker><marker id="fl-rouge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="fl-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8e44ad"/></marker><marker id="fl-gris" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5b1"/></marker><marker id="fl-noir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <defs><marker id="fl-bleu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6db0"/></marker><marker id="fl-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a6400"/></marker><marker id="fl-vert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00684a"/></marker><marker id="fl-rouge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="fl-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8e44ad"/></marker><marker id="fl-gris" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5b1"/></marker><marker id="fl-noir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="fl-c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34495e"/></marker><marker id="fl-c2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b8299"/></marker></defs>
   <rect x="0" y="0" width="560" height="358" rx="8" fill="#f7fafd" stroke="#b8c4cf" stroke-width="2"/>
-  <text x="16" y="32" font-size="19" font-weight="bold" font-family="monospace" fill="#2f6db0">(:Personne)-[:SUIT]-&gt;(:Personne)</text>
-  <rect x="20" y="120" width="124" height="60" rx="14" fill="#e3eefa" stroke="#4a90d9" stroke-width="2.5"/>
+  <text x="16" y="32" font-size="19" font-weight="bold" font-family="monospace" fill="#2c3e50">(:Personne)-[:SUIT]-&gt;(:Personne)</text>
+  <rect x="20" y="120" width="124" height="60" rx="14" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="82" y="147" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Ana</text>
   <text x="82" y="170" font-size="18" fill="#555" text-anchor="middle">Aix</text>
-  <rect x="170" y="52" width="124" height="60" rx="14" fill="#e3eefa" stroke="#4a90d9" stroke-width="2.5"/>
+  <rect x="170" y="52" width="124" height="60" rx="14" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="232" y="79" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Bilal</text>
   <text x="232" y="102" font-size="18" fill="#555" text-anchor="middle">Marseille</text>
-  <rect x="170" y="192" width="124" height="60" rx="14" fill="#e3eefa" stroke="#4a90d9" stroke-width="2.5"/>
+  <rect x="170" y="192" width="124" height="60" rx="14" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="232" y="219" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Camille</text>
   <text x="232" y="242" font-size="18" fill="#555" text-anchor="middle">Aix</text>
-  <rect x="320" y="120" width="124" height="60" rx="14" fill="#e3eefa" stroke="#4a90d9" stroke-width="2.5"/>
+  <rect x="320" y="120" width="124" height="60" rx="14" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="382" y="147" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Dario</text>
   <text x="382" y="170" font-size="18" fill="#555" text-anchor="middle">Toulon</text>
-  <rect x="412" y="210" width="124" height="60" rx="14" fill="#e3eefa" stroke="#4a90d9" stroke-width="2.5"/>
+  <rect x="412" y="210" width="124" height="60" rx="14" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="474" y="237" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Elif</text>
   <text x="474" y="260" font-size="18" fill="#555" text-anchor="middle">Marseille</text>
-  <rect x="238" y="282" width="124" height="60" rx="14" fill="#e3eefa" stroke="#4a90d9" stroke-width="2.5"/>
+  <rect x="238" y="282" width="124" height="60" rx="14" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="300" y="309" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Farah</text>
   <text x="300" y="332" font-size="18" fill="#555" text-anchor="middle">Aix</text>
-  <line x1="148" y1="120.08" x2="163" y2="113.28" stroke="#2f6db0" stroke-width="3" marker-end="url(#fl-bleu)"/>
-  <line x1="148" y1="181.68" x2="163" y2="188.88" stroke="#2f6db0" stroke-width="3" marker-end="url(#fl-bleu)"/>
-  <line x1="298" y1="111.92" x2="313" y2="118.72" stroke="#2f6db0" stroke-width="3" marker-end="url(#fl-bleu)"/>
-  <line x1="298" y1="190.32" x2="313" y2="183.12" stroke="#2f6db0" stroke-width="3" marker-end="url(#fl-bleu)"/>
-  <line x1="416.756" y1="184" x2="436.178" y2="203" stroke="#2f6db0" stroke-width="3" marker-end="url(#fl-bleu)"/>
-  <line x1="408" y1="267.31" x2="369" y2="283.448" stroke="#2f6db0" stroke-width="3" marker-end="url(#fl-bleu)"/>
+  <line x1="148" y1="120.08" x2="163" y2="113.28" stroke="#34495e" stroke-width="3" marker-end="url(#fl-c1)"/>
+  <line x1="148" y1="181.68" x2="163" y2="188.88" stroke="#34495e" stroke-width="3" marker-end="url(#fl-c1)"/>
+  <line x1="298" y1="111.92" x2="313" y2="118.72" stroke="#34495e" stroke-width="3" marker-end="url(#fl-c1)"/>
+  <line x1="298" y1="190.32" x2="313" y2="183.12" stroke="#34495e" stroke-width="3" marker-end="url(#fl-c1)"/>
+  <line x1="416.756" y1="184" x2="436.178" y2="203" stroke="#34495e" stroke-width="3" marker-end="url(#fl-c1)"/>
+  <line x1="408" y1="267.31" x2="369" y2="283.448" stroke="#34495e" stroke-width="3" marker-end="url(#fl-c1)"/>
   <rect x="590" y="0" width="570" height="358" rx="8" fill="#fffaf2" stroke="#b8c4cf" stroke-width="2"/>
-  <text x="606" y="32" font-size="19" font-weight="bold" font-family="monospace" fill="#9a6400">(:Personne)-[:AIME {note}]-&gt;(:Jeu)</text>
-  <rect x="706" y="48" width="104" height="58" rx="10" fill="#fdf3e0" stroke="#e8a838" stroke-width="2"/>
+  <text x="606" y="32" font-size="19" font-weight="bold" font-family="monospace" fill="#3d5468">(:Personne)-[:AIME {note}]-&gt;(:Jeu)</text>
+  <rect x="706" y="48" width="104" height="58" rx="10" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
   <text x="758" y="72" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">Archipel</text>
   <text x="758" y="96" font-size="18" fill="#555" text-anchor="middle">4 joueurs</text>
-  <rect x="818" y="48" width="104" height="58" rx="10" fill="#fdf3e0" stroke="#e8a838" stroke-width="2"/>
+  <rect x="818" y="48" width="104" height="58" rx="10" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
   <text x="870" y="72" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">Comète</text>
   <text x="870" y="96" font-size="18" fill="#555" text-anchor="middle">2 joueurs</text>
-  <rect x="930" y="48" width="104" height="58" rx="10" fill="#fdf3e0" stroke="#e8a838" stroke-width="2"/>
+  <rect x="930" y="48" width="104" height="58" rx="10" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
   <text x="982" y="72" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">Marée haute</text>
   <text x="982" y="96" font-size="18" fill="#555" text-anchor="middle">5 joueurs</text>
-  <rect x="1042" y="48" width="104" height="58" rx="10" fill="#fdf3e0" stroke="#e8a838" stroke-width="2"/>
+  <rect x="1042" y="48" width="104" height="58" rx="10" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
   <text x="1094" y="72" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">Sortilège</text>
   <text x="1094" y="96" font-size="18" fill="#555" text-anchor="middle">3 joueurs</text>
   <text x="606" y="142" font-size="19" font-weight="bold" fill="#2f6db0">Ana</text>
-  <circle cx="758" cy="136" r="17" fill="#ffffff" stroke="#e8a838" stroke-width="2.5"/>
-  <text x="758" y="143" font-size="19" font-weight="bold" fill="#9a6400" text-anchor="middle">5</text>
-  <circle cx="870" cy="136" r="17" fill="#ffffff" stroke="#e8a838" stroke-width="2.5"/>
-  <text x="870" y="143" font-size="19" font-weight="bold" fill="#9a6400" text-anchor="middle">3</text>
+  <circle cx="758" cy="136" r="17" fill="#ffffff" stroke="#6b8299" stroke-width="2.5"/>
+  <text x="758" y="143" font-size="19" font-weight="bold" fill="#3d5468" text-anchor="middle">5</text>
+  <circle cx="870" cy="136" r="17" fill="#ffffff" stroke="#6b8299" stroke-width="2.5"/>
+  <text x="870" y="143" font-size="19" font-weight="bold" fill="#3d5468" text-anchor="middle">3</text>
   <text x="982" y="142" font-size="22" fill="#bbb" text-anchor="middle">·</text>
   <text x="1094" y="142" font-size="22" fill="#bbb" text-anchor="middle">·</text>
   <text x="606" y="180" font-size="19" font-weight="bold" fill="#2f6db0">Bilal</text>
-  <circle cx="758" cy="174" r="17" fill="#ffffff" stroke="#e8a838" stroke-width="2.5"/>
-  <text x="758" y="181" font-size="19" font-weight="bold" fill="#9a6400" text-anchor="middle">4</text>
+  <circle cx="758" cy="174" r="17" fill="#ffffff" stroke="#6b8299" stroke-width="2.5"/>
+  <text x="758" y="181" font-size="19" font-weight="bold" fill="#3d5468" text-anchor="middle">4</text>
   <text x="870" y="180" font-size="22" fill="#bbb" text-anchor="middle">·</text>
-  <circle cx="982" cy="174" r="17" fill="#ffffff" stroke="#e8a838" stroke-width="2.5"/>
-  <text x="982" y="181" font-size="19" font-weight="bold" fill="#9a6400" text-anchor="middle">5</text>
+  <circle cx="982" cy="174" r="17" fill="#ffffff" stroke="#6b8299" stroke-width="2.5"/>
+  <text x="982" y="181" font-size="19" font-weight="bold" fill="#3d5468" text-anchor="middle">5</text>
   <text x="1094" y="180" font-size="22" fill="#bbb" text-anchor="middle">·</text>
   <text x="606" y="218" font-size="19" font-weight="bold" fill="#2f6db0">Camille</text>
   <text x="758" y="218" font-size="22" fill="#bbb" text-anchor="middle">·</text>
-  <circle cx="870" cy="212" r="17" fill="#ffffff" stroke="#e8a838" stroke-width="2.5"/>
-  <text x="870" y="219" font-size="19" font-weight="bold" fill="#9a6400" text-anchor="middle">4</text>
+  <circle cx="870" cy="212" r="17" fill="#ffffff" stroke="#6b8299" stroke-width="2.5"/>
+  <text x="870" y="219" font-size="19" font-weight="bold" fill="#3d5468" text-anchor="middle">4</text>
   <text x="982" y="218" font-size="22" fill="#bbb" text-anchor="middle">·</text>
-  <circle cx="1094" cy="212" r="17" fill="#ffffff" stroke="#e8a838" stroke-width="2.5"/>
-  <text x="1094" y="219" font-size="19" font-weight="bold" fill="#9a6400" text-anchor="middle">5</text>
+  <circle cx="1094" cy="212" r="17" fill="#ffffff" stroke="#6b8299" stroke-width="2.5"/>
+  <text x="1094" y="219" font-size="19" font-weight="bold" fill="#3d5468" text-anchor="middle">5</text>
   <text x="606" y="256" font-size="19" font-weight="bold" fill="#2f6db0">Dario</text>
   <text x="758" y="256" font-size="22" fill="#bbb" text-anchor="middle">·</text>
   <text x="870" y="256" font-size="22" fill="#bbb" text-anchor="middle">·</text>
-  <circle cx="982" cy="250" r="17" fill="#ffffff" stroke="#e8a838" stroke-width="2.5"/>
-  <text x="982" y="257" font-size="19" font-weight="bold" fill="#9a6400" text-anchor="middle">4</text>
-  <circle cx="1094" cy="250" r="17" fill="#ffffff" stroke="#e8a838" stroke-width="2.5"/>
-  <text x="1094" y="257" font-size="19" font-weight="bold" fill="#9a6400" text-anchor="middle">2</text>
+  <circle cx="982" cy="250" r="17" fill="#ffffff" stroke="#6b8299" stroke-width="2.5"/>
+  <text x="982" y="257" font-size="19" font-weight="bold" fill="#3d5468" text-anchor="middle">4</text>
+  <circle cx="1094" cy="250" r="17" fill="#ffffff" stroke="#6b8299" stroke-width="2.5"/>
+  <text x="1094" y="257" font-size="19" font-weight="bold" fill="#3d5468" text-anchor="middle">2</text>
   <text x="606" y="294" font-size="19" font-weight="bold" fill="#2f6db0">Elif</text>
-  <circle cx="758" cy="288" r="17" fill="#ffffff" stroke="#e8a838" stroke-width="2.5"/>
-  <text x="758" y="295" font-size="19" font-weight="bold" fill="#9a6400" text-anchor="middle">3</text>
+  <circle cx="758" cy="288" r="17" fill="#ffffff" stroke="#6b8299" stroke-width="2.5"/>
+  <text x="758" y="295" font-size="19" font-weight="bold" fill="#3d5468" text-anchor="middle">3</text>
   <text x="870" y="294" font-size="22" fill="#bbb" text-anchor="middle">·</text>
-  <circle cx="982" cy="288" r="17" fill="#ffffff" stroke="#e8a838" stroke-width="2.5"/>
-  <text x="982" y="295" font-size="19" font-weight="bold" fill="#9a6400" text-anchor="middle">4</text>
+  <circle cx="982" cy="288" r="17" fill="#ffffff" stroke="#6b8299" stroke-width="2.5"/>
+  <text x="982" y="295" font-size="19" font-weight="bold" fill="#3d5468" text-anchor="middle">4</text>
   <text x="1094" y="294" font-size="22" fill="#bbb" text-anchor="middle">·</text>
   <text x="606" y="332" font-size="19" font-weight="bold" fill="#2f6db0">Farah</text>
   <text x="758" y="332" font-size="22" fill="#bbb" text-anchor="middle">·</text>
-  <circle cx="870" cy="326" r="17" fill="#ffffff" stroke="#e8a838" stroke-width="2.5"/>
-  <text x="870" y="333" font-size="19" font-weight="bold" fill="#9a6400" text-anchor="middle">5</text>
+  <circle cx="870" cy="326" r="17" fill="#ffffff" stroke="#6b8299" stroke-width="2.5"/>
+  <text x="870" y="333" font-size="19" font-weight="bold" fill="#3d5468" text-anchor="middle">5</text>
   <text x="982" y="332" font-size="22" fill="#bbb" text-anchor="middle">·</text>
   <text x="1094" y="332" font-size="22" fill="#bbb" text-anchor="middle">·</text>
 </svg>

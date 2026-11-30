@@ -18,7 +18,6 @@ section {
   background-size: 340px;
 }
 h1 { font-size: 1.9em; }
-p.question { font-size: 0.85em; color: #5c6c75; font-style: italic; margin-top: 0.8em; }
 </style>
 
 # La ressource, MongoDB et le CRUD
@@ -73,6 +72,8 @@ Prérequis : SQL (R1.05, R2.06, R3.07, R4.03), Java, Git.
 
 ---
 
+<!-- _class: aere -->
+
 ## L'évaluation : TP 40 %, projet 60 %
 
 <div class="g2" style="grid-template-columns: 0.9fr 1fr; align-items: center; margin-top: 0.4rem;">
@@ -82,7 +83,7 @@ Prérequis : SQL (R1.05, R2.06, R3.07, R4.03), Java, Git.
 
 </div>
 <div style="font-size: 0.78em; display: grid; gap: 0.7rem;">
-<div class="carte vert"><b class="t">TP : le correcteur automatique</b>À chaque rendu, il exécute vos requêtes et affiche le score dans la Release. La note retenue vient du dernier rendu dans les délais.</div>
+<div class="carte"><b class="t">TP : le correcteur automatique</b>À chaque rendu, il exécute vos requêtes et affiche le score dans la Release. La note retenue vient du dernier rendu dans les délais.</div>
 <div class="carte"><b class="t">Projet, en équipe, S6 à S8</b>Une note d'équipe, multipliée pour chacun par un coefficient tiré des questions individuelles de S8 et des contributions. Le détecteur d'IA peut mener à un entretien, jamais à une pénalité. Le détail en S6.</div>
 </div>
 </div>
@@ -109,7 +110,7 @@ Projet, à ne pas détailler aujourd'hui : pile imposée (Java 25, Javalin, pilo
 
 <div class="g2" style="margin-top: 0.4rem; font-size: 0.76em; align-items: stretch;">
 <div class="carte orange"><b class="t">📅 TP1 : trois rendus au plus</b>En fin de S1, en fin de S2, puis le rendu final, au plus tard le <b>dimanche 6/12, 23 h 59</b>.</div>
-<div class="carte vert"><b class="t">🤖 L'IA, un tuteur</b>Dans le codespace, elle explique une notion ou une erreur ; elle n'écrit pas la requête d'un exercice. Les questions individuelles se font sans assistant.</div>
+<div class="carte"><b class="t">🤖 L'IA, un tuteur</b>Dans le codespace, elle explique une notion ou une erreur ; elle n'écrit pas la requête d'un exercice. Les questions individuelles se font sans assistant.</div>
 </div>
 
 <!--
@@ -127,6 +128,8 @@ En une phrase pour le syllabus : justificatif d'absence sous 48 h, défaillance 
 ---
 
 <!-- header: Séance 1 · objectifs -->
+<!-- _class: aere -->
+
 ## Ce que vous saurez faire en fin de séance
 
 <div class="bandeau" style="font-size: 0.85em; text-align: left;">
@@ -207,6 +210,8 @@ Le besoin d'abord (un film éclaté), puis le document qui y répond, le vocabul
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Un film, trois tables, deux jointures
 
@@ -494,7 +499,7 @@ pre { font-size: 1.05em; }
 </style>
 
 <div class="g2" style="margin-top: 1.6rem; align-items: stretch;">
-<div class="carte">
+<div class="carte violet">
 <b class="t">A. Combien de films ?</b>
 
 ```js
@@ -503,7 +508,7 @@ db.films.countDocuments({ annee: "2001" })
 ```
 
 </div>
-<div class="carte">
+<div class="carte violet">
 <b class="t">B. Un film de plus ?</b>
 
 ```js
@@ -514,7 +519,7 @@ db.films.insertOne(
 </div>
 </div>
 
-<div class="box" style="margin-top: 1rem; font-size: 0.85em;">Notez vos deux réponses avant la diapo suivante : deux nombres pour A, ce qui se passe pour B.</div>
+<div class="box violet" style="margin-top: 1rem; font-size: 0.85em;">Notez vos deux réponses avant la diapo suivante : deux nombres pour A, ce qui se passe pour B.</div>
 
 <!--
 (30 s)
@@ -525,6 +530,8 @@ Pour B : F03 existe déjà (La Haine).
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Types et `_id` : 2001 n'est pas "2001", et `_id` est unique
 
@@ -628,6 +635,8 @@ Les contraintes ne s'additionnent pas toutes dans un même filtre, volontairemen
 
 ---
 
+<!-- _class: aere -->
+
 ## Le ciné-club fête les films de 2001 : find(filtre, projection)
 
 <img src="assets/schemas/s1-find-anatomie.svg" alt="Anatomie de db.films.find({ annee: 2001 }, { _id: 0, titre: 1 }) : films est la collection (FROM films) ; { annee: 2001 } est le filtre, qui choisit les documents (WHERE annee = 2001 ; {} les garde tous) ; { _id: 0, titre: 1 } est la projection, qui choisit les champs (SELECT titre ; 1 garde, 0 exclut)" style="display: block; margin: 0.8rem auto 0.6rem; width: 100%;">
@@ -649,6 +658,8 @@ Pièges du correcteur automatique : un champ en trop dans la projection rend la 
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Le créneau du ciné-club : entre 1 h 30 et 2 h
 
@@ -695,6 +706,8 @@ $eq existe aussi ({ duree: { $eq: 98 } } s'écrit plus simplement { duree: 98 })
 
 ---
 
+<!-- _class: aere -->
+
 ## Le film sans durée : que comptent `$lt` et `$ne` ?
 
 <style scoped>
@@ -708,7 +721,7 @@ db.films.countDocuments({ duree: { $lt: 120 } })
 db.films.countDocuments({ duree: { $ne: 98 } })
 ```
 
-<div class="box" style="margin-top: 1rem; font-size: 0.85em;">Rappel : six films, de durées 125, 86, 98, 82, 122 et… aucune. <code>&#36;ne</code> veut dire « différent de ».</div>
+<div class="box violet" style="margin-top: 1rem; font-size: 0.85em;">Rappel : six films, de durées 125, 86, 98, 82, 122 et… aucune. <code>&#36;ne</code> veut dire « différent de ».</div>
 
 <!--
 (30 s)
@@ -773,6 +786,8 @@ Renvoi : exercice 13 (on teste la présence d'un champ, pas sa valeur), et exerc
 
 ---
 
+<!-- _class: aere -->
+
 ## Animation ou documentaire : une valeur parmi une liste
 
 <style scoped>
@@ -793,7 +808,7 @@ db.films.countDocuments({ genres: ["animation", "documentaire"] })      // le pi
 
 <div class="g2" style="font-size: 0.76em; margin-top: 0.6rem; align-items: stretch;">
 <div class="carte"><b class="t"><code>&#36;in</code>, <code>&#36;nin</code></b>Une valeur parmi une liste, comme <code>IN</code> en SQL. <code>&#36;nin</code> pour <code>NOT IN</code> ; mais, comme <code>&#36;ne</code>, il garde aussi les films sans le champ.</div>
-<div class="carte vert"><b class="t">Sur un tableau</b>L'égalité est vraie dès qu'<b>un</b> élément vaut la valeur : pas de table <code>films_genres</code>, pas de jointure. Mais un tableau écrit en valeur demande le tableau <b>exact</b> : 0 film.</div>
+<div class="carte"><b class="t">Sur un tableau</b>L'égalité est vraie dès qu'<b>un</b> élément vaut la valeur : pas de table <code>films_genres</code>, pas de jointure. Mais un tableau écrit en valeur demande le tableau <b>exact</b> : 0 film.</div>
 </div>
 
 <!--
@@ -811,6 +826,8 @@ Renvois : exercices 14 et 15.
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Chercher par le début du titre : un motif
 
@@ -863,6 +880,8 @@ Le premier essai, avec ce qu'on sait : l'égalité porte sur le titre entier, «
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Le plus court des films récents : trier, puis limiter
 
@@ -1017,6 +1036,8 @@ Même titre que la partie 3 de l'énoncé du TP1 (exercices 24 à 35).
 
 ---
 
+<!-- _class: aere -->
+
 ## Modifier La Haine : un filtre, puis un opérateur
 
 <style scoped>
@@ -1135,7 +1156,7 @@ db.films.updateOne({ _id: "F03" }, { $inc: { diffusions: 1 } })
 db.films.updateOne({ _id: "F03" }, { $push: { prix: "César" } })
 ```
 
-<div class="box" style="margin-top: 1rem; font-size: 0.85em;">Que valent ensuite <code>langue</code>, <code>diffusions</code> et <code>prix</code> ?</div>
+<div class="box violet" style="margin-top: 1rem; font-size: 0.85em;">Que valent ensuite <code>langue</code>, <code>diffusions</code> et <code>prix</code> ?</div>
 
 <!--
 (30 s)
@@ -1144,6 +1165,8 @@ La Haine a perdu son champ langue avec le $unset de la diapo précédente : le p
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Exécutées deux fois : seul `$set` ne bouge pas
 
@@ -1173,6 +1196,8 @@ C'est aussi ce que vérifie le correcteur automatique : il exécute deux fois de
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Le capteur du garage : créer ou mettre à jour ?
 
@@ -1307,7 +1332,7 @@ p { font-size: 1em !important; }
 db.films.deleteOne({ annee: { $lt: 2000 } })
 ```
 
-<div class="box" style="margin-top: 1rem; font-size: 0.85em;">Combien de films restent ensuite : 6, 5, 4 ou 3 ?</div>
+<div class="box violet" style="margin-top: 1rem; font-size: 0.85em;">Combien de films restent ensuite : 6, 5, 4 ou 3 ?</div>
 
 <!--
 (20 s)
@@ -1365,7 +1390,7 @@ Renvois : exercices 36 à 38.
 ## À retenir
 
 <div class="g2" style="font-size: 0.74em; gap: 0.8rem; align-items: stretch;">
-<div class="carte vert">
+<div class="carte">
 <b class="t">Ranger</b>
 
 Un film entier dans un document, lu sans jointure. `_id` unique ; les types comptent ; un champ peut manquer : absent n'est pas `null`.
@@ -1383,7 +1408,7 @@ Un film entier dans un document, lu sans jointure. `_id` unique ; les types comp
 Toujours un opérateur. `updateOne` : le premier trouvé ; `updateMany` : tous. `$set` se rejoue, `$inc` et `$push` non. `upsert` crée ce qui manque ; `$setOnInsert` n'écrit qu'à la création.
 
 </div>
-<div class="carte orange">
+<div class="carte">
 <b class="t">Supprimer</b>
 
 Un `find` d'abord. `deleteOne` : le premier trouvé ; `deleteMany` : tous. Aucune confirmation.
@@ -1404,6 +1429,8 @@ Le bandeau conclut la question directrice et ouvre la S2 : documents imbriqués,
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## À vous : la séance 1
 
@@ -1436,17 +1463,17 @@ dimanche 6 décembre 2026, 23&nbsp;h&nbsp;59
 </div>
 <div>
 
-<div class="carte vert">
+<div class="carte">
 <b class="t">Les points</b>
 Parties 1 à 4 : 40 exercices, 160 des 322 points du TP1, qui compte pour 16 % de la note.
 </div>
 
-<div class="carte vert">
+<div class="carte">
 <b class="t">Le rendu</b>
 <code>r510-rendre</code> lance <code>r510-verifier</code>, puis rend. Trois rendus au plus pour tout le TP1.
 </div>
 
-<div class="carte orange">
+<div class="carte">
 <b class="t">Base abîmée ?</b>
 <code>r510-recharger --avant N</code> la répare.
 </div>
@@ -1470,10 +1497,12 @@ Minutage : point cours, 31 min ; mise en place, 20 min ; partie 1 (4 exercices e
 
 ---
 
+<!-- _class: aere -->
+
 ## Nouveau dans ce TP : un tuteur qui explique et entraîne
 
 <div class="g2" style="margin-top: 0.5rem; font-size: 0.8em; align-items: stretch;">
-<div class="carte vert">
+<div class="carte">
 <b class="t">🧠 approfondir-une-notion</b>
 
 Une notion expliquée pour elle-même, à partir de ce que vous savez, sur des données inventées.
@@ -1481,7 +1510,7 @@ Une notion expliquée pour elle-même, à partir de ce que vous savez, sur des d
 « J'aimerais en savoir plus sur les expressions régulières. »
 
 </div>
-<div class="carte">
+<div class="carte violet">
 <b class="t">❓ quiz-thematique</b>
 
 Une question à la fois, de plus en plus difficile, corrigée et expliquée, puis un score.
@@ -1586,7 +1615,7 @@ Pourquoi d'autres modèles que le relationnel, et ce qu'ils sacrifient
 
 <p style="margin: 0.5rem 0 0; font-size: 0.8em;"><b>Schéma fixe</b> : <code>CREATE TABLE</code> avant la première ligne, <code>ALTER TABLE</code> à chaque évolution.</p>
 
-<p style="margin: 0.4rem 0 0; font-size: 0.75em;"><b>1970</b> : modèle relationnel (Codd) <span style="color: #00684a;">→</span> <b>années 1990</b> : le Web <span style="color: #00684a;">→</span> <b>années 2000</b> : Bigtable, Dynamo, puis MongoDB (2009)</p>
+<p style="margin: 0.4rem 0 0; font-size: 0.75em;"><b>1970</b> : modèle relationnel (Codd) <span style="color: var(--vert-mongo);">→</span> <b>années 1990</b> : le Web <span style="color: var(--vert-mongo);">→</span> <b>années 2000</b> : Bigtable, Dynamo, puis MongoDB (2009)</p>
 
 <p style="margin-top: 0.6rem; font-size: 0.8em;">« NoSQL » se lit aujourd'hui <i>Not only SQL</i> : schéma flexible, structures variables, répartition sur plusieurs machines.</p>
 
@@ -1608,7 +1637,7 @@ La frise, en détail : 1970, le modèle relationnel de Codd, puis SQL ; années 
 
 <div class="g2" style="margin-top: 0.3rem; font-size: 0.76em;">
 <div class="carte"><b class="t">Refuser : « réessayez plus tard »</b>Pas de réponse fausse : <b>cohérent (C)</b>. Mais Bob n'obtient rien : <b>pas disponible (A)</b>.</div>
-<div class="carte orange"><b class="t">Répondre : « oui, 1 exemplaire »</b>Bob a une réponse : <b>disponible (A)</b>. Mais elle est périmée, le livre sera prêté deux fois : <b>pas cohérent (C)</b>.</div>
+<div class="carte"><b class="t">Répondre : « oui, 1 exemplaire »</b>Bob a une réponse : <b>disponible (A)</b>. Mais elle est périmée, le livre sera prêté deux fois : <b>pas cohérent (C)</b>.</div>
 </div>
 
 <!--
@@ -1627,8 +1656,8 @@ Pour une banque, on refuserait ; pour un fil d'actualité ou un panier d'achat, 
 <img src="assets/schemas/s1-cap-triangle.svg" alt="Triangle CAP : sommets Cohérence, Disponibilité, Tolérance aux partitions. Côté CP : MongoDB avec les réglages par défaut. Côté AP : Cassandra. Côté CA : les SGBD relationnels sur un seul serveur, comme PostgreSQL ou MySQL. Une flèche indique que lire sur un secondaire rapproche MongoDB de AP." style="width: 100%;">
 <div style="font-size: 0.76em;">
 <div class="carte"><b class="t">Le choix ne se pose que pendant une coupure</b>Sans partition, un système peut être cohérent et disponible. Mais une coupure finit toujours par arriver : il faut décider à l'avance.</div>
-<div class="carte orange" style="margin-top: 0.6rem;"><b class="t">Deux simplifications du triangle</b>« CA » veut seulement dire « pas réparti » : un seul serveur n'a pas de partition à tolérer. Et MongoDB n'est « CP » qu'avec ses réglages par défaut : on les change requête par requête.</div>
-<div class="carte violet" style="margin-top: 0.6rem;"><b class="t">Le C de CAP n'est pas le C d'ACID</b>ACID : les contraintes d'intégrité sont respectées. CAP : chaque lecture voit la dernière écriture.</div>
+<div class="carte" style="margin-top: 0.6rem;"><b class="t">Deux simplifications du triangle</b>« CA » veut seulement dire « pas réparti » : un seul serveur n'a pas de partition à tolérer. Et MongoDB n'est « CP » qu'avec ses réglages par défaut : on les change requête par requête.</div>
+<div class="carte orange" style="margin-top: 0.6rem;"><b class="t">Le C de CAP n'est pas le C d'ACID</b>ACID : les contraintes d'intégrité sont respectées. CAP : chaque lecture voit la dernière écriture.</div>
 </div>
 </div>
 

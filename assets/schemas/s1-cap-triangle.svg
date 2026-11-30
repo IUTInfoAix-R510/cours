@@ -2,7 +2,7 @@
   <title id="t">Triangle CAP : sommets Cohérence, Disponibilité, Tolérance aux partitions. Côté CP : MongoDB avec les réglages par défaut. Côté AP : Cassandra. Côté CA : les SGBD relationnels sur un seul serveur, comme PostgreSQL ou MySQL. Une flèche indique que lire sur un secondaire rapproche MongoDB de AP.</title>
   <defs>
     <marker id="fo" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#b9771a"/>
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a6400"/>
     </marker>
   </defs>
 
@@ -12,20 +12,20 @@
   <line x1="150" y1="400" x2="530" y2="400" stroke="#e8a838" stroke-width="9"/>
 
   <!-- lire sur un secondaire : de CP vers AP -->
-  <path d="M 433 245 Q 385 285 385 387.4" fill="none" stroke="#b9771a" stroke-width="3" stroke-dasharray="6.96 4.97" marker-end="url(#fo)"/>
+  <path d="M 433 245 Q 385 285 385 387.4" fill="none" stroke="#9a6400" stroke-width="3" stroke-dasharray="6.96 4.97" marker-end="url(#fo)"/>
   <text x="318" y="266" text-anchor="middle" font-size="21" fill="#555">lire sur un</text>
   <text x="318" y="292" text-anchor="middle" font-size="21" fill="#555">secondaire</text>
 
   <!-- sommets -->
-  <circle cx="340" cy="60" r="42" fill="#e6f4ee" stroke="#00684a" stroke-width="3"/>
+  <circle cx="340" cy="60" r="42" fill="#e3f4ee" stroke="#00684a" stroke-width="3"/>
   <text x="340" y="75" text-anchor="middle" font-size="40" font-weight="bold" fill="#00684a">C</text>
   <text x="394" y="40" font-size="23" fill="#00684a" font-weight="bold">Cohérence</text>
 
-  <circle cx="150" cy="400" r="42" fill="#e6f4ee" stroke="#00684a" stroke-width="3"/>
+  <circle cx="150" cy="400" r="42" fill="#e3f4ee" stroke="#00684a" stroke-width="3"/>
   <text x="150" y="415" text-anchor="middle" font-size="40" font-weight="bold" fill="#00684a">A</text>
   <text x="150" y="480" text-anchor="middle" font-size="23" fill="#00684a" font-weight="bold">Disponibilité</text>
 
-  <circle cx="530" cy="400" r="42" fill="#e6f4ee" stroke="#00684a" stroke-width="3"/>
+  <circle cx="530" cy="400" r="42" fill="#e3f4ee" stroke="#00684a" stroke-width="3"/>
   <text x="530" y="415" text-anchor="middle" font-size="40" font-weight="bold" fill="#00684a">P</text>
   <text x="530" y="466" text-anchor="middle" font-size="22" fill="#00684a" font-weight="bold">Tolérance</text>
   <text x="530" y="490" text-anchor="middle" font-size="22" fill="#00684a" font-weight="bold">aux partitions</text>
@@ -42,6 +42,6 @@
   <text x="196" y="282" text-anchor="end" font-size="21" fill="#555">(PostgreSQL…)</text>
 
   <!-- AP -->
-  <text x="340" y="448" text-anchor="middle" font-size="30" font-weight="bold" fill="#b9771a">AP</text>
+  <text x="340" y="448" text-anchor="middle" font-size="30" font-weight="bold" fill="#9a6400">AP</text>
   <text x="340" y="480" text-anchor="middle" font-size="22">Cassandra</text>
 </svg>

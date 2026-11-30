@@ -9,12 +9,12 @@
   <!-- Colonne Embarquer -->
   <text x="285" y="30" text-anchor="middle" font-size="26" font-weight="bold" fill="#4a90d9">Embarquer</text>
   <text x="285" y="56" text-anchor="middle" font-size="17" fill="#555">les critiques sont dans le film</text>
-  <rect x="20" y="70" width="530" height="226" rx="12" fill="#e6f4ee" stroke="#13aa52" stroke-width="3"/>
+  <rect x="20" y="70" width="530" height="226" rx="12" fill="#e3f4ee" stroke="#13aa52" stroke-width="3"/>
   <text x="36" y="96" font-size="16" font-weight="bold" fill="#00684a">films</text>
   <g font-family="monospace" font-size="17">
     <text x="36" y="124">{ _id: "F01",</text>
     <text x="52" y="150">titre: "Le Voyage de Chihiro",</text>
-    <rect x="44" y="162" width="494" height="110" rx="8" fill="#e3eefa" stroke="#4a90d9" stroke-width="2.5"/>
+    <rect x="44" y="162" width="494" height="110" rx="8" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
     <text x="52" y="186">critiques: [</text>
     <text x="72" y="212">{ auteur: "Léa", note: 5 },</text>
     <text x="72" y="238">{ auteur: "Sam", note: 4 }</text>
@@ -27,7 +27,7 @@
   <line x1="580" y1="15" x2="580" y2="455" stroke="#ccc" stroke-width="2"/>
   <text x="870" y="30" text-anchor="middle" font-size="26" font-weight="bold" fill="#8e44ad">Référencer</text>
   <text x="870" y="56" text-anchor="middle" font-size="17" fill="#555">chaque critique porte l'_id du film</text>
-  <rect x="610" y="70" width="530" height="66" rx="12" fill="#e6f4ee" stroke="#13aa52" stroke-width="3"/>
+  <rect x="610" y="70" width="530" height="66" rx="12" fill="#e3f4ee" stroke="#13aa52" stroke-width="3"/>
   <text x="626" y="96" font-size="16" font-weight="bold" fill="#00684a">films</text>
   <g font-family="monospace" font-size="17">
     <text x="626" y="122">{ _id: "F01", titre: "Le Voyage de Chihiro" }</text>

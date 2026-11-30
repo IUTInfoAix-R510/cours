@@ -12,7 +12,7 @@
   <text x="10" y="198" font-size="18" font-weight="bold" font-family="monospace" fill="#333">Filter p.nom = 'Elif'</text>
   <text x="10" y="220" font-size="18" fill="#555">232 db hits</text>
   <line x1="135" y1="174" x2="135" y2="164" stroke="#555" stroke-width="2.5"/>
-  <rect x="0" y="242" width="270" height="52" rx="6" fill="#fdeeee" stroke="#c0392b" stroke-width="2.5"/>
+  <rect x="0" y="242" width="270" height="52" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="2.5"/>
   <text x="10" y="264" font-size="18" font-weight="bold" font-family="monospace" fill="#333">AllNodesScan</text>
   <text x="10" y="286" font-size="18" fill="#555">232 lignes, 233 db hits</text>
   <line x1="135" y1="240" x2="135" y2="230" stroke="#555" stroke-width="2.5"/>
@@ -29,7 +29,7 @@
   <text x="402" y="198" font-size="18" font-weight="bold" font-family="monospace" fill="#333">Filter</text>
   <text x="402" y="220" font-size="18" fill="#555">6 db hits</text>
   <line x1="527" y1="174" x2="527" y2="164" stroke="#555" stroke-width="2.5"/>
-  <rect x="392" y="242" width="270" height="52" rx="6" fill="#fdf3e0" stroke="#9a6400" stroke-width="2.5"/>
+  <rect x="392" y="242" width="270" height="52" rx="6" fill="#fff8e1" stroke="#9a6400" stroke-width="2.5"/>
   <text x="402" y="264" font-size="18" font-weight="bold" font-family="monospace" fill="#333">NodeByLabelScan</text>
   <text x="402" y="286" font-size="18" fill="#555">6 lignes, 7 db hits</text>
   <line x1="527" y1="240" x2="527" y2="230" stroke="#555" stroke-width="2.5"/>
@@ -42,7 +42,7 @@
   <text x="794" y="198" font-size="18" font-weight="bold" font-family="monospace" fill="#333">Projection</text>
   <text x="794" y="220" font-size="18" fill="#555">1 db hit</text>
   <line x1="919" y1="174" x2="919" y2="164" stroke="#555" stroke-width="2.5"/>
-  <rect x="784" y="242" width="270" height="52" rx="6" fill="#e6f4ee" stroke="#00684a" stroke-width="2.5"/>
+  <rect x="784" y="242" width="270" height="52" rx="6" fill="#e3f4ee" stroke="#00684a" stroke-width="2.5"/>
   <text x="794" y="264" font-size="18" font-weight="bold" font-family="monospace" fill="#333">NodeUniqueIndexSeek</text>
   <text x="794" y="286" font-size="18" fill="#555">personne_nom, 2 db hits</text>
   <line x1="919" y1="240" x2="919" y2="230" stroke="#555" stroke-width="2.5"/>

@@ -7,8 +7,8 @@
   </defs>
   <text x="4" y="20" font-size="19" fill="#555" text-anchor="start">en entrée : un document de <tspan font-family="monospace">$group</tspan></text>
   <text x="1156" y="20" font-size="19" fill="#555" text-anchor="end">en sortie : 4 champs, sans <tspan font-family="monospace">_id</tspan></text>
-  <rect x="2" y="29" width="296" height="144" rx="10" fill="#e3eefa" stroke="#4a90d9" stroke-width="2.5"/>
-  <rect x="860" y="29" width="298" height="144" rx="10" fill="#e3eefa" stroke="#4a90d9" stroke-width="2.5"/>
+  <rect x="2" y="29" width="296" height="144" rx="10" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
+  <rect x="860" y="29" width="298" height="144" rx="10" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="20" y="57" font-family="monospace" font-size="19" fill="#333">_id: "Salon"</text>
   <text x="878" y="57" font-family="monospace" font-size="19" fill="#333">piece: "Salon"</text>
   <line x1="304" y1="55" x2="849" y2="55" stroke="#555" stroke-width="2.2" marker-end="url(#fl)"/>

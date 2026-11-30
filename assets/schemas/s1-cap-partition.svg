@@ -2,13 +2,13 @@
   <title id="t">Deux copies de la même base, à Paris et à Marseille, séparées par une coupure réseau (partition). À Paris, Alice dit « j'emprunte Dune » : l'écriture est acceptée, Dune y a 0 exemplaire disponible. Marseille n'a pas reçu l'emprunt et affiche toujours 1 disponible ; Bob y demande « Dune est-il disponible ? » : que doit répondre Marseille ?</title>
 
   <!-- Paris -->
-  <rect x="170" y="60" width="230" height="110" rx="14" fill="#e6f4ee" stroke="#13aa52" stroke-width="3"/>
+  <rect x="170" y="60" width="230" height="110" rx="14" fill="#e3f4ee" stroke="#13aa52" stroke-width="3"/>
   <text x="285" y="95" text-anchor="middle" font-size="24" font-weight="bold" fill="#00684a">Paris</text>
   <text x="285" y="130" text-anchor="middle" font-size="21" fill="#333">Dune : <tspan font-weight="bold" fill="#c0392b">0</tspan> disponible</text>
   <text x="285" y="158" text-anchor="middle" font-size="18" fill="#555">(Alice vient de l'emprunter)</text>
 
   <!-- Marseille -->
-  <rect x="760" y="60" width="230" height="110" rx="14" fill="#e6f4ee" stroke="#13aa52" stroke-width="3"/>
+  <rect x="760" y="60" width="230" height="110" rx="14" fill="#e3f4ee" stroke="#13aa52" stroke-width="3"/>
   <text x="875" y="95" text-anchor="middle" font-size="24" font-weight="bold" fill="#00684a">Marseille</text>
   <text x="875" y="130" text-anchor="middle" font-size="21" fill="#333">Dune : <tspan font-weight="bold">1</tspan> disponible</text>
   <text x="875" y="158" text-anchor="middle" font-size="18" fill="#555">(n'a pas reçu l'emprunt)</text>

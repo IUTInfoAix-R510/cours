@@ -3,46 +3,46 @@
   <defs><marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
   <text x="2" y="24" font-size="18" fill="#444"><tspan font-family="monospace" font-size="21" font-weight="bold" fill="#00684a">ecoutes</tspan>  une mesure par document</text>
   <text x="432" y="24" font-size="18" fill="#444"><tspan font-family="monospace" font-size="21" font-weight="bold" fill="#00684a">ecoutes_par_jour</tspan>  un document par épisode et par jour UTC</text>
-  <rect x="2" y="40" width="338" height="44" rx="7" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="2" y="40" width="338" height="44" rx="7" fill="#e6ebf0" stroke="#34495e" stroke-width="2"/>
   <text x="16" y="69" font-size="19" font-weight="bold" fill="#333">E1</text>
   <text x="62" y="69" font-size="18" fill="#333"><tspan font-weight="bold">7 sept.</tspan>, 23 h 50</text>
   <text x="326" y="69" font-size="18" fill="#333" text-anchor="end"><tspan font-weight="bold">40</tspan> auditeurs</text>
-  <rect x="2" y="96" width="338" height="44" rx="7" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="2" y="96" width="338" height="44" rx="7" fill="#e6ebf0" stroke="#34495e" stroke-width="2"/>
   <text x="16" y="125" font-size="19" font-weight="bold" fill="#333">E1</text>
   <text x="62" y="125" font-size="18" fill="#333"><tspan font-weight="bold">8 sept.</tspan>, 0 h 10</text>
   <text x="326" y="125" font-size="18" fill="#333" text-anchor="end"><tspan font-weight="bold">35</tspan> auditeurs</text>
-  <rect x="2" y="152" width="338" height="44" rx="7" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="2" y="152" width="338" height="44" rx="7" fill="#e6ebf0" stroke="#34495e" stroke-width="2"/>
   <text x="16" y="181" font-size="19" font-weight="bold" fill="#333">E1</text>
   <text x="62" y="181" font-size="18" fill="#333"><tspan font-weight="bold">8 sept.</tspan>, 7 h 30</text>
   <text x="326" y="181" font-size="18" fill="#333" text-anchor="end"><tspan font-weight="bold">52</tspan> auditeurs</text>
-  <rect x="2" y="208" width="338" height="44" rx="7" fill="#f3e8f8" stroke="#8e44ad" stroke-width="2"/>
+  <rect x="2" y="208" width="338" height="44" rx="7" fill="#eef2f6" stroke="#6b8299" stroke-width="2"/>
   <text x="16" y="237" font-size="19" font-weight="bold" fill="#333">E4</text>
   <text x="62" y="237" font-size="18" fill="#333"><tspan font-weight="bold">10 sept.</tspan>, 19 h 00</text>
   <text x="326" y="237" font-size="18" fill="#333" text-anchor="end"><tspan font-weight="bold">18</tspan> auditeurs</text>
-  <rect x="2" y="264" width="338" height="44" rx="7" fill="#f3e8f8" stroke="#8e44ad" stroke-width="2"/>
+  <rect x="2" y="264" width="338" height="44" rx="7" fill="#eef2f6" stroke="#6b8299" stroke-width="2"/>
   <text x="16" y="293" font-size="19" font-weight="bold" fill="#333">E4</text>
   <text x="62" y="293" font-size="18" fill="#333"><tspan font-weight="bold">10 sept.</tspan>, 19 h 30</text>
   <text x="326" y="293" font-size="18" fill="#333" text-anchor="end"><tspan font-weight="bold">21</tspan> auditeurs</text>
-  <rect x="430" y="40" width="728" height="96" rx="9" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="430" y="40" width="728" height="96" rx="9" fill="#e6ebf0" stroke="#34495e" stroke-width="2"/>
   <text x="446" y="72" font-family="monospace" font-size="18" fill="#333">_id: <tspan font-weight="bold">"E1-2026-09-07"</tspan>, episode: "E1", jour: 2026-09-07,</text>
   <text x="446" y="114" font-family="monospace" font-size="18" fill="#333">nb: <tspan font-weight="bold">1</tspan>, max: <tspan font-weight="bold">40</tspan>, mesures: [</text>
-  <rect x="740" y="90" width="150" height="36" rx="6" fill="#ffffff" stroke="#4a90d9" stroke-width="1.5"/>
+  <rect x="740" y="90" width="150" height="36" rx="6" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
   <text x="815" y="114" font-size="18" fill="#333" text-anchor="middle">23 h 50 · 40</text>
   <text x="900" y="114" font-family="monospace" font-size="18" fill="#333">]</text>
-  <rect x="430" y="148" width="728" height="96" rx="9" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="430" y="148" width="728" height="96" rx="9" fill="#e6ebf0" stroke="#34495e" stroke-width="2"/>
   <text x="446" y="180" font-family="monospace" font-size="18" fill="#333">_id: <tspan font-weight="bold">"E1-2026-09-08"</tspan>, episode: "E1", jour: 2026-09-08,</text>
   <text x="446" y="222" font-family="monospace" font-size="18" fill="#333">nb: <tspan font-weight="bold">2</tspan>, max: <tspan font-weight="bold">52</tspan>, mesures: [</text>
-  <rect x="740" y="198" width="150" height="36" rx="6" fill="#ffffff" stroke="#4a90d9" stroke-width="1.5"/>
+  <rect x="740" y="198" width="150" height="36" rx="6" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
   <text x="815" y="222" font-size="18" fill="#333" text-anchor="middle">0 h 10 · 35</text>
-  <rect x="900" y="198" width="150" height="36" rx="6" fill="#ffffff" stroke="#4a90d9" stroke-width="1.5"/>
+  <rect x="900" y="198" width="150" height="36" rx="6" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
   <text x="975" y="222" font-size="18" fill="#333" text-anchor="middle">7 h 30 · 52</text>
   <text x="1060" y="222" font-family="monospace" font-size="18" fill="#333">]</text>
-  <rect x="430" y="256" width="728" height="96" rx="9" fill="#f3e8f8" stroke="#8e44ad" stroke-width="2"/>
+  <rect x="430" y="256" width="728" height="96" rx="9" fill="#eef2f6" stroke="#6b8299" stroke-width="2"/>
   <text x="446" y="288" font-family="monospace" font-size="18" fill="#333">_id: <tspan font-weight="bold">"E4-2026-09-10"</tspan>, episode: "E4", jour: 2026-09-10,</text>
   <text x="446" y="330" font-family="monospace" font-size="18" fill="#333">nb: <tspan font-weight="bold">2</tspan>, max: <tspan font-weight="bold">21</tspan>, mesures: [</text>
-  <rect x="740" y="306" width="150" height="36" rx="6" fill="#ffffff" stroke="#8e44ad" stroke-width="1.5"/>
+  <rect x="740" y="306" width="150" height="36" rx="6" fill="#ffffff" stroke="#6b8299" stroke-width="1.5"/>
   <text x="815" y="330" font-size="18" fill="#333" text-anchor="middle">19 h 00 · 18</text>
-  <rect x="900" y="306" width="150" height="36" rx="6" fill="#ffffff" stroke="#8e44ad" stroke-width="1.5"/>
+  <rect x="900" y="306" width="150" height="36" rx="6" fill="#ffffff" stroke="#6b8299" stroke-width="1.5"/>
   <text x="975" y="330" font-size="18" fill="#333" text-anchor="middle">19 h 30 · 21</text>
   <text x="1060" y="330" font-family="monospace" font-size="18" fill="#333">]</text>
   <path d="M342,62 C380,62 390,88 424,88" fill="none" stroke="#555" stroke-width="2.5" marker-end="url(#fl)"/>

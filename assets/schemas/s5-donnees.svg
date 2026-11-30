@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 330" font-family="sans-serif" role="img" aria-labelledby="t">
   <title id="t">Les deux jeux de données du TP4. À gauche, les paquets du registre Ruche, parties 1 à 5 : 25 nœuds :Developpeur reliés par MAINTIENT {depuis} à 79 nœuds :Paquet, dont 8 portent aussi le label :Application ; une boucle DEPEND_DE {contrainte} relie un paquet à un autre ; 6 nœuds :Faille reliés par TOUCHE à un paquet. À droite, la médiathèque du TP1, partie 6 : 14 nœuds :Membre reliés par EMPRUNTE {date_emprunt, date_retour_prevue, date_retour} à 43 nœuds :Exemplaire, eux-mêmes reliés par DE à 26 nœuds :Livre ; une boucle PARRAINE relie un membre à un autre ; s'y ajoutent les auteurs, les catégories et les avis (A_NOTE).</title>
-  <defs><marker id="fl-bleu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6db0"/></marker><marker id="fl-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a6400"/></marker><marker id="fl-vert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00684a"/></marker><marker id="fl-rouge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="fl-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8e44ad"/></marker><marker id="fl-gris" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5b1"/></marker><marker id="fl-noir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <defs><marker id="fl-bleu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6db0"/></marker><marker id="fl-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a6400"/></marker><marker id="fl-vert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00684a"/></marker><marker id="fl-rouge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="fl-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8e44ad"/></marker><marker id="fl-gris" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5b1"/></marker><marker id="fl-noir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="fl-c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34495e"/></marker><marker id="fl-c2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b8299"/></marker></defs>
   <rect x="0" y="0" width="570" height="328" rx="8" fill="#f7fafd" stroke="#b8c4cf" stroke-width="2"/>
   <text x="16" y="30" font-size="20" font-weight="bold" fill="#00684a">Les paquets de Ruche · parties 1 à 5</text>
-  <rect x="16" y="84" width="168" height="62" rx="14" fill="#e3eefa" stroke="#4a90d9" stroke-width="2.5"/>
+  <rect x="16" y="84" width="168" height="62" rx="14" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="100" y="112" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">:Developpeur</text>
   <text x="100" y="135" font-size="18" fill="#555" text-anchor="middle">25</text>
-  <rect x="185" y="197" width="230" height="66" rx="14" fill="#e6f4ee" stroke="#13aa52" stroke-width="2.5"/>
+  <rect x="185" y="197" width="230" height="66" rx="14" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
   <text x="300" y="227" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">:Paquet</text>
   <text x="300" y="250" font-size="18" fill="#555" text-anchor="middle">79, dont 8 :Application</text>
-  <rect x="420" y="84" width="120" height="62" rx="14" fill="#fdeeee" stroke="#c0392b" stroke-width="2.5"/>
+  <rect x="420" y="84" width="120" height="62" rx="14" fill="#fdecea" stroke="#c0392b" stroke-width="2.5"/>
   <text x="480" y="112" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">:Faille</text>
   <text x="480" y="135" font-size="18" fill="#555" text-anchor="middle">6</text>
   <line x1="160.87" y1="150" x2="230.435" y2="190" stroke="#555" stroke-width="3" marker-end="url(#fl-noir)"/>
@@ -23,21 +23,21 @@
   <text x="16" y="314" font-size="18" fill="#555">148 DEPEND_DE · 93 MAINTIENT · 9 TOUCHE</text>
   <rect x="590" y="0" width="570" height="328" rx="8" fill="#fffaf2" stroke="#b8c4cf" stroke-width="2"/>
   <text x="606" y="30" font-size="20" font-weight="bold" fill="#00684a">La médiathèque du TP1 · partie 6</text>
-  <rect x="620" y="94" width="140" height="62" rx="14" fill="#e3eefa" stroke="#4a90d9" stroke-width="2.5"/>
+  <rect x="620" y="94" width="140" height="62" rx="14" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="690" y="122" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">:Membre</text>
   <text x="690" y="145" font-size="18" fill="#555" text-anchor="middle">14</text>
-  <rect x="800" y="204" width="160" height="62" rx="14" fill="#fdf3e0" stroke="#e8a838" stroke-width="2.5"/>
+  <rect x="800" y="204" width="160" height="62" rx="14" fill="#fff8e1" stroke="#e8a838" stroke-width="2.5"/>
   <text x="880" y="232" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">:Exemplaire</text>
   <text x="880" y="255" font-size="18" fill="#555" text-anchor="middle">43</text>
-  <rect x="1010" y="94" width="120" height="62" rx="14" fill="#e6f4ee" stroke="#13aa52" stroke-width="2.5"/>
+  <rect x="1010" y="94" width="120" height="62" rx="14" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
   <text x="1070" y="122" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">:Livre</text>
   <text x="1070" y="145" font-size="18" fill="#555" text-anchor="middle">26</text>
-  <line x1="750.455" y1="160" x2="814.364" y2="197" stroke="#555" stroke-width="3" marker-end="url(#fl-noir)"/>
-  <text x="606" y="205" font-size="18" font-weight="bold" fill="#333">EMPRUNTE</text>
+  <line x1="750.455" y1="160" x2="814.364" y2="197" stroke="#34495e" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#fl-c1)"/>
+  <text x="606" y="205" font-size="18" font-weight="bold" fill="#2c3e50">EMPRUNTE</text>
   <text x="606" y="229" font-size="18" font-family="monospace" fill="#555">{dates}</text>
-  <line x1="940.455" y1="200" x2="1004.36" y2="163" stroke="#555" stroke-width="3" marker-end="url(#fl-noir)"/>
-  <text x="1010" y="205" font-size="18" font-weight="bold" fill="#333">DE</text>
-  <path d="M 660 92 C 640 44, 740 44, 720 90" fill="none" stroke="#555" stroke-width="3" marker-end="url(#fl-noir)"/>
-  <text x="750" y="62" font-size="18" font-weight="bold" fill="#333">PARRAINE</text>
+  <line x1="940.455" y1="200" x2="1004.36" y2="163" stroke="#6b8299" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#fl-c2)"/>
+  <text x="1010" y="205" font-size="18" font-weight="bold" fill="#3d5468">DE</text>
+  <path d="M 660 92 C 640 44, 740 44, 720 90" fill="none" stroke="#34495e" stroke-width="3" stroke-dasharray="2 4" marker-end="url(#fl-c1)"/>
+  <text x="750" y="62" font-size="18" font-weight="bold" fill="#2c3e50">PARRAINE</text>
   <text x="606" y="314" font-size="18" fill="#555">+ :Auteur, :Categorie, les avis (A_NOTE)</text>
 </svg>

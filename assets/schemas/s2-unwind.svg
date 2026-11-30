@@ -20,11 +20,11 @@
     <text x="16" y="76">_id: "C1"</text>
     <text x="16" y="106">piece: "Salon"</text>
     <text x="16" y="136">mesures: [</text>
-    <rect x="34" y="150" width="262" height="38" rx="6" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+    <rect x="34" y="150" width="262" height="38" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
     <text x="165" y="176" text-anchor="middle">{ h: 8, v: 19.5 }</text>
-    <rect x="34" y="196" width="262" height="38" rx="6" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+    <rect x="34" y="196" width="262" height="38" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
     <text x="165" y="222" text-anchor="middle">{ h: 12, v: 21 }</text>
-    <rect x="34" y="242" width="262" height="38" rx="6" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+    <rect x="34" y="242" width="262" height="38" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
     <text x="165" y="268" text-anchor="middle">{ h: 18, v: 22.5 }</text>
     <text x="16" y="302">]</text>
   </g>
@@ -35,7 +35,7 @@
     <text x="16" y="368">_id: "C4"</text>
     <text x="16" y="398">piece: "Salon"</text>
     <text x="16" y="428">mesures: [</text>
-    <rect x="34" y="442" width="262" height="38" rx="6" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+    <rect x="34" y="442" width="262" height="38" rx="6" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
     <text x="165" y="468" text-anchor="middle">{ h: 8, v: 20 }</text>
     <text x="16" y="504">]</text>
   </g>

@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 290" font-family="sans-serif" role="img" aria-labelledby="t">
   <title id="t">Le filtrage collaboratif sur l'exemple d'essai, en quatre étapes, pour le motif (:Jeu {titre: 'Archipel'})&lt;-[:AIME]-(p:Personne)-[:AIME]-&gt;(autre:Jeu). Étape 1 : partir d'Archipel. Étape 2 : qui l'aime ? Ana, Bilal et Elif. Étape 3 : ce qu'ils aiment d'autre : Ana aime Comète, Bilal et Elif aiment Marée haute. Étape 4 : compter les personnes pour chaque autre jeu : Marée haute 2, Comète 1. Ceux qui aiment Archipel aiment aussi Marée haute, puis Comète.</title>
-  <defs><marker id="fl-bleu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6db0"/></marker><marker id="fl-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a6400"/></marker><marker id="fl-vert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00684a"/></marker><marker id="fl-rouge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="fl-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8e44ad"/></marker><marker id="fl-gris" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5b1"/></marker><marker id="fl-noir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <defs><marker id="fl-bleu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6db0"/></marker><marker id="fl-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a6400"/></marker><marker id="fl-vert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00684a"/></marker><marker id="fl-rouge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="fl-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8e44ad"/></marker><marker id="fl-gris" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5b1"/></marker><marker id="fl-noir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="fl-c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34495e"/></marker><marker id="fl-c2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b8299"/></marker></defs>
   <text x="90" y="24" font-size="19" font-weight="bold" fill="#555" text-anchor="middle">1. partir d'Archipel</text>
   <text x="400" y="24" font-size="19" font-weight="bold" fill="#555" text-anchor="middle">2. qui l'aime ?</text>
   <text x="720" y="24" font-size="19" font-weight="bold" fill="#555" text-anchor="middle">3. quoi d'autre ?</text>
   <text x="1020" y="24" font-size="19" font-weight="bold" fill="#555" text-anchor="middle">4. compter</text>
-  <rect x="20" y="125" width="140" height="50" rx="25.0" fill="#fdf3e0" stroke="#e8a838" stroke-width="2.5"/>
+  <rect x="20" y="125" width="140" height="50" rx="25.0" fill="#fff8e1" stroke="#e8a838" stroke-width="2.5"/>
   <text x="90" y="156.65" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Archipel</text>
-  <rect x="345" y="47" width="110" height="46" rx="23.0" fill="#e3eefa" stroke="#4a90d9" stroke-width="2.5"/>
+  <rect x="345" y="47" width="110" height="46" rx="23.0" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="400" y="76.65" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Ana</text>
-  <line x1="341" y1="85.2258" x2="167" y2="130.129" stroke="#9a6400" stroke-width="3" marker-end="url(#fl-orange)"/>
-  <rect x="345" y="127" width="110" height="46" rx="23.0" fill="#e3eefa" stroke="#4a90d9" stroke-width="2.5"/>
+  <line x1="341" y1="85.2258" x2="167" y2="130.129" stroke="#6b8299" stroke-width="3" marker-end="url(#fl-c2)"/>
+  <rect x="345" y="127" width="110" height="46" rx="23.0" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="400" y="156.65" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Bilal</text>
-  <line x1="341" y1="150" x2="167" y2="150" stroke="#9a6400" stroke-width="3" marker-end="url(#fl-orange)"/>
-  <rect x="345" y="207" width="110" height="46" rx="23.0" fill="#e3eefa" stroke="#4a90d9" stroke-width="2.5"/>
+  <line x1="341" y1="150" x2="167" y2="150" stroke="#6b8299" stroke-width="3" marker-end="url(#fl-c2)"/>
+  <rect x="345" y="207" width="110" height="46" rx="23.0" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="400" y="236.65" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Elif</text>
-  <line x1="341" y1="214.774" x2="167" y2="169.871" stroke="#9a6400" stroke-width="3" marker-end="url(#fl-orange)"/>
-  <rect x="650" y="65" width="140" height="50" rx="25.0" fill="#fdf3e0" stroke="#e8a838" stroke-width="2.5"/>
+  <line x1="341" y1="214.774" x2="167" y2="169.871" stroke="#6b8299" stroke-width="3" marker-end="url(#fl-c2)"/>
+  <rect x="650" y="65" width="140" height="50" rx="25.0" fill="#fff8e1" stroke="#e8a838" stroke-width="2.5"/>
   <text x="720" y="96.65" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Comète</text>
-  <rect x="640" y="185" width="160" height="50" rx="25.0" fill="#fdf3e0" stroke="#e8a838" stroke-width="2.5"/>
+  <rect x="640" y="185" width="160" height="50" rx="25.0" fill="#fff8e1" stroke="#e8a838" stroke-width="2.5"/>
   <text x="720" y="216.65" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Marée haute</text>
-  <line x1="459" y1="73.6875" x2="643" y2="85.1875" stroke="#9a6400" stroke-width="3" marker-end="url(#fl-orange)"/>
-  <line x1="459" y1="161.062" x2="633" y2="193.688" stroke="#9a6400" stroke-width="3" marker-end="url(#fl-orange)"/>
-  <line x1="459" y1="226.312" x2="633" y2="215.438" stroke="#9a6400" stroke-width="3" marker-end="url(#fl-orange)"/>
-  <text x="210" y="262" font-size="18" font-weight="bold" font-family="monospace" fill="#9a6400">AIME</text>
-  <text x="530" y="270" font-size="18" font-weight="bold" font-family="monospace" fill="#9a6400">AIME</text>
-  <rect x="900" y="185" width="250" height="50" rx="8" fill="#e6f4ee" stroke="#13aa52" stroke-width="2.5"/>
+  <line x1="459" y1="73.6875" x2="643" y2="85.1875" stroke="#6b8299" stroke-width="3" marker-end="url(#fl-c2)"/>
+  <line x1="459" y1="161.062" x2="633" y2="193.688" stroke="#6b8299" stroke-width="3" marker-end="url(#fl-c2)"/>
+  <line x1="459" y1="226.312" x2="633" y2="215.438" stroke="#6b8299" stroke-width="3" marker-end="url(#fl-c2)"/>
+  <text x="210" y="262" font-size="18" font-weight="bold" font-family="monospace" fill="#3d5468">AIME</text>
+  <text x="530" y="270" font-size="18" font-weight="bold" font-family="monospace" fill="#3d5468">AIME</text>
+  <rect x="900" y="185" width="250" height="50" rx="8" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
   <text x="1025" y="217" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Marée haute : 2</text>
-  <rect x="900" y="65" width="250" height="50" rx="8" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+  <rect x="900" y="65" width="250" height="50" rx="8" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
   <text x="1025" y="97" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Comète : 1</text>
   <line x1="806" y1="210" x2="892" y2="210" stroke="#555" stroke-width="2.5" marker-end="url(#fl-noir)"/>
   <line x1="796" y1="90" x2="892" y2="90" stroke="#555" stroke-width="2.5" marker-end="url(#fl-noir)"/>

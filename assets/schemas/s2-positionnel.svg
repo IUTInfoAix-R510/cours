@@ -16,7 +16,7 @@
   <!-- le tableau -->
   <text x="320" y="132" font-size="22" text-anchor="end" fill="#555" font-family="monospace">seances</text>
   <g font-family="monospace" font-size="21" fill="#333">
-    <rect x="345" y="68" width="290" height="116" rx="10" fill="#e6f4ee" stroke="#13aa52" stroke-width="3.5"/>
+    <rect x="345" y="68" width="290" height="116" rx="10" fill="#e3f4ee" stroke="#13aa52" stroke-width="3.5"/>
     <text x="364" y="100">salle: 1</text>
     <text x="364" y="133">date: 29/11</text>
     <text x="364" y="166">libres: <tspan fill="#c0392b" text-decoration="line-through">40</tspan> <tspan fill="#00684a" font-weight="bold">38</tspan></text>

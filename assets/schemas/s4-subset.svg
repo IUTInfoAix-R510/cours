@@ -19,12 +19,12 @@
   <!-- episodes -->
   <rect x="202" y="8" width="460" height="290" rx="10" fill="#f0f4f8" stroke="#00684a" stroke-width="2.5"/>
   <text x="218" y="40" font-family="monospace" font-size="22" font-weight="bold" fill="#00684a">episodes</text>
-  <rect x="216" y="54" width="432" height="232" rx="8" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="216" y="54" width="432" height="232" rx="8" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <g font-family="monospace" font-size="18" fill="#333">
     <text x="230" y="82">_id: "E1",</text>
     <text x="230" y="106">titre: "Les trous noirs", …</text>
   </g>
-  <rect x="228" y="120" width="408" height="154" rx="8" fill="#fdf3e0" stroke="#e8a838" stroke-width="2"/>
+  <rect x="228" y="120" width="408" height="154" rx="8" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
   <text x="242" y="147" font-family="monospace" font-size="18" font-weight="bold" fill="#333">derniersCommentaires: [</text>
   <rect x="242" y="160" width="380" height="44" rx="6" fill="#ffffff" stroke="#e8a838" stroke-width="1.5"/>
   <rect x="242" y="216" width="380" height="44" rx="6" fill="#ffffff" stroke="#e8a838" stroke-width="1.5"/>
@@ -61,7 +61,7 @@
   <line x1="1000" y1="142" x2="992" y2="142" stroke="#888" stroke-width="3.5" marker-end="url(#fg)"/>
 
   <!-- Écriture -->
-  <rect x="456" y="320" width="248" height="60" rx="8" fill="#fdf3e0" stroke="#e8a838" stroke-width="2.5"/>
+  <rect x="456" y="320" width="248" height="60" rx="8" fill="#fff8e1" stroke="#e8a838" stroke-width="2.5"/>
   <g text-anchor="middle">
     <text x="580" y="344" font-size="18" font-weight="bold" fill="#9a6400">nouveau commentaire</text>
     <text x="580" y="368" font-size="18" fill="#444">écrit deux fois</text>

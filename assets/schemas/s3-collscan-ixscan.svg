@@ -11,16 +11,16 @@
   <!-- Sans index -->
   <text x="10" y="64" font-size="19" font-weight="bold" fill="#c0392b">Sans index : <tspan font-family="monospace">COLLSCAN</tspan></text>
   <g font-size="18">
-    <rect x="10" y="80" width="250" height="40" rx="7" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+    <rect x="10" y="80" width="250" height="40" rx="7" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
     <text x="22" y="106" fill="#333"><tspan font-weight="bold">Chihiro</tspan> <tspan font-family="monospace">2001</tspan></text>
     <text x="276" y="106" fill="#00684a">lu, renvoyé</text>
-    <rect x="10" y="130" width="250" height="40" rx="7" fill="#fdecea" stroke="#e74c3c" stroke-width="2"/>
+    <rect x="10" y="130" width="250" height="40" rx="7" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
     <text x="22" y="156" fill="#333"><tspan font-weight="bold">Glaneurs</tspan> <tspan font-family="monospace">2000</tspan></text>
     <text x="276" y="156" fill="#c0392b">lu pour rien</text>
-    <rect x="10" y="180" width="250" height="40" rx="7" fill="#fdecea" stroke="#e74c3c" stroke-width="2"/>
+    <rect x="10" y="180" width="250" height="40" rx="7" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
     <text x="22" y="206" fill="#333"><tspan font-weight="bold">La Haine</tspan> <tspan font-family="monospace">1995</tspan></text>
     <text x="276" y="206" fill="#c0392b">lu pour rien</text>
-    <rect x="10" y="230" width="250" height="40" rx="7" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+    <rect x="10" y="230" width="250" height="40" rx="7" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
     <text x="22" y="256" fill="#333"><tspan font-weight="bold">Amélie</tspan> <tspan font-family="monospace">2001</tspan></text>
     <text x="276" y="256" fill="#00684a">lu, renvoyé</text>
   </g>
@@ -35,9 +35,9 @@
     <text x="545" y="106" text-anchor="middle" fill="#888">1995</text>
     <rect x="500" y="130" width="90" height="40" rx="7" fill="#f0f4f8" stroke="#b8c4cf" stroke-width="2"/>
     <text x="545" y="156" text-anchor="middle" fill="#888">2000</text>
-    <rect x="500" y="180" width="90" height="40" rx="7" fill="#e6f4ee" stroke="#13aa52" stroke-width="2.5"/>
+    <rect x="500" y="180" width="90" height="40" rx="7" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
     <text x="545" y="206" text-anchor="middle" fill="#333" font-weight="bold">2001</text>
-    <rect x="500" y="230" width="90" height="40" rx="7" fill="#e6f4ee" stroke="#13aa52" stroke-width="2.5"/>
+    <rect x="500" y="230" width="90" height="40" rx="7" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
     <text x="545" y="256" text-anchor="middle" fill="#333" font-weight="bold">2001</text>
   </g>
   <g font-size="18">
@@ -48,13 +48,13 @@
   </g>
 
   <g font-size="18">
-    <rect x="890" y="80" width="260" height="40" rx="7" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+    <rect x="890" y="80" width="260" height="40" rx="7" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
     <text x="902" y="106" fill="#333"><tspan font-weight="bold">Chihiro</tspan> : lu, renvoyé</text>
     <rect x="890" y="130" width="260" height="40" rx="7" fill="#fff" stroke="#d0d7de" stroke-width="2"/>
     <text x="902" y="156" fill="#999">Glaneurs : jamais lu</text>
     <rect x="890" y="180" width="260" height="40" rx="7" fill="#fff" stroke="#d0d7de" stroke-width="2"/>
     <text x="902" y="206" fill="#999">La Haine : jamais lu</text>
-    <rect x="890" y="230" width="260" height="40" rx="7" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+    <rect x="890" y="230" width="260" height="40" rx="7" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
     <text x="902" y="256" fill="#333"><tspan font-weight="bold">Amélie</tspan> : lu, renvoyé</text>
   </g>
   <path d="M640,200 C760,200 760,100 880,100" fill="none" stroke="#00684a" stroke-width="2.5" marker-end="url(#fl)"/>

@@ -9,11 +9,11 @@
   <text x="2" y="20" font-size="19" fill="#555">Pour publier un commentaire, le programme fait <tspan font-weight="bold" fill="#333">deux écritures</tspan>, l'une après l'autre :</text>
 
   <!-- écriture 1 : faite -->
-  <rect x="2" y="32" width="444" height="72" rx="8" fill="#fdf3e0" stroke="#e8a838" stroke-width="2"/>
+  <rect x="2" y="32" width="444" height="72" rx="8" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
   <circle cx="26" cy="56" r="12" fill="#00684a"/>
   <text x="26" y="62" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
   <text x="46" y="63" font-size="19" fill="#333">insérer <tspan font-weight="bold">K6</tspan> dans <tspan font-family="monospace" font-weight="bold" fill="#00684a">commentaires</tspan></text>
-  <text x="16" y="92" font-family="monospace" font-size="18" fill="#b06f00">insertOne({ _id: "K6", episode: "E1" })</text>
+  <text x="16" y="92" font-family="monospace" font-size="18" fill="#9a6400">insertOne({ _id: "K6", episode: "E1" })</text>
 
   <!-- le temps passe, puis la panne -->
   <line x1="450" y1="67" x2="556" y2="67" stroke="#777" stroke-width="3"/>
@@ -23,7 +23,7 @@
   <text x="580" y="128" font-size="19" font-weight="bold" fill="#c0392b" text-anchor="middle">le programme s'arrête</text>
 
   <!-- écriture 2 : jamais faite -->
-  <rect x="752" y="32" width="406" height="72" rx="8" fill="#fdeeee" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="752" y="32" width="406" height="72" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
   <circle cx="774" cy="56" r="12" fill="#00684a"/>
   <text x="774" y="62" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
   <text x="792" y="63" font-size="19" fill="#333">ajouter 1 à <tspan font-family="monospace" font-weight="bold">nbCommentaires</tspan> de E1</text>
@@ -40,7 +40,7 @@
   <text x="16" y="188" font-size="22" font-weight="bold" fill="#00684a">commentaires</text>
   <rect x="14" y="200" width="474" height="34" rx="6" fill="#ffffff" stroke="#b8c4cf" stroke-width="2"/>
   <text x="26" y="223" font-size="18" fill="#777"><tspan font-family="monospace">K1</tspan> à <tspan font-family="monospace">K5</tspan> : inchangés</text>
-  <rect x="14" y="242" width="474" height="34" rx="6" fill="#fdf3e0" stroke="#e8a838" stroke-width="2"/>
+  <rect x="14" y="242" width="474" height="34" rx="6" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
   <text x="26" y="265" font-family="monospace" font-size="18" fill="#333">{ _id: <tspan font-weight="bold">"K6"</tspan>, episode: "E1" }</text>
   <text x="476" y="265" font-size="19" font-weight="bold" fill="#00684a" text-anchor="end">K6 existe</text>
 
@@ -50,7 +50,7 @@
   <text x="624" y="188" font-size="22" font-weight="bold" fill="#00684a">episodes</text>
   <rect x="622" y="200" width="524" height="34" rx="6" fill="#ffffff" stroke="#b8c4cf" stroke-width="2"/>
   <text x="634" y="223" font-size="18" fill="#777"><tspan font-family="monospace">E2</tspan>, <tspan font-family="monospace">E3</tspan>, <tspan font-family="monospace">E4</tspan> : inchangés</text>
-  <rect x="622" y="242" width="524" height="34" rx="6" fill="#e3eefa" stroke="#4a90d9" stroke-width="2"/>
+  <rect x="622" y="242" width="524" height="34" rx="6" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <text x="634" y="265" font-family="monospace" font-size="18" fill="#333">{ _id: "E1", nbCommentaires: <tspan font-weight="bold">3</tspan> }</text>
   <text x="1136" y="265" font-size="19" font-weight="bold" fill="#c0392b" text-anchor="end">n'a pas bougé</text>
 

@@ -17,33 +17,33 @@
     <text x="80" y="132">/api/annees/</text>
     <text x="300" y="132">/films</text>
   </g>
-  <rect x="208" y="58" width="88" height="32" rx="7" fill="#f3e8f8" stroke="#8e44ad" stroke-width="2"/>
+  <rect x="208" y="58" width="88" height="32" rx="7" fill="#ede5f7" stroke="#8e44ad" stroke-width="2"/>
   <text x="252" y="80" font-family="monospace" font-size="18" font-weight="bold" fill="#8e44ad" text-anchor="middle">{annee}</text>
   <line x1="252" y1="90" x2="252" y2="108" stroke="#8e44ad" stroke-width="2" stroke-dasharray="4 3"/>
-  <rect x="208" y="110" width="88" height="32" rx="7" fill="#fdf3e0" stroke="#e8a838" stroke-width="2"/>
-  <text x="252" y="132" font-family="monospace" font-size="18" font-weight="bold" fill="#b06f00" text-anchor="middle">2001</text>
+  <rect x="208" y="110" width="88" height="32" rx="7" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
+  <text x="252" y="132" font-family="monospace" font-size="18" font-weight="bold" fill="#9a6400" text-anchor="middle">2001</text>
   <text x="372" y="108" font-size="18" fill="#555">capte un segment</text>
 
-  <rect x="16" y="168" width="250" height="36" rx="7" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+  <rect x="16" y="168" width="250" height="36" rx="7" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
   <text x="26" y="192" font-family="monospace" font-size="18" fill="#333">ctx.<tspan fill="#00684a" font-weight="bold">pathParam</tspan>("annee")</text>
   <line x1="270" y1="186" x2="290" y2="186" stroke="#555" stroke-width="2.2" marker-end="url(#fl)"/>
   <rect x="296" y="168" width="76" height="36" rx="7" fill="#fff" stroke="#e8a838" stroke-width="2"/>
-  <text x="334" y="192" font-family="monospace" font-size="18" font-weight="bold" fill="#b06f00" text-anchor="middle">"2001"</text>
+  <text x="334" y="192" font-family="monospace" font-size="18" font-weight="bold" fill="#9a6400" text-anchor="middle">"2001"</text>
   <text x="334" y="232" font-size="18" fill="#c0392b" text-anchor="middle">chaîne</text>
   <line x1="376" y1="186" x2="394" y2="186" stroke="#555" stroke-width="2.2" marker-end="url(#fl)"/>
-  <rect x="400" y="168" width="100" height="36" rx="7" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+  <rect x="400" y="168" width="100" height="36" rx="7" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
   <text x="450" y="192" font-family="monospace" font-size="18" fill="#333" text-anchor="middle">parseInt</text>
   <line x1="504" y1="186" x2="512" y2="186" stroke="#555" stroke-width="2.2" marker-end="url(#fl)"/>
-  <rect x="516" y="168" width="58" height="36" rx="7" fill="#fdf3e0" stroke="#e8a838" stroke-width="2"/>
-  <text x="545" y="192" font-family="monospace" font-size="18" font-weight="bold" fill="#b06f00" text-anchor="middle">2001</text>
+  <rect x="516" y="168" width="58" height="36" rx="7" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
+  <text x="545" y="192" font-family="monospace" font-size="18" font-weight="bold" fill="#9a6400" text-anchor="middle">2001</text>
   <text x="545" y="232" font-size="18" fill="#00684a" text-anchor="middle">int</text>
   <text x="16" y="272" font-size="18" fill="#555">route des films : <tspan font-family="monospace">/api/annees/{annee}/films</tspan></text>
 
   <!-- requête -->
   <rect x="600" y="2" width="558" height="286" rx="10" fill="#f0f4f8" stroke="#b8c4cf" stroke-width="2"/>
-  <text x="614" y="32" font-size="19" font-weight="bold" fill="#333">Paramètre de requête : <tspan font-family="monospace" fill="#b06f00">?clé=valeur</tspan></text>
+  <text x="614" y="32" font-size="19" font-weight="bold" fill="#333">Paramètre de requête : <tspan font-family="monospace" fill="#9a6400">?clé=valeur</tspan></text>
   <rect x="612" y="52" width="534" height="36" rx="7" fill="#fff" stroke="#8e44ad" stroke-width="2"/>
-  <text x="622" y="76" font-family="monospace" font-size="18" fill="#333">/api/boroughs/<tspan fill="#8e44ad" font-weight="bold">Bronx</tspan>/restaurants<tspan fill="#b06f00" font-weight="bold">?cuisine=Pizza</tspan></text>
+  <text x="622" y="76" font-family="monospace" font-size="18" fill="#333">/api/boroughs/<tspan fill="#8e44ad" font-weight="bold">Bronx</tspan>/restaurants<tspan fill="#9a6400" font-weight="bold">?cuisine=Pizza</tspan></text>
   <g font-family="monospace" font-size="18" fill="#333">
     <text x="614" y="132">ctx.<tspan fill="#00684a" font-weight="bold">pathParam</tspan>("borough")</text>
     <text x="614" y="172">ctx.<tspan fill="#00684a" font-weight="bold">queryParam</tspan>("cuisine")</text>
@@ -56,7 +56,7 @@
   </g>
   <g font-family="monospace" font-size="18" font-weight="bold">
     <text x="950" y="132" fill="#8e44ad">"Bronx"</text>
-    <text x="950" y="172" fill="#b06f00">"Pizza"</text>
+    <text x="950" y="172" fill="#9a6400">"Pizza"</text>
     <text x="950" y="212" fill="#c0392b">null</text>
   </g>
   <text x="614" y="272" font-size="18" fill="#555">route fournie : <tspan font-family="monospace">ApiRestaurants.java</tspan></text>
