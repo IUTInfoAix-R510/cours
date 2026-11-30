@@ -46,7 +46,7 @@ Le fil du premier temps est la grille de la diapo 22 : onze questions du tableau
 
 Les prédictions (diapo question, puis diapo réponse) : diapos 7-8 au rattrapage, 26-27, 30-31, 43-44, puis 54-55 et 59-60 au second temps.
 
-L'annexe, après les Crédits, n'est pas projetée : champs et documents, rangs ($denseRank), fenêtre en image, index et lecture d'un plan, comptage par $cond, règles secondaires de $bucket, lecture d'un $facet, pilote Java, paramètres et statuts d'une route, types BSON. $merge (bonus 4 du TP2) et $jsonSchema (TP3) sont enseignés au point cours S4 : ils ne sont plus dans ce support.
+L'annexe, après les Crédits, n'est pas projetée : champs et documents, rangs ($denseRank), fenêtre en image, index et lecture d'un plan, comptage par $cond, règles secondaires de $bucket, lecture d'un $facet, erreurs du géospatial, pilote Java, paramètres et statuts d'une route, types BSON. $merge (bonus 4 du TP2) et $jsonSchema (TP3) sont enseignés au point cours S4 : ils ne sont plus dans ce support.
 
 Les exemples portent sur les capteurs de la séance 2 (rattrapage, base demo) puis sur les films de l'énoncé (collections films et realisateurs, base tp2), jamais sur les exercices ; seules la diapo des données et celle d'explain() montrent les restaurants, comme l'énoncé. Tout a été exécuté sur MongoDB 9.0.4 et les résultats affichés sont ceux obtenus. Le script des capteurs est dans les notes de la diapo 4, celui des films dans les notes de la diapo 21.
 -->
@@ -2864,11 +2864,12 @@ Exercice 14 : des points dans une zone. Exercice 13 : la zone d'un point.
 
 <!-- _class: aere -->
 
-## Interroger les lieux : la forme vient d'un document
+## Interroger les lieux : la forme vient d'un document<span id="ancre-lieux-forme"></span>
 
 <style scoped>
-table { display: table; width: 100%; font-size: 0.74em; }
+pre { font-size: 0.88em !important; }
 </style>
+
 
 <p class="petit" style="margin: 0 0 0.3rem;"><b>Réponse</b> : <code>[]</code>, sans erreur, car inversée, la Mairie tombe en Éthiopie. Pour ne pas recopier les coordonnées à la main, on lit la forme dans le document qui la contient.</p>
 
@@ -2889,18 +2890,14 @@ db.zones.find({ contour: { $geoIntersects: { $geometry: gare } } },
 
 </div>
 
-| Si l'on écrit… | MongoDB répond |
-|---|---|
-| `coordinates: [43.5297, 5.4474]`, la Mairie inversée | `[]`, **sans erreur** : un point en Éthiopie |
-| `coordinates: [5.4474, 143.5297]` | *Longitude/latitude is out of bounds* |
-| `$geometry: db.zones.findOne(…)`, sans `.contour` | *unknown GeoJSON type* |
+<p class="renvoi">En annexe : <a href="#ancre-annexe-geo-erreurs">trois erreurs, trois réponses</a>.</p>
 
 <!--
 (1 min)
 
 findOne renvoie le document entier : la forme est un de ses champs (.contour, .position). On la range dans une variable, puis on s'en sert dans le filtre : le playground accepte plusieurs instructions, c'est la dernière qui affiche le résultat. Résultats obtenus sur MongoDB 9.0.4.
 
-Réponse à la prédiction : [], sans erreur ; le point existe, ailleurs sur la Terre. Un résultat vide sans message doit faire vérifier l'ordre des coordonnées. Les trois lignes du tableau ont été obtenues sur MongoDB 9.0.4 (messages : « Longitude/latitude is out of bounds, lng: 5.4474 lat: 143.53 » ; « unknown GeoJSON type (type field missing or not a string) »).
+Réponse à la prédiction : [], sans erreur ; le point existe, ailleurs sur la Terre. Un résultat vide sans message doit faire vérifier l'ordre des coordonnées. Le tableau des trois erreurs (coordonnées inversées, hors bornes, forme sans .contour) est en annexe.
 
 $geoWithin et $geoIntersects fonctionnent sans index ; un index 2dsphere les accélère et devient obligatoire pour $nearSphere (bonus 1).
 -->
@@ -3513,6 +3510,34 @@ Le résultat du `$facet` est **un document**, que les étapes suivantes peuvent 
 
 <!--
 Diapo de référence. Résultat obtenu sur MongoDB 9.0.4 ; le $facet seul rend { par_annee: [ { _id: 1995, nb: 1 }, { _id: 2000, nb: 1 }, { _id: 2001, nb: 2 } ], plus_long: [ { titre: 'Le Voyage de Chihiro' } ] }. Avec un $match qui ne garde aucun film avant le $facet : { par_annee: [], plus_long: [] }.
+-->
+
+---
+
+<!-- _class: aere -->
+
+## Géospatial : trois erreurs, trois réponses<span id="ancre-annexe-geo-erreurs"></span>
+
+<style scoped>
+table { display: table; width: 100%; font-size: 0.9em; }
+</style>
+
+| Si l'on écrit… | MongoDB répond |
+|---|---|
+| `coordinates: [43.5297, 5.4474]`, la Mairie inversée | `[]`, **sans erreur** : un point en Éthiopie |
+| `coordinates: [5.4474, 143.5297]` | *Longitude/latitude is out of bounds* |
+| `$geometry: db.zones.findOne(…)`, sans `.contour` | *unknown GeoJSON type* |
+
+<div class="warn">
+
+Un résultat vide sans message : vérifier d'abord l'**ordre des coordonnées**, la longitude avant la latitude.
+
+</div>
+
+<p class="renvoi"><a href="#ancre-lieux-forme">↩ Retour à « Interroger les lieux »</a></p>
+
+<!--
+Diapo de référence. Les trois lignes ont été obtenues sur MongoDB 9.0.4 (messages complets : « Longitude/latitude is out of bounds, lng: 5.4474 lat: 143.53 » ; « unknown GeoJSON type (type field missing or not a string) »).
 -->
 
 ---
