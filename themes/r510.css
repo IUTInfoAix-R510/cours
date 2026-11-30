@@ -65,6 +65,15 @@ section.aere {
 section.aere > * { margin-top: 0 !important; margin-bottom: 0 !important; }
 section.aere > h2 { margin-bottom: auto !important; }
 section.aere > :last-child { margin-bottom: auto !important; }
+/* Diapo qui a de la place : on agrandit le contenu, pas les marges.
+ * <!-- _class: aere z115 --> : tout bloc sous le titre est agrandi de 15 %,
+ * sauf les blocs qui contiennent un schéma (déjà en pleine largeur) et les renvois. */
+section.z105 > :not(h1, h2, header, footer, p.renvoi, p.etiquette, :has(img), img) { zoom: 1.05; }
+section.z110 > :not(h1, h2, header, footer, p.renvoi, p.etiquette, :has(img), img) { zoom: 1.1; }
+section.z115 > :not(h1, h2, header, footer, p.renvoi, p.etiquette, :has(img), img) { zoom: 1.15; }
+section.z120 > :not(h1, h2, header, footer, p.renvoi, p.etiquette, :has(img), img) { zoom: 1.2; }
+section.z125 > :not(h1, h2, header, footer, p.renvoi, p.etiquette, :has(img), img) { zoom: 1.25; }
+section.z130 > :not(h1, h2, header, footer, p.renvoi, p.etiquette, :has(img), img) { zoom: 1.3; }
 /* Le renvoi (hors du flux) ne compte pas comme dernier bloc */
 section.aere > :has(+ p.renvoi:last-child) { margin-bottom: auto !important; }
 

@@ -62,7 +62,7 @@ Deux jeux de données, comme dans l'énoncé : 🚲 les vélos de Valcerise (les
 
 <!-- header: Séance 4 · objectifs -->
 
-<!-- _class: aere -->
+<!-- _class: aere z110 -->
 
 ## Une page lue cent fois plus qu'elle n'est écrite
 
@@ -103,6 +103,8 @@ Les quatre objectifs suivent les niveaux de l'énoncé : Analyser (ex. 1 et 10),
 ---
 
 <!-- header: Séance 4 · les données -->
+
+<!-- _class: aere -->
 
 ## Deux jeux de données
 
@@ -166,7 +168,7 @@ Même titre que la partie 1 de l'énoncé du TP3 (exercice 1).
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## 🚲 La fiche d'une station : 981 avis examinés pour 3 affichés
 
@@ -194,6 +196,8 @@ Transition : pour savoir qui doit payer ce coût, on change de méthode de conce
 
 ---
 
+<!-- _class: aere -->
+
 ## Les données d'abord, ou les requêtes d'abord ?
 
 <img src="assets/schemas/s4-demarche.svg" alt="Deux démarches de conception, en deux lignes. En relationnel : 1, les données (le MCD, des tables en troisième forme normale) ; 2, le schéma (les tables et leurs clés) ; 3, les requêtes, que l'application écrit avec des jointures ; 4, dénormaliser après coup, si c'est lent. Avec MongoDB : 1, les requêtes de l'application, avec leur fréquence ; 2, les relations entre les données, embarquer ou référencer ; 3, les patterns, Subset, Computed, Bucket ; et le résultat : le schéma, fait pour ces requêtes. En bas : en relationnel, un bon schéma vaut pour toutes les requêtes ; avec MongoDB, un bon schéma vaut pour une charge de travail." style="display:block; width:100%; margin:0.2rem auto 0;">
@@ -214,7 +218,7 @@ Conséquence : il n'y a pas un bon schéma dans l'absolu. Deux applications qui 
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Étape 1 : le tableau de charge
 
@@ -252,7 +256,7 @@ Lien avec l'exercice 1 : il mesure la charge réelle du réseau de vélos (avis 
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z125 -->
 
 ## Combien de documents pour la page de E1 ?
 
@@ -382,6 +386,8 @@ Même titre que la partie 2 de l'énoncé du TP3 (exercices 2 et 3).
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Un sous-ensemble embarqué, la liste complète à part
 
@@ -545,6 +551,8 @@ C'est ce qui permet de recalculer de temps en temps une vue matérialisée sans 
 
 ---
 
+<!-- _class: aere -->
+
 ## Tenir le sous-ensemble à jour : `$push` borné
 
 <img src="assets/schemas/s4-push-slice.svg" alt="$push avec $each, $sort et $slice, en trois temps, sur l'épisode E3, qui n'a pas encore de champ derniersCommentaires ($push le crée). 1, $each ajoute les trois nouveaux éléments, dans l'ordre donné : lou (21 septembre, 8 h), sam (23 septembre, 19 h 30), zoe (22 septembre, 12 h 15). 2, $sort: { date: -1 } trie tout le tableau du plus récent au plus ancien : sam, zoe, lou. 3, $slice: 2 garde les 2 premiers : sam et zoe ; lou quitte le tableau, pas la collection commentaires." style="display:block; width:100%; margin:0.2rem auto 0;">
@@ -577,7 +585,7 @@ Deux temps de vie d'un sous-ensemble : on le construit une fois par une agrégat
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z115 -->
 
 ## Le prix du Subset
 
@@ -635,6 +643,8 @@ Même titre que la partie 3 de l'énoncé du TP3 (exercice 4).
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Compter à l'écriture : un `$inc`
 
@@ -706,15 +716,17 @@ Exercices 3, 4 et 6 : la boucle sur trajets_nouveaux ou releves_nouveaux est dan
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Un message reçu deux fois
 
 <div class="dense">
 
 ```js
-// une panne réseau : l'application renvoie le $inc de K6, qui avait pourtant réussi
-db.episodes.updateOne({ _id: "E1" }, { $inc: { nbCommentaires: 1 } })
+// une panne réseau : l'application renvoie le $inc de K6,
+// qui avait pourtant réussi
+db.episodes.updateOne({ _id: "E1" },
+  { $inc: { nbCommentaires: 1 } })
 ```
 
 </div>
@@ -740,7 +752,7 @@ Faire répondre la salle. Rappel de S1 : $set se rejoue sans dommage (même rés
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Personne ne voit la dérive : un recalcul la révèle
 
@@ -836,7 +848,7 @@ Dans le codespace, mongosh refuse dès la première écriture : « This MongoDB 
 
 <!-- header: Séance 4 · premier temps -->
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## À retenir : mesurer, puis payer à l'écriture
 
@@ -882,7 +894,7 @@ Première moitié de la réponse à la question directrice : combien de document
 
 <!-- header: "" -->
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## À vous : la séance 4
 
@@ -940,7 +952,7 @@ Rappeler : chaque réponse s'exécute seule, ligne use('tp3') comprise, par Ctrl
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Nouveau dans ce TP : le tuteur passe aux patterns
 
@@ -1009,7 +1021,7 @@ Début du second temps : à projeter quand la majorité du groupe attaque la par
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Les capteurs de S2 : une journée par document
 
@@ -1049,6 +1061,8 @@ Les deux extrêmes échouent, comme pour le Subset : ni un document par mesure, 
 
 ---
 
+<!-- _class: aere -->
+
 ## Un document par épisode et par jour<span id="ancre-episode-jour"></span>
 
 <img src="assets/schemas/s4-bucket.svg" alt="Le pattern Bucket sur les écoutes. À gauche, la collection ecoutes, une mesure par document : E1 le 7 septembre à 23 h 50 (40 auditeurs), E1 le 8 à 0 h 10 (35), E1 le 8 à 7 h 30 (52), E4 le 10 à 19 h (18), E4 le 10 à 19 h 30 (21). À droite, un document par épisode et par jour UTC : E1-2026-09-07 avec 1 mesure (nb 1, max 40), E1-2026-09-08 avec 2 mesures (nb 2, max 52), E4-2026-09-10 avec 2 mesures (nb 2, max 21). Chaque bucket a un _id lisible (épisode et jour), l'épisode, le jour, le nombre de mesures nb, le maximum max, et le tableau mesures trié par heure. Les deux premières écoutes de E1 ne vont pas dans le même bucket : le jour UTC change à minuit." style="display:block; width:100%; margin:0.2rem auto 0;">
@@ -1075,7 +1089,7 @@ Trois sens du mot : l'étape $bucket range des documents existants dans des tran
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Fabriquer la clé d'un bucket, trier ses mesures
 
@@ -1122,9 +1136,12 @@ table { display: table; width: 100%; font-size: 0.8em; }
 <div class="dense">
 
 ```js
-db.ecoutes.aggregate([ { $match: { episode: "E1" } }, { $project: { _id: 0, t: 1,
-  jourUTC: { $dateTrunc: { date: "$t", unit: "day" } },
-  jourParis: { $dateTrunc: { date: "$t", unit: "day", timezone: "Europe/Paris" } } } } ])
+db.ecoutes.aggregate([
+  { $match: { episode: "E1" } },
+  { $project: { _id: 0, t: 1,
+      jourUTC: { $dateTrunc: { date: "$t", unit: "day" } },
+      jourParis: { $dateTrunc: { date: "$t", unit: "day",
+                                 timezone: "Europe/Paris" } } } } ])
 ```
 
 </div>
@@ -1149,7 +1166,7 @@ $dateTrunc a été vu en S3. Faire remplir le tableau à voix haute. Réponse su
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z125 -->
 
 ## Réponse : le jour dépend du fuseau
 
@@ -1179,7 +1196,7 @@ Le choix du fuseau est une décision de modèle, comme la période : il faut le 
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Écrire une mesure dans son bucket
 
@@ -1197,7 +1214,7 @@ Vérifié sur MongoDB 9.0.4 : les deux états « après » du schéma sont ceux 
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Créer le document s'il manque : `$setOnInsert`
 
@@ -1393,7 +1410,7 @@ Pour essayer : db.brouillons.insertOne({ _id: "B1", episode: "E4", modifie: new 
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z125 -->
 
 ## La page suppose une forme de document : qui la garantit ?
 
@@ -1448,18 +1465,20 @@ Ne pas montrer, même sur les podcasts, comment interdire un champ ni comment d�
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Quatre insertions : lesquelles passent ?
 
 <div class="dense">
 
 ```js
-db.nouveautes.insertOne({ titre: "Les comètes", format: "audio", duree: 31 })              // 1
-db.nouveautes.insertOne({ titre: "Les marées", format: "audio" })                          // 2
-db.nouveautes.insertOne({ titre: "Volcans en images", format: "video", definition: "4K" }) // 3
-db.nouveautes.insertOne({ titre: "Les abysses", format: "audio", duree: 40,
-                          invitee: "Inès Valcourt" })                                      // 4
+db.nouveautes.insertOne({ titre: "Les comètes",                   // 1
+  format: "audio", duree: 31 })
+db.nouveautes.insertOne({ titre: "Les marées", format: "audio" })  // 2
+db.nouveautes.insertOne({ titre: "Volcans en images",             // 3
+  format: "video", definition: "4K" })
+db.nouveautes.insertOne({ titre: "Les abysses",                   // 4
+  format: "audio", duree: 40, invitee: "Inès Valcourt" })
 ```
 
 </div>
@@ -1537,6 +1556,8 @@ Même titre que la partie 7 de l'énoncé du TP3 (exercice 12 ; la route Javalin
 
 ---
 
+<!-- _class: aere -->
+
 ## Lire un document, puis son tableau
 
 <div class="dense">
@@ -1586,7 +1607,7 @@ Exercice 12 : l'_id d'un document d'occupation se fabrique à partir de la stati
 
 <!-- header: Séance 4 · second temps -->
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## À retenir : regrouper, déléguer, garantir
 
@@ -1644,7 +1665,7 @@ Troisième temps, court : à projeter quand la majorité du groupe attaque la pa
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Décider : cinq façons de ranger une relation<span id="ancre-decider"></span>
 
@@ -1679,7 +1700,7 @@ Ne donner aucun choix de l'exercice 10 : faire relire les colonnes « Ce que l'a
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Quatre situations : quel rangement ?
 
@@ -1717,7 +1738,7 @@ Une discrimination entrelacée : quatre situations courtes, sur d'autres objets 
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Réponse : le symptôme désigne le pattern
 
@@ -1750,7 +1771,7 @@ C'est aussi un bon quiz à demander au tuteur : « Fais-moi un quiz pour choisir
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Et les autres patterns ? Un symptôme, un nom, un bonus<span id="ancre-autres-patterns"></span>
 
@@ -1806,7 +1827,7 @@ Une fiche assemblée à part est un modèle de lecture, séparé du modèle d'é
 
 <!-- header: Séance 4 · troisième temps -->
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## À retenir : décider, relation par relation
 
@@ -1903,6 +1924,8 @@ Tout y a été exécuté sur MongoDB 9.0.4, sur les podcasts, sauf la transactio
 
 ---
 
+<!-- _class: aere -->
+
 ## Un mot, trois sens<span id="ancre-annexe-trois-sens"></span>
 
 <img src="assets/schemas/s4-trois-buckets.svg" alt="Trois sens du mot bucket, en trois colonnes. 1, l'étape $bucket du TP2 : elle répartit des documents en tranches de valeurs (les films de 0 à 90 minutes, de 90 à 120) ; c'est une étape de pipeline, elle ne change pas la base. 2, le pattern Bucket (cette partie) : un document par entité et par période (un épisode, un jour) contient les mesures de cette période ; c'est un modèle que l'on écrit soi-même. 3, les buckets internes d'une collection time series (partie 5) : MongoDB regroupe lui-même les mesures, sans qu'on les voie ; c'est un rangement du serveur." style="display:block; width:100%; margin:0.2rem auto 0;">
@@ -1916,6 +1939,8 @@ La confusion est fréquente et légitime : les trois parlent de « ranger dans d
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Cinq façons de ranger une relation, dessinées<span id="ancre-annexe-cinq-facons"></span>
 
@@ -1935,6 +1960,8 @@ Chaque façon de ranger, avec la forme de document qu'elle produit, sur les podc
 
 ---
 
+<!-- _class: aere -->
+
 ## Une collection time series, vue de l'intérieur<span id="ancre-annexe-ts-interieur"></span>
 
 <img src="assets/schemas/s4-timeseries.svg" alt="Une collection time series. À gauche, ce que l'on écrit et ce que l'on lit : une mesure par document, comme dans une collection ordinaire (E1 le 7 septembre à 23 h 50, 40 auditeurs ; E1 le 8 à 0 h 10, 35 ; E1 le 8 à 7 h 30, 52 ; E4 le 10 à 19 h, 18 ; E4 le 10 à 19 h 30, 21). À droite, ce que MongoDB range en interne : des buckets, un par valeur du metaField (l'épisode) et par tranche de temps, avec la granularité hours. Le bucket de E1 garde ses 3 mesures : control.min { t: 7 septembre 0 h, auditeurs: 35 }, control.max { t: 8 septembre 7 h 30, auditeurs: 52 }, count: 3, et data, les mesures rangées par colonne et compressées. Le bucket de E4 garde 2 mesures : min { t: 10 septembre 0 h, auditeurs: 18 }, max { t: 10 septembre 19 h 30, auditeurs: 21 }, count: 2. Au milieu : MongoDB regroupe seul, à l'écriture ; il découpe à la lecture." style="display:block; width:100%; margin:0.2rem auto 0;">
@@ -1952,6 +1979,8 @@ Les deux buckets du schéma sont ceux obtenus sur MongoDB 9.0.4 avec la collecti
 -->
 
 ---
+
+<!-- _class: aere z130 -->
 
 ## Lire dans un tableau : `$first`, `$slice`<span id="ancre-annexe-first-slice"></span>
 
@@ -1982,6 +2011,8 @@ Sur le sous-ensemble de E3 (diapo « $push borné »). Vérifié sur MongoDB 9.0
 -->
 
 ---
+
+<!-- _class: aere z130 -->
 
 ## Référence étendue : recopier ce qui ne bouge pas<span id="ancre-annexe-ref-etendue"></span>
 
@@ -2024,6 +2055,8 @@ Le TP1 l'utilisait sans la nommer : le titre du livre recopié dans l'historique
 -->
 
 ---
+
+<!-- _class: aere z130 -->
 
 ## Attribute : des champs rares en paires `{ k, v }`<span id="ancre-annexe-attribute"></span>
 
@@ -2071,6 +2104,8 @@ E4 a de même proprietes: [ { k: "langue", v: "fr" }, { k: "narrateur", v: "Inè
 
 ---
 
+<!-- _class: aere z130 -->
+
 ## Outlier : ne pas modéliser pour l'exception<span id="ancre-annexe-outlier"></span>
 
 <div class="dense">
@@ -2096,6 +2131,8 @@ Exemple classique des sources : le livre à succès dont la liste d'acheteurs d�
 -->
 
 ---
+
+<!-- _class: aere z130 -->
 
 ## Polymorphic : des formes voisines dans une collection<span id="ancre-annexe-polymorphic"></span>
 
@@ -2129,6 +2166,8 @@ Pour essayer : contenus n'est pas dans le script des podcasts ; un insertMany de
 
 ---
 
+<!-- _class: aere z130 -->
+
 ## Schema Versioning : faire évoluer sans tout migrer<span id="ancre-annexe-versioning"></span>
 
 <div class="dense">
@@ -2161,6 +2200,8 @@ Pour essayer : auditeurs n'est pas dans le script des podcasts ; un insertMany d
 
 ---
 
+<!-- _class: aere -->
+
 ## Ce qu'une collection time series refuse<span id="ancre-annexe-ts-refuse"></span>
 
 <style scoped>
@@ -2188,6 +2229,8 @@ Tous les messages sont recopiés de MongoDB 9.0.4 ; le dernier, sur la collectio
 -->
 
 ---
+
+<!-- _class: aere z125 -->
 
 ## Les buckets internes, vus de près<span id="ancre-annexe-buckets"></span>
 
@@ -2223,6 +2266,8 @@ Vérifié sur MongoDB 9.0.4 : la sortie affichée, abrégée (les « … » remp
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Une transaction, sur un *replica set*<span id="ancre-annexe-transaction"></span>
 
@@ -2272,6 +2317,8 @@ En rouge : la réponse du MongoDB du codespace (un serveur seul), dès la premi�
 -->
 
 ---
+
+<!-- _class: aere z125 -->
 
 ## Quel pattern, pour quel symptôme ? Le tableau complet<span id="ancre-annexe-tableau-complet"></span>
 

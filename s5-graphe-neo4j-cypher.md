@@ -61,7 +61,7 @@ Trois jeux de données, comme dans l'énoncé : 📦 les paquets du registre Ruc
 
 <!-- header: Séance 5 · objectifs -->
 
-<!-- _class: aere -->
+<!-- _class: aere z120 -->
 
 ## Suivre des liens : ce que la séance construit
 
@@ -104,6 +104,8 @@ Les quatre objectifs suivent les niveaux de l'énoncé : Comprendre (ex. 1 et 2)
 ---
 
 <!-- header: Séance 5 · les données -->
+
+<!-- _class: aere -->
 
 ## Trois jeux de données
 
@@ -158,7 +160,7 @@ Résultat : noeuds_essai = 10.
 
 <!-- header: Séance 5 · le besoin -->
 
-<!-- _class: aere -->
+<!-- _class: aere z125 -->
 
 ## Deux questions restées sans bonne réponse
 
@@ -194,6 +196,8 @@ Ne pas compter ici les requêtes de Q4 pour 10 niveaux : c'est une question ✍�
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Suivre un lien : une jointure à chaque saut
 
@@ -233,6 +237,8 @@ Même titre que la partie 1 de l'énoncé du TP4 (exercices 1 et 2, sur les paqu
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Du relationnel au graphe : cinq règles, ligne par ligne
 
@@ -300,7 +306,7 @@ Renvoi : exercices 1 (un nœud, avec ses types) et 2 (deux relations avec une pr
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Hugo suit Ana : combien d'Ana ?
 
@@ -310,7 +316,8 @@ Renvoi : exercices 1 (un nœud, avec ses types) et 2 (deux relations avec une pr
 </style>
 
 ```cypher
-CREATE (:Personne {nom: 'Hugo', ville: 'Nice'})-[:SUIT]->(:Personne {nom: 'Ana'});
+CREATE (:Personne {nom: 'Hugo', ville: 'Nice'})
+         -[:SUIT]->(:Personne {nom: 'Ana'});
 
 MATCH (a:Personne {nom: 'Ana'}) RETURN count(a) AS ana;
 ```
@@ -331,7 +338,7 @@ Faire voter à main levée, sans commenter. Réponse : B, sur la diapo suivante.
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Réponse : deux Ana, la nouvelle sans ville
 
@@ -375,6 +382,8 @@ Exercices 3 et 4, sur les paquets.
 
 ---
 
+<!-- _class: aere -->
+
 ## De SQL à Cypher : la jointure devient une flèche
 
 <style scoped>
@@ -403,7 +412,7 @@ Le correspondant MongoDB : MATCH ressemble à un find avec des $lookup déjà é
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Un motif se pose sur le graphe
 
@@ -435,7 +444,7 @@ Le réflexe du TP : dessiner le motif avant de l'écrire. Les études sur les er
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Dario, avec ou sans pointe de flèche
 
@@ -468,7 +477,7 @@ Faire voter, sans commenter. Réponse : B, sur la diapo suivante.
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Réponse : sans flèche, une autre question
 
@@ -545,6 +554,8 @@ Exercices 5 à 7, sur les paquets.
 
 ---
 
+<!-- _class: aere -->
+
 ## Combien de fans par jeu ? Sans GROUP BY
 
 <div class="dense">
@@ -576,7 +587,7 @@ Renvoi : exercice 5 (compter et collecter).
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Filtrer après l'agrégation : WITH
 
@@ -630,7 +641,7 @@ Renvoi : exercice 7 (filtrer après avoir compté).
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Zéro compris : OPTIONAL MATCH
 
@@ -639,8 +650,10 @@ Renvoi : exercice 7 (filtrer après avoir compté).
 ```cypher
 MATCH (p:Personne)
 OPTIONAL MATCH (p)<-[:SUIT]-(a:Personne)
-RETURN p.nom AS nom, count(a) AS abonnes ORDER BY abonnes DESC, nom;
-// "Dario", 2   "Bilal", 1   "Camille", 1   "Elif", 1   "Farah", 1   "Ana", 0
+RETURN p.nom AS nom, count(a) AS abonnes
+ORDER BY abonnes DESC, nom;
+// "Dario", 2   "Bilal", 1   "Camille", 1
+// "Elif", 1    "Farah", 1   "Ana", 0
 ```
 
 <!--
@@ -653,7 +666,7 @@ Renvoi : exercice 6 (zéro compris). Son astuce renvoie à count(DISTINCT …), 
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Dario : 2 jeux aimés, 2 abonnés. Et ici ?
 
@@ -683,7 +696,7 @@ Faire voter. Indice si la salle hésite : combien de lignes arrivent au RETURN ?
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Réponse : 4 et 4, les lignes se multiplient
 
@@ -751,7 +764,7 @@ Exercice 8, sur les paquets.
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## MERGE : l'upsert de Cypher
 
@@ -800,7 +813,7 @@ Ne pas dire encore ce que MERGE compare : c'est la prédiction suivante. L'état
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Gaspard existe : que fait ce MERGE ?
 
@@ -908,7 +921,7 @@ Remise en état : relancer le chargement de l'exemple d'essai.
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z125 -->
 
 ## Une contrainte : le doublon devient une erreur, la recherche passe par l'index<span id="ancre-contrainte"></span>
 
@@ -968,7 +981,7 @@ Remise en état : DROP CONSTRAINT personne_nom; (r510-recharger supprime aussi l
 
 <!-- header: Séance 5 · premier temps -->
 
-<!-- _class: aere -->
+<!-- _class: aere z115 -->
 
 ## À retenir : ranger les liens, puis les dessiner
 
@@ -1055,7 +1068,7 @@ Trois rendus au plus : fin de séance 5, un rendu intermédiaire facultatif, pui
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Nouveau dans ce TP : le tuteur lit vos motifs
 
@@ -1172,7 +1185,7 @@ Ancienne syntaxe, qu'on trouve partout sur le Web : [:SUIT*1..3]. Elle fonctionn
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Ana, à 1, 2 ou 3 sauts : combien de lignes ?
 
@@ -1236,6 +1249,8 @@ Dans un même chemin, Neo4j ne repasse jamais par la même relation : un cycle n
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Le plus court chemin : SHORTEST
 
@@ -1332,13 +1347,15 @@ Le modèle document choisit un ordre de lecture (le membre et ses emprunts) ; le
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## Ceux qui aiment Archipel aiment aussi quoi ?
 
 ```cypher
-MATCH (:Jeu {titre: 'Archipel'})<-[:AIME]-(p:Personne)-[:AIME]->(autre:Jeu)
-RETURN autre.titre AS jeu, count(p) AS score ORDER BY score DESC, jeu;
+MATCH (:Jeu {titre: 'Archipel'})<-[:AIME]-(p:Personne)
+      -[:AIME]->(autre:Jeu)
+RETURN autre.titre AS jeu, count(p) AS score
+ORDER BY score DESC, jeu;
 ```
 
 <div class="cols" style="margin-top: 0.6rem; font-size: 0.8em; align-items: stretch;">
@@ -1355,6 +1372,8 @@ Laisser chercher sur le tableau de la diapo 3 (les fans d'Archipel : Ana, Bilal,
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Réponse : Marée haute, 2 ; Archipel, pas ici
 
@@ -1382,7 +1401,7 @@ Les limites sont celles de toute recommandation simple : biais de popularité, o
 
 <!-- header: Séance 5 · second temps -->
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
 ## À retenir : des chemins, et ce qu'on en tire
 
@@ -1480,6 +1499,8 @@ Réponses à faire trouver :
 
 ---
 
+<!-- _class: aere -->
+
 ## Quand prendre un graphe ? Retour à la carte de S1<span id="ancre-quand-graphe"></span>
 
 <img src="assets/schemas/s1-familles-nosql.svg" alt="Six familles NoSQL. Clé-valeur : une clé donne une valeur opaque, pour le cache et les sessions (Redis). Document : des documents structurés, interrogés champ par champ (MongoDB ; TP1 à TP3 et projet ; carte encadrée : premier modèle étudié). Colonnes (wide-column) : des lignes aux colonnes variables, regroupées en familles, sur de nombreuses machines (Cassandra, HBase). Graphe : des nœuds et des relations, pour parcourir des chemins (Neo4j ; TP4 ; carte encadrée : second modèle étudié, en S5). Vectoriel : des embeddings et la recherche des plus proches voisins, pour l'IA (Qdrant, Milvus, pgvector). Multi-modèle : document, graphe et clé-valeur dans un même moteur (ArangoDB)." style="display:block; margin:0 auto; height:455px;">
@@ -1567,6 +1588,8 @@ Tout y a été exécuté sur Neo4j 2026.10.1 Community, sauf les mesures (11/11/
 
 ---
 
+<!-- _class: aere -->
+
 ## PROFILE : trois plans, lus de bas en haut<span id="ancre-annexe-profile"></span>
 
 <img src="assets/schemas/s5-profile.svg" alt="Trois plans d'exécution, affichés par PROFILE, pour trouver Elif par son nom sur une base de 232 nœuds ; chaque plan se lit de bas en haut. (a) Sans label : AllNodesScan (232 lignes, 233 db hits), puis Filter p.nom = 'Elif' (232 db hits), Projection (1 db hit), ProduceResults : 466 db hits au total, en rouge. (b) Avec le label :Personne : NodeByLabelScan p:Personne (6 lignes, 7 db hits), puis Filter (6 db hits), Projection (1 db hit), ProduceResults : 14 db hits, en orange. (c) Avec la contrainte d'unicité : NodeUniqueIndexSeek UNIQUE p:Personne(nom) (2 db hits), puis Projection (1 db hit), ProduceResults : 3 db hits, en vert." style="display:block; width:100%; margin:0.2rem auto 0;">
@@ -1580,6 +1603,8 @@ Les chiffres sont mesurés dans une base qui contient les données du TP et l'ex
 -->
 
 ---
+
+<!-- _class: aere z130 -->
 
 ## Le coût d'un parcours : le chiffre souvent cité<span id="ancre-annexe-cout-cite"></span>
 
@@ -1602,6 +1627,8 @@ L'écart du livre (un facteur 1 000) ne se reproduit pas avec une base relationn
 -->
 
 ---
+
+<!-- _class: aere z120 -->
 
 ## Le coût d'un parcours : nos mesures<span id="ancre-annexe-cout-mesures"></span>
 
@@ -1635,6 +1662,8 @@ Une nuance Cypher : Neo4j n'élague (chaque personne développée une fois) que 
 
 ---
 
+<!-- _class: aere z130 -->
+
 ## LOAD CSV : tout arrive en chaînes<span id="ancre-annexe-load-csv"></span>
 
 ```cypher
@@ -1658,6 +1687,8 @@ LOAD CSV lit un fichier ligne par ligne ; avec WITH HEADERS, chaque ligne est un
 -->
 
 ---
+
+<!-- _class: aere z130 -->
 
 ## Une norme, GQL ; l'ancienne syntaxe<span id="ancre-annexe-gql"></span>
 
@@ -1685,6 +1716,8 @@ Cypher a inspiré GQL, comme SEQUEL a inspiré SQL. Savoir lire l'ancienne synta
 -->
 
 ---
+
+<!-- _class: aere -->
 
 ## Cypher depuis Java : des paramètres, jamais de concaténation<span id="ancre-annexe-java"></span>
 

@@ -143,6 +143,7 @@ Tous les supports utilisent `theme: r510` (fichier `themes/r510.css`, déclaré 
 | `recap` | récapitulatif d'opérateurs : cartes empilées, chacune avec un tableau sans bordure |
 | `dense` | code au plus petit corps admis (0,62 em), sur le `pre` ou sur son conteneur |
 | `box` (+ `vert`, `violet`), `warn`, `alerte` | remarque à bordure gauche : bleue (neutre), verte, violette, orange, rouge (dans une grille, sans marge haute : inutile d'écrire `margin-top: 0`) |
+| `z105` à `z130` | avec `aere` : agrandit de 5 à 30 % le contenu d'une diapo qui a de la place (`<!-- _class: aere z120 -->`), sauf les schémas et les renvois ; le code dont les lignes sont longues ne grossit pas : couper ses lignes |
 | `aere`, `egal` | diapo qui répartit son espace libre (`<!-- _class: aere -->`) ; colonnes de même hauteur (`<div class="cols egal">`) |
 | `renvoi` | lien vers une autre diapo (« En annexe : … », « ↩ Retour à … »), en haut à droite, hors du flux : `<p class="renvoi">…</p>` |
 | `question`, `a-trouver`, `surligne` | question directrice de la page de titre ; « ? » d'une prédiction ; ligne de tableau mise en évidence (`<tr class="surligne">`) |
