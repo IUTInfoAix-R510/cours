@@ -730,7 +730,8 @@ Renvoi : issue 00, « Les tests d'acceptation » ; guide docs/guides/tests.md ; 
 <div class="err">
 
 ```text
-Cas F-2001 (GET /api/films?annee=2001) : 4 écarts, dont $.resultats[0].duree : attendu 122, obtenu 125
+Cas F-2001 (GET /api/films?annee=2001) : 4 écarts, dont
+    $.resultats[0].duree : attendu 122, obtenu 125
 Critère de la fiche : les films de l'année, triés par titre (contrat de GET /api/films).
 4 écarts (les nombres sont comparés à une tolérance relative de 1e-9, Codex D16) :
   - $.resultats[0].duree : attendu 122, obtenu 125
