@@ -1859,7 +1859,7 @@ L'exercice 5 demande $rank : deux ex aequo ont le même rang.
 
 <p class="etiquette">🎯 Question 6 · minutes au catalogue · 4 → 4 documents</p>
 
-## Minutes au catalogue : une fenêtre qui avance
+## Minutes au catalogue : une fenêtre qui avance<span id="ancre-fenetre-cumul"></span>
 
 <style scoped>
 .g2 { gap: 0.8rem; align-items: stretch; font-size: 0.85em; }
@@ -1907,7 +1907,7 @@ L'exercice 5 demande $rank : deux ex aequo ont le même rang.
 // { annee: 2001, duree: 125, duree_cumulee: 427 }
 ```
 
-<p>Autre fenêtre : <code>[-2, 0]</code>, le film courant et les deux précédents.</p>
+<p>Autre fenêtre : <code>[-2, 0]</code>, le film courant et les deux précédents. Le cumul en image : <a href="#ancre-annexe-cumul" style="white-space: nowrap;">en annexe</a>.</p>
 </div>
 </div>
 
@@ -3268,11 +3268,13 @@ Diapo de référence. Tableau obtenu sur MongoDB 9.0.4, sur une collection d'ess
 
 ---
 
-## Une fenêtre en image : le cumul
+## Une fenêtre en image : le cumul<span id="ancre-annexe-cumul"></span>
 
 <img src="assets/schemas/s3-fenetre-cumul.svg" alt="Les 4 films triés par année puis titre ont pour durée 98 (La Haine), 82 (Glaneurs), 122 (Amélie) et 125 (Chihiro). Pour Amélie, document courant, la fenêtre documents: [&quot;unbounded&quot;, &quot;current&quot;] va du premier film jusqu'à elle : 98 + 82 + 122 = 302. Les durées cumulées valent 98, 180, 302 et 427." style="display:block; width:100%; margin:0.4rem auto 0;">
 
 <p class="petit" style="margin-top: 0.6rem;">La fenêtre se définit par rapport au document <b>courant</b>, dans l'ordre de <code>sortBy</code>. Sans <code>window</code>, <code>&#36;sum</code> porte sur tout le groupe : 427 pour chaque film.</p>
+
+<p class="petit" style="text-align: right; margin-top: 0.4rem;"><a href="#ancre-fenetre-cumul">↩ Retour à « Minutes au catalogue »</a></p>
 
 <!--
 Diapo de référence. L'exemple de l'énoncé : { $setWindowFields: { sortBy: { annee: 1, titre: 1 }, output: { duree_cumulee: { $sum: "$duree", window: { documents: ["unbounded", "current"] } } } } } donne 98, 180, 302, 427 sur MongoDB 9.0.4 ; sans window, 427 pour chaque film. window accepte aussi range avec une unité de temps (range: [-2, 0], unit: "month") quand sortBy porte sur une date.
