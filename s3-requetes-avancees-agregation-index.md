@@ -141,7 +141,7 @@ Le fil : une seule question (la température moyenne de chaque pièce, triée), 
 
 ## Cinq capteurs, une journée, une question
 
-<div class="dense">
+<div>
 
 ```js
 { _id: "C1", piece: "Salon",   etage: 0, type: "temperature",
@@ -156,8 +156,8 @@ Le fil : une seule question (la température moyenne de chaque pièce, triée), 
 
 </div>
 
-<div class="cols" style="align-items: stretch;">
-<div class="petit">
+<div class="cols" style="align-items: stretch; margin-top: 1rem; font-size: 1.1em;">
+<div>
 
 - Séance 1 : la **dernière** mesure ; ici, **une journée**, embarquée.
 - → TP3 : un document par capteur **et par jour** (Bucket).
@@ -423,10 +423,9 @@ db.capteurs.aggregate([
 
 <div class="petit">
 
-- **Un document par élément** ; les autres champs sont recopiés, `_id` compris.
-- Dans chaque document, `"$mesures.v"` vaut **un seul nombre** (19.5), plus un tableau.
-- Le Salon : **4 documents**, 4 nombres.
-- En SQL : une jointure, une ligne par mesure.
+- **Un document par élément**, les autres champs recopiés.
+- Le Salon : **4 documents**, chacun avec **un seul nombre**.
+- En SQL : une ligne par mesure.
 
 </div>
 
@@ -472,13 +471,13 @@ Renvoi au TP1 : ex. 60, 63 et 64 (« il faut d'abord un document par couple... �
 <div class="petit">
 
 - Le Salon reçoit **4 documents**, donc 4 nombres : (19.5 + 21 + 22.5 + 20) / 4 = **20.75**.
-- Le même `$sum: 1` compte maintenant les **mesures** : `nb: 4` pour le Salon, contre `nb_capteurs: 2` avant `$unwind`.
-- Les groupes sortent toujours dans un ordre **quelconque**.
+- `nb` compte maintenant les **mesures** : 4 pour le Salon (2 capteurs avant `$unwind`).
+- Les groupes sortent dans un ordre **quelconque**.
 
 </div>
 </div>
 
-<img src="assets/schemas/s2-group.svg" alt="$group : les 9 documents issus de $unwind sont rangés par pièce. Salon reçoit 19.5, 21, 22.5 et 20 ; Cuisine 18 et 23 ; Chambre 17, 17.5 et 18. Chaque groupe donne un document : Salon moyenne 20.75, nb 4 ; Cuisine moyenne 20.5, nb 2 ; Chambre moyenne 17.5, nb 3." style="display: block; margin: 0.3em auto 0; width: 90%;">
+<img src="assets/schemas/s2-group.svg" alt="$group : les 9 documents issus de $unwind sont rangés par pièce. Salon reçoit 19.5, 21, 22.5 et 20 ; Cuisine 18 et 23 ; Chambre 17, 17.5 et 18. Chaque groupe donne un document : Salon moyenne 20.75, nb 4 ; Cuisine moyenne 20.5, nb 2 ; Chambre moyenne 17.5, nb 3." style="display: block; margin: 0.2em auto 0; width: 84%;">
 
 <!--
 (1 min 15)
@@ -536,7 +535,11 @@ table th, table td { padding: 0.2em 0.8em; }
 <div class="g2" style="margin-top: 0.6rem; align-items: stretch; font-size: 0.84em;">
 <div class="box">
 
-Hors de `_id`, chaque champ de `$group` **réduit le groupe à une seule valeur** : c'est un accumulateur. Ici, toutes valent 0 : `$first`, la première, suffit.
+Hors de `_id`, chaque champ de `$group` **réduit le groupe à une seule valeur** : c'est un **accumulateur**. Ici, les 4 étages valent 0 : la première valeur suffit.
+
+```js
+etage: { $first: "$etage" }   // 0, 0, 0, 0 → 0
+```
 
 </div>
 <div class="box">
@@ -827,7 +830,7 @@ Renvoi au TP1 : ex. 64 (« le seuil porte sur les groupes »). Ne pas en dire pl
 
 ## Par document ou par groupe ?
 
-<div class="cols" style="align-items: start;">
+<div class="cols" style="align-items: start; grid-template-columns: 1.12fr 1fr;">
 <div class="dense">
 
 **Par capteur : `$project`**, 4 → 4
@@ -848,7 +851,7 @@ db.capteurs.aggregate([
 </div>
 <div class="dense">
 
-**Par pièce : `$unwind`, puis `$group`**, 4 → 9 → 3
+**Par pièce : `$unwind` + `$group`**, 4 → 9 → 3
 
 ```js
 db.capteurs.aggregate([
@@ -1111,7 +1114,7 @@ Fin du pipeline de la séance 2, début de la séance 3 proprement dite : la que
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.74em; }
-.cols table { font-size: 0.8em; margin: 0; }
+.cols table { font-size: 0.95em; margin: 0; }
 .cols p { margin: 0.2em 0; }
 p.note-dates { font-size: 0.62em; margin: 0.35rem 0 0; }
 </style>
@@ -1338,7 +1341,7 @@ Le $ n'est interprété comme « valeur du champ » que dans une expression d'ag
 
 ## Comparer deux notes du même film : `$expr`
 
-<img src="assets/schemas/s3-expr.svg" alt="Sur le même film, La Haine. À gauche, le filtre de la diapo 24, { &quot;notes.0.note&quot;: { $gt: &quot;$notes.1.note&quot; } }, compare une valeur du document (la première note, 5) à une constante écrite dans la requête, le texte &quot;$notes.1.note&quot; : faux, le film est écarté. À droite, { $expr: { $gt: [A, B] } } compare deux valeurs du même document : A, la première note (5), et B, la dernière (2) ; 5 > 2, vrai, le film est retenu." style="display:block; width:100%; margin:0.1rem auto 0;">
+<img src="assets/schemas/s3-expr.svg" alt="Sur le même film, La Haine. À gauche, le filtre de la diapo 24, { &quot;notes.0.note&quot;: { $gt: &quot;$notes.1.note&quot; } }, compare une valeur du document (la première note, 5) à une constante écrite dans la requête, le texte &quot;$notes.1.note&quot; : faux, le film est écarté. À droite, { $expr: { $gt: [A, B] } } compare deux valeurs du même document : A, la première note (5), et B, la dernière (2) ; 5 > 2, vrai, le film est retenu." style="display:block; width:88%; margin:0 auto;">
 
 <div class="dense">
 
@@ -1354,9 +1357,19 @@ db.films.find(
 
 </div>
 
-<div class="warn" style="font-size: 0.74em;">
+<style scoped>
+.warn pre { margin: 0.2em 0 0; font-size: 1.05em; }
+.warn p { margin: 0; }
+</style>
 
-**Piège** : pas d'indice dans un chemin d'**expression**. `"$notes.0.note"` y vaut `[]`, sans erreur : pour un élément, `$arrayElemAt` (`0` le premier, `-1` le dernier).
+<div class="warn" style="font-size: 0.74em; padding-top: 0.4em; padding-bottom: 0.4em;">
+
+**Piège** : pas d'indice dans un chemin d'**expression**. Pour un élément, `$arrayElemAt` (`0` le premier, `-1` le dernier).
+
+```js
+"$notes.0.note"                        // [], sans erreur
+{ $arrayElemAt: ["$notes.note", 0] }   // 5, pour La Haine
+```
 
 </div>
 
@@ -1380,6 +1393,7 @@ Le coût : $expr se calcule document par document et profite rarement d'un index
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.7em; margin: 0; }
+.predire table { font-size: 0.8em; }
 td:nth-child(2), td:nth-child(3) { text-align: center; }
 .predire td:nth-child(2) { text-align: left; }
 .predire td:nth-child(3) { font-weight: bold; color: #c0392b; }
@@ -1618,12 +1632,27 @@ db.films.aggregate([
 </div>
 </div>
 
-<p class="etiquette" style="margin-top: 0.6rem;">Second regroupement, par source : deux écritures. Que rend chacune ?</p>
+<p class="etiquette" style="margin-top: 0.6rem;">Second regroupement, par source : quelle clé ? Que rend chacune ?</p>
 
-| Étape ajoutée | Prédiction |
+<div class="cols" style="grid-template-columns: 1.5fr 1fr; align-items: center;">
+<div>
+
+```js
+{ $group: { _id: /* ? */,
+            nb_annees: { $sum: 1 },
+            meilleure: { $max: "$moyenne" } } }
+```
+
+</div>
+<div>
+
+| `_id` | Prédiction |
 |---|---|
-| `{ $group: { _id: "$source", nb_annees: { $sum: 1 }, meilleure: { $max: "$moyenne" } } }` | ? |
-| `{ $group: { _id: "$_id.source", nb_annees: { $sum: 1 }, meilleure: { $max: "$moyenne" } } }` | ? |
+| `"$source"` | ? |
+| `"$_id.source"` | ? |
+
+</div>
+</div>
 
 <!--
 (30 s)
@@ -1780,7 +1809,7 @@ Le besoin d'abord, avec le résultat attendu (exemple de l'énoncé) : 4 films, 
                       output: { rang: { $rank: {} } } } }
 ```
 
-<p class="petit">Les 4 films ressortent, avec tous leurs champs et <code>rang</code>. Deux ex aequo ont le même rang, puis un rang est sauté (<a href="#ancre-annexe-rangs">en annexe</a> : <code>&#36;denseRank</code>).</p>
+<p class="petit">Les 4 films ressortent, avec tous leurs champs et <code>rang</code>. Deux ex aequo ont le même rang, puis un rang est sauté (<a href="#ancre-annexe-rangs" style="white-space: nowrap;">en annexe</a> : <code>&#36;denseRank</code>).</p>
 
 <!--
 (1 min)
@@ -1865,44 +1894,24 @@ Le lien avec la question 5 : la même étape, $setWindowFields, mais sans partit
 ## Notes par mois : regrouper avec `$dateTrunc`
 
 <style scoped>
-.g2 { gap: 0.8rem; align-items: stretch; font-size: 0.85em; }
-.g2 > div { margin: 0; }
-.carte pre { margin: 0.3em 0 0; font-size: 0.92em; }
-.carte p { margin: 0.4em 0 0; font-size: 0.85em; }
+.carte pre { margin: 0.3em 0 0; font-size: 0.95em; }
+.warn p, .carte p { margin: 0.3em 0 0; }
 </style>
 
-<div class="box" style="margin-top: 0; font-size: 0.8em;">
+<div class="box" style="margin-top: 0; font-size: 0.8em; padding-top: 0.5em; padding-bottom: 0.5em;">
 
-**Ce qu'on veut** : après le fil des sorties, le fil des **notes**, mois par mois. C'est un regroupement, comme à la question 4, mais sa clé doit être **le mois** de la date, pas la date.
+**Ce qu'on veut** : le nombre de notes chaque mois. Regroupées sur la date exacte, les notes forment **5 groupes d'une note** : deux notes de janvier, deux jours différents, deux groupes. Il faut regrouper sur **le mois**.
 
 </div>
 
-<div class="g2" style="margin-top: 0.5rem;">
-<div class="carte rouge">
-<b class="t">❌ Sur la date exacte : 5 groupes d'une note</b>
+<div class="carte vert" style="margin-top: 0.5rem; font-size: 0.85em;">
+<b class="t">✅ <code>&#36;dateTrunc</code> ramène chaque date au 1<sup>er</sup> de son mois : un groupe par mois</b>
 
 ```js
-{ $unwind: "$notes" },                        // 4 → 5
-{ $group: { _id: "$notes.date",               // 5 → 5
+{ $unwind: "$notes" },                            // 4 → 5
+{ $group: { _id: { $dateTrunc:                    // 5 → 4
+              { date: "$notes.date", unit: "month" } },
             nb: { $sum: 1 } } },
-{ $sort: { _id: 1 } }
-// { _id: ISODate('2026-01-14T00:00:00.000Z'), nb: 1 }
-// { _id: ISODate('2026-01-28T00:00:00.000Z'), nb: 1 }
-// { _id: ISODate('2026-02-09T00:00:00.000Z'), nb: 1 }
-// { _id: ISODate('2026-03-02T00:00:00.000Z'), nb: 1 }
-// { _id: ISODate('2026-04-20T00:00:00.000Z'), nb: 1 }
-```
-
-<p>Deux notes de janvier, deux jours différents : deux groupes.</p>
-</div>
-<div class="carte vert">
-<b class="t">✅ <code>&#36;dateTrunc</code> : un groupe par mois</b>
-
-```js
-{ $unwind: "$notes" },                        // 4 → 5
-{ $group: { _id: { $dateTrunc:                // 5 → 4
-    { date: "$notes.date", unit: "month" } },
-    nb: { $sum: 1 } } },
 { $sort: { _id: 1 } }
 // { _id: ISODate('2026-01-01T00:00:00.000Z'), nb: 2 }
 // { _id: ISODate('2026-02-01T00:00:00.000Z'), nb: 1 }
@@ -1910,8 +1919,6 @@ Le lien avec la question 5 : la même étape, $setWindowFields, mais sans partit
 // { _id: ISODate('2026-04-01T00:00:00.000Z'), nb: 1 }
 ```
 
-<p>Chaque date est ramenée au <b>1<sup>er</sup> de son mois</b> : 14/01 et 28/01 donnent 01/01.</p>
-</div>
 </div>
 
 <!--
@@ -1919,7 +1926,7 @@ Le lien avec la question 5 : la même étape, $setWindowFields, mais sans partit
 
 Le lien avec la question 6 : après le fil des sorties, le fil des notes. Et avec la question 4 : c'est un $group, mais sur une clé calculée. Le besoin : combien de notes chaque mois ?
 
-À gauche, le réflexe : un $group sur la date exacte donne un groupe par jour, 5 groupes d'une note. À droite, $dateTrunc calcule, pour chaque note, le premier jour de son mois (unit: "month" ; aussi "week", "year"...), et devient la clé du $group : un groupe par mois. Les deux résultats ont été obtenus sur MongoDB 9.0.4.
+En haut, le réflexe : un $group sur la date exacte donne un groupe par jour, 5 groupes d'une note ; avec $unwind avant et { $sort: { _id: 1 } } après, MongoDB 9.0.4 renvoie { _id: ISODate('2026-01-14T00:00:00.000Z'), nb: 1 }, puis 2026-01-28, 2026-02-09, 2026-03-02 et 2026-04-20, chacun nb: 1. En bas, $dateTrunc calcule, pour chaque note, le premier jour de son mois (unit: "month" ; aussi "week", "year"...), et devient la clé du $group : un groupe par mois. Les deux résultats ont été obtenus sur MongoDB 9.0.4.
 
 L'exercice 6 a besoin de $dateTrunc et d'une fenêtre, sur une autre question : ne pas en dire plus, et ne pas assembler les deux briques devant la salle.
 -->
@@ -2123,16 +2130,17 @@ Règles en annexe : une tranche vide n'apparaît pas ; sans default, un document
 
 <p class="etiquette" style="margin-top: 0.4rem; margin-bottom: 0;">Avec <code>&#36;facet</code> : un sous-pipeline par résumé, un seul document en sortie</p>
 
-<img src="assets/schemas/s3-facet.svg" alt="Mécanisme de $facet sur les 4 films. Le $facet donne une copie des 4 films à chacune de ses deux facettes. par_annee applique $group par année puis $sort ; plus_long applique $sort par durée décroissante, $limit 1, puis $project du titre. En sortie, un seul document, un champ par facette, chacun un tableau : par_annee vaut [ { _id: 1995, nb: 1 }, { _id: 2000, nb: 1 }, { _id: 2001, nb: 2 } ] et plus_long vaut [ { titre: 'Le Voyage de Chihiro' } ]." style="display:block; width:88%; margin:0 auto;">
+<img src="assets/schemas/s3-facet.svg" alt="Mécanisme de $facet sur les 4 films. Le $facet donne une copie des 4 films à chacune de ses deux facettes. par_annee applique $group par année puis $sort ; plus_long applique $sort par durée décroissante, $limit 1, puis $project du titre. En sortie, un seul document, un champ par facette, chacun un tableau : par_annee vaut [ { _id: 1995, nb: 1 }, { _id: 2000, nb: 1 }, { _id: 2001, nb: 2 } ] et plus_long vaut [ { titre: 'Le Voyage de Chihiro' } ]." style="display:block; width:82%; margin:0 auto;">
 
 <div class="dense">
 
 ```js
 db.films.aggregate([ { $facet: {
-    par_annee: [ { $group: { _id: "$annee", nb: { $sum: 1 } } }, { $sort: { _id: 1 } } ],
-    plus_long: [ { $sort: { duree: -1 } }, { $limit: 1 }, { $project: { _id: 0, titre: 1 } } ] } } ])
-// { par_annee: [ { _id: 1995, nb: 1 }, { _id: 2000, nb: 1 }, { _id: 2001, nb: 2 } ],
-//   plus_long: [ { titre: 'Le Voyage de Chihiro' } ] }
+    par_annee: [ { $group: { _id: "$annee", nb: { $sum: 1 } } },
+                 { $sort: { _id: 1 } } ],
+    plus_long: [ { $sort: { duree: -1 } }, { $limit: 1 },
+                 { $project: { _id: 0, titre: 1 } } ] } } ])
+// le document du schéma, à droite
 ```
 
 </div>
@@ -2201,7 +2209,7 @@ Même titre que la partie 4 de l'énoncé (ex. 10 à 12) : explain() et règle E
 
 <p class="petit" style="margin: 0 0 0.2rem; font-size: 0.8em;">🗽 Sur 4 films, rien n'est lent. Pour cette diapo seulement, on mesure sur les données du TP : les <b>25 359 restaurants de New York</b>, dont 2 338 dans le Bronx. Retour aux films ensuite.</p>
 
-<img src="assets/schemas/s3-explain.svg" alt="Extraits de db.restaurants.find({ borough: &quot;Bronx&quot; }).explain(&quot;executionStats&quot;). Sans index, winningPlan n'a qu'une étape, COLLSCAN ; nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 : 23 021 documents lus pour rien. Avec l'index { borough: 1 }, winningPlan a pour étape FETCH, dont l'entrée (inputStage) est IXSCAN sur l'index borough_1, exécutée en premier ; nReturned 2338, totalKeysExamined 2338, totalDocsExamined 2338 : aucun document lu pour rien." style="display:block; width:88%; margin:0 auto;">
+<img src="assets/schemas/s3-explain.svg" alt="Extraits de db.restaurants.find({ borough: &quot;Bronx&quot; }).explain(&quot;executionStats&quot;). Sans index, winningPlan n'a qu'une étape, COLLSCAN ; nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 : 23 021 documents lus pour rien. Avec l'index { borough: 1 }, winningPlan a pour étape FETCH, dont l'entrée (inputStage) est IXSCAN sur l'index borough_1, exécutée en premier ; nReturned 2338, totalKeysExamined 2338, totalDocsExamined 2338 : aucun document lu pour rien." style="display:block; width:84%; margin:0 auto;">
 
 <div class="dense">
 
@@ -2217,17 +2225,10 @@ db.restaurants.find({ borough: "Bronx" }).explain("executionStats")   // avec l'
 .g2 > div { padding-top: 0.4em; padding-bottom: 0.4em; margin: 0; }
 </style>
 
-<div class="g2" style="align-items: stretch; font-size: 0.8em; margin-top: 0.3rem;">
-<div class="box">
+<div class="box" style="font-size: 0.8em; margin-top: 0.4rem;">
 
 Un **index** : les valeurs du champ, **triées**, chacune avec l'adresse de son document. `IXSCAN` parcourt l'index, `FETCH` lit les documents pointés.
 
-</div>
-<div class="warn">
-
-Un index coûte de la place et du travail à chaque écriture. Il **reste** d'un exercice à l'autre : `getIndexes()`, `dropIndexes()`.
-
-</div>
 </div>
 
 <!--
@@ -2237,7 +2238,7 @@ Ici les vraies données, comme dans l'énoncé (Exemple C du playground) : sur 4
 
 "executionStats" exécute la requête et compte ; explain() seul ne donne que le plan (vérifié : pas de champ executionStats). Lire le plan de l'intérieur vers l'extérieur : l'étape la plus imbriquée (inputStage) s'exécute en premier. executionTimeMillis varie d'une exécution à l'autre ; les compteurs, non.
 
-Le mécanisme, dessiné sur les films (COLLSCAN contre IXSCAN puis FETCH), est en annexe. createIndex({ borough: 1 }) correspond à CREATE INDEX en SQL. Exemple D du playground : getIndexes() et dropIndexes() ; un index de l'exercice 10 changerait le plan de l'exercice 11. Le correcteur automatique part toujours d'une base sans index. L'exercice 10 demande l'un de ces compteurs (executionStats.totalDocsExamined).
+Le mécanisme, dessiné sur les films (COLLSCAN contre IXSCAN puis FETCH), est en annexe. createIndex({ borough: 1 }) correspond à CREATE INDEX en SQL. À dire à l'oral : un index coûte de la place et du travail à chaque écriture, et il reste d'un exercice à l'autre. Exemple D du playground : getIndexes() et dropIndexes() ; un index de l'exercice 10 changerait le plan de l'exercice 11. Le correcteur automatique part toujours d'une base sans index. L'exercice 10 demande l'un de ces compteurs (executionStats.totalDocsExamined).
 -->
 
 ---
@@ -2250,7 +2251,7 @@ Le mécanisme, dessiné sur les films (COLLSCAN contre IXSCAN puis FETCH), est e
 .cols { align-items: stretch; }
 .cols pre { margin: 0 0 0.5rem; }
 .cols p.etiquette { margin-top: 0; }
-table { display: table; width: 100%; font-size: 0.78em; margin: 0; }
+table { display: table; width: 100%; font-size: 0.74em; margin: 0; }
 th, td { white-space: nowrap; }
 .cols td, .cols th { padding-top: 0.45em; padding-bottom: 0.45em; }
 .predire td:nth-child(2) { text-align: center; font-weight: bold; }
@@ -2359,7 +2360,7 @@ C'est la question posée par l'exercice 10 : pourquoi le nombre de documents exa
 
 </div>
 
-<img src="assets/schemas/s3-esr.svg" alt="L'index composé { annee: 1, titre: 1 } range ses clés par annee, puis par titre à annee égale : (1995, La Haine), (2000, Les Glaneurs et la Glaneuse), (2001, Amélie Poulain), (2001, Le Voyage de Chihiro). À gauche, une égalité, find({ annee: 2001 }).sort({ titre: 1 }) : les clés 2001 forment un seul bloc, déjà trié par titre ; plan FETCH ← IXSCAN, pas de tri. À droite, un intervalle, find({ annee: { $gte: 2000 } }).sort({ titre: 1 }) : deux blocs, 2000 puis 2001, chacun trié à part ; l'ordre de lecture n'est pas l'ordre des titres ; plan FETCH ← SORT ← IXSCAN, un tri en mémoire." style="display:block; width:93%; margin:0.2rem auto 0;">
+<img src="assets/schemas/s3-esr.svg" alt="L'index composé { annee: 1, titre: 1 } range ses clés par annee, puis par titre à annee égale : (1995, La Haine), (2000, Les Glaneurs et la Glaneuse), (2001, Amélie Poulain), (2001, Le Voyage de Chihiro). À gauche, une égalité, find({ annee: 2001 }).sort({ titre: 1 }) : les clés 2001 forment un seul bloc, déjà trié par titre ; plan FETCH ← IXSCAN, pas de tri. À droite, un intervalle, find({ annee: { $gte: 2000 } }).sort({ titre: 1 }) : deux blocs, 2000 puis 2001, chacun trié à part ; l'ordre de lecture n'est pas l'ordre des titres ; plan FETCH ← SORT ← IXSCAN, un tri en mémoire." style="display:block; width:88%; margin:0.2rem auto 0;">
 
 <div class="bandeau" style="margin-top: 0.4rem; font-size: 0.8em; padding-top: 0.5em; padding-bottom: 0.5em;">
 
@@ -2435,7 +2436,7 @@ memLimit vaut 104857600 octets dans l'étape SORT ; au-delà, le tri passe par l
 
 </div>
 
-<img src="assets/schemas/s3-couverte.svg" alt="Avec l'index { annee: 1, titre: 1, duree: 1 }, la requête find({ annee: 2001, duree: { $gt: 100 } }, projection).sort({ titre: 1 }) lit la clé (2001, Amélie Poulain, 122). À gauche, projection { _id: 0, titre: 1, duree: 1 } : titre et duree sont pris dans la clé, le résultat se construit sans document ; plan PROJECTION_COVERED ← IXSCAN, totalDocsExamined 0. À droite, projection { titre: 1, duree: 1 } : _id, projeté par défaut, est absent de la clé ; MongoDB lit le document (FETCH) pour le prendre ; plan PROJECTION_SIMPLE ← FETCH ← IXSCAN, totalDocsExamined 2." style="display:block; width:90%; margin:0.3rem auto 0;">
+<img src="assets/schemas/s3-couverte.svg" alt="Avec l'index { annee: 1, titre: 1, duree: 1 }, la requête find({ annee: 2001, duree: { $gt: 100 } }, projection).sort({ titre: 1 }) lit la clé (2001, Amélie Poulain, 122). À gauche, projection { _id: 0, titre: 1, duree: 1 } : titre et duree sont pris dans la clé, le résultat se construit sans document ; plan PROJECTION_COVERED ← IXSCAN, totalDocsExamined 0. À droite, projection { titre: 1, duree: 1 } : _id, projeté par défaut, est absent de la clé ; MongoDB lit le document (FETCH) pour le prendre ; plan PROJECTION_SIMPLE ← FETCH ← IXSCAN, totalDocsExamined 2." style="display:block; width:86%; margin:0.3rem auto 0;">
 
 <div class="g2">
 <div class="carte vert">
@@ -2510,7 +2511,7 @@ Fin du premier temps : enchaîner sur les deux diapos « À vous », puis lancer
 
 ## Au TP : les mêmes questions, sur les restaurants de New York
 
-<div style="margin-top: 0.4rem;">
+<div style="margin-top: 0;">
 
 <img src="assets/schemas/s3-donnees.svg" alt="Les trois collections de la base tp2. restaurants, 25 359 documents : address, document imbriqué qui contient coord (longitude, latitude) ; borough ; cuisine ; grades, tableau de documents date, grade, score ; name. neighborhoods, 195 documents : geometry, un Polygon GeoJSON, et name. boroughs, 5 documents : nom et population. Le champ borough des restaurants correspond au champ nom de boroughs ($lookup) ; les coordonnées d'un restaurant tombent dans la geometry d'un quartier ($geoWithin)." style="display:block; width:100%; margin:0.8rem auto 0 auto;">
 
@@ -2537,7 +2538,7 @@ Fin du premier temps : enchaîner sur les deux diapos « À vous », puis lancer
 </div>
 </div>
 
-<div class="box" style="margin-top: 0.8rem; font-size: 0.85em;"><b>Des données réelles</b>, avec leurs défauts : les repérer fait partie du travail.</div>
+<div class="box" style="margin-top: 0.6rem; font-size: 0.85em; padding-top: 0.4em; padding-bottom: 0.4em;"><b>Des données réelles</b>, avec leurs défauts : les repérer fait partie du travail.</div>
 
 <!--
 (45 s)
@@ -2667,7 +2668,7 @@ Partie 6 : où regarder, et ce que dit le message.
 <div class="carte">
 <b class="t">🧪 Vos essais</b>
 
-Dans `essais.mongodb.js`, sur les films. **Jamais sous un `// Votre réponse :`.**
+Dans `essais.mongodb.js`, sur les films. **Jamais sous un <code style="white-space: nowrap;">// Votre réponse :</code>.**
 
 </div>
 </div>
@@ -3010,7 +3011,7 @@ config.routes.get("/api/films/{titre}", ctx -> {               // GET /api/films
 
 <div class="box" style="font-size: 0.8em; margin-top: 0.6rem;">
 
-❓ **À vous de prédire** : quel statut, et quel corps, pour `/api/films` sans paramètre ? pour `/api/films?duree_min=long` ? pour `/api/films/Titanic` ?
+❓ **À vous de prédire** : quel statut, et quel corps, pour <code style="white-space: nowrap;">/api/films</code> sans paramètre ? pour <code style="white-space: nowrap;">/api/films?duree_min=long</code> ? pour <code style="white-space: nowrap;">/api/films/Titanic</code> ?
 
 </div>
 

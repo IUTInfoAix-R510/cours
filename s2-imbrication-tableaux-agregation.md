@@ -1033,7 +1033,7 @@ Le fil du second temps : une seule question (la température moyenne de chaque p
 
 ## Cinq capteurs, une journée, une question
 
-<div class="dense">
+<div>
 
 ```js
 { _id: "C1", piece: "Salon",   etage: 0, type: "temperature",
@@ -1048,8 +1048,8 @@ Le fil du second temps : une seule question (la température moyenne de chaque p
 
 </div>
 
-<div class="cols" style="align-items: stretch;">
-<div class="petit">
+<div class="cols" style="align-items: stretch; margin-top: 1rem; font-size: 1.1em;">
+<div>
 
 - Séance 1 : la **dernière** mesure ; ici, **une journée**, embarquée.
 - → TP3 : un document par capteur **et par jour** (Bucket).
@@ -1315,10 +1315,9 @@ db.capteurs.aggregate([
 
 <div class="petit">
 
-- **Un document par élément** ; les autres champs sont recopiés, `_id` compris.
-- Dans chaque document, `"$mesures.v"` vaut **un seul nombre** (19.5), plus un tableau.
-- Le Salon : **4 documents**, 4 nombres.
-- En SQL : une jointure, une ligne par mesure.
+- **Un document par élément**, les autres champs recopiés.
+- Le Salon : **4 documents**, chacun avec **un seul nombre**.
+- En SQL : une ligne par mesure.
 
 </div>
 
@@ -1364,13 +1363,13 @@ Renvoi : ex. 60, 63 et 64 (« il faut d'abord un document par couple... »).
 <div class="petit">
 
 - Le Salon reçoit **4 documents**, donc 4 nombres : (19.5 + 21 + 22.5 + 20) / 4 = **20.75**.
-- Le même `$sum: 1` compte maintenant les **mesures** : `nb: 4` pour le Salon, contre `nb_capteurs: 2` avant `$unwind`.
-- Les groupes sortent toujours dans un ordre **quelconque**.
+- `nb` compte maintenant les **mesures** : 4 pour le Salon (2 capteurs avant `$unwind`).
+- Les groupes sortent dans un ordre **quelconque**.
 
 </div>
 </div>
 
-<img src="assets/schemas/s2-group.svg" alt="$group : les 9 documents issus de $unwind sont rangés par pièce. Salon reçoit 19.5, 21, 22.5 et 20 ; Cuisine 18 et 23 ; Chambre 17, 17.5 et 18. Chaque groupe donne un document : Salon moyenne 20.75, nb 4 ; Cuisine moyenne 20.5, nb 2 ; Chambre moyenne 17.5, nb 3." style="display: block; margin: 0.3em auto 0; width: 90%;">
+<img src="assets/schemas/s2-group.svg" alt="$group : les 9 documents issus de $unwind sont rangés par pièce. Salon reçoit 19.5, 21, 22.5 et 20 ; Cuisine 18 et 23 ; Chambre 17, 17.5 et 18. Chaque groupe donne un document : Salon moyenne 20.75, nb 4 ; Cuisine moyenne 20.5, nb 2 ; Chambre moyenne 17.5, nb 3." style="display: block; margin: 0.2em auto 0; width: 84%;">
 
 <!--
 (1 min 15)
@@ -1428,7 +1427,11 @@ table th, table td { padding: 0.2em 0.8em; }
 <div class="g2" style="margin-top: 0.6rem; align-items: stretch; font-size: 0.84em;">
 <div class="box">
 
-Hors de `_id`, chaque champ de `$group` **réduit le groupe à une seule valeur** : c'est un accumulateur. Ici, toutes valent 0 : `$first`, la première, suffit.
+Hors de `_id`, chaque champ de `$group` **réduit le groupe à une seule valeur** : c'est un **accumulateur**. Ici, les 4 étages valent 0 : la première valeur suffit.
+
+```js
+etage: { $first: "$etage" }   // 0, 0, 0, 0 → 0
+```
 
 </div>
 <div class="box">
@@ -1719,7 +1722,7 @@ Renvoi : ex. 64 (« le seuil porte sur les groupes »). Ne pas en dire plus.
 
 ## Par document ou par groupe ?
 
-<div class="cols" style="align-items: start;">
+<div class="cols" style="align-items: start; grid-template-columns: 1.12fr 1fr;">
 <div class="dense">
 
 **Par capteur : `$project`**, 4 → 4
@@ -1740,7 +1743,7 @@ db.capteurs.aggregate([
 </div>
 <div class="dense">
 
-**Par pièce : `$unwind`, puis `$group`**, 4 → 9 → 3
+**Par pièce : `$unwind` + `$group`**, 4 → 9 → 3
 
 ```js
 db.capteurs.aggregate([
