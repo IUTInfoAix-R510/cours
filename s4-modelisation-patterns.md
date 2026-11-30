@@ -1130,6 +1130,7 @@ Vérifié sur MongoDB 9.0.4 : les deux résultats affichés (mis en forme sur mo
 ## Dans quel jour tombe chaque écoute ?
 
 <style scoped>
+pre { font-size: 0.88em !important; }
 table { display: table; width: 100%; font-size: 0.8em; }
 </style>
 

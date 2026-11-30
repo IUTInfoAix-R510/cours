@@ -2875,11 +2875,15 @@ table { display: table; width: 100%; font-size: 0.74em; }
 <div>
 
 ```js
-const centre = db.zones.findOne({ nom: "Centre" }).contour       // une zone, lue dans zones
-db.lieux.find({ position: { $geoWithin: { $geometry: centre } } }, { _id: 0, nom: 1 })
+// une zone, lue dans zones
+const centre = db.zones.findOne({ nom: "Centre" }).contour
+db.lieux.find({ position: { $geoWithin: { $geometry: centre } } },
+              { _id: 0, nom: 1 })
 // [ { nom: 'Mairie' } ]
-const gare = db.lieux.findOne({ nom: "Gare" }).position          // un point, lu dans lieux
-db.zones.find({ contour: { $geoIntersects: { $geometry: gare } } }, { _id: 0, nom: 1 })
+// un point, lu dans lieux
+const gare = db.lieux.findOne({ nom: "Gare" }).position
+db.zones.find({ contour: { $geoIntersects: { $geometry: gare } } },
+              { _id: 0, nom: 1 })
 // []
 ```
 

@@ -594,6 +594,7 @@ Les deux se valent ; on peut les mélanger dans un même pipeline. Pour une expr
 ## Le précalcul : que contient `stats_realisateurs` ?
 
 <style scoped>
+pre { font-size: 0.82em !important; }
 .g3 { gap: 0.8em; align-items: stretch; }
 .carte { font-size: 0.78em; text-align: center; }
 </style>
@@ -601,12 +602,15 @@ Les deux se valent ; on peut les mélanger dans un même pipeline. Pour une expr
 <div>
 
 ```java
-films.aggregate(List.of(                          // stats_realisateurs n'existe pas encore
+// stats_realisateurs n'existe pas encore
+films.aggregate(List.of(
         Aggregates.unwind("$notes"),
         Aggregates.group("$realisateur",
-                Accumulators.avg("moyenne", "$notes.note"), Accumulators.sum("nombre", 1)),
+                Accumulators.avg("moyenne", "$notes.note"),
+                Accumulators.sum("nombre", 1)),
         Aggregates.merge("stats_realisateurs")));
-System.out.println(base.getCollection("stats_realisateurs").countDocuments());
+System.out.println(base.getCollection("stats_realisateurs")
+        .countDocuments());
 ```
 
 </div>
