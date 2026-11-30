@@ -5,7 +5,7 @@
   <text x="400" y="24" font-size="19" font-weight="bold" fill="#555" text-anchor="middle">2. qui l'aime ?</text>
   <text x="720" y="24" font-size="19" font-weight="bold" fill="#555" text-anchor="middle">3. quoi d'autre ?</text>
   <text x="1020" y="24" font-size="19" font-weight="bold" fill="#555" text-anchor="middle">4. compter</text>
-  <rect x="20" y="125" width="140" height="50" rx="25.0" fill="#fff8e1" stroke="#e8a838" stroke-width="2.5"/>
+  <rect x="20" y="125" width="140" height="50" rx="25.0" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="90" y="156.65" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Archipel</text>
   <rect x="345" y="47" width="110" height="46" rx="23.0" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="400" y="76.65" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Ana</text>
@@ -16,9 +16,9 @@
   <rect x="345" y="207" width="110" height="46" rx="23.0" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="400" y="236.65" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Elif</text>
   <line x1="341" y1="214.774" x2="167" y2="169.871" stroke="#6b8299" stroke-width="3" marker-end="url(#fl-c2)"/>
-  <rect x="650" y="65" width="140" height="50" rx="25.0" fill="#fff8e1" stroke="#e8a838" stroke-width="2.5"/>
+  <rect x="650" y="65" width="140" height="50" rx="25.0" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="720" y="96.65" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Comète</text>
-  <rect x="640" y="185" width="160" height="50" rx="25.0" fill="#fff8e1" stroke="#e8a838" stroke-width="2.5"/>
+  <rect x="640" y="185" width="160" height="50" rx="25.0" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="720" y="216.65" font-size="19" font-weight="bold" fill="#333" text-anchor="middle">Marée haute</text>
   <line x1="459" y1="73.6875" x2="643" y2="85.1875" stroke="#6b8299" stroke-width="3" marker-end="url(#fl-c2)"/>
   <line x1="459" y1="161.062" x2="633" y2="193.688" stroke="#6b8299" stroke-width="3" marker-end="url(#fl-c2)"/>

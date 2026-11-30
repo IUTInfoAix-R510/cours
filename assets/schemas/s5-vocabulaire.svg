@@ -6,8 +6,8 @@
   <text x="116" y="77" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">:Personne</text>
   <text x="66" y="125" font-size="19" font-family="monospace" fill="#333">nom: 'Ana'</text>
   <text x="66" y="158" font-size="19" font-family="monospace" fill="#333">ville: 'Aix'</text>
-  <rect x="820" y="70" width="320" height="120" rx="18" fill="#fff8e1" stroke="#e8a838" stroke-width="2.5"/>
-  <rect x="836" y="56" width="70" height="30" rx="15" fill="#9a6400" stroke="#9a6400" stroke-width="2"/>
+  <rect x="820" y="70" width="320" height="120" rx="18" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
+  <rect x="836" y="56" width="70" height="30" rx="15" fill="#2f6db0" stroke="#2f6db0" stroke-width="2"/>
   <text x="871" y="77" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">:Jeu</text>
   <text x="846" y="125" font-size="19" font-family="monospace" fill="#333">titre: 'Archipel'</text>
   <text x="846" y="158" font-size="19" font-family="monospace" fill="#333">joueurs: 4</text>

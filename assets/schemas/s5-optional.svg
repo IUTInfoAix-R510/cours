@@ -16,7 +16,7 @@
   <rect x="382" y="90" width="174" height="36" rx="18" fill="#eaf2fb" stroke="#4a90d9" stroke-width="1.5"/>
   <text x="469" y="115" font-size="18" fill="#333" text-anchor="middle">Farah ← Elif</text>
   <text x="14" y="180" font-size="18" font-weight="bold" fill="#c0392b">Ana, que personne ne suit, disparaît.</text>
-  <rect x="590" y="0" width="570" height="194" rx="8" fill="#fffaf2" stroke="#b8c4cf" stroke-width="2"/>
+  <rect x="590" y="0" width="570" height="194" rx="8" fill="#f7fafd" stroke="#b8c4cf" stroke-width="2"/>
   <text x="604" y="28" font-size="19" font-weight="bold" fill="#333">OPTIONAL MATCH : comme un LEFT JOIN</text>
   <rect x="604" y="44" width="174" height="36" rx="18" fill="#eaf2fb" stroke="#4a90d9" stroke-width="1.5"/>
   <text x="691" y="69" font-size="18" fill="#333" text-anchor="middle">Bilal ← Ana</text>
@@ -30,7 +30,7 @@
   <text x="875" y="115" font-size="18" fill="#333" text-anchor="middle">Elif ← Dario</text>
   <rect x="972" y="90" width="174" height="36" rx="18" fill="#eaf2fb" stroke="#4a90d9" stroke-width="1.5"/>
   <text x="1059" y="115" font-size="18" fill="#333" text-anchor="middle">Farah ← Elif</text>
-  <rect x="604" y="136" width="174" height="36" rx="18" fill="#fff8e1" stroke="#9a6400" stroke-width="2.5"/>
+  <rect x="604" y="136" width="174" height="36" rx="18" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
   <text x="691" y="161" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">Ana ← null</text>
   <text x="970" y="160" font-size="18" font-weight="bold" font-family="monospace" fill="#00684a">count(a) : 0</text>
   <text x="970" y="184" font-size="18" font-weight="bold" font-family="monospace" fill="#c0392b">count(*) : 1</text>

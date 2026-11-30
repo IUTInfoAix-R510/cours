@@ -7,20 +7,20 @@
   <rect x="0" y="96" width="525" height="78" rx="8" fill="#f0f4f8" stroke="#b8c4cf" stroke-width="2"/>
   <text x="10" y="125" font-size="18" font-weight="bold" font-family="monospace" fill="#333">maintenance(developpeur_id, paquet_id, depuis)</text>
   <text x="10" y="157" font-size="18" font-family="monospace" fill="#555">(8, 12, '2026-07-19')</text>
-  <rect x="0" y="186" width="525" height="78" rx="8" fill="#e3f4ee" stroke="#13aa52" stroke-width="2"/>
+  <rect x="0" y="186" width="525" height="78" rx="8" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <text x="10" y="215" font-size="18" font-weight="bold" font-family="monospace" fill="#333">paquet(id, nom, …)</text>
   <text x="10" y="247" font-size="18" font-family="monospace" fill="#555">(12, 'rapporteur', …)</text>
-  <rect x="0" y="276" width="525" height="78" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+  <rect x="0" y="276" width="525" height="78" rx="8" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <text x="10" y="305" font-size="18" font-weight="bold" font-family="monospace" fill="#333">faille(code, gravite, publiee_le, paquet_id)</text>
   <text x="10" y="337" font-size="18" font-family="monospace" fill="#555">('FV-2026-0073', 'critique', '2026-03-01', 12)</text>
   <rect x="600" y="8" width="345" height="74" rx="14" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
   <text x="612" y="36" font-size="18" font-weight="bold" fill="#2f6db0">:Developpeur</text>
   <text x="612" y="66" font-size="18" font-family="monospace" fill="#333">{pseudo: 'nora-f', ville: …}</text>
-  <rect x="800" y="150" width="358" height="70" rx="14" fill="#e3f4ee" stroke="#13aa52" stroke-width="2.5"/>
-  <text x="812" y="178" font-size="18" font-weight="bold" fill="#00684a">:Paquet</text>
+  <rect x="800" y="150" width="358" height="70" rx="14" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
+  <text x="812" y="178" font-size="18" font-weight="bold" fill="#2f6db0">:Paquet</text>
   <text x="812" y="206" font-size="18" font-family="monospace" fill="#333">{nom: 'rapporteur', …}</text>
-  <rect x="600" y="268" width="400" height="94" rx="14" fill="#fdecea" stroke="#c0392b" stroke-width="2.5"/>
-  <text x="612" y="294" font-size="18" font-weight="bold" fill="#c0392b">:Faille</text>
+  <rect x="600" y="268" width="400" height="94" rx="14" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
+  <text x="612" y="294" font-size="18" font-weight="bold" fill="#2f6db0">:Faille</text>
   <text x="612" y="322" font-size="18" font-family="monospace" fill="#333">{code: 'FV-2026-0073', …,</text>
   <text x="612" y="348" font-size="18" font-family="monospace" fill="#333"> publiee_le: date('2026-03-01')}</text>
   <line x1="800" y1="84" x2="905" y2="144" stroke="#555" stroke-width="3" marker-end="url(#fl-noir)"/>

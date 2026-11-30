@@ -29,16 +29,16 @@
   <line x1="408" y1="267.31" x2="369" y2="283.448" stroke="#34495e" stroke-width="3" marker-end="url(#fl-c1)"/>
   <rect x="590" y="0" width="570" height="358" rx="8" fill="#fffaf2" stroke="#b8c4cf" stroke-width="2"/>
   <text x="606" y="32" font-size="19" font-weight="bold" font-family="monospace" fill="#3d5468">(:Personne)-[:AIME {note}]-&gt;(:Jeu)</text>
-  <rect x="706" y="48" width="104" height="58" rx="10" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
+  <rect x="706" y="48" width="104" height="58" rx="10" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <text x="758" y="72" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">Archipel</text>
   <text x="758" y="96" font-size="18" fill="#555" text-anchor="middle">4 joueurs</text>
-  <rect x="818" y="48" width="104" height="58" rx="10" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
+  <rect x="818" y="48" width="104" height="58" rx="10" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <text x="870" y="72" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">Comète</text>
   <text x="870" y="96" font-size="18" fill="#555" text-anchor="middle">2 joueurs</text>
-  <rect x="930" y="48" width="104" height="58" rx="10" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
+  <rect x="930" y="48" width="104" height="58" rx="10" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <text x="982" y="72" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">Marée haute</text>
   <text x="982" y="96" font-size="18" fill="#555" text-anchor="middle">5 joueurs</text>
-  <rect x="1042" y="48" width="104" height="58" rx="10" fill="#fff8e1" stroke="#e8a838" stroke-width="2"/>
+  <rect x="1042" y="48" width="104" height="58" rx="10" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
   <text x="1094" y="72" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">Sortilège</text>
   <text x="1094" y="96" font-size="18" fill="#555" text-anchor="middle">3 joueurs</text>
   <text x="606" y="142" font-size="19" font-weight="bold" fill="#2f6db0">Ana</text>
