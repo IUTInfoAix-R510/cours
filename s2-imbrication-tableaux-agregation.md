@@ -34,13 +34,13 @@ Question directrice de la séance : « Tout un livre tient dans un document : co
 
 Le point cours se fait en deux temps, comme le prévoit l'énoncé (questions de modélisation avant la partie 5, second temps avant la partie 7).
 
-Premier temps, en début de séance, 16 min 50 de diapos : diapos 2 à 6 (objectifs et médiathèque, 4 min 45), puis les questions de modélisation (5 minutes à deux, 3 minutes de mise en commun : 8 minutes hors minutage des diapos), puis la grille « que vise-t-on ? » et les parties 5 et 6 (diapos 7 à 22, 11 min 20) et « À retenir » (diapo 23, 45 s). La diapo 24 (« À vous ») lance le travail : 1 minute. Ce premier temps dure 25 min 50 en tout.
+Premier temps, en début de séance, 17 min 40 de diapos : diapos 2 à 6 (objectifs et médiathèque, 4 min 45), puis les questions de modélisation (5 minutes à deux, 3 minutes de mise en commun : 8 minutes hors minutage des diapos), puis la grille « que vise-t-on ? » et les parties 5 et 6 (diapos 7 à 22, 12 min 10) et « À retenir » (diapo 23, 45 s). La diapo 24 (« À vous ») lance le travail : 1 minute. Ce premier temps dure 26 min 40 en tout.
 
 Le fil du premier temps est la grille de la diapo 7 : quatre cibles (un champ d'un document imbriqué, un élément quelconque d'un tableau, un élément précis, deux documents), interrogées en partie 5 puis modifiées en partie 6, dans le même ordre. Chaque diapo des parties 5 et 6 porte son numéro de cible ; « À retenir » est la grille remplie.
 
 Second temps, quand la majorité du groupe attaque la partie 7 : diapos 25 à 41, 15 min 30, plus 10 s pour « Des questions ? » (diapo 42).
 
-Le cours seul dure 33 min 30 (somme des durées notées en tête de chaque diapo, « À vous » et « Des questions ? » compris), pour 42 diapos projetées. Si le temps manque : les diapos 12 et 15 (projeter) et 38 (variante B, une moyenne par capteur) se lisent vite, l'énoncé les reprend ; l'annexe (après les Crédits, 6 diapos, dont le pipeline document par document) n'est pas projetée.
+Le cours seul dure 34 min 20 (somme des durées notées en tête de chaque diapo, « À vous » et « Des questions ? » compris), pour 42 diapos projetées. Si le temps manque : les diapos 12 et 15 (projeter) et 38 (variante B, une moyenne par capteur) se lisent vite, l'énoncé les reprend ; l'annexe (après les Crédits, 6 diapos, dont le pipeline document par document) n'est pas projetée.
 
 Les exemples portent sur deux jeux de données, pas sur ceux du TP : les films de la séance 1, enrichis d'un document imbriqué (realisation) et d'un tableau de documents (seances), et cinq capteurs. Tout a été exécuté sur MongoDB 9.0.4, et les résultats affichés sont ceux obtenus. Le script qui recharge chaque jeu est dans les notes de la diapo qui le présente (diapos 9 et 26). Pour rejouer en direct, le coller dans essais.mongodb.js : les démos tournent dans une base à part, demo (use('demo')), que le correcteur automatique ne lit pas, et chaque script commence par vider sa collection : on peut le relancer avant chaque essai.
 -->
@@ -301,7 +301,7 @@ Comment atteindre un champ rangé **dans** un document imbriqué ou **dans** un 
 </div>
 
 <!--
-(10 s)
+(20 s)
 
 Même titre que la partie 5 de l'énoncé du TP1 (ex. 41 à 50). Cibles 1 à 3 de la grille.
 -->
@@ -345,7 +345,7 @@ td, th { padding: 0.15em 0.6em; }
 </div>
 
 <!--
-(45 s)
+(1 min)
 
 Les mêmes films qu'en séance 1, avec deux champs de plus : realisation, un document imbriqué, et seances, un tableau de documents. Les commentaires du code font le lien avec la médiathèque : mêmes formes, autres données. Toutes les démos des parties 5 et 6 portent sur ces films, jamais sur livres ou membres. Au TP2 (séance 3), la réalisation sortira du film pour devenir une référence vers une collection realisateurs.
 
@@ -404,7 +404,7 @@ db.films.find({ realisation: { pays: "Japon", nom: "Miyazaki" } })  // []
 
 </div>
 
-<img src="assets/schemas/s2-egalite-ou-champ.svg" alt="Lignes 1 à 3 : le filtre { realisation: { ... } } compare le document imbriqué entier du Voyage de Chihiro, nom: Miyazaki puis pays: Japon. Ligne 1, pays absent : pas de résultat. Ligne 2, identique : résultat. Ligne 3, ordre inversé : pas de résultat. Ligne 4 : realisation.nom ne teste que nom et ignore pays : un seul champ testé, presque toujours le bon choix." style="display:block; width:100%; max-height:280px; margin:0.3em auto 0 auto;">
+<img src="assets/schemas/s2-egalite-ou-champ.svg" alt="Lignes 1 à 3 : le filtre { realisation: { ... } } compare le document imbriqué entier du Voyage de Chihiro, nom: Miyazaki puis pays: Japon. Ligne 1, pays absent : pas de résultat. Ligne 2, identique : résultat. Ligne 3, ordre inversé : pas de résultat. Ligne 4 : realisation.nom ne teste que nom et ignore pays : un seul champ testé, presque toujours le bon choix." style="display:block; width:100%; max-height:300px; margin:0.3em auto 0 auto;">
 
 <!--
 (1 min)
@@ -546,7 +546,7 @@ db.films.find({ genres: ["fantastique", "animation"] })            // piège : [
 </div>
 
 <!--
-(1 min)
+(1 min 15)
 
 La règle des tableaux, en une phrase : une condition sur un tableau est vraie dès qu'un élément la vérifie. Ligne 1 : genres contient "animation". Ligne 2 : le chemin de la diapo précédente traverse seances ; Chihiro sort parce qu'une de ses trois séances est complète, Amélie Poulain aussi (sa séance en salle 1).
 
@@ -708,7 +708,7 @@ Comment changer **un** champ, **un** élément précis, et que coûte une donné
 </div>
 
 <!--
-(10 s)
+(20 s)
 
 Même titre que la partie 6 de l'énoncé du TP1 (ex. 51 à 59). Les mêmes cibles, dans le même ordre, cette fois pour écrire ; la cible 4 (deux documents) ferme la partie.
 -->
@@ -1052,11 +1052,11 @@ Dans <code>essais.mongodb.js</code>, base <code>demo</code> ou collection <code>
 <!--
 (1 min)
 
-Fin du premier temps (16 min 50 de diapos, plus les 8 minutes des questions de modélisation et cette minute : 25 min 50).
+Fin du premier temps (17 min 40 de diapos, plus les 8 minutes des questions de modélisation et cette minute : 26 min 40).
 
 Rappeler les trois rendus du TP1 : fin de séance 1, fin de séance 2, rendu final au plus tard le dimanche 6 décembre 2026 à 23 h 59. r510-rendre lance r510-verifier, puis rend ; trois rendus au plus pour tout le TP1. r510-sauver sauvegarde, il ne note pas : seul r510-rendre, qui pose le tag submit/…, déclenche la correction.
 
-Le minutage suppose le premier temps du point cours déjà fait (26 min). Reste : partie 5 (10 exercices), 55 min ; partie 6 (9 exercices, plus difficiles), 1 h ; le second temps du point cours (15 min 30) puis la partie 7 (8 exercices), 1 h 15 ; le rendu, 10 min. Le total fait 3 h 46 : il reste un quart d'heure de marge. En cas de retard, faire le deuxième rendu quand même, les exercices manquants iront au rendu final.
+Le minutage suppose le premier temps du point cours déjà fait (27 min). Reste : partie 5 (10 exercices), 55 min ; partie 6 (9 exercices, plus difficiles), 1 h ; le second temps du point cours (15 min 30) puis la partie 7 (8 exercices), 1 h 15 ; le rendu, 10 min. Le total fait 3 h 47 : il reste un quart d'heure de marge. En cas de retard, faire le deuxième rendu quand même, les exercices manquants iront au rendu final.
 
 Les assistants du codespace sont configurés en tuteurs : ils expliquent une notion (skill approfondir-une-notion : « explique-moi $elemMatch ») et mènent un quiz sur d'autres données que celles du TP (skill quiz-thematique), mais n'écrivent pas la réponse d'un exercice. Les trois invites de quiz sont à la fin de chaque partie de l'énoncé. Pour la partie 7, aller le plus loin possible seul avant de les solliciter.
 -->

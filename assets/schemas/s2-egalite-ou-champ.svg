@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 330" font-family="sans-serif" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 312" font-family="sans-serif" role="img" aria-labelledby="t">
   <title id="t">Lignes 1 à 3 : le filtre { realisation: { ... } } compare le document imbriqué entier du Voyage de Chihiro, nom: Miyazaki puis pays: Japon. Ligne 1, pays absent : pas de résultat. Ligne 2, identique : résultat. Ligne 3, ordre inversé : pas de résultat. Ligne 4 : realisation.nom ne teste que nom et ignore pays : un seul champ testé, presque toujours le bon choix.</title>
   <style>
     .c { font-size: 20px; fill: #333; font-family: monospace; }
@@ -12,7 +12,7 @@
   </style>
 
   <!-- ===== Panneau gauche : document entier ===== -->
-  <rect x="1" y="1" width="728" height="328" rx="10" fill="#fff8ec" stroke="#e8a838" stroke-width="2"/>
+  <rect x="1" y="1" width="728" height="310" rx="10" fill="#fff8ec" stroke="#e8a838" stroke-width="2"/>
   <text class="t" x="18" y="32" fill="#b06f00">Lignes 1 à 3 : <tspan font-family="monospace">{ realisation: { … } }</tspan></text>
 
   <text class="l" x="18" y="76" font-weight="bold">Chihiro</text>
@@ -47,7 +47,7 @@
   <text class="regle" x="18" y="300" fill="#b06f00">Document entier : mêmes champs, mêmes valeurs, même ordre</text>
 
   <!-- ===== Panneau droit : un seul champ ===== -->
-  <rect x="749" y="1" width="410" height="328" rx="10" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
+  <rect x="749" y="1" width="410" height="310" rx="10" fill="#e6f4ee" stroke="#13aa52" stroke-width="2"/>
   <text class="t" x="766" y="32" fill="#00684a">Ligne 4 : <tspan font-family="monospace">"realisation.nom"</tspan></text>
 
   <rect x="766" y="52" width="196" height="36" rx="6" fill="#ffffff" stroke="#13aa52" stroke-width="3"/>

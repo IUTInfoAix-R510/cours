@@ -1,43 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 560" font-family="sans-serif" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 500" font-family="sans-serif" role="img" aria-labelledby="t">
   <title id="t">Un des 26 documents de la collection livres : _id L06, titre Dune, annee 1965 ; auteurs, un tableau de documents, avec l'auteur A04, Frank Herbert ; categories, le tableau [ Science-Fiction ] ; serie, un document imbriqué { nom: Dune, tome: 1 } ; exemplaires, un tableau de documents : l'exemplaire L06-1, état Bon, disponible false, porte emprunt_actuel, un document imbriqué de troisième niveau avec membre_id M12, date_emprunt et date_retour_prevue ; l'exemplaire L06-2, état Neuf, disponible true, n'en a pas ; avis, un tableau de documents, dont celui du membre M01 avec la note 5. Un des 14 documents de la collection membres : _id M12, Tom Lambert ; emprunts, un tableau de documents, dont l'emprunt de l'exemplaire L06-1, titre Dune : le même emprunt que dans le livre.</title>
   <style>
-    .c { font-size: 16px; fill: #333; font-family: monospace; }
-    .h { font-size: 20px; font-weight: bold; fill: #00684a; }
-    .s { font-size: 17px; fill: #555; }
-    .tag { font-size: 17px; font-weight: bold; }
+    .c { font-size: 18px; fill: #333; font-family: monospace; }
+    .h { font-size: 21px; font-weight: bold; fill: #00684a; }
+    .s { font-size: 18px; fill: #555; }
+    .tag { font-size: 18px; font-weight: bold; }
   </style>
 
   <!-- Livre L06 -->
-  <rect x="1" y="1" width="698" height="428" rx="10" fill="#f0f4f8" stroke="#00684a" stroke-width="2"/>
+  <rect x="1" y="1" width="728" height="364" rx="10" fill="#f0f4f8" stroke="#00684a" stroke-width="2"/>
   <text x="16" y="28"><tspan class="h">livres</tspan><tspan class="s"> · un des 26 documents</tspan></text>
-  <text class="c" x="16" y="60">{ _id: "L06", titre: "Dune", annee: 1965,</text>
-  <text class="c" x="30" y="88">auteurs: [ { id: "A04", prenom: "Frank", nom: "Herbert", … } ],</text>
-  <text class="c" x="30" y="116">categories: [ "Science-Fiction" ],</text>
+  <text class="c" x="16" y="58">{ _id: "L06", titre: "Dune", annee: 1965,</text>
+  <text class="c" x="30" y="86">auteurs: [ { id: "A04", prenom: "Frank", nom: "Herbert", … } ],</text>
+  <text class="c" x="30" y="114">categories: [ "Science-Fiction" ],</text>
 
   <!-- serie : document imbriqué -->
-  <text class="c" x="30" y="153" textLength="52" lengthAdjust="spacingAndGlyphs">serie:</text>
-  <rect x="88" y="131" width="232" height="32" rx="6" fill="#e8f1fb" stroke="#4a90d9" stroke-width="2"/>
-  <text class="c" x="100" y="153" textLength="210" lengthAdjust="spacingAndGlyphs">{ nom: "Dune", tome: 1 },</text>
-  <text class="tag" x="336" y="153" fill="#4a90d9">← document imbriqué</text>
+  <text class="c" x="30" y="147">serie:</text>
+  <rect x="96" y="125" width="268" height="31" rx="6" fill="#e8f1fb" stroke="#4a90d9" stroke-width="2"/>
+  <text class="c" x="108" y="147">{ nom: "Dune", tome: 1 },</text>
+  <text class="tag" x="378" y="147" fill="#4a90d9">← document imbriqué</text>
 
   <!-- exemplaires : tableau de documents -->
-  <text class="c" x="30" y="193">exemplaires: [</text>
-  <text class="tag" x="684" y="193" text-anchor="end" fill="#c27c0e">tableau de documents</text>
-  <rect x="30" y="202" width="654" height="180" rx="8" fill="#fdf3e3" stroke="#e8a838" stroke-width="2"/>
-  <rect x="44" y="212" width="626" height="92" rx="6" fill="#ffffff" stroke="#e8a838" stroke-width="1.5"/>
-  <text class="c" x="56" y="236">{ code: "L06-1", etat: "Bon", disponible: false,</text>
-  <rect x="58" y="246" width="598" height="50" rx="6" fill="#f4ecf8" stroke="#8e44ad" stroke-width="2"/>
-  <text class="c" x="70" y="266">emprunt_actuel: { membre_id: "M12",</text>
-  <text class="tag" x="644" y="266" text-anchor="end" fill="#8e44ad">3e niveau</text>
-  <text class="c" x="86" y="288">date_emprunt: …, date_retour_prevue: … } },</text>
-  <rect x="44" y="312" width="626" height="34" rx="6" fill="#ffffff" stroke="#e8a838" stroke-width="1.5"/>
-  <text class="c" x="56" y="335">{ code: "L06-2", etat: "Neuf", disponible: true },</text>
-  <text class="c" x="56" y="372">…</text>
-  <text class="c" x="30" y="414">],  avis: [ { membre_id: "M01", note: 5 }, … ] }</text>
+  <text class="c" x="30" y="184">exemplaires: [</text>
+  <text class="tag" x="714" y="184" text-anchor="end" fill="#c27c0e">tableau de documents</text>
+  <rect x="30" y="193" width="684" height="132" rx="8" fill="#fdf3e3" stroke="#e8a838" stroke-width="2"/>
+  <rect x="42" y="201" width="660" height="80" rx="6" fill="#ffffff" stroke="#e8a838" stroke-width="1.5"/>
+  <text class="c" x="54" y="223">{ code: "L06-1", etat: "Bon", disponible: false,</text>
+  <rect x="56" y="230" width="634" height="46" rx="6" fill="#f4ecf8" stroke="#8e44ad" stroke-width="2"/>
+  <text class="c" x="68" y="249">emprunt_actuel: { membre_id: "M12",</text>
+  <text class="tag" x="680" y="249" text-anchor="end" fill="#8e44ad">3e niveau</text>
+  <text class="c" x="84" y="270">date_emprunt: …, date_retour_prevue: … } },</text>
+  <rect x="42" y="287" width="660" height="31" rx="6" fill="#ffffff" stroke="#e8a838" stroke-width="1.5"/>
+  <text class="c" x="54" y="309">{ code: "L06-2", etat: "Neuf", disponible: true }, …</text>
+  <text class="c" x="30" y="352">],  avis: [ { membre_id: "M01", note: 5 }, … ] }</text>
 
   <!-- Membre M12 -->
-  <rect x="1" y="446" width="698" height="112" rx="10" fill="#f0f4f8" stroke="#00684a" stroke-width="2"/>
-  <text x="16" y="474"><tspan class="h">membres</tspan><tspan class="s"> · un des 14 documents</tspan></text>
-  <text class="c" x="16" y="506">{ _id: "M12", prenom: "Tom", nom: "Lambert", …,</text>
-  <text class="c" x="30" y="540"><tspan font-weight="bold" fill="#c27c0e">emprunts</tspan>: [ …, { exemplaire: "L06-1", titre: "Dune", … } ] }</text>
+  <rect x="1" y="378" width="728" height="120" rx="10" fill="#f0f4f8" stroke="#00684a" stroke-width="2"/>
+  <text x="16" y="406"><tspan class="h">membres</tspan><tspan class="s"> · un des 14 documents</tspan></text>
+  <text class="c" x="16" y="438">{ _id: "M12", prenom: "Tom", nom: "Lambert", …,</text>
+  <text class="c" x="30" y="474"><tspan font-weight="bold" fill="#c27c0e">emprunts</tspan>: [ …, { exemplaire: "L06-1", titre: "Dune", … } ] }</text>
 </svg>
