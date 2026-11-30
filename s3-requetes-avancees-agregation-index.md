@@ -45,7 +45,7 @@ Le rattrapage est le second temps de la séance 2, qui n'a pas pu être fait : s
 
 Le fil du premier temps est la grille de la diapo 22 : onze questions du tableau de bord, chacune résolue par une étape nouvelle. Chaque diapo des parties 1 à 4 porte une étiquette « 🎯 Question N », avec le nombre de documents qui entrent et qui sortent ; « À retenir » (diapo 48) est la grille remplie.
 
-Une prédiction par partie (diapo question, puis diapo réponse) : diapos 7-8 au rattrapage, 26-27, 30-31, 37-38, 43-44, puis 54-55 et 59-60 au second temps.
+Les prédictions (diapo question, puis diapo réponse) : diapos 7-8 au rattrapage, 26-27, 30-31, 43-44, puis 54-55 et 59-60 au second temps.
 
 L'annexe, après les Crédits, n'est pas projetée : champs et documents, rangs ($denseRank), fenêtre en image, index et lecture d'un plan, comptage par $cond, règles secondaires de $bucket, lecture d'un $facet, pilote Java, paramètres et statuts d'une route, types BSON. $merge (bonus 4 du TP2) et $jsonSchema (TP3) sont enseignés au point cours S4 : ils ne sont plus dans ce support.
 
@@ -1967,28 +1967,41 @@ Même titre que la partie 3 de l'énoncé (ex. 7 à 9) : les briques d'un tablea
 
 <p class="etiquette">🎯 Question 8 · pays du réalisateur · 4 → 4 documents</p>
 
-## Le pays du réalisateur est ailleurs : `$lookup`
+## Pays du réalisateur : `$lookup` le range dans un tableau
 
-<img src="assets/schemas/s3-lookup.svg" alt="Mécanisme de $lookup: { from: &quot;realisateurs&quot;, localField: &quot;realisateur&quot;, foreignField: &quot;nom&quot;, as: &quot;r&quot; }, sur deux films. 1, la valeur du champ realisateur du film est comparée au champ nom de chaque document de realisateurs ; 2, les documents égaux sont rangés dans le tableau r, ajouté au film. Le Voyage de Chihiro, &quot;Miyazaki&quot; : r contient { nom: &quot;Miyazaki&quot;, pays: &quot;Japon&quot; }. La Haine, &quot;Kassovitz&quot; : aucun nom égal, r est vide. r reçoit 0, 1 ou plusieurs documents, toujours dans un tableau." style="display:block; width:100%; margin:0.1rem auto 0;">
+<img src="assets/schemas/s3-lookup.svg" alt="Mécanisme de $lookup: { from: &quot;realisateurs&quot;, localField: &quot;realisateur&quot;, foreignField: &quot;nom&quot;, as: &quot;r&quot; }, sur deux films. 1, la valeur du champ realisateur du film est comparée au champ nom de chaque document de realisateurs ; 2, les documents égaux sont rangés dans le tableau r, ajouté au film. Le Voyage de Chihiro, &quot;Miyazaki&quot; : r contient { nom: &quot;Miyazaki&quot;, pays: &quot;Japon&quot; }. La Haine, &quot;Kassovitz&quot; : aucun nom égal, r est vide. r reçoit 0, 1 ou plusieurs documents, toujours dans un tableau." style="display:block; width:100%; margin:0.2rem auto 0;">
 
-<p class="petit" style="margin-top: 0.4rem;">Critère de S2 : « données modifiées souvent, indépendamment du document parent » → <b>référencer</b>. <code>&#36;lookup</code> recolle le réalisateur au moment de la requête, comme un <code>LEFT OUTER JOIN</code>. <code>r</code> est <b>toujours un tableau</b> : <code>"&#36;r.pays"</code> vaut <code>["France"]</code>, pas <code>"France"</code>.</p>
+<style scoped>
+.g2 { gap: 0.8rem; margin-top: 0.7rem; align-items: stretch; font-size: 0.82em; }
+.carte { padding-bottom: 0.5em; }
+.g2 > div { margin: 0; }
+.g2 p { margin: 0.2em 0 0; }
+.g2 pre { margin: 0.3em 0 0; font-size: 1.05em; }
+</style>
 
-<div class="box" style="font-size: 0.8em;">
+<div class="g2">
+<div class="carte">
+<b class="t">En SQL : un <code>LEFT OUTER JOIN</code></b>
+<p>Le film sans réalisateur trouvé <b>reste</b>, avec un tableau vide.</p>
+</div>
+<div class="carte orange">
+<b class="t"><code>r</code> est toujours un tableau</b>
 
-❓ **À vous de prédire** : on ajoute `{ $unwind: "$r" }` après le `$lookup`. Combien de films en sortent ?
+```js
+"$r.pays"   // ["France"], pas "France"
+```
 
+</div>
 </div>
 
 <!--
 (1 min 5)
 
-Une ligne de rappel suffit : la ligne citée est celle du tableau des critères de l'énoncé du TP1 (« Modéliser la médiathèque »), repris en S2 ; le TP3 y revient. Le pays d'un réalisateur est écrit une fois, dans realisateurs : $lookup va le chercher.
+Rappel oral, une phrase : critère de S2, « données modifiées souvent, indépendamment du document parent » → référencer (tableau des critères de l'énoncé du TP1, « Modéliser la médiathèque » ; le TP3 y revient). Le pays d'un réalisateur est écrit une fois, dans realisateurs (diapo 21) : $lookup le recolle au moment de la requête.
 
 Dérouler le schéma en suivant les numéros : la valeur de localField (realisateur), la comparaison avec foreignField (nom) de chaque document de from, le tableau as. MongoDB ne vérifie pas la « clé étrangère » : Kassovitz n'a pas de document dans realisateurs.
 
 Même avec un seul document trouvé, r est un tableau : $lookup ne sait pas d'avance combien il en trouvera (deux réalisateurs du même nom donneraient deux documents). Vérifié sur MongoDB 9.0.4 : avec { $project: { _id: 0, titre: 1, "r.nom": 1, "r.pays": 1 } }, Amélie donne r: [ { nom: 'Jeunet', pays: 'France' } ], La Haine r: [] ; { $concat: ["$titre", " (", "$r.pays", ")"] } fait échouer l'agrégation avec « $concat supports only strings ».
-
-Prédiction de la partie 3 : laisser répondre. Réponse fréquente : 4.
 
 Dans le TP, la population de chaque borough est rangée à part, dans boroughs (exercice 7).
 -->
@@ -1997,11 +2010,13 @@ Dans le TP, la population de chaque borough est rangée à part, dans boroughs (
 
 <p class="etiquette">🎯 Question 8 · pays du réalisateur · 4 → 3 documents</p>
 
-## `$unwind` : du tableau à la valeur
+## Pays du réalisateur : `$unwind` le sort du tableau
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.72em; }
 </style>
+
+<p class="petit" style="margin: 0 0 0.4rem;">Pour sortir le pays du tableau, on déroule <code>r</code>, comme les mesures des capteurs : un document par élément. Le pays devient une valeur, <code>'France'</code>, et La Haine, dont <code>r</code> est vide, <b>disparaît</b>.</p>
 
 <div class="cols" style="grid-template-columns: 1fr 1fr; align-items: start;">
 <div class="dense">
@@ -2037,7 +2052,7 @@ db.films.aggregate([
 </div>
 </div>
 
-<div class="warn" style="font-size: 0.8em;">
+<div class="warn" style="font-size: 0.78em; margin-top: 0.5rem; padding-top: 0.5em; padding-bottom: 0.5em;">
 
 `$lookup` cherche dans `from` **pour chaque document** qui lui arrive. S'il suffit d'une valeur par groupe, **regrouper d'abord**, joindre ensuite : 6 recherches au lieu de 25 359.
 
@@ -2046,7 +2061,7 @@ db.films.aggregate([
 <!--
 (45 s)
 
-Réponse à la prédiction : 3. Le $unwind du TP1 : un document par élément du tableau. Ici r contient au plus un document, donc $unwind « sort » la valeur du tableau ; un tableau vide ne donne rien, d'où la disparition de La Haine.
+Le lien avec la diapo précédente : r est un tableau, "$r.pays" aussi ; $unwind en sort la valeur. Le $unwind du TP1 : un document par élément du tableau. Ici r contient au plus un document, donc $unwind « sort » la valeur du tableau ; un tableau vide ne donne rien, d'où la disparition de La Haine.
 
 Vérifié sur MongoDB 9.0.4 : le résultat affiché ; avec { $unwind: { path: "$r", preserveNullAndEmptyArrays: true } }, La Haine revient sans champ pays (LEFT OUTER JOIN).
 
