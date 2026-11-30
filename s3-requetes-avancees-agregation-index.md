@@ -2108,38 +2108,44 @@ Règles en annexe : une tranche vide n'apparaît pas ; sans default, un document
 
 ---
 
-<p class="etiquette">🎯 Question 10 · écran d'accueil · 4 → 3 → 1 document</p>
+<p class="etiquette">🎯 Question 10 · écran d'accueil · 4 → 1 document</p>
 
-## Plusieurs résumés en une requête : `$facet`, filtré d'abord
+## Écran d'accueil : plusieurs résumés en une requête<span id="ancre-facet"></span>
 
-<p class="petit" style="margin-bottom: 0.2rem;">Par année <b>et</b> le plus long : deux requêtes feraient deux allers-retours. <code>&#36;facet</code> rend <b>un seul document</b>, un tableau par facette ; le filtre commun se fait <b>avant</b>, une fois.</p>
+<div class="box" style="margin-top: 0; font-size: 0.8em; padding-top: 0.5em; padding-bottom: 0.5em;">
 
-<img src="assets/schemas/s3-facet.svg" alt="Mécanisme de $facet sur les 4 films. Le $facet donne une copie des 4 films à chacune de ses deux facettes. par_annee applique $group par année puis $sort ; plus_long applique $sort par durée décroissante, $limit 1, puis $project du titre. En sortie, un seul document, un champ par facette, chacun un tableau : par_annee vaut [ { _id: 1995, nb: 1 }, { _id: 2000, nb: 1 }, { _id: 2001, nb: 2 } ] et plus_long vaut [ { titre: 'Le Voyage de Chihiro' } ]." style="display:block; width:100%; margin:0 auto;">
+**Ce qu'on veut** : le nombre de films par année **et** le film le plus long, en **une seule** requête.
+
+</div>
+
+<p class="etiquette" style="margin-top: 0.4rem; margin-bottom: 0;">Avec <code>&#36;facet</code> : un sous-pipeline par résumé, un seul document en sortie</p>
+
+<img src="assets/schemas/s3-facet.svg" alt="Mécanisme de $facet sur les 4 films. Le $facet donne une copie des 4 films à chacune de ses deux facettes. par_annee applique $group par année puis $sort ; plus_long applique $sort par durée décroissante, $limit 1, puis $project du titre. En sortie, un seul document, un champ par facette, chacun un tableau : par_annee vaut [ { _id: 1995, nb: 1 }, { _id: 2000, nb: 1 }, { _id: 2001, nb: 2 } ] et plus_long vaut [ { titre: 'Le Voyage de Chihiro' } ]." style="display:block; width:88%; margin:0 auto;">
 
 <div class="dense">
 
 ```js
-db.films.aggregate([ { $match: { annee: { $gte: 2000 } } },          // une fois, avant les facettes
-  { $facet: {
-      par_annee: [ { $group: { _id: "$annee", nb: { $sum: 1 } } }, { $sort: { _id: 1 } } ],
-      plus_long: [ { $sort: { duree: -1 } }, { $limit: 1 },
-                   { $project: { _id: 0, titre: 1, duree: 1 } } ] } } ])
-// { par_annee: [ { _id: 2000, nb: 1 }, { _id: 2001, nb: 2 } ],
-//   plus_long: [ { titre: 'Le Voyage de Chihiro', duree: 125 } ] }
+db.films.aggregate([ { $facet: {
+    par_annee: [ { $group: { _id: "$annee", nb: { $sum: 1 } } }, { $sort: { _id: 1 } } ],
+    plus_long: [ { $sort: { duree: -1 } }, { $limit: 1 }, { $project: { _id: 0, titre: 1 } } ] } } ])
+// { par_annee: [ { _id: 1995, nb: 1 }, { _id: 2000, nb: 1 }, { _id: 2001, nb: 2 } ],
+//   plus_long: [ { titre: 'Le Voyage de Chihiro' } ] }
 ```
 
 </div>
 
+<p class="petit" style="margin-top: 0.2rem;">Chaque facette est un <b>tableau</b>, même avec un seul film. Pour en tirer les valeurs dans l'étape suivante : <a href="#ancre-annexe-facet">en annexe</a>.</p>
+
 <!--
 (1 min 10)
 
-Le besoin d'abord : un écran d'accueil affiche plusieurs chiffres calculés sur les mêmes données. $facet lance plusieurs sous-pipelines sur les mêmes documents et rend un seul document : un champ par facette, chacun un tableau.
+Le besoin d'abord : un écran d'accueil affiche plusieurs chiffres calculés sur les mêmes données ; deux requêtes, ce seraient deux allers-retours vers la base. $facet lance plusieurs sous-pipelines sur les mêmes documents et rend un seul document : un champ par facette, chacun un tableau.
 
 Le schéma montre le $facet seul, sur les 4 films (exemple de l'énoncé : par_annee 1995, 2000, 2001 ; plus_long Chihiro). Chaque facette reçoit sa copie des documents : le $sort et le $limit de plus_long n'enlèvent rien à par_annee.
 
-Le code ajoute un $match commun avant : La Haine (1995) est retirée une seule fois, puis chaque facette travaille sur les 3 mêmes films ; les Glaneurs comptent en 2000, Amélie et Chihiro en 2001 ; plus_long garde Chihiro (125 min). Résultat obtenu sur MongoDB 9.0.4.
+Le code est celui du schéma, résultat obtenu sur MongoDB 9.0.4 (le même que l'annexe « Lire le résultat d'un $facet »).
 
-Un $match placé dans chaque facette filtrerait tous les films dans chaque facette, sans index. Vérifié sur 9.0.4 : avec un index { annee: 1 }, explain() montre un IXSCAN pour le $match placé avant $facet, et un COLLSCAN (les 4 films examinés) pour le même $match placé dans une facette ; avec un $match qui ne garde aucun film, le résultat est { par_annee: [], plus_long: [] }. Lire ce document dans une étape suivante, ou en Java : annexe.
+À dire à l'oral, sans l'écrire à l'écran : un filtre commun à toutes les facettes se place avant le $facet. Exemple vérifié sur 9.0.4 : avec { $match: { annee: { $gte: 2000 } } } avant, La Haine est retirée une seule fois, et le résultat devient { par_annee: [ { _id: 2000, nb: 1 }, { _id: 2001, nb: 2 } ], plus_long: [ { titre: 'Le Voyage de Chihiro', duree: 125 } ] } (avec duree dans la projection). Un $match placé dans chaque facette filtrerait tous les films dans chaque facette, sans index. Vérifié sur 9.0.4 : avec un index { annee: 1 }, explain() montre un IXSCAN pour le $match placé avant $facet, et un COLLSCAN (les 4 films examinés) pour le même $match placé dans une facette ; avec un $match qui ne garde aucun film, le résultat est { par_annee: [], plus_long: [] }. Lire ce document dans une étape suivante, ou en Java : annexe.
 
 Lien avec l'exercice 9, le tableau de bord de Brooklyn : un filtre commun avant $facet (l'énoncé le dit dans son TIP).
 -->
@@ -2399,7 +2405,7 @@ td:nth-child(1), td:nth-child(4) { text-align: center; }
 | 7 | Notes par mois | `$dateTrunc` | 5 → 4 | la date ramenée au 1<sup>er</sup> du mois |
 | 8 | Pays du réalisateur | `$lookup` | 4 → 4 | un tableau ; `$unwind` ensuite : 4 → 3 |
 | 9 | Courts, moyens, longs | `$bucket` | 4 → 3 | borne basse incluse |
-| 10 | Écran d'accueil | `$facet` | 3 → 1 | un seul document ; filtrer avant |
+| 10 | Écran d'accueil | `$facet` | 4 → 1 | un seul document, un tableau par facette |
 | 11 | Pourquoi c'est lent | un index | lus = renvoyés | mesurer ; **E**, **S**, **R** ; couverte : `_id: 0` |
 
 <div class="bandeau" style="margin-top: 0.5rem; font-size: 0.8em;">
@@ -3232,7 +3238,7 @@ Exercice 8 : groupBy y est une valeur calculée pour chaque restaurant (l'énonc
 
 ---
 
-## Lire le résultat d'un `$facet`
+## Lire le résultat d'un `$facet`<span id="ancre-annexe-facet"></span>
 
 <div class="dense">
 
@@ -3255,6 +3261,8 @@ db.films.aggregate([
 Le résultat du `$facet` est **un document**, que les étapes suivantes peuvent transformer. Chaque facette est **un tableau**, même avec un seul élément : `$first`, `$size`, `$arrayElemAt` ou `$unwind` en tirent les valeurs. En Java : `doc.getList("par_annee", Document.class)`. Une facette qui ne reçoit rien rend `[]`.
 
 </div>
+
+<p class="petit" style="text-align: right; margin-top: 0.4rem;"><a href="#ancre-facet">↩ Retour à « Écran d'accueil »</a></p>
 
 <!--
 Diapo de référence. Résultat obtenu sur MongoDB 9.0.4 ; le $facet seul rend { par_annee: [ { _id: 1995, nb: 1 }, { _id: 2000, nb: 1 }, { _id: 2001, nb: 2 } ], plus_long: [ { titre: 'Le Voyage de Chihiro' } ] }. Avec un $match qui ne garde aucun film avant le $facet : { par_annee: [], plus_long: [] }.
