@@ -53,7 +53,7 @@ Les exemples portent sur deux jeux de données, pas sur ceux du TP : les films d
 
 <div class="bandeau" style="font-size: 0.9em;">
 
-❓ Comment l'**interroger**, le **modifier**, puis l'**agréger** ?
+❔ Comment l'**interroger**, le **modifier**, puis l'**agréger** ?
 
 </div>
 
@@ -86,7 +86,7 @@ Lire la question directrice : elle donne les trois temps de la séance, dans l'o
 
 Les objectifs reprennent les niveaux « Analyser » (ex. 41 à 59) et « Créer » (ex. 60 à 67) de l'énoncé.
 
-« Déjà vu » : tout ce qui sert ce matin a été vu en séance 1 sur les films ; on garde les mêmes films, qui vont s'enrichir. $push et $pull ont été vus sur des tableaux de valeurs (prix, genres) : ils reviennent en partie 6 sur un tableau de documents.
+« Déjà vu » : tout ce qui sert aujourd'hui a été vu en séance 1 sur les films ; on garde les mêmes films, qui vont s'enrichir. $push et $pull ont été vus sur des tableaux de valeurs (prix, genres) : ils reviennent en partie 6 sur un tableau de documents.
 -->
 
 ---
@@ -177,7 +177,7 @@ Les couleurs disent la forme de chaque champ : orange pour les tableaux (auteurs
 
 Transition : embarqué ou référencé, comment l'énoncé a-t-il choisi ? C'est la diapo suivante.
 
-Pour les dates, le TP1 fixe sa date de référence au 15 novembre 2026 (encadré « Tableaux et dates » de la partie 5) : jamais la date du jour. Les dates de la médiathèque sont à minuit UTC.
+Pour les dates, le TP1 fixe sa date de référence au 15 novembre 2026 (section « Tableaux et dates » de la partie 5) : jamais la date du jour. Les dates de la médiathèque sont à minuit UTC.
 
 Même dépôt, même playground, même base tp1 qu'en séance 1. Les exercices de la séance 2 ne dépendent pas des réponses de la séance 1 : le correcteur automatique part toujours de l'état attendu. Au TP4, la même médiathèque passe dans Neo4j.
 -->
@@ -198,7 +198,7 @@ td, th { padding: 0.2em 0.6em; }
 | Un nombre d'éléments grand ou sans limite (toutes les mesures d'un capteur) | Référencer |
 | Données modifiées souvent, indépendamment du document parent | Référencer |
 
-<img src="assets/schemas/s2-relations.svg" alt="Trois sortes de relations, dont la 1-N en deux cas, et le choix le plus courant : 1-1, une personne et son adresse postale, embarquer le document ; 1-N avec peu d'éléments, un client et ses adresses de livraison, embarquer un tableau ; 1-N sans limite, un capteur et ses mesures, référencer avec l'_id du capteur dans chaque mesure ; N-N, des étudiants et des cours, un tableau d'_id d'un côté ou des deux." style="display:block; width:92%; margin:0.3rem auto 0 auto;">
+<img src="assets/schemas/s2-relations.svg" alt="Trois sortes de relations, dont la 1-N en deux cas, et le choix le plus courant : 1-1, une personne et son adresse postale, embarquer le document ; 1-N avec peu d'éléments, un client et ses adresses de livraison, embarquer un tableau ; 1-N sans limite, un capteur et ses mesures, référencer avec l'_id du capteur dans chaque mesure ; N-N, des étudiants et des cours C1, C2 et C3, un tableau d'_id de cours d'un côté ou des deux." style="display:block; width:92%; margin:0.3rem auto 0 auto;">
 
 <div class="warn" style="font-size: 0.72em; margin-top: 0.2rem;">
 
@@ -264,7 +264,31 @@ Les démos portent sur les films, pas sur la médiathèque : la colonne « Dans 
 
 # Partie 5 - 🔎 Interroger des documents imbriqués et des tableaux
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Comment atteindre un champ rangé **dans** un document imbriqué ou **dans** un tableau ?
+
+
+<div class="box" style="font-size: 0.85em;">
+
+**En séance 1, le champ filtré était au premier niveau.** Ici, il est rangé dans un document imbriqué, ou dans un tableau de documents.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p><code>find</code> et ses filtres · l'égalité sur un tableau de valeurs · <code>&#36;in</code> · la projection</p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p>la notation pointée · <code>"&#36;chemin"</code> en projection<br><code>&#36;all</code> · <code>&#36;elemMatch</code> · la projection <code>"tab.&#36;"</code></p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -275,6 +299,8 @@ Même titre que la partie 5 de l'énoncé du TP1 (ex. 41 à 50). Cibles 1 à 3 d
 ---
 
 ## Les films de la séance 1, rangés comme vos livres
+
+<p class="petit" style="margin: 0 0 0.2rem;">🧪 Données rechargées : les cinq films de la séance 1 (sans le Dîner de cons), avec deux champs de plus.</p>
 
 <div class="dense">
 
@@ -304,7 +330,7 @@ td, th { padding: 0.15em 0.6em; }
 
 <div class="box" style="font-size: 0.74em;">
 
-❓ **À vous de prédire** : que renvoie `db.films.find({ realisation: { nom: "Miyazaki" } })` ?
+❓ **Les films de Miyazaki, à vous de prédire** : que renvoie `db.films.find({ realisation: { nom: "Miyazaki" } })` ?
 
 </div>
 
@@ -353,29 +379,29 @@ Sans sort, l'ordre des résultats n'est pas garanti : ceux des diapos suivantes 
 
 <p class="etiquette">🎯 Cible 1 · un champ d'un document imbriqué</p>
 
-## Le réflexe de la séance 1 ne trouve rien
+## Les films de Miyazaki : viser un champ du document imbriqué
+
+<p class="petit" style="margin: 0 0 0.3rem;"><b>Réponse : aucun film.</b> Un document écrit en entier dans un filtre demande une égalité <b>exacte</b>. Pour viser un seul champ : <code>"realisation.nom"</code>, la <b>notation pointée</b>.</p>
 
 <div class="dense">
 
 ```js
+db.films.find({ "realisation.nom": "Miyazaki" })                    // titres : Chihiro, Totoro
 db.films.find({ realisation: { nom: "Miyazaki" } })                 // []
 db.films.find({ realisation: { nom: "Miyazaki", pays: "Japon" } })  // titres : Chihiro, Totoro
 db.films.find({ realisation: { pays: "Japon", nom: "Miyazaki" } })  // []
-db.films.find({ "realisation.nom": "Miyazaki" })                    // titres : Chihiro, Totoro
 ```
 
 </div>
 
 <img src="assets/schemas/s2-egalite-ou-champ.svg" alt="Lignes 1 à 3 : le filtre { realisation: { ... } } compare le document imbriqué entier du Voyage de Chihiro, nom: Miyazaki puis pays: Japon. Ligne 1, pays absent : pas de résultat. Ligne 2, identique : résultat. Ligne 3, ordre inversé : pas de résultat. Ligne 4 : realisation.nom ne teste que nom et ignore pays : un seul champ testé, presque toujours le bon choix." style="display:block; width:100%; max-height:280px; margin:0.3em auto 0 auto;">
 
-<p class="petit" style="margin-top: 0.3rem;">Un document écrit en entier dans un filtre demande une égalité <b>exacte</b>. Pour viser un seul champ : <code>"realisation.nom"</code>, la <b>notation pointée</b>.</p>
-
 <!--
 (1 min)
 
 Réponse à la prédiction : aucun film. En séance 1, { champ: valeur } suffisait parce que la valeur était simple. Ici la valeur est un document : MongoDB compare le document imbriqué entier, champ par champ, dans l'ordre. La troisième ligne surprend toujours : les deux mêmes champs, dans un autre ordre, et plus aucun résultat.
 
-On voulait viser un champ (cible 1), on a écrit un document entier : c'est l'erreur. La quatrième ligne vise le champ.
+On voulait viser un champ (cible 1), on a écrit un document entier : c'est l'erreur. La première ligne vise le champ ; les trois suivantes montrent le piège, que le schéma détaille (ses lignes 1 à 3 sont les lignes 2 à 4 du code, sa ligne 4 la notation pointée).
 
 Les quatre requêtes ont été exécutées sur MongoDB 9.0.4, avec la projection { _id: 0, titre: 1 }, omise pour la lisibilité ; les commentaires abrègent les titres obtenus (Le Voyage de Chihiro, Mon voisin Totoro).
 
@@ -477,26 +503,26 @@ Renvoi : ex. 41 (son conseil renvoie à cette section).
 
 ## Dans un tableau, un élément qui convient suffit
 
+<p class="petit" style="margin: 0 0 0.3rem;"><b>Ce qu'on veut</b> : les films qui ont une séance complète, ou les deux genres « fantastique » et « animation ».</p>
+
 ```js
-db.films.find({ genres: "animation" })                             // titres : Chihiro, Totoro
+db.films.find({ genres: "animation" })                             // rappel S1 : Chihiro, Totoro
 db.films.find({ "seances.libres": 0 })                             // titres : Chihiro, Amélie Poulain
-db.films.find({ genres: ["animation"] })                           // titres : Totoro
-db.films.find({ genres: ["fantastique", "animation"] })            // []
 db.films.find({ genres: { $all: ["fantastique", "animation"] } })  // titres : Chihiro
-db.films.find({ genres: { $in: ["drame", "documentaire"] } })      // titres : La Haine, Glaneurs
+db.films.find({ genres: ["fantastique", "animation"] })            // piège : []
 ```
 
 <div class="g2" style="margin-top: 1rem;">
 <div>
 
 - Une **valeur** ou un **chemin** : vrai si **au moins un** élément convient.
-- Un **tableau** écrit en entier : égalité **exacte**, ordre compris, comme le document de la cible 1.
+- Le chemin traverse le tableau : `"seances.libres"`.
 
 </div>
 <div>
 
-- `$all` : **toutes** ces valeurs, dans n'importe quel ordre.
-- `$in` (séance 1) : **au moins une**.
+- `$all` : **toutes** ces valeurs, dans n'importe quel ordre ; `$in` (S1) : **au moins une**.
+- Un **tableau** écrit en entier : égalité **exacte**, ordre compris, comme le document imbriqué.
 
 </div>
 </div>
@@ -506,7 +532,7 @@ db.films.find({ genres: { $in: ["drame", "documentaire"] } })      // titres : L
 
 La règle des tableaux, en une phrase : une condition sur un tableau est vraie dès qu'un élément la vérifie. Ligne 1 : genres contient "animation". Ligne 2 : le chemin de la diapo précédente traverse seances ; Chihiro sort parce qu'une de ses trois séances est complète, Amélie Poulain aussi (sa séance en salle 1).
 
-Lignes 3 et 4 : même piège qu'à la cible 1. Un tableau écrit en entier demande une égalité exacte, ordre compris. Totoro sort à la ligne 3 parce que son tableau vaut exactement ["animation"] ; Chihiro non, il a un genre de plus.
+Ligne 3 : $all, toutes les valeurs dans n'importe quel ordre. Ligne 4 : même piège qu'à la cible 1, un tableau écrit en entier demande une égalité exacte, ordre compris (vérifié : { genres: ["animation"] } renvoie Totoro seul, Chihiro a un genre de plus ; { genres: { $in: ["drame", "documentaire"] } } renvoie La Haine et les Glaneurs).
 
 Projection { _id: 0, titre: 1 } omise ; les commentaires abrègent les titres obtenus sur MongoDB 9.0.4 (Les Glaneurs et la Glaneuse).
 
@@ -519,7 +545,7 @@ Renvoi : ex. 45 à 47.
 
 <p class="etiquette">🎯 Cible 3 · un élément précis d'un tableau</p>
 
-## Une séance en salle 1 avec des places : deux conditions
+## Une séance en salle 1 avec des places : `$elemMatch`
 
 <style scoped>
 .cols { align-items: stretch; }
@@ -529,13 +555,7 @@ Renvoi : ex. 45 à 47.
 <div class="cols">
 <div class="dense">
 
-**Deux conditions séparées**
-
-```js
-db.films.find({ "seances.salle": 1,
-                "seances.libres": { $gt: 0 } })
-// titres : Chihiro, La Haine, Amélie Poulain
-```
+<p class="petit"><b>Ce qu'on veut</b> : un film qui a <b>une</b> séance en salle 1 <b>avec</b> des places.</p>
 
 **`$elemMatch` : un même élément**
 
@@ -545,7 +565,13 @@ db.films.find({ seances: { $elemMatch:
 // titres : Chihiro, La Haine
 ```
 
-<p class="petit">Deux conditions qui doivent porter sur <b>la même</b> séance : <code>&#36;elemMatch</code>.</p>
+**Le piège : deux conditions séparées**
+
+```js
+db.films.find({ "seances.salle": 1,
+                "seances.libres": { $gt: 0 } })
+// titres : Chihiro, La Haine, Amélie Poulain
+```
 
 </div>
 <div>
@@ -630,7 +656,31 @@ Renvoi : ex. 43.
 
 # Partie 6 - 🔧 Modifier des documents imbriqués et des tableaux
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Comment changer **un** champ, **un** élément précis, et que coûte une donnée écrite deux fois ?
+
+
+<div class="box" style="font-size: 0.85em;">
+
+**Les mêmes cibles qu'en partie 5, mais pour écrire.** Et une donnée recopiée dans plusieurs documents doit s'écrire partout.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p><code>&#36;set</code>, <code>&#36;inc</code>, <code>&#36;push</code>, <code>&#36;pull</code>, <code>&#36;unset</code> (séance 1) · la notation pointée, <code>&#36;elemMatch</code> (partie 5)</p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p><code>&#36;set</code> pointé · <code>&#36;push</code> d'un document · <code>&#36;pull</code> avec une condition<br>le <code>&#36;</code> positionnel · un seul document modifié à la fois</p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -642,15 +692,16 @@ Même titre que la partie 6 de l'énoncé du TP1 (ex. 51 à 59). Les mêmes cibl
 
 <p class="etiquette">🎯 Cible 1 · un champ d'un document imbriqué</p>
 
-## Ajouter le prénom du réalisateur : pointé ou remplacé ?
+## Ajouter le prénom du réalisateur : la notation pointée
 
 <div class="dense">
 
 ```js
-db.films.updateOne({ _id: "F03" }, { $set: { realisation: { prenom: "Mathieu" } } })
-// { acknowledged: true, insertedId: null, matchedCount: 1, modifiedCount: 1, upsertedCount: 0 }
+db.films.updateOne({ _id: "F03" }, { $set: { "realisation.prenom": "Mathieu" } })
 db.films.findOne({ _id: "F03" }, { _id: 0, realisation: 1 })
-// { realisation: { prenom: 'Mathieu' } }
+// { realisation: { nom: 'Kassovitz', pays: 'France', prenom: 'Mathieu' } }
+db.films.updateOne({ _id: "F03" }, { $set: { realisation: { prenom: "Mathieu" } } })   // le piège
+// { realisation: { prenom: 'Mathieu' } }   : nom et pays ont disparu
 ```
 
 </div>
@@ -662,7 +713,7 @@ db.films.findOne({ _id: "F03" }, { _id: 0, realisation: 1 })
 <!--
 (45 s)
 
-Films rechargés. Le besoin : on connaît le prénom de Kassovitz, on veut l'ajouter. Le réflexe de la séance 1, { $set: { realisation: … } }, « réussit » : modifiedCount: 1. Seul le findOne montre la perte : nom et pays ont disparu. C'est le piège de la cible 1 en lecture (un document écrit en entier), côté écriture. Puis la notation pointée : on écrit dans le document imbriqué sans toucher au reste (branche verte du schéma).
+Films rechargés. Le besoin : on connaît le prénom de Kassovitz, on veut l'ajouter. La notation pointée d'abord : on écrit dans le document imbriqué sans toucher au reste (branche verte du schéma). Puis le piège, sur des films rechargés : le réflexe de la séance 1, { $set: { realisation: … } }, « réussit » (modifiedCount: 1), et seul le findOne montre la perte : nom et pays ont disparu. C'est le piège de la cible 1 en lecture (un document écrit en entier), côté écriture.
 
 Les deux mises à jour ont été exécutées sur MongoDB 9.0.4, chacune sur les films rechargés ; chacune renvoie le compte rendu affiché. Relu avec le même findOne après la version pointée : { realisation: { nom: 'Kassovitz', pays: 'France', prenom: 'Mathieu' } }.
 
@@ -712,58 +763,33 @@ Renvoi : ex. 53 et 54.
 
 <p class="etiquette">🎯 Cible 3 · un élément précis d'un tableau</p>
 
-## Modifier une séance : à quelle position ?
+## Modifier une séance : le `$` positionnel
 
-<p class="petit" style="margin: 0 0 0.2rem;">On part de l'état laissé par le <code>&#36;push</code> et le <code>&#36;pull</code> : la séance du 29 est passée de la position 2 à la position 0.</p>
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : vendre 2 places de la séance du 29, sans savoir à quelle position elle est. Depuis le <code>&#36;push</code> et le <code>&#36;pull</code>, elle est passée de la position 2 à la position 0.</p>
 
-<div class="cols" style="grid-template-columns: 1fr 1fr;">
 <div class="dense">
 
-**Par son indice : la séance a bougé**
-
 ```js
-// 2 places vendues, séance du 29 de Chihiro,
-// en position 2… avant le $pull
-db.films.updateOne({ _id: "F01" },
-  { $inc: { "seances.2.libres": -2 } })
-// modifiedCount: 1, et seances.2 vaut
-// { libres: -2 } : une séance fantôme
-```
-
-</div>
-<div class="dense">
-
-**Par le filtre : `$`, la position trouvée**
-
-```js
-db.films.updateOne({ _id: "F01",
-    "seances.date": ISODate("2026-11-29") },
+// 2 places vendues, séance du 29 de Chihiro
+db.films.updateOne({ _id: "F01", "seances.date": ISODate("2026-11-29") },
   { $inc: { "seances.$.libres": -2 } })
-```
-
-<div class="err">
-
-```text
-db.films.updateOne({ _id: "F01" },
-  { $inc: { "seances.$.libres": -2 } })
-MongoServerError: Plan executor error during
-update :: caused by :: The positional operator
-did not find the match needed from the query.
+// les places libres passent de 40 à 38
 ```
 
 </div>
 
-</div>
-</div>
+<img src="assets/schemas/s2-positionnel.svg" alt="Le tableau seances du Voyage de Chihiro après le $push et le $pull : la séance du 29 novembre en position 0, celle du 30 novembre en position 1. Le filtre seances.date égal au 29 novembre trouve l'élément en position 0 ; dans seances.$.libres, $ vaut cette position, comme si l'on avait écrit seances.0, et les places libres passent de 40 à 38." style="display: block; margin: 0.2em auto 0; width: 86%;">
 
-<img src="assets/schemas/s2-positionnel.svg" alt="Le tableau seances du Voyage de Chihiro après le $push et le $pull : la séance du 29 novembre en position 0, celle du 30 novembre en position 1. Le filtre seances.date égal au 29 novembre trouve l'élément en position 0 ; dans seances.$.libres, $ vaut cette position, comme si l'on avait écrit seances.0, et les places libres passent de 40 à 38." style="display: block; margin: 0.2em auto 0; width: 80%;">
+<div class="warn" style="font-size: 0.76em; margin-top: 0.3rem;"><b>Le piège</b> : un indice écrit à la main, <code>"seances.2.libres"</code>, vise une position qui a changé. MongoDB crée une séance fantôme, sans erreur.</div>
 
 <!--
 (1 min 15)
 
 Le besoin : une place vendue, c'est une séance précise qui change, pas tout le tableau (cible 3). On part de l'état laissé par la diapo précédente, sans recharger : la séance du 29, en position 2 au départ, est passée en position 0 après le $pull. L'indice écrit au départ ne vise plus rien : MongoDB crée un élément à cette position, { libres: -2 }, sans erreur (modifiedCount: 1). En pratique, l'application connaît la date ou la salle, pas la position, et la position change dès qu'on ajoute ou retire une séance.
 
-Le $ positionnel vaut la position que le filtre a trouvée : ici 0. C'est le même $ que dans la projection "seances.$" de la partie 5. Le $inc est celui de la séance 1. Sans condition sur seances dans le filtre, $ n'a rien à désigner : erreur (bloc rouge).
+Le $ positionnel vaut la position que le filtre a trouvée : ici 0. C'est le même $ que dans la projection "seances.$" de la partie 5, mais dans un sens différent de "$realisation.pays" (partie 5) : "$chemin" donne une valeur, "tab.$" désigne la position trouvée par le filtre. Le $inc est celui de la séance 1.
+
+Les deux pièges, à montrer si une question se pose. Par l'indice : db.films.updateOne({ _id: "F01" }, { $inc: { "seances.2.libres": -2 } }) donne modifiedCount: 1 et seances.2 vaut { libres: -2 }, une séance fantôme. Sans condition sur seances dans le filtre : db.films.updateOne({ _id: "F01" }, { $inc: { "seances.$.libres": -2 } }) échoue avec « MongoServerError: Plan executor error during update :: caused by :: The positional operator did not find the match needed from the query. »
 
 Exécutées sur MongoDB 9.0.4, après le $push et le $pull de la diapo précédente : chacune renvoie matchedCount: 1, modifiedCount: 1. Tableau relu après l'indice 2 : [ { salle: 1, date: ISODate('2026-11-29T00:00:00.000Z'), libres: 40, evenement: 'ciné-débat' }, { salle: 3, date: ISODate('2026-11-30T00:00:00.000Z'), libres: 50 }, { libres: -2 } ]. Avec $ (sans l'essai par l'indice), la séance du 29 passe de 40 à 38 places libres.
 
@@ -776,10 +802,10 @@ Renvoi : ex. 52 (« Vous ne connaissez pas la position de l'exemplaire dans le t
 
 <p class="etiquette">🎯 Cible 3 · un élément précis d'un tableau</p>
 
-## Le ciné-débat du 29 est annulé, la séance passe en salle 2
+## La séance du 29 passe en salle 2 : laquelle est modifiée ?
 
-<div class="cols-62">
-<div class="dense">
+<div class="cols-62" style="margin-top: 0.6rem;">
+<div>
 
 <p class="petit" style="margin: 0 0 0.2rem;">Films rechargés.</p>
 
@@ -787,8 +813,7 @@ Renvoi : ex. 52 (« Vous ne connaissez pas la position de l'exemplaire dans le t
 db.films.updateOne(
   { _id: "F01", "seances.salle": 1,
                 "seances.date": ISODate("2026-11-29") },
-  { $set:   { "seances.$.salle": 2 },
-    $unset: { "seances.$.evenement": "" } })
+  { $set: { "seances.$.salle": 2 } })
 // { acknowledged: true, insertedId: null,
 //   matchedCount: 1, modifiedCount: 1, upsertedCount: 0 }
 ```
@@ -797,7 +822,7 @@ db.films.updateOne(
 <div>
 
 <style scoped>
-table { font-size: 0.68em; }
+table { font-size: 0.72em; }
 </style>
 
 | pos. | salle | date | libres | evenement |
@@ -809,9 +834,9 @@ table { font-size: 0.68em; }
 </div>
 </div>
 
-<div class="box" style="font-size: 0.8em; margin-top: 1rem;">
+<div class="box" style="font-size: 0.9em; margin-top: 2rem;">
 
-❓ **À vous de prédire** : quelle séance de Chihiro passe en salle 2 ? Le ciné-débat disparaît-il ?
+❓ **À vous de prédire** : quelle séance de Chihiro passe en salle 2 ?
 
 </div>
 
@@ -820,14 +845,14 @@ table { font-size: 0.68em; }
 
 Prédiction de la partie 6. On repart des films rechargés : les séances de Chihiro sont celles du tableau. Le filtre a l'air juste : « la séance en salle 1 du 29 ». Laisser la salle répondre : presque tout le monde répond « la séance en position 2 ».
 
-Ce n'est pas une question de l'énoncé : on montre la brique ($elemMatch dans le filtre, $ dans $set et $unset), pas l'exercice.
+Ce n'est pas une question de l'énoncé : on montre la brique ($elemMatch dans le filtre, $ dans $set), pas l'exercice 56, qui pose un champ et en retire un autre.
 -->
 
 ---
 
 <p class="etiquette">🎯 Cible 3 · un élément précis d'un tableau</p>
 
-## La mauvaise séance : `$elemMatch` désigne la bonne
+## La séance du 29 passe en salle 2 : `$elemMatch`
 
 <style scoped>
 table { font-size: 0.66em; }
@@ -858,27 +883,26 @@ tr.modif td { background: #fde2dd; font-weight: bold; }
 db.films.updateOne(
   { _id: "F01", seances: { $elemMatch:
       { salle: 1, date: ISODate("2026-11-29") } } },
-  { $set:   { "seances.$.salle": 2 },
-    $unset: { "seances.$.evenement": "" } })
+  { $set: { "seances.$.salle": 2 } })
 // séance en position 2 :
 // { salle: 2,
 //   date: ISODate('2026-11-29T00:00:00.000Z'),
-//   libres: 40 }
+//   libres: 40, evenement: 'ciné-débat' }
 ```
 
 </div>
 </div>
 
-<p class="petit centre" style="margin-top: 0.4rem;">Le filtre <b>choisit</b> l'élément, <code>&#36;</code> le <b>réutilise</b>, dans <code>&#36;set</code> comme dans <code>&#36;unset</code>.</p>
+<p class="petit centre" style="margin-top: 0.4rem;"><b>Réponse : la mauvaise séance</b>, la 0. Le filtre <b>choisit</b> l'élément, <code>&#36;</code> le <b>réutilise</b> : avec <code>&#36;elemMatch</code>, c'est bien la séance du 29.</p>
 
 <!--
 (1 min)
 
-Le piège de la cible 3 en lecture, côté écriture, et plus grave : en lecture, on obtenait un film en trop ; ici, on modifie la mauvaise séance, sans erreur ni avertissement. Avec deux conditions séparées, chacune trouve son élément, et la position que retient $ n'est pas celle qu'on croit : sur MongoDB 9.0.4, c'est la position 0 (salle 1, le 27), quel que soit l'ordre des deux conditions dans le filtre (essayé dans les deux ordres). Le $unset ne trouve pas de champ evenement dans cette séance : il ne fait rien, et le ciné-débat reste.
+Le piège de la cible 3 en lecture, côté écriture, et plus grave : en lecture, on obtenait un film en trop ; ici, on modifie la mauvaise séance, sans erreur ni avertissement. Avec deux conditions séparées, chacune trouve son élément, et la position que retient $ n'est pas celle qu'on croit : sur MongoDB 9.0.4, c'est la position 0 (salle 1, le 27), quel que soit l'ordre des deux conditions dans le filtre (essayé dans les deux ordres). Le ciné-débat reste sur la séance du 29, qui n'a pas bougé. Vérifié sur 9.0.4 sans $unset : la position 0 passe en salle 2 avec deux conditions séparées ; avec $elemMatch, la séance du 29 passe en salle 2 et garde son evenement.
 
 Sorties obtenues sur MongoDB 9.0.4, sur les films rechargés avant chaque essai ; le tableau de gauche résume seances relu avec findOne après la mise à jour de la diapo précédente : [ { salle: 2, date: ISODate('2026-11-27T00:00:00.000Z'), libres: 0 }, { salle: 2, date: ISODate('2026-11-28T00:00:00.000Z'), libres: 12 }, { salle: 1, date: ISODate('2026-11-29T00:00:00.000Z'), libres: 40, evenement: 'ciné-débat' } ]. Avec $elemMatch, le tableau relu vaut [ { salle: 1, date: ISODate('2026-11-27T00:00:00.000Z'), libres: 0 }, { salle: 2, date: ISODate('2026-11-28T00:00:00.000Z'), libres: 12 }, { salle: 2, date: ISODate('2026-11-29T00:00:00.000Z'), libres: 40 } ].
 
-Règle à retenir : deux conditions sur le même élément, c'est $elemMatch, en lecture comme en écriture. Renvoi : ex. 55 et 56 (TIP de l'ex. 56 : « Relisez la note sur $elemMatch de la partie 5 »). Ne pas en dire plus sur ces exercices.
+Règle à retenir : deux conditions sur le même élément, c'est $elemMatch, en lecture comme en écriture. Renvoi : ex. 55 et 56 (conseil de l'ex. 56 : « Relisez la note de la partie 5 sur $elemMatch »). Ne pas en dire plus sur ces exercices.
 -->
 
 ---
@@ -909,7 +933,7 @@ Retour à l'emprunt écrit deux fois (diapo « La fiche de Dune tient dans un do
 
 C'est l'encadré « Deux documents, deux écritures » de la partie 6 : la réponse aux exercices 55 et 56 contient deux instructions, une par collection, et le correcteur automatique compare l'état des deux collections. Ne pas en dire plus sur ces exercices.
 
-En lecture, la cible 4 demande aussi deux requêtes, reliées par les identifiants : c'est le conseil de l'ex. 50 (« Une jointure à la main »), sans diapo.
+En lecture, la cible 4 demande aussi deux requêtes, reliées par les identifiants : c'est l'ex. 50, « Une jointure à la main », sans diapo.
 
 C'est aussi la réponse à la deuxième moitié de la question de modélisation 3, qu'on peut reprendre ici.
 -->
@@ -921,16 +945,16 @@ C'est aussi la réponse à la deuxième moitié de la question de modélisation 
 ## À retenir : que vise-t-on ?
 
 <style scoped>
-table { width: 100%; font-size: 0.64em; }
-td, th { padding: 0.3em 0.6em; vertical-align: top; }
+table { width: 100%; font-size: 0.68em; }
+td, th { padding: 0.4em 0.6em; vertical-align: top; }
 td:first-child { width: 22%; }
 </style>
 
 | 🎯 Ce que je vise | 🔎 Interroger | 🔧 Modifier |
 |---|---|---|
 | **1** · un champ d'un document imbriqué | `"realisation.nom"` ; un document écrit en entier : égalité **exacte** | `$set` sur `"realisation.prenom"` ; sans chemin, **tout** le document imbriqué est remplacé |
-| **2** · un élément quelconque d'un tableau | `genres: "animation"`, `"seances.libres"` : **un** élément qui convient suffit | `$push` ; `$pull` avec une condition retire **tous** les éléments qui la vérifient |
-| **3** · un élément précis d'un tableau | `$elemMatch` : plusieurs conditions sur **le même** élément ; `"seances.$"` le projette | `"seances.$.libres"` : la position trouvée par le filtre, pas un indice deviné |
+| **2** · un élément quelconque d'un tableau | `genres: "animation"`, `"seances.libres"` : **un** élément qui convient suffit ; `$all` : toutes les valeurs | `$push` ; `$pull` avec une condition retire **tous** les éléments qui la vérifient |
+| **3** · un élément précis d'un tableau | `$elemMatch` : plusieurs conditions sur **le même** élément ; `"seances.$"` le projette | `"seances.$.libres"` : la position trouvée par le filtre, pas un indice deviné ; `$elemMatch` dans le filtre |
 | **4** · deux documents | deux requêtes, reliées par les identifiants | deux écritures, **sans garantie** entre les deux |
 
 <div class="bandeau" style="margin-top: 0.9rem; font-size: 0.82em;">
@@ -1005,7 +1029,7 @@ Fin du premier temps (16 min 50 de diapos, plus les 8 minutes des questions de m
 
 Rappeler les trois rendus du TP1 : fin de séance 1, fin de séance 2, rendu final au plus tard le dimanche 6 décembre 2026 à 23 h 59. r510-rendre lance r510-verifier, puis rend ; trois rendus au plus pour tout le TP1. r510-sauver sauvegarde, il ne note pas : seul r510-rendre, qui pose le tag submit/…, déclenche la correction.
 
-Le minutage suppose le premier temps du point cours déjà fait (26 min). Reste : partie 5 (10 exercices), 55 min ; partie 6 (9 exercices, plus difficiles), 1 h ; le second temps du point cours (13 min) puis la partie 7 (8 exercices), 1 h 15 ; le rendu, 10 min. Le total fait 3 h 46 : il reste un quart d'heure de marge. En cas de retard, faire le deuxième rendu quand même, les exercices manquants iront au rendu final.
+Le minutage suppose le premier temps du point cours déjà fait (26 min). Reste : partie 5 (10 exercices), 55 min ; partie 6 (9 exercices, plus difficiles), 1 h ; le second temps du point cours (15 min 30) puis la partie 7 (8 exercices), 1 h 15 ; le rendu, 10 min. Le total fait 3 h 46 : il reste un quart d'heure de marge. En cas de retard, faire le deuxième rendu quand même, les exercices manquants iront au rendu final.
 
 Les assistants du codespace sont configurés en tuteurs : ils expliquent une notion (skill approfondir-une-notion : « explique-moi $elemMatch ») et mènent un quiz sur d'autres données que celles du TP (skill quiz-thematique), mais n'écrivent pas la réponse d'un exercice. Les trois invites de quiz sont à la fin de chaque partie de l'énoncé. Pour la partie 7, aller le plus loin possible seul avant de les solliciter.
 -->
@@ -1026,7 +1050,7 @@ Comment calculer une **moyenne** sur des mesures rangées dans un tableau ?
 
 Début du second temps : à projeter quand la majorité du groupe attaque la partie 7. Diapos 25 à 41, 15 min 30. Même titre que la partie 7 de l'énoncé du TP1 (ex. 60 à 67).
 
-Le fil du second temps : une seule question (la température moyenne de chaque pièce, triée), à laquelle le pipeline répond une étape à la fois (diapos 27 à 36). Chaque diapo de cette ligne porte une étiquette « Étape N » avec le nombre de documents qui entrent et qui sortent : 5 → 4 → 9 → 3 → 3 → 3. Viennent ensuite trois variantes de la question, sur les mêmes capteurs (diapos 37 à 39) : filtrer les groupes, une moyenne par capteur, les deux mesures les plus chaudes.
+Le fil du second temps : une seule question (la température moyenne de chaque pièce, triée), à laquelle le pipeline répond une étape à la fois (diapos 27 à 36). Chaque diapo de cette ligne porte une étiquette « Étape N » (« Premier essai » pour le $group sans $unwind, « Le pipeline complet » pour la dernière) avec le nombre de documents qui entrent et qui sortent : 5 → 4 → 9 → 3 → 3 → 3. Viennent ensuite trois variantes de la question, sur les mêmes capteurs (diapos 37 à 39) : filtrer les groupes, une moyenne par capteur, les deux mesures les plus chaudes.
 -->
 
 ---
@@ -1131,7 +1155,7 @@ mongosh accepte une étape isolée, aggregate({ $match: ... }), mais la document
 
 ---
 
-<p class="etiquette">⚙️ Étape 2 · regrouper · 4 → 3 documents</p>
+<p class="etiquette">⚙️ Premier essai · regrouper · 4 → 3 documents</p>
 
 ## Regrouper par pièce avec `$group`
 
@@ -1183,7 +1207,7 @@ Le $ en tête d'une chaîne désigne la valeur d'un champ du document entrant : 
 
 ---
 
-<p class="etiquette">⚙️ Étape 2 · regrouper, suite · 4 → 3 documents</p>
+<p class="etiquette">⚙️ Premier essai · regrouper, suite · 4 → 3 documents</p>
 
 ## Moyenne par pièce : que vaut `moyenne` ?
 
@@ -1238,7 +1262,7 @@ Réponses fréquentes à la prédiction : 20.75, le GROUP BY du SQL, (19.5 + 21 
 
 ---
 
-<p class="etiquette">⚙️ Étape 2 · regrouper, suite · 4 → 3 documents</p>
+<p class="etiquette">⚙️ Premier essai · regrouper, suite · 4 → 3 documents</p>
 
 ## Moyenne par pièce : `null`, `$avg` n'a reçu aucun nombre
 
@@ -1892,7 +1916,7 @@ td:nth-child(1) { white-space: nowrap; }
 
 <div class="warn" style="margin-top: 0.8rem;">
 
-🤖 **Pour le correcteur automatique** : la réponse se **termine** par le pipeline, et elle s'arrête à la **première erreur**. Une ancienne ligne fausse laissée au-dessus de la bonne vaut 0.
+❗ **Pour le correcteur automatique** : la réponse se **termine** par le pipeline, et elle s'arrête à la **première erreur**. Une ancienne ligne fausse laissée au-dessus de la bonne vaut 0.
 
 </div>
 
@@ -1901,14 +1925,14 @@ td:nth-child(1) { white-space: nowrap; }
 
 Les quatre erreurs du tableau ne lèvent aucune erreur : MongoDB renvoie un résultat faux, ou vide. Ce sont celles qui coûtent du temps. Chaque ligne renvoie à une diapo de la séquence : moyenne: null (étape 2, $unwind manquant), variante A ($match avant $group : aucun document n'a encore de champ moyenne), variante C ($limit avant $sort). La dernière : { $match: { piece: "$piece" } } compare piece à la chaîne "$piece" et ne renvoie aucun document (vérifié sur MongoDB 9.0.4). Comparer deux champs d'un même document demande $expr, vu au TP2.
 
-La méthode « une étape à la fois » répond à toutes : on regarde la forme et le nombre des documents qui sortent de chaque étape, avant d'écrire la suivante. C'est aussi la démarche de la skill deboguer-ma-requete du tuteur.
+La méthode « une étape à la fois » répond à toutes : on regarde la forme et le nombre des documents qui sortent de chaque étape, avant d'écrire la suivante.
 
 Les fautes de frappe, elles, sont signalées par MongoDB, avec un message (obtenus sur MongoDB 9.0.4) :
 - { $projection: … } : « Unrecognized pipeline stage name: '$projection' » ;
 - { $project: { $piece: 1 } }, le $ dans la clé : « Invalid $project :: caused by :: … FieldPath field names may not start with '$', given '$piece'. » ;
 - aggregate({ $match: … }) sans crochets : mongosh l'accepte pour une étape seule, mais la documentation et les pilotes (Java au TP2 et au projet) passent toujours un tableau.
 
-Le correcteur automatique exécute toute la réponse, de haut en bas, et s'arrête à la première erreur : une ancienne ligne fausse gardée au-dessus de la bonne fait échouer l'exercice (règle ajoutée aux énoncés le 28/11, après le piège de l'exercice 52 du TP1). Le playground propose pour chaque exercice de la partie 7 un squelette commenté, à compléter étape par étape. Un squelette aggregate([]) resté vide sous la réponse est ignoré par le correcteur automatique (il note la dernière instruction utile). En revanche, une réponse qui se termine par un find ou par un calcul en JavaScript après le pipeline vaut 0, avec l'un de ces messages : « Cet exercice demande un pipeline d'agrégation (aggregate) » ou « Terminez la réponse par le pipeline lui-même, db.….aggregate([...]) : un calcul en JavaScript après le pipeline vaut 0 ».
+Le correcteur automatique exécute toute la réponse, de haut en bas, et s'arrête à la première erreur : une ancienne ligne fausse gardée au-dessus de la bonne fait échouer l'exercice (règle ajoutée aux énoncés le 28/11, après le piège de l'exercice 52 du TP1). Le playground propose pour chaque exercice de la partie 7 un squelette commenté, à compléter étape par étape. L'énoncé demande de ne pas laisser un aggregate([]) vide sous la réponse ; le correcteur automatique ignore d'ailleurs un squelette resté vide (il note la dernière instruction utile). En revanche, une réponse qui se termine par un find ou par un calcul en JavaScript après le pipeline vaut 0, avec l'un de ces messages : « Cet exercice demande un pipeline d'agrégation (aggregate) » ou « Terminez la réponse par le pipeline lui-même, db.….aggregate([...]) : un calcul en JavaScript après le pipeline vaut 0 ».
 -->
 
 ---
@@ -1977,7 +2001,7 @@ sebastien.nedjar@univ-amu.fr · leila.SAKLI@univ-amu.fr
 
 <div class="bandeau" style="margin-top: 1.6rem; text-align: left; font-size: 0.95em;">
 
-🎯 **Dès maintenant, et d'ici le dimanche 6 décembre, 23&nbsp;h&nbsp;59** : terminez les exercices manquants, faites le quiz de chaque partie, puis le rendu final avec <code style="white-space: nowrap;">r510-rendre</code>.
+🎯 **Dès maintenant, et d'ici le dimanche 6 décembre, 23&nbsp;h&nbsp;59** : faites le deuxième rendu avant de partir ; puis terminez les exercices manquants, faites le quiz de chaque partie, et le rendu final avec <code style="white-space: nowrap;">r510-rendre</code>.
 
 </div>
 

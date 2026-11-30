@@ -134,7 +134,7 @@ Comment calculer une **moyenne** sur des mesures rangées dans un tableau ?
 
 Le second temps de la séance 2, qui n'a pas pu être fait : diapos 3 à 19, 15 min 40, reprises du support S2 (diapos 25 à 41). C'est la partie 7 de l'énoncé du TP1 (ex. 60 à 67), à rendre au plus tard le dimanche 6 décembre ; c'est aussi le socle de toute la séance 3.
 
-Le fil : une seule question (la température moyenne de chaque pièce, triée), à laquelle le pipeline répond une étape à la fois (diapos 5 à 14). Chaque diapo de cette ligne porte une étiquette « Étape N » avec le nombre de documents qui entrent et qui sortent : 5 → 4 → 9 → 3 → 3 → 3. Viennent ensuite trois variantes de la question, sur les mêmes capteurs (diapos 15 à 17) : filtrer les groupes, une moyenne par capteur, les deux mesures les plus chaudes. La suite de la séance garde ce compte « N → M documents » sur chaque nouvelle étape.
+Le fil : une seule question (la température moyenne de chaque pièce, triée), à laquelle le pipeline répond une étape à la fois (diapos 5 à 14). Chaque diapo de cette ligne porte une étiquette « Étape N » (« Premier essai » pour le $group sans $unwind, « Le pipeline complet » pour la dernière) avec le nombre de documents qui entrent et qui sortent : 5 → 4 → 9 → 3 → 3 → 3. Viennent ensuite trois variantes de la question, sur les mêmes capteurs (diapos 15 à 17) : filtrer les groupes, une moyenne par capteur, les deux mesures les plus chaudes. La suite de la séance garde ce compte « N → M documents » sur chaque nouvelle étape.
 -->
 
 ---
@@ -239,7 +239,7 @@ mongosh accepte une étape isolée, aggregate({ $match: ... }), mais la document
 
 ---
 
-<p class="etiquette">⚙️ Étape 2 · regrouper · 4 → 3 documents</p>
+<p class="etiquette">⚙️ Premier essai · regrouper · 4 → 3 documents</p>
 
 ## Regrouper par pièce avec `$group`
 
@@ -291,7 +291,7 @@ Le $ en tête d'une chaîne désigne la valeur d'un champ du document entrant : 
 
 ---
 
-<p class="etiquette">⚙️ Étape 2 · regrouper, suite · 4 → 3 documents</p>
+<p class="etiquette">⚙️ Premier essai · regrouper, suite · 4 → 3 documents</p>
 
 ## Moyenne par pièce : que vaut `moyenne` ?
 
@@ -346,7 +346,7 @@ Réponses fréquentes à la prédiction : 20.75, le GROUP BY du SQL, (19.5 + 21 
 
 ---
 
-<p class="etiquette">⚙️ Étape 2 · regrouper, suite · 4 → 3 documents</p>
+<p class="etiquette">⚙️ Premier essai · regrouper, suite · 4 → 3 documents</p>
 
 ## Moyenne par pièce : `null`, `$avg` n'a reçu aucun nombre
 
@@ -1000,7 +1000,7 @@ td:nth-child(1) { white-space: nowrap; }
 
 <div class="warn" style="margin-top: 0.8rem;">
 
-🤖 **Pour le correcteur automatique** : la réponse se **termine** par le pipeline, et elle s'arrête à la **première erreur**. Une ancienne ligne fausse laissée au-dessus de la bonne vaut 0.
+❗ **Pour le correcteur automatique** : la réponse se **termine** par le pipeline, et elle s'arrête à la **première erreur**. Une ancienne ligne fausse laissée au-dessus de la bonne vaut 0.
 
 </div>
 
@@ -1016,7 +1016,7 @@ Les fautes de frappe, elles, sont signalées par MongoDB, avec un message (obten
 - { $project: { $piece: 1 } }, le $ dans la clé : « Invalid $project :: caused by :: … FieldPath field names may not start with '$', given '$piece'. » ;
 - aggregate({ $match: … }) sans crochets : mongosh l'accepte pour une étape seule, mais la documentation et les pilotes (Java au TP2 et au projet) passent toujours un tableau.
 
-Le correcteur automatique exécute toute la réponse, de haut en bas, et s'arrête à la première erreur : une ancienne ligne fausse gardée au-dessus de la bonne fait échouer l'exercice (règle ajoutée aux énoncés le 28/11, après le piège de l'exercice 52 du TP1). Le playground du TP1 propose pour chaque exercice de la partie 7 un squelette commenté, à compléter étape par étape. Un squelette aggregate([]) resté vide sous la réponse est ignoré par le correcteur automatique (il note la dernière instruction utile). En revanche, une réponse qui se termine par un find ou par un calcul en JavaScript après le pipeline vaut 0, avec l'un de ces messages : « Cet exercice demande un pipeline d'agrégation (aggregate) » ou « Terminez la réponse par le pipeline lui-même, db.….aggregate([...]) : un calcul en JavaScript après le pipeline vaut 0 ».
+Le correcteur automatique exécute toute la réponse, de haut en bas, et s'arrête à la première erreur : une ancienne ligne fausse gardée au-dessus de la bonne fait échouer l'exercice (règle ajoutée aux énoncés le 28/11, après le piège de l'exercice 52 du TP1). Le playground du TP1 propose pour chaque exercice de la partie 7 un squelette commenté, à compléter étape par étape. L'énoncé demande de ne pas laisser un aggregate([]) vide sous la réponse ; le correcteur automatique ignore d'ailleurs un squelette resté vide (il note la dernière instruction utile). En revanche, une réponse qui se termine par un find ou par un calcul en JavaScript après le pipeline vaut 0, avec l'un de ces messages : « Cet exercice demande un pipeline d'agrégation (aggregate) » ou « Terminez la réponse par le pipeline lui-même, db.….aggregate([...]) : un calcul en JavaScript après le pipeline vaut 0 ».
 -->
 
 ---

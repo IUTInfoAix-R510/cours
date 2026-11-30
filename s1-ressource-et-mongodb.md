@@ -32,14 +32,14 @@ Séance 1 · TP1, parties 1 à 4 · semaine du 23 novembre 2026
 <!--
 (20 s)
 
-Point cours d'environ 29 minutes, en un seul temps, en début de séance (somme des durées notées en tête de chaque diapo) :
+Point cours d'environ 30 minutes, en un seul temps, en début de séance (somme des durées notées en tête de chaque diapo) :
 - la ressource, diapos 2 à 4 : 3 min ;
-- objectifs, puis « Du relationnel au document » (diapos 5 à 10) : 4 min 40 ;
+- objectifs, puis « Du relationnel au document » (diapos 5 à 10) : 4 min 50 ;
 - le playground (diapo 11) : 1 min 45 ;
-- parties 1 à 4 (diapos 12 à 34) : 17 min 15 (partie 1 : 2 min 55 ; partie 2 : 7 min 10 ; partie 3 : 5 min 55 ; partie 4 : 1 min 15), dont une prédiction par partie (diapos 14, 19, 28 et 33) ;
-- « À retenir » (35), les deux diapos « À vous » (36 et 37), puis « Des questions ? » (38) : 2 min 10.
+- parties 1 à 4 (diapos 12 à 35) : 18 min 35 (partie 1 : 3 min 5 ; partie 2 : 8 min ; partie 3 : 6 min 5 ; partie 4 : 1 min 25), dont une prédiction par partie (diapos 14, 19, 29 et 34) ;
+- « À retenir » (36), les deux diapos « À vous » (37 et 38), puis « Des questions ? » (39) : 2 min 10.
 
-Total : 29 min 10, titre compris (38 diapos projetées).
+Total : 30 min 40, titre compris (39 diapos projetées).
 
 La question directrice est posée ici, reprise en sous-titre de chaque intercalaire et conclue dans « À retenir ».
 
@@ -130,7 +130,7 @@ En une phrase pour le syllabus : justificatif d'absence sous 48 h, défaillance 
 ## Ce que vous saurez faire en fin de séance
 
 <div class="bandeau" style="font-size: 0.85em; text-align: left;">
-❓ Un film que le relationnel éclate en trois tables : comment le ranger entier, puis le manipuler ?
+❔ Un film que le relationnel éclate en trois tables : comment le ranger entier, puis le manipuler ?
 </div>
 
 <div class="g2" style="margin-top: 0.9rem; font-size: 0.8em; align-items: stretch;">
@@ -138,7 +138,7 @@ En une phrase pour le syllabus : justificatif d'absence sous 48 h, défaillance 
 <b class="t">🎯 Objectifs : TP1, parties 1 à 4</b>
 
 - **Expliquer** ce que sont un document, une collection et l'identifiant `_id`
-- **Insérer** des documents qui contiennent un document imbriqué et un tableau
+- **Insérer** des documents, tableaux compris (les documents imbriqués : séance 2)
 - **Lire** : filtrer, projeter, trier, compter
 - **Modifier** et **supprimer**, upsert compris
 
@@ -153,7 +153,7 @@ En une phrase pour le syllabus : justificatif d'absence sous 48 h, défaillance 
 </div>
 </div>
 
-<p class="note" style="margin-top: 0.7rem;">🧪 Exemples : une collection <code>films</code>, dans la base <code>demo</code>. Le TP porte sur d'autres données : <code>employes</code>, dans la base <code>tp1</code>.</p>
+<p class="note" style="margin-top: 0.7rem;">🧪 Exemples : une collection <code>films</code>, puis des capteurs (partie 3), dans la base <code>demo</code>. Le TP porte sur d'autres données : <code>employes</code>, dans la base <code>tp1</code>.</p>
 
 <!--
 (45 s)
@@ -174,10 +174,34 @@ Les films reviennent en S2, enrichis (réalisation imbriquée, séances), puis e
 
 # 🍃 Du relationnel au document
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Un film en trois tables : comment le ranger entier ?
 
+
+<div class="box" style="font-size: 0.85em;">
+
+**En SQL**, un objet est éclaté en lignes de plusieurs tables, recollées par jointure. **Dans MongoDB**, il est rangé entier, dans un seul document.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>tables, clés étrangères, jointures (R1.05, R2.06) · JSON : objets et tableaux</p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p>document, collection, <code>_id</code><br>document imbriqué, tableau · les familles NoSQL</p>
+</div>
+</div>
+
 <!--
-(10 s)
+(20 s)
 
 Le besoin d'abord (un film éclaté), puis le document qui y répond, le vocabulaire, et la place du document parmi les autres familles NoSQL.
 -->
@@ -326,13 +350,13 @@ pre { font-size: 0.9em !important; }
 // consigne
 // Votre réponse :
 use('tp1');
-db.employes.find(…)    // dernière instruction :
-                       // celle qui est notée
+db.employes.find(…)    // lecture : la dernière
+                       // instruction est notée
 ```
 
 <p class="note">Ne modifiez ni les marqueurs ni les consignes : le correcteur automatique s'en sert pour retrouver vos réponses.</p>
 <div class="warn" style="font-size: 0.76em;"><b>Résultat vide, requête juste ?</b> Il manque <code>use('tp1')</code> : elle a tourné sur une autre base. Chaque réponse est autonome.</div>
-<div class="warn" style="font-size: 0.76em;"><b>Un essai sous « Votre réponse »</b> devient la dernière instruction, donc la réponse notée. Essayez dans <code>essais.mongodb.js</code>, sur la collection <code>brouillon</code>.</div>
+<div class="warn" style="font-size: 0.76em;"><b>Toute la réponse s'exécute</b> et s'arrête à la première erreur : un essai laissé là compte. Essayez dans <code>essais.mongodb.js</code>. Ctrl+Alt+S : la sélection ; Ctrl+Alt+R : tout le fichier.</div>
 
 </div>
 <div>
@@ -365,10 +389,34 @@ mongosh 2.14.1 est aussi disponible dans le terminal : mongosh tp1. r510-recharg
 
 # Partie 1 - 📝 Premiers documents
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Comment ranger les films dans une collection ?
 
+
+<div class="box" style="font-size: 0.85em;">
+
+**Du modèle à l'écriture** : pas de <code>CREATE TABLE</code>, la collection naît à la première insertion.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p><code>INSERT INTO</code> · le document et son <code>_id</code> · la notation <code>{ }</code> et <code>[ ]</code></p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p><code>insertOne</code>, <code>insertMany</code> · <code>ObjectId</code><br>les types BSON · l'erreur E11000 (doublon d'<code>_id</code>)</p>
+</div>
+</div>
+
 <!--
-(10 s)
+(20 s)
 
 Même titre que la partie 1 de l'énoncé du TP1 (exemples A à C, exercices 1 à 4).
 -->
@@ -427,7 +475,7 @@ db.capteurs.insertOne({ _id: "C1", piece: "Salon", type: "temperature", derniere
 
 ---
 
-## ❓ Prédiction : que répond MongoDB ?
+## Types et `_id` : que répond MongoDB ?
 
 <style scoped>
 pre { font-size: 0.82em; }
@@ -466,7 +514,7 @@ Pour B : F03 existe déjà (La Haine).
 
 ---
 
-## 2001 n'est pas "2001", et `_id` est unique
+## Types et `_id` : 2001 n'est pas "2001", et `_id` est unique
 
 <style scoped>
 table { font-size: 0.74em; }
@@ -520,7 +568,7 @@ MongoDB stocke les documents en BSON, un format binaire qui a plus de types que 
 
 _id est la clé primaire : unique dans la collection, et MongoDB le crée s'il manque. Dans le TP, les _id sont des chaînes choisies ("E01") : les résultats sont les mêmes d'une base à l'autre. Exécuter deux fois une insertion avec le même _id donne cette erreur E11000. Dans le TP, r510-recharger --avant N répare la base.
 
-Renvoi : exercices 1 et 2 (les tips de l'énoncé redisent ces deux pièges).
+Renvoi : exercices 1 et 2 (les conseils de l'énoncé redisent ces deux pièges).
 -->
 
 ---
@@ -532,10 +580,34 @@ Renvoi : exercices 1 et 2 (les tips de l'énoncé redisent ces deux pièges).
 
 # Partie 2 - 🔎 Lire des documents
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Quel film projeter au ciné-club ? La question s'affine, un opérateur à la fois.
 
+
+<div class="box" style="font-size: 0.85em;">
+
+**Les films sont rangés : il faut les retrouver.** C'est le <code>SELECT</code> de MongoDB, un filtre et une projection.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p><code>SELECT … WHERE</code>, <code>IN</code>, <code>LIKE</code>, <code>ORDER BY</code>, <code>COUNT</code>, <code>DISTINCT</code></p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p><code>find(filtre, projection)</code> · <code>&#36;gte</code>, <code>&#36;ne</code>, <code>&#36;exists</code>, <code>&#36;in</code><br>motifs <code>/^…/</code> · <code>sort</code>, <code>skip</code>, <code>limit</code> · <code>countDocuments</code>, <code>distinct</code></p>
+</div>
+</div>
+
 <!--
-(10 s)
+(20 s)
 
 Même titre que la partie 2 de l'énoncé du TP1 (exercices 5 à 23). Une seule question, celle du ciné-club, reprise dans chaque titre : chaque contrainte de plus fait naître un opérateur, après un essai avec ce qu'on sait déjà.
 
@@ -611,7 +683,7 @@ $eq existe aussi ({ duree: { $eq: 98 } } s'écrit plus simplement { duree: 98 })
 
 ---
 
-## ❓ Prédiction : et le film sans durée ?
+## Le film sans durée : que comptent `$lt` et `$ne` ?
 
 <style scoped>
 pre { font-size: 0.8em; }
@@ -685,25 +757,27 @@ Renvoi : exercice 13 (on teste la présence d'un champ, pas sa valeur), et exerc
 
 ---
 
-## Le ciné-club veut de l'animation ou du documentaire
+## Animation ou documentaire : une valeur parmi une liste
 
 <style scoped>
-pre { font-size: 0.7em; }
+pre { font-size: 0.8em; }
 </style>
 
+<p style="font-size: 0.78em; margin: 0 0 0.3rem;"><b>Ce qu'on veut</b> : les films d'animation <b>ou</b> documentaires, pour le ciné-club.</p>
+
 ```js
-db.films.find({ genres: "animation" }, { _id: 0, titre: 1 })
-// [ { titre: 'Le Voyage de Chihiro' }, { titre: 'Mon voisin Totoro' } ]
-db.films.countDocuments({ genres: ["animation", "documentaire"] })
-// 0
 db.films.find({ genres: { $in: ["animation", "documentaire"] } }, { _id: 0, titre: 1 })
 // [ { titre: 'Le Voyage de Chihiro' }, { titre: 'Mon voisin Totoro' },
 //   { titre: 'Les Glaneurs et la Glaneuse' } ]
+db.films.find({ genres: "animation" }, { _id: 0, titre: 1 })            // un seul genre
+// [ { titre: 'Le Voyage de Chihiro' }, { titre: 'Mon voisin Totoro' } ]
+db.films.countDocuments({ genres: ["animation", "documentaire"] })      // le piège
+// 0
 ```
 
 <div class="g2" style="font-size: 0.76em; margin-top: 0.6rem; align-items: stretch;">
-<div class="carte vert"><b class="t">Sur un tableau</b>L'égalité est vraie dès qu'<b>un</b> élément vaut la valeur : pas de table <code>films_genres</code>, pas de jointure. Mais un tableau écrit en valeur demande le tableau <b>exact</b> : 0 film.</div>
 <div class="carte"><b class="t"><code>&#36;in</code>, <code>&#36;nin</code></b>Une valeur parmi une liste, comme <code>IN</code> en SQL. <code>&#36;nin</code> pour <code>NOT IN</code> ; mais, comme <code>&#36;ne</code>, il garde aussi les films sans le champ.</div>
+<div class="carte vert"><b class="t">Sur un tableau</b>L'égalité est vraie dès qu'<b>un</b> élément vaut la valeur : pas de table <code>films_genres</code>, pas de jointure. Mais un tableau écrit en valeur demande le tableau <b>exact</b> : 0 film.</div>
 </div>
 
 <!--
@@ -722,24 +796,24 @@ Renvois : exercices 14 et 15.
 
 ---
 
-## Un spectateur tape « Le » : chercher par motif
+## Chercher par le début du titre : un motif
 
 <style scoped>
-pre { font-size: 0.72em; }
+pre { font-size: 0.8em; }
 table { font-size: 0.74em; }
 td:first-child, td:first-child code { white-space: nowrap; }
 </style>
 
-<p style="font-size: 0.78em; margin: 0 0 0.3rem;">Sur le site du ciné-club, la recherche reçoit le début d'un titre.</p>
+<p style="font-size: 0.78em; margin: 0 0 0.3rem;"><b>Ce qu'on veut</b> : sur le site du ciné-club, un spectateur tape « Le » ; on cherche les titres qui <b>commencent</b> par « Le ».</p>
 
 ```js
-db.films.countDocuments({ titre: "Le" })
-// 0
-db.films.find({ titre: /^Le/ }, { _id: 0, titre: 1 })
-// [ { titre: 'Le Voyage de Chihiro' }, { titre: 'Les Glaneurs et la Glaneuse' },
-//   { titre: 'Le Dîner de cons' } ]
 db.films.find({ titre: /^Le / }, { _id: 0, titre: 1 })
 // [ { titre: 'Le Voyage de Chihiro' }, { titre: 'Le Dîner de cons' } ]
+db.films.find({ titre: /^Le/ }, { _id: 0, titre: 1 })         // sans l'espace
+// [ { titre: 'Le Voyage de Chihiro' }, { titre: 'Les Glaneurs et la Glaneuse' },
+//   { titre: 'Le Dîner de cons' } ]
+db.films.countDocuments({ titre: "Le" })                     // une égalité exacte
+// 0
 ```
 
 <div class="g2" style="grid-template-columns: 1.15fr 1fr; align-items: start; margin-top: 0.4rem;">
@@ -752,7 +826,14 @@ db.films.find({ titre: /^Le / }, { _id: 0, titre: 1 })
 | `/^le /i` | idem, sans la casse | Chihiro, Dîner |
 
 </div>
-<div class="box" style="font-size: 0.74em;">C'est le <code>LIKE 'Le %'</code> de SQL, en plus riche : <code>^</code> ancre au début, <code>&#36;</code> à la fin. Autre écriture, avec <code>&#36;regex</code> et <code>&#36;options</code> : voir l'énoncé.</div>
+<div class="box" style="font-size: 0.74em;">
+
+C'est le `LIKE 'Le %'` de SQL, en plus riche :
+
+- `^` ancre au début, `$` à la fin ;
+- autre écriture avec `$regex` : voir l'énoncé.
+
+</div>
 </div>
 
 <!--
@@ -767,38 +848,66 @@ Le premier essai, avec ce qu'on sait : l'égalité porte sur le titre entier, «
 
 ---
 
-## Le plus court des films récents, et quels genres proposer ?
+## Le plus court des films récents : trier, puis limiter
 
 <style scoped>
-pre { font-size: 0.7em; }
+pre { font-size: 0.8em; }
 </style>
 
+<p style="font-size: 0.8em; margin: 0 0 0.3rem;"><b>Ce qu'on veut</b> : un soir où la salle ferme tôt, le plus court des films sortis depuis 2000.</p>
+
 ```js
-db.films.find({ annee: { $gte: 2000 } }, { _id: 0, titre: 1, duree: 1 }).limit(1)
-// [ { titre: 'Le Voyage de Chihiro', duree: 125 } ]
 db.films.find({ annee: { $gte: 2000 } }, { _id: 0, titre: 1, duree: 1 })
         .sort({ duree: 1 }).limit(1)
 // [ { titre: 'Les Glaneurs et la Glaneuse', duree: 82 } ]
+db.films.find({ annee: { $gte: 2000 } }, { _id: 0, titre: 1, duree: 1 })
+        .limit(1)                                            // sans tri
+// [ { titre: 'Le Voyage de Chihiro', duree: 125 } ]
+```
+
+<div class="g2" style="font-size: 0.8em; margin-top: 0.6rem; align-items: stretch;">
+<div class="carte"><b class="t"><code>ORDER BY … LIMIT</code></b><code>1</code> croissant, <code>-1</code> décroissant. Le serveur trie avant de limiter.</div>
+<div class="carte orange"><b class="t"><code>limit</code> seul</b>Garde le premier venu : sans tri, l'ordre n'est pas garanti. Ici, le plus long.</div>
+</div>
+
+<!--
+(1 min)
+
+Résultats obtenus sur MongoDB 9.0.4.
+
+La question du ciné-club : un soir où la salle ferme tôt, quel est le plus court des films sortis depuis 2000 ? Avec le tri, ce sont les Glaneurs. Le piège ensuite : limit(1) sans tri renvoie Chihiro, le premier document trouvé, ici le premier inséré, et justement le plus long. Avec find, le serveur trie toujours avant de limiter, quel que soit l'ordre dans lequel on écrit sort et limit (vérifié : .limit(1).sort({ duree: 1 }) donne aussi les Glaneurs). En S2, dans un pipeline, l'ordre des étapes comptera : on y reviendra. Une seconde clé de tri départage les égalités (l'énoncé le rappelle).
+
+Piège, vérifié sur MongoDB 9.0.4 : sans le filtre sur l'année, .sort({ duree: 1 }) met le Dîner de cons en tête. Un champ absent se trie avant tous les nombres.
+
+Renvois : exercices 9 à 12.
+-->
+
+---
+
+## Combien de films récents, et quels genres proposer ?
+
+<style scoped>
+pre { font-size: 0.8em; }
+</style>
+
+<p style="font-size: 0.8em; margin: 0 0 0.3rem;"><b>Ce qu'on veut</b> : le nombre de films sortis depuis 2000, et la liste des genres, chacun une seule fois.</p>
+
+```js
 db.films.countDocuments({ annee: { $gte: 2000 } })
 // 3
 db.films.distinct("genres")
 // [ 'animation', 'comédie', 'documentaire', 'drame', 'fantastique', 'romance' ]
 ```
 
-<div class="g3" style="font-size: 0.76em; margin-top: 0.5rem; align-items: stretch;">
-<div class="carte orange"><b class="t"><code>limit</code> seul</b>Garde le premier venu : sans tri, l'ordre n'est pas garanti.</div>
-<div class="carte"><b class="t"><code>ORDER BY … LIMIT</code></b><code>1</code> croissant, <code>-1</code> décroissant. Le serveur trie avant de limiter.</div>
-<div class="carte"><b class="t"><code>COUNT</code>, <code>DISTINCT</code></b>Un nombre, puis un tableau ; dans un tableau, chaque élément compte.</div>
+<div class="g2" style="font-size: 0.8em; margin-top: 0.6rem; align-items: stretch;">
+<div class="carte"><b class="t"><code>COUNT</code> : <code>countDocuments</code></b>Un nombre, avec le même filtre que <code>find</code>.</div>
+<div class="carte"><b class="t"><code>DISTINCT</code> : <code>distinct</code></b>Un tableau de valeurs ; dans un tableau, chaque élément compte une fois.</div>
 </div>
 
 <!--
-(1 min)
+(40 s)
 
 Résultats obtenus sur MongoDB 9.0.4 (mongosh affiche le tableau de distinct sur plusieurs lignes).
-
-La question du ciné-club : un soir où la salle ferme tôt, quel est le plus court des films sortis depuis 2000 ? Le premier essai, limit(1) sans tri, renvoie Chihiro : le premier document trouvé, ici le premier inséré, et justement le plus long. Avec le tri, ce sont les Glaneurs. Avec find, le serveur trie toujours avant de limiter, quel que soit l'ordre dans lequel on écrit sort et limit (vérifié : .limit(1).sort({ duree: 1 }) donne aussi les Glaneurs). En S2, dans un pipeline, l'ordre des étapes comptera : on y reviendra. Une seconde clé de tri départage les égalités (l'énoncé le rappelle).
-
-Piège, vérifié sur MongoDB 9.0.4 : sans le filtre sur l'année, .sort({ duree: 1 }) met le Dîner de cons en tête. Un champ absent se trie avant tous les nombres.
 
 Les 3 films depuis 2000 : Chihiro, les Glaneurs, Amélie. distinct("genres") déplie les tableaux : chaque genre n'apparaît qu'une fois, même s'il est dans plusieurs films.
 
@@ -853,10 +962,34 @@ Renvoi : exercice 17.
 
 # Partie 3 - 🔧 Modifier des documents
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Comment changer un film sans le réécrire, et sans rien casser si on rejoue ?
 
+
+<div class="box" style="font-size: 0.85em;">
+
+**On n'écrit plus un document entier** : le filtre de <code>find</code> choisit les films, un opérateur dit quoi changer.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>le filtre de <code>find</code> · <code>UPDATE … SET … WHERE</code></p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p><code>updateOne</code>, <code>updateMany</code> · <code>&#36;set</code>, <code>&#36;inc</code>, <code>&#36;push</code>, <code>&#36;pull</code>, <code>&#36;unset</code><br>rejouer sans casser · <code>upsert</code>, <code>&#36;setOnInsert</code></p>
+</div>
+</div>
+
 <!--
-(10 s)
+(20 s)
 
 Même titre que la partie 3 de l'énoncé du TP1 (exercices 24 à 35).
 -->
@@ -874,26 +1007,25 @@ pre { font-size: 0.66em; }
 
 ```js
 db.films.updateOne({ titre: "La Haine" },
-  { langue: "français" })    // le réflexe
+  { $set: { langue: "français" } })
+// { acknowledged: true, insertedId: null,
+//   matchedCount: 1, modifiedCount: 1,
+//   upsertedCount: 0 }
 ```
+
+<div class="warn" style="font-size: 0.74em; margin-top: 0.4rem;"><b>Le réflexe, sans opérateur</b>, est refusé :</div>
 
 <div class="err">
 
 ```text
+db.films.updateOne(…, { langue: "français" })
 MongoInvalidArgumentError:
 Update document requires atomic operators
 ```
 
 </div>
 
-```js
-db.films.updateOne({ titre: "La Haine" },
-  { $set: { langue: "français" } })
-// { acknowledged: true, insertedId: null, matchedCount: 1,
-//   modifiedCount: 1, upsertedCount: 0 }
-```
-
-<div class="box" style="font-size: 0.74em; margin-top: 0.5rem;">La casse compte : avec <code>"La haine"</code>, <code>matchedCount: 0</code>, et aucune erreur.</div>
+<div class="box" style="font-size: 0.74em; margin-top: 0.5rem;">La casse compte : un titre mal écrit ne trouve rien, sans erreur.</div>
 
 </div>
 <div>
@@ -964,7 +1096,7 @@ Renvois : exercices 24 à 28, 30 et 31.
 
 ---
 
-## ❓ Prédiction : exécutées deux fois ?
+## Exécutées deux fois : que valent les champs ?
 
 <style scoped>
 pre { font-size: 0.8em; }
@@ -988,7 +1120,7 @@ La Haine a perdu son champ langue avec le $unset de la diapo précédente : le p
 
 ---
 
-## `$set` se rejoue sans dégât, `$inc` et `$push` non
+## Exécutées deux fois : seul `$set` ne bouge pas
 
 ```js
 db.films.findOne({ _id: "F03" }, { _id: 0, langue: 1, diffusions: 1, prix: 1 })
@@ -1012,23 +1144,21 @@ Résultat obtenu sur MongoDB 9.0.4, après les six exécutions (les trois lignes
 
 D'où le conseil de l'énoncé : éviter Ctrl+Alt+R dès qu'on a écrit des mises à jour, et réparer avec r510-recharger --avant N si un $inc est passé deux fois. Le même Ctrl+Alt+R rejoue aussi les insertions : erreur E11000 sur les _id déjà présents.
 
-C'est aussi ce que vérifie le correcteur automatique sur l'exercice 29 : il l'exécute deux fois de suite. Transition : comment créer un document s'il manque, et rester idempotent ?
+C'est aussi ce que vérifie le correcteur automatique : il exécute deux fois de suite les exercices 29, 32 et 34. Transition : comment créer un document s'il manque, et rester idempotent ?
 -->
 
 ---
 
-## Un capteur inconnu : créer ou mettre à jour ?
+## Le capteur du garage : créer ou mettre à jour ?
 
 <style scoped>
-pre { font-size: 0.66em; }
+pre { font-size: 0.7em; }
 </style>
 
-<p style="font-size: 0.8em; margin: 0 0 0.3rem;">Chaque capteur envoie sa pièce, son type et sa dernière mesure. Celui du garage vient d'être installé.</p>
+<p style="font-size: 0.8em; margin: 0 0 0.3rem;"><b>Ce qu'on veut</b> : chaque capteur envoie sa pièce, son type et sa dernière mesure. Si le capteur est nouveau, le <b>créer</b> ; sinon, mettre sa mesure <b>à jour</b>.</p>
 
 ```js
 // capteurs : { _id: 'C1', piece: 'Salon', type: 'temperature', derniere: 22.5 }
-db.capteurs.updateOne({ piece: "Garage", type: "temperature" }, { $set: { derniere: 19.5 } })
-// { acknowledged: true, insertedId: null, matchedCount: 0, modifiedCount: 0, upsertedCount: 0 }
 db.capteurs.updateOne({ piece: "Garage", type: "temperature" }, { $set: { derniere: 19.5 } },
                       { upsert: true })
 // { acknowledged: true, insertedId: ObjectId('6af5909700c020186ad2b36e'), matchedCount: 0, … upsertedCount: 1 }
@@ -1036,8 +1166,9 @@ db.capteurs.findOne({ piece: "Garage" }, { _id: 0 })
 // { piece: 'Garage', type: 'temperature', derniere: 19.5 }
 ```
 
-<div class="g2" style="font-size: 0.76em; margin-top: 0.5rem;">
-<div class="carte"><b class="t">Option <code>upsert: true</code></b>Si rien ne correspond, le document est créé à partir des égalités du filtre et du <code>&#36;set</code>. Sinon, c'est une mise à jour.</div>
+<div class="g3" style="font-size: 0.74em; margin-top: 0.5rem; align-items: stretch;">
+<div class="carte vert"><b class="t">Option <code>upsert: true</code></b>Si rien ne correspond, le document est créé à partir des égalités du filtre et du <code>&#36;set</code>. Sinon, c'est une mise à jour.</div>
+<div class="carte orange"><b class="t">Sans <code>upsert</code></b>Le garage n'existe pas : <code>matchedCount: 0</code>, rien n'est créé, et aucune erreur.</div>
 <div class="carte orange"><b class="t">Et la date d'installation ?</b>La mettre dans le <code>&#36;set</code> ? À chaque mesure, elle serait réécrite avec la date du jour.</div>
 </div>
 
@@ -1057,7 +1188,7 @@ Pour rejouer la diapo suivante : retirer d'abord ce capteur, db.capteurs.deleteO
 
 ---
 
-## `$setOnInsert` : écrit seulement à la création
+## Le capteur du garage : une date écrite à la création
 
 <div class="dense">
 
@@ -1085,9 +1216,9 @@ Exécutée deux fois de suite sur MongoDB 9.0.4, après avoir retiré le capteur
 
 Sur un capteur déjà installé, la même forme ne touche pas à ce qui n'est écrit qu'à la création : vérifié sur le salon avec $set: { derniere: 21 } et le même $setOnInsert, le résultat est matchedCount: 1, modifiedCount: 1, et C1 reste { _id: 'C1', piece: 'Salon', type: 'temperature', derniere: 21 }, sans date d'installation.
 
-L'ordre des champs du document créé (type avant piece) vient du filtre : MongoDB l'a construit ainsi, on le recopie tel quel.
+L'ordre des champs du document créé (type avant piece) est celui que MongoDB a construit (vérifié sur 9.0.4) : on le recopie tel quel.
 
-Le correcteur automatique exécute l'exercice 29 deux fois de suite, et aussi sur une base où le document existe déjà avec d'autres valeurs : seul le champ visé par la consigne doit changer. L'idée reviendra en S4 (bucket alimenté par upsert) et en S5 (MERGE de Cypher).
+Le correcteur automatique exécute deux fois de suite les exercices qui doivent pouvoir se rejouer. L'idée reviendra en S4 (bucket alimenté par upsert) et en S5 (MERGE de Cypher).
 
 L'upsert s'écrit avec updateOne et l'option { upsert: true }. update(), qu'on voit dans de vieux exemples, est déprécié.
 -->
@@ -1101,17 +1232,41 @@ L'upsert s'écrit avec updateOne et l'option { upsert: true }. update(), qu'on v
 
 # Partie 4 - 🗑️ Supprimer des documents
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Comment retirer des films, et seulement ceux-là ?
 
+
+<div class="box" style="font-size: 0.85em;">
+
+**Le filtre est celui de <code>find</code>** : seule la portée change, et rien ne se rattrape.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>les filtres · le premier trouvé ou tous (<code>updateOne</code>, <code>updateMany</code>) · <code>DELETE</code></p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p><code>deleteOne</code>, <code>deleteMany</code> · <code>deleteMany({})</code> contre <code>drop()</code></p>
+</div>
+</div>
+
 <!--
-(10 s)
+(20 s)
 
 Même titre que la partie 4 de l'énoncé du TP1 (exercices 36 à 40).
 -->
 
 ---
 
-## ❓ Prédiction : combien de films restent ?
+## Deux `deleteOne` : combien de films restent ?
 
 <style scoped>
 pre { font-size: 0.8em; }
@@ -1133,7 +1288,9 @@ Le piège est double : deleteOne contre deleteMany, et la seconde exécution, qu
 
 ---
 
-## `deleteOne` : le premier trouvé ; `deleteMany` : tous
+## Deux `deleteOne` : il en reste 4
+
+<p style="font-size: 0.8em; margin: 0 0 0.3rem;"><b>Réponse : 4.</b> <code>deleteOne</code> supprime le premier trouvé ; <code>deleteMany</code>, tous.</p>
 
 <div class="g2" style="grid-template-columns: 1fr 1.05fr; align-items: start;">
 <div>
@@ -1188,13 +1345,13 @@ Un film entier dans un document, lu sans jointure. `_id` unique ; les types comp
 <div class="carte">
 <b class="t">Lire</b>
 
-`find(filtre, projection)` ; un opérateur `$…` à la place de la valeur ; sur un tableau, un élément suffit ; `sort`, `skip`, `limit`, `countDocuments`, `distinct`.
+`find(filtre, projection)` ; un opérateur `$…` à la place de la valeur ; sur un tableau, un élément suffit ; un motif `/^…/` ; `sort`, `skip`, `limit`, `countDocuments`, `distinct`.
 
 </div>
 <div class="carte">
 <b class="t">Modifier</b>
 
-Toujours un opérateur. `$set` se rejoue, `$inc` et `$push` non. `upsert` crée ce qui manque ; `$setOnInsert` n'écrit qu'à la création.
+Toujours un opérateur. `updateOne` : le premier trouvé ; `updateMany` : tous. `$set` se rejoue, `$inc` et `$push` non. `upsert` crée ce qui manque ; `$setOnInsert` n'écrit qu'à la création.
 
 </div>
 <div class="carte orange">
@@ -1206,7 +1363,7 @@ Un `find` d'abord. `deleteOne` : le premier trouvé ; `deleteMany` : tous. Aucun
 </div>
 
 <div class="bandeau" style="margin-top: 0.9rem; font-size: 0.82em; text-align: left;">
-❓ Le film éclaté en trois tables tient dans un document ; un filtre et des opérateurs suffisent à le manipuler. Mais que faire de la réalisation, et de ce qui se répète d'un film à l'autre ? Séance 2.
+❔ Le film éclaté en trois tables tient dans un document ; un filtre et des opérateurs suffisent à le manipuler. Mais que faire de la réalisation, et de ce qui se répète d'un film à l'autre ? Séance 2.
 </div>
 
 <!--
@@ -1271,7 +1428,7 @@ Parties 1 à 4 : 40 exercices, 160 des 322 points du TP1, qui compte pour 16 % d
 <!--
 (45 s)
 
-Durée du point cours : 29 min 10 s au total (somme des durées notées en tête de chaque diapo, de la diapo de titre à « Des questions ? »), en un seul temps, avant le travail.
+Durée du point cours : 30 min 40 au total (somme des durées notées en tête de chaque diapo, de la diapo de titre à « Des questions ? »), en un seul temps, avant le travail.
 
 Rappeler les trois rendus du TP1 : fin de séance 1, fin de séance 2, rendu final au plus tard le dimanche 6 décembre 2026 à 23 h 59.
 
@@ -1279,7 +1436,7 @@ Les quatre vérifications de l'énoncé : r510-mongo status, r510-recharger, mon
 
 Partie 1 très guidée (exemples A à C), partie 2 : la boucle écrire, exécuter, lire, corriger.
 
-Minutage : point cours, 29 min ; mise en place, 20 min ; partie 1 (4 exercices et 3 exemples guidés), 25 min ; partie 2 (19 exercices), 1 h 10 ; partie 3 (12 exercices), 55 min ; partie 4 (5 exercices), 25 min ; rendu, 10 min. Le total fait 29 + 20 + 25 + 70 + 55 + 25 + 10 = 3 h 54. Les exercices difficiles qui ferment chaque partie (3, 4, 17 à 23, 32 à 35, 39, 40) occupent les rapides ; les autres les finissent avant la séance 2. Si le groupe a besoin d'un rappel au début de la partie 3 ou 4, revenir sur la prédiction de la partie concernée (diapos 28 et 33) plutôt que de reprojeter toute la partie.
+Minutage : point cours, 31 min ; mise en place, 20 min ; partie 1 (4 exercices et 3 exemples guidés), 25 min ; partie 2 (19 exercices), 1 h 10 ; partie 3 (12 exercices), 55 min ; partie 4 (5 exercices), 25 min ; rendu, 10 min. Le total fait 31 + 20 + 25 + 70 + 55 + 25 + 10 = 3 h 56. Les exercices difficiles qui ferment chaque partie (3, 4, 17 à 23, 32 à 35, 39, 40) occupent les rapides ; les autres les finissent avant la séance 2. Si le groupe a besoin d'un rappel au début de la partie 3 ou 4, revenir sur la prédiction de la partie concernée (diapos 29 et 34) plutôt que de reprojeter toute la partie.
 -->
 
 ---
