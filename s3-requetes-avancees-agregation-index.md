@@ -2196,7 +2196,9 @@ Même titre que la partie 4 de l'énoncé (ex. 10 à 12) : explain() et règle E
 
 ## Mesurer d'abord : `explain("executionStats")`
 
-<img src="assets/schemas/s3-explain.svg" alt="Extraits de db.restaurants.find({ borough: &quot;Bronx&quot; }).explain(&quot;executionStats&quot;). Sans index, winningPlan n'a qu'une étape, COLLSCAN ; nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 : 23 021 documents lus pour rien. Avec l'index { borough: 1 }, winningPlan a pour étape FETCH, dont l'entrée (inputStage) est IXSCAN sur l'index borough_1, exécutée en premier ; nReturned 2338, totalKeysExamined 2338, totalDocsExamined 2338 : aucun document lu pour rien." style="display:block; width:100%; margin:0.1rem auto 0;">
+<p class="petit" style="margin: 0 0 0.2rem; font-size: 0.8em;">🗽 Sur 4 films, rien n'est lent. Pour cette diapo seulement, on mesure sur les données du TP : les <b>25 359 restaurants de New York</b>, dont 2 338 dans le Bronx. Retour aux films ensuite.</p>
+
+<img src="assets/schemas/s3-explain.svg" alt="Extraits de db.restaurants.find({ borough: &quot;Bronx&quot; }).explain(&quot;executionStats&quot;). Sans index, winningPlan n'a qu'une étape, COLLSCAN ; nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 : 23 021 documents lus pour rien. Avec l'index { borough: 1 }, winningPlan a pour étape FETCH, dont l'entrée (inputStage) est IXSCAN sur l'index borough_1, exécutée en premier ; nReturned 2338, totalKeysExamined 2338, totalDocsExamined 2338 : aucun document lu pour rien." style="display:block; width:88%; margin:0 auto;">
 
 <div class="dense">
 
@@ -2208,7 +2210,11 @@ db.restaurants.find({ borough: "Bronx" }).explain("executionStats")   // avec l'
 
 </div>
 
-<div class="g2" style="align-items: stretch;">
+<style scoped>
+.g2 > div { padding-top: 0.4em; padding-bottom: 0.4em; margin: 0; }
+</style>
+
+<div class="g2" style="align-items: stretch; font-size: 0.8em; margin-top: 0.3rem;">
 <div class="box">
 
 Un **index** : les valeurs du champ, **triées**, chacune avec l'adresse de son document. `IXSCAN` parcourt l'index, `FETCH` lit les documents pointés.
@@ -2224,7 +2230,7 @@ Un index coûte de la place et du travail à chaque écriture. Il **reste** d'un
 <!--
 (1 min 5)
 
-Ici les vraies données, comme dans l'énoncé (Exemple C du playground) : sur 4 films, rien ne se voit ; sur 25 359 restaurants, si. La collection restaurants n'est présentée qu'à la diapo 49, avant « À vous » : ici, dire seulement qu'il s'agit des 25 359 restaurants de New York du TP. Chiffres obtenus sur MongoDB 9.0.4, base tp2 : sans index, COLLSCAN, nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 ; avec { borough: 1 }, FETCH ← IXSCAN (index borough_1), 2338 partout. Plus de 90 % du travail était perdu sans index.
+Ici les vraies données, comme dans l'énoncé (Exemple C du playground) : sur 4 films, rien ne se voit ; sur 25 359 restaurants, si. La collection restaurants n'est présentée qu'à la diapo 49, avant « À vous » : la ligne 🗽 sous le titre suffit ici (les 25 359 restaurants de New York du TP, pour cette diapo seulement). Chiffres obtenus sur MongoDB 9.0.4, base tp2 : sans index, COLLSCAN, nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 ; avec { borough: 1 }, FETCH ← IXSCAN (index borough_1), 2338 partout. Plus de 90 % du travail était perdu sans index.
 
 "executionStats" exécute la requête et compte ; explain() seul ne donne que le plan (vérifié : pas de champ executionStats). Lire le plan de l'intérieur vers l'extérieur : l'étape la plus imbriquée (inputStage) s'exécute en premier. executionTimeMillis varie d'une exécution à l'autre ; les compteurs, non.
 
@@ -2235,25 +2241,62 @@ Le mécanisme, dessiné sur les films (COLLSCAN contre IXSCAN puis FETCH), est e
 
 <p class="etiquette">🎯 Question 11 · lus contre renvoyés</p>
 
-## Une condition que l'index ne connaît pas
+## Une condition hors de l'index : combien de documents lus ?
+
+<style scoped>
+.cols { align-items: stretch; }
+.cols pre { margin: 0 0 0.5rem; }
+.cols p.etiquette { margin-top: 0; }
+table { display: table; width: 100%; font-size: 0.78em; margin: 0; }
+th, td { white-space: nowrap; }
+.cols td, .cols th { padding-top: 0.45em; padding-bottom: 0.45em; }
+.predire td:nth-child(2) { text-align: center; font-weight: bold; }
+.predire tr:nth-child(n+2) td:nth-child(2) { color: #c0392b; }
+</style>
+
+<div class="box" style="margin-top: 0; font-size: 0.8em;">
+
+**Ce qu'on cherche** : l'index ne porte que sur l'année, mais la requête filtre sur l'année **et** le réalisateur. Pour renvoyer un seul film, que lit MongoDB ?
+
+</div>
+
+<div class="cols" style="margin-top: 0.5rem;">
+<div>
+<p class="etiquette">Les 4 films, dans l'ordre de l'index <code>annee</code></p>
+
+| Clé `annee` | Film | `realisateur` |
+|---|---|---|
+| 1995 | La Haine | Kassovitz |
+| 2000 | Les Glaneurs et la Glaneuse | Varda |
+| 2001 | Le Voyage de Chihiro | Miyazaki |
+| 2001 | Amélie Poulain | Jeunet |
+
+</div>
+<div>
+<p class="etiquette">La requête, et ses compteurs</p>
 
 ```js
 db.films.createIndex({ annee: 1 })
 db.films.find({ annee: 2001, realisateur: "Jeunet" })
   .explain("executionStats").executionStats
-// nReturned: 1, totalKeysExamined: ?, totalDocsExamined: ?
 ```
 
-<div class="box" style="font-size: 0.82em; margin-top: 0.8rem;">
+<div class="predire">
 
-❓ **À vous de prédire** : combien de clés lues, combien de documents lus ? Un seul film est renvoyé.
+| Compteur | Prédiction |
+|---|---|
+| `nReturned` (renvoyés) | 1 |
+| `totalKeysExamined` (clés lues) | ? |
+| `totalDocsExamined` (documents lus) | ? |
 
+</div>
+</div>
 </div>
 
 <!--
 (20 s)
 
-Prédiction de la partie 4. Laisser répondre. Réponse fréquente : 1 et 1, « puisqu'un seul film est renvoyé ».
+Prédiction de la partie 4. Faire lire le tableau de gauche : l'index range les clés dans l'ordre, chacune pointe vers son film ; le réalisateur n'y est pas. Laisser répondre. Réponse fréquente : 1 et 1, « puisqu'un seul film est renvoyé ».
 -->
 
 ---
@@ -2264,22 +2307,32 @@ Prédiction de la partie 4. Laisser répondre. Réponse fréquente : 1 et 1, « 
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.72em; }
+.g2 { gap: 0.8rem; margin-top: 0.6rem; align-items: stretch; font-size: 0.8em; }
+.g2 > div { margin: 0; }
+.g2 p { margin: 0.2em 0; }
 </style>
 
-| Film | Clé `annee` | `IXSCAN` | document lu, puis test de `realisateur` |
+<p class="petit" style="margin: 0 0 0.3rem;"><b>Réponse</b> : 2 clés lues, 2 documents lus, pour 1 film renvoyé.</p>
+
+| Clé `annee` | Film | `IXSCAN` | document lu, puis test de `realisateur` |
 |---|---|---|---|
-| La Haine | 1995 | sautée | jamais lu |
-| Les Glaneurs et la Glaneuse | 2000 | sautée | jamais lu |
-| Le Voyage de Chihiro | 2001 | lue | Miyazaki : **lu pour rien** |
-| Amélie Poulain | 2001 | lue | Jeunet : renvoyé |
+| 1995 | La Haine | sautée | jamais lu |
+| 2000 | Les Glaneurs et la Glaneuse | sautée | jamais lu |
+| 2001 | Le Voyage de Chihiro | lue | Miyazaki : **lu pour rien** |
+| 2001 | Amélie Poulain | lue | Jeunet : renvoyé |
 
-<p class="centre"><code>nReturned: 1, totalKeysExamined: 2, totalDocsExamined: 2</code></p>
-
-<div class="box">
-
-L'index ne connaît que l'année : `realisateur` se vérifie **après** la lecture (`FETCH`). Le remède : un **index composé**, `{ annee: 1, realisateur: 1 }` : 1 clé, 1 document, 1 renvoyé. À l'exercice 10, gardez l'index demandé : c'est ce coût qu'on mesure.
-
+<div class="g2">
+<div class="carte orange">
+<b class="t">Pourquoi : l'index ne connaît que l'année</b>
+<p>Le réalisateur se vérifie <b>après</b> la lecture du document (<code>FETCH</code>) : chaque clé 2001 coûte une lecture.</p>
 </div>
+<div class="carte vert">
+<b class="t">Le remède : un index composé</b>
+<p><code>{ annee: 1, realisateur: 1 }</code> : 1 clé, 1 document, 1 renvoyé. L'ordre de ses champs compte : diapo suivante.</p>
+</div>
+</div>
+
+<p class="petit" style="margin-top: 0.5rem;">À l'exercice 10, gardez l'index demandé : c'est ce coût qu'on mesure.</p>
 
 <!--
 (50 s)
