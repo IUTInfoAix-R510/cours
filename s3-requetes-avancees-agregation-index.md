@@ -1306,34 +1306,51 @@ Le coût : $expr se calcule document par document et profite rarement d'un index
 
 <p class="etiquette">🎯 Question 2 · fiches mal saisies · 6 → ? documents</p>
 
-## Deux films mal saisis : que trouve chaque filtre ?
+## Fiches mal saisies : que trouve chaque filtre ?
 
-<div class="dense">
+<style scoped>
+table { display: table; width: 100%; font-size: 0.7em; margin: 0; }
+td:nth-child(2), td:nth-child(3) { text-align: center; }
+.predire td:nth-child(2) { text-align: left; }
+.predire td:nth-child(3) { font-weight: bold; color: #c0392b; }
+</style>
 
-```js
-db.films.insertMany([
-  { titre: "Film sans durée", annee: 2003, duree: null, notes: [] },
-  { titre: "Film inconnu", annee: "1999", notes: [] } ])   // pas de duree
+<div class="box" style="margin-top: 0; font-size: 0.82em;">
 
-db.films.countDocuments({ duree: null })                  // ?
-db.films.countDocuments({ duree: { $type: "null" } })     // ?
-db.films.countDocuments({ duree: { $exists: false } })    // ?
-db.films.find({ annee: { $gte: 1990 } }, { _id: 0, titre: 1 })
-                                    // « Film inconnu » en fait-il partie ?
-```
+**Ce qu'on cherche** : les fiches qui fausseraient le tableau de bord **sans erreur**. Une durée manquante dans la durée moyenne, une année écrite en texte dans « les films depuis 1990 ».
 
 </div>
 
-<div class="box" style="font-size: 0.8em; margin-top: 0.8rem;">
+<p class="etiquette" style="margin-top: 0.6rem;">Deux fiches ajoutées aux quatre films</p>
 
-❓ **À vous de prédire**, avant la diapo suivante : trois nombres, et un oui ou un non.
+| titre | annee | duree |
+|---|---|---|
+| Film sans durée | `2003` | `null` |
+| Film inconnu | `"1999"` | *pas de champ* |
+
+<p class="etiquette" style="margin-top: 0.6rem;">Sur ces six films, que trouve chaque filtre ?</p>
+
+<div class="predire">
+
+| Filtre | Question | Prédiction |
+|---|---|---|
+| `{ duree: null }` | combien de films ? | ? |
+| `{ duree: { $type: "null" } }` | combien de films ? | ? |
+| `{ duree: { $exists: false } }` | combien de films ? | ? |
+| `{ annee: { $gte: 1990 } }` | Film inconnu en fait-il partie ? | ? |
 
 </div>
 
 <!--
 (20 s)
 
-Prédiction de la partie 1. Laisser la salle répondre. Réponses fréquentes : 1, 1, 1, et « oui, 1999 ≥ 1990 ».
+Prédiction de la partie 1. Commencer par le pourquoi (l'encadré du haut) : le tableau de bord calcule des moyennes et des comptes ; une fiche mal saisie les fausse sans qu'aucune erreur ne s'affiche. Puis laisser la salle répondre. Réponses fréquentes : 1, 1, 1, et « oui, 1999 ≥ 1990 ».
+
+Les deux fiches, à ajouter aux films de la diapo 21 pour rejouer la diapo suivante :
+
+db.films.insertMany([
+  { titre: "Film sans durée", annee: 2003, duree: null, notes: [] },
+  { titre: "Film inconnu", annee: "1999", notes: [] } ]);   // pas de duree
 
 Ce n'est pas une question de l'énoncé : on montre les briques (null, absent, type), pas l'exercice 3.
 -->
@@ -1342,23 +1359,42 @@ Ce n'est pas une question de l'énoncé : on montre les briques (null, absent, t
 
 <p class="etiquette">🎯 Question 2 · fiches mal saisies · 6 → 2 ou 1 document</p>
 
-## `null`, absent, ou d'un autre type
+## Fiches mal saisies : `null`, absent, ou d'un autre type
 
 <style scoped>
-table { display: table; width: 100%; font-size: 0.76em; }
+table { display: table; width: 100%; font-size: 0.68em; margin: 0; }
+td:nth-child(1), td:nth-child(4) { text-align: center; }
+.g3 { gap: 0.6rem; margin-top: 0.6rem; font-size: 0.72em; align-items: stretch; }
+.g3 > div { margin: 0; }
+.g3 p { margin: 0.2em 0; }
 </style>
 
-| Filtre | Trouve | Ici |
-|---|---|---|
-| `{ duree: null }` | `duree` vaut `null` **ou** n'existe pas | **2** |
-| `{ duree: { $type: "null" } }` | `duree` existe et vaut `null` | 1 |
-| `{ duree: { $exists: false } }` | `duree` n'existe pas | 1 |
-| `{ annee: { $gte: 1990 } }` | un **nombre** ≥ 1990 : `"1999"` est une chaîne | Film inconnu **absent** |
-| `{ annee: { $type: "string" } }` | `annee` écrite en texte | Film inconnu |
+| | Filtre | Trouve | Sur les six films |
+|---|---|---|---|
+| A | `{ duree: null }` | `duree` vaut `null` **ou** n'existe pas | **2** |
+| B | `{ duree: { $type: "null" } }` | `duree` existe et vaut `null` | 1 : Film sans durée |
+| C | `{ duree: { $exists: false } }` | `duree` n'existe pas | 1 : Film inconnu |
+| D | `{ annee: { $gte: 1990 } }` | un **nombre** ≥ 1990 ; `"1999"` est une chaîne | 5 films, **sans** Film inconnu |
+| E | `{ annee: { $type: "string" } }` | `annee` écrite en texte | Film inconnu |
 
-<div class="warn" style="margin-top: 0.7rem;">
+<div class="g3">
+<div class="carte vert">
+<b class="t">A · toutes les fiches sans durée</b>
+<p>Une seule requête ramasse les deux cas : c'est la liste des fiches à compléter.</p>
+</div>
+<div class="carte orange">
+<b class="t">B et C · savoir pourquoi</b>
+<p>Saisie vide, ou jamais saisie : deux causes, deux corrections. L'exercice 3 en demande une.</p>
+</div>
+<div class="carte rouge">
+<b class="t">D et E · le film qui disparaît</b>
+<p>« Les films depuis 1990 » en compte 5 au lieu de 6, sans erreur. Seul le filtre sur le type le retrouve.</p>
+</div>
+</div>
 
-Un schéma libre accepte un champ manquant ici, un `null` là, un nombre en texte ailleurs : **sans erreur**, ils faussent les résultats. Sur un jeu réel, on les cherche **avant** de calculer.
+<div class="bandeau" style="margin-top: 0.5rem; font-size: 0.74em; padding-top: 0.5em; padding-bottom: 0.5em;">
+
+MongoDB enregistre ces fiches **sans erreur**, et les calculs se trompent **sans rien dire**.<br>Avant de calculer, on repère les **fiches mal saisies** : filtres **A à C** pour la durée, **E** pour l'année.
 
 </div>
 
