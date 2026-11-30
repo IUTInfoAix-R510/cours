@@ -152,7 +152,7 @@ Tous les supports utilisent `theme: r510` (fichier `themes/r510.css`, déclaré 
 
 ### Charte graphique : une couleur, un usage
 
-Inspirée de R2.03. Une couleur dit le **rôle** de ce qu'elle porte, d'une diapo et d'une séance à l'autre. Jamais de couleur pour décorer ni pour distinguer des items parallèles : ceux-là restent bleus.
+Inspirée de R2.03. Une couleur dit le **rôle** de ce qu'elle porte, d'une diapo et d'une séance à l'autre. Jamais de couleur pour décorer ni pour distinguer des items parallèles : ceux-là restent bleus. Seule exception : les cartes des skills du tuteur (« Nouveau dans ce TP ») gardent leur palette tournante, plus lisible pour une galerie d'outils.
 
 | Couleur | Rôle | Composants | Exemples |
 |---|---|---|---|

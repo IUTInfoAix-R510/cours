@@ -1502,7 +1502,7 @@ Minutage : point cours, 31 min ; mise en place, 20 min ; partie 1 (4 exercices e
 ## Nouveau dans ce TP : un tuteur qui explique et entraîne
 
 <div class="g2" style="margin-top: 0.5rem; font-size: 0.8em; align-items: stretch;">
-<div class="carte">
+<div class="carte vert">
 <b class="t">🧠 approfondir-une-notion</b>
 
 Une notion expliquée pour elle-même, à partir de ce que vous savez, sur des données inventées.
@@ -1510,7 +1510,7 @@ Une notion expliquée pour elle-même, à partir de ce que vous savez, sur des d
 « J'aimerais en savoir plus sur les expressions régulières. »
 
 </div>
-<div class="carte violet">
+<div class="carte">
 <b class="t">❓ quiz-thematique</b>
 
 Une question à la fois, de plus en plus difficile, corrigée et expliquée, puis un score.

@@ -1061,7 +1061,7 @@ Trois rendus au plus : fin de séance 5, un rendu intermédiaire facultatif, pui
 </style>
 
 <div class="g3" style="align-items: stretch;">
-<div class="carte">
+<div class="carte vert">
 <b class="t">✏️ dessiner-mon-motif</b>
 
 Redessine **votre** requête en ASCII, telle qu'elle est écrite, sans dire si elle est juste.
@@ -1069,7 +1069,7 @@ Redessine **votre** requête en ASCII, telle qu'elle est écrite, sans dire si e
 « Dessine ma requête. »
 
 </div>
-<div class="carte">
+<div class="carte orange">
 <b class="t">⚠️ lire-une-erreur</b>
 
 Un code Neo4j (`42I24`, `G1001`, `01N51`), un plan `PROFILE`, une erreur de `./mvnw`.

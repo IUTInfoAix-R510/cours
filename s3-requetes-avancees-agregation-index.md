@@ -2670,7 +2670,7 @@ Lancer ./mvnw -q compile dès la mise en place : le premier lancement téléchar
 </style>
 
 <div class="g3" style="align-items: stretch;">
-<div class="carte">
+<div class="carte vert">
 <b class="t">📋 faire-le-point</b>
 
 Lit avec vous la sortie de <code style="white-space: nowrap;">r510-verifier</code>, et vous laisse choisir la suite.
@@ -2694,7 +2694,7 @@ Un exercice ✅ : c'est **vous** qui l'expliquez. Le meilleur entraînement aux 
 « Interroge-moi sur ma requête de l'exercice 7. »
 
 </div>
-<div class="carte">
+<div class="carte orange">
 <b class="t">⚡ lire-mon-explain</b>
 
 Partie 4 : apprendre à lire le plan que vous collez.
@@ -2702,7 +2702,7 @@ Partie 4 : apprendre à lire le plan que vous collez.
 « Aide-moi à lire mon explain(). »
 
 </div>
-<div class="carte">
+<div class="carte rouge">
 <b class="t">☕ lire-une-erreur-java</b>
 
 Partie 6 : où regarder, et ce que dit le message.

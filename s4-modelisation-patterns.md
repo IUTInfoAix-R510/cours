@@ -948,14 +948,14 @@ Rappeler : chaque réponse s'exécute seule, ligne use('tp3') comprise, par Ctrl
 </style>
 
 <div class="g3" style="margin-top: 0.4rem;">
-<div class="carte"><b class="t">🧠 approfondir-une-notion</b>
+<div class="carte vert"><b class="t">🧠 approfondir-une-notion</b>
 
 Un pattern ou un opérateur, expliqué sur les podcasts, avec ses pièges.
 
 « Quelle différence entre le pattern Bucket et l'étape `$bucket` ? »
 
 </div>
-<div class="carte violet"><b class="t">❓ quiz-thematique</b>
+<div class="carte"><b class="t">❓ quiz-thematique</b>
 
 Une question à la fin de chaque partie, corrigée et expliquée.
 
