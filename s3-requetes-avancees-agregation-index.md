@@ -1417,12 +1417,34 @@ C'est l'exercice 3 : une consigne qui dit « enregistré à null (le champ exist
 
 # Partie 2 - 🧮 Calculer
 
+<style scoped>
+.g2 { margin-top: 1rem; font-size: 0.78em; align-items: stretch; }
+.g2 p { margin: 0.3em 0; }
+</style>
+
 Pour chaque film : combien de notes, quel rang dans son année ? Et la tendance, mois après mois ?
+
+<div class="box" style="font-size: 0.85em;">
+
+**Retour au pipeline d'agrégation** du début de séance : la partie 1 filtrait avec `find`, la partie 2 **calcule** avec `aggregate`, une étape après l'autre.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Étapes déjà vues</b>
+<p><code>&#36;match</code> · <code>&#36;unwind</code> · <code>&#36;group</code> · <code>&#36;project</code> · <code>&#36;sort</code> · <code>&#36;limit</code></p>
+</div>
+<div class="carte vert">
+<b class="t">Nouvelles étapes</b>
+<p><code>&#36;addFields</code> : ajouter un calcul<br><code>&#36;setWindowFields</code> : calculer sans regrouper</p>
+</div>
+</div>
 
 <!--
 (10 s)
 
-Même titre que la partie 2 de l'énoncé (ex. 4 à 6) : $addFields et fenêtres.
+Même titre que la partie 2 de l'énoncé (ex. 4 à 6) : $addFields et fenêtres. Le dire à voix haute : on quitte find (partie 1) et on revient au pipeline d'agrégation du début de séance, avec la même lecture, étape par étape, en comptant les documents qui entrent et qui sortent.
 -->
 
 ---
@@ -1431,30 +1453,35 @@ Même titre que la partie 2 de l'énoncé (ex. 4 à 6) : $addFields et fenêtres
 
 ## Ajouter un calcul sans perdre les champs : `$addFields`
 
-<div class="err dense">
+<style scoped>
+.warn pre { margin: 0.25em 0 0; font-size: 0.8em; }
+.warn p { margin: 0; }
+</style>
 
-```text
-db.films.aggregate([ { $project: { titre: 1 } },
-                     { $addFields: { nb_notes: { $size: "$notes" } } } ])
-MongoServerError: … The argument to $size must be an array, but was of type: missing
-```
+<p class="petit" style="margin: 0 0 0.3rem;">Une étape de pipeline : elle <b>ajoute</b> un champ calculé à chaque film, et garde tous les autres.</p>
 
-</div>
-
-<p class="petit" style="margin: 0.2rem 0 0.3rem;"><code>&#36;project</code> a retiré <code>notes</code>, et tout ce qu'il ne cite pas. <code>&#36;addFields</code> <b>ajoute</b> et garde le reste :</p>
-
-<img src="assets/schemas/s3-addfields.svg" alt="Le film Chihiro avant et après $addFields: { nb_notes: { $size: &quot;$notes&quot; } }. L'expression &quot;$notes&quot; donne la valeur du champ notes, un tableau de 2 documents ; $size donne sa taille, 2. Après l'étape, les champs du film sont toujours là, et nb_notes: 2 est ajouté à la fin." style="display:block; width:100%; margin:0 auto;">
+<img src="assets/schemas/s3-addfields.svg" alt="Le film Chihiro avant et après $addFields: { nb_notes: { $size: &quot;$notes&quot; } }. L'expression &quot;$notes&quot; donne la valeur du champ notes, un tableau de 2 documents ; $size donne sa taille, 2. Après l'étape, les champs du film sont toujours là, et nb_notes: 2 est ajouté à la fin." style="display:block; width:92%; margin:0 auto;">
 
 <div class="dense">
 
 ```js
 db.films.aggregate([
-  { $addFields: { nb_notes: { $size: "$notes" } } },          // ajouté à chaque film
-  { $project: { _id: 0, titre: 1, nb_notes: 1 } }, { $sort: { titre: 1 } } ])
-// { titre: 'Amélie Poulain', nb_notes: 0 }
-// { titre: 'La Haine', nb_notes: 2 }
-// { titre: 'Le Voyage de Chihiro', nb_notes: 2 }
-// { titre: 'Les Glaneurs et la Glaneuse', nb_notes: 1 }
+  { $addFields: { nb_notes: { $size: "$notes" } } },     // étape 1 : 4 → 4, un champ de plus
+  { $project: { _id: 0, titre: 1, nb_notes: 1 } },       // étape 2 : 4 → 4, deux champs
+  { $sort: { titre: 1 } } ])                             // étape 3 : 4 → 4, triés
+// { titre: 'Amélie Poulain', nb_notes: 0 }        { titre: 'La Haine', nb_notes: 2 }
+// { titre: 'Le Voyage de Chihiro', nb_notes: 2 }  { titre: 'Les Glaneurs et la Glaneuse', nb_notes: 1 }
+```
+
+</div>
+
+<div class="warn" style="margin-top: 0.4rem; font-size: 0.78em; padding-top: 0.5em; padding-bottom: 0.5em;">
+
+**Piège : `$project` d'abord.** Il ne garde que les champs qu'il cite : `notes` a disparu, et `$size` échoue.
+
+```text
+[ { $project: { titre: 1 } }, { $addFields: { nb_notes: { $size: "$notes" } } } ]
+// MongoServerError: … $size must be an array, but was of type: missing
 ```
 
 </div>
@@ -1462,7 +1489,7 @@ db.films.aggregate([
 <!--
 (1 min)
 
-Le besoin, à l'écran d'abord : on veut le nombre de notes de chaque film, sans perdre ses autres champs. Le réflexe $project choisit les champs : placé avant, il retire notes, et le calcul échoue. Erreur obtenue sur MongoDB 9.0.4 (message complet : « Executor error during aggregate command on namespace: tp2.films :: caused by :: The argument to $size must be an array, but was of type: missing »).
+Le besoin : on veut le nombre de notes de chaque film, sans perdre ses autres champs. Première étape nouvelle du pipeline : $addFields, lu sur le schéma (avant, après), puis dans un pipeline de trois étapes, avec ce que chaque étape fait aux documents (4 → 4 à chaque fois : rien n'est filtré ni regroupé). Le piège ensuite : le réflexe $project choisit les champs ; placé avant, il retire notes, et le calcul échoue. Erreur obtenue sur MongoDB 9.0.4 (message complet : « Executor error during aggregate command on namespace: tp2.films :: caused by :: The argument to $size must be an array, but was of type: missing »).
 
 $addFields ajoute (ou remplace) des champs et garde tous les autres, qui restent disponibles pour les étapes suivantes (un $match, un $sort...). En SQL : SELECT *, … plutôt que SELECT titre, …. Le $project vient après le calcul.
 
