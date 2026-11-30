@@ -2328,7 +2328,7 @@ table { display: table; width: 100%; font-size: 0.72em; }
 </div>
 <div class="carte vert">
 <b class="t">Le remède : un index composé</b>
-<p><code>{ annee: 1, realisateur: 1 }</code> : 1 clé, 1 document, 1 renvoyé. L'ordre de ses champs compte : diapo suivante.</p>
+<p><code>{ annee: 1, realisateur: 1 }</code> : 1 clé, 1 document, 1 renvoyé. L'ordre de ses champs compte : les deux diapos suivantes.</p>
 </div>
 </div>
 
@@ -2346,27 +2346,37 @@ C'est la question posée par l'exercice 10 : pourquoi le nombre de documents exa
 
 ---
 
-<p class="etiquette">🎯 Question 11 · l'ordre des champs</p>
+<p class="etiquette">🎯 Question 11 · l'ordre des champs, 1 : trier</p>
 
-## Index composé : l'ordre des champs compte
+## Ordre des champs d'un index : le tri vient après une égalité
 
-<img src="assets/schemas/s3-esr.svg" alt="L'index composé { annee: 1, titre: 1 } range ses clés par annee, puis par titre à annee égale : (1995, La Haine), (2000, Les Glaneurs et la Glaneuse), (2001, Amélie Poulain), (2001, Le Voyage de Chihiro). À gauche, une égalité, find({ annee: 2001 }).sort({ titre: 1 }) : les clés 2001 forment un seul bloc, déjà trié par titre ; plan FETCH ← IXSCAN, pas de tri. À droite, un intervalle, find({ annee: { $gte: 2000 } }).sort({ titre: 1 }) : deux blocs, 2000 puis 2001, chacun trié à part ; l'ordre de lecture n'est pas l'ordre des titres ; plan FETCH ← SORT ← IXSCAN, un tri en mémoire." style="display:block; width:100%; margin:0.1rem auto 0;">
+<div class="box" style="margin-top: 0; font-size: 0.8em; padding-top: 0.5em; padding-bottom: 0.5em;">
 
-<p class="petit" style="margin-top: 0.4rem;">Les clés sont rangées par le 1<sup>er</sup> champ, puis par le 2<sup>e</sup> à valeur égale : comme un annuaire, par ville puis par nom. Après une <b>égalité</b>, le champ suivant est déjà trié ; après un <b>intervalle</b>, non : <code>SORT</code>, un tri en mémoire.</p>
+**Ce qu'on veut** : trier par titre **sans** étape `SORT`, ce tri en mémoire qui charge tous les résultats avant de renvoyer le premier. Rangé par année puis par titre, l'index peut-il donner cet ordre ?
+
+</div>
+
+<img src="assets/schemas/s3-esr.svg" alt="L'index composé { annee: 1, titre: 1 } range ses clés par annee, puis par titre à annee égale : (1995, La Haine), (2000, Les Glaneurs et la Glaneuse), (2001, Amélie Poulain), (2001, Le Voyage de Chihiro). À gauche, une égalité, find({ annee: 2001 }).sort({ titre: 1 }) : les clés 2001 forment un seul bloc, déjà trié par titre ; plan FETCH ← IXSCAN, pas de tri. À droite, un intervalle, find({ annee: { $gte: 2000 } }).sort({ titre: 1 }) : deux blocs, 2000 puis 2001, chacun trié à part ; l'ordre de lecture n'est pas l'ordre des titres ; plan FETCH ← SORT ← IXSCAN, un tri en mémoire." style="display:block; width:93%; margin:0.2rem auto 0;">
+
+<div class="bandeau" style="margin-top: 0.4rem; font-size: 0.8em; padding-top: 0.5em; padding-bottom: 0.5em;">
+
+Après une **égalité**, le champ suivant de l'index est **déjà trié** : pas de `SORT`.<br>Après un **intervalle**, il faut retrier.
+
+</div>
 
 <!--
 (50 s)
 
-Analogie de l'annuaire : les Martin de Marseille sont consécutifs, et déjà rangés par prénom. Mais « toutes les villes de A à M, triées par nom » : chaque ville est rangée à part, il faut tout retrier.
+Le lien avec la diapo précédente : l'index composé ne sert pas qu'à filtrer, il range aussi ses clés dans un ordre ; une requête triée peut en profiter. Les clés sont rangées par le 1er champ, puis par le 2e à valeur égale. Analogie de l'annuaire, rangé par ville puis par nom : les Martin de Marseille sont consécutifs, et déjà rangés par prénom. Mais « toutes les villes de A à M, triées par nom » : chaque ville est rangée à part, il faut tout retrier.
 
 Plans obtenus sur MongoDB 9.0.4, avec les 4 films et le seul index { annee: 1, titre: 1 } : égalité, FETCH ← IXSCAN (2 clés) ; intervalle, FETCH ← SORT ← IXSCAN (3 clés). Mettre titre en premier, { titre: 1, annee: 1 }, supprimerait le SORT mais ferait parcourir toutes les clés : c'est ce compromis que règle la diapo suivante.
 -->
 
 ---
 
-<p class="etiquette">🎯 Question 11 · la règle ESR</p>
+<p class="etiquette">🎯 Question 11 · l'ordre des champs, 2 : filtrer et trier</p>
 
-## La règle ESR : égalité, puis tri (*Sort*), puis intervalle (*Range*)
+## Ordre des champs d'un index : la règle ESR
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.7em; }
@@ -2374,7 +2384,7 @@ td:nth-child(1) code, td:nth-child(3) code { white-space: nowrap; }
 td code { font-size: 0.95em; }
 </style>
 
-<p class="centre"><code>db.films.find({ annee: 2001, duree: { &#36;gt: 100 } }).sort({ titre: 1 })</code><br><span class="petit"><b style="color: var(--bleu-fonce)">E</b> : <code>annee</code> · <b style="color: var(--vert-mongo)">S</b> : <code>titre</code> · <b style="color: var(--orange-fonce)">R</b> : <code>duree</code></span></p>
+<p class="centre" style="margin-top: 0;"><b>Égalité</b>, puis <b>tri</b> (<i>Sort</i>), puis <b>intervalle</b> (<i>Range</i>), sur une requête qui fait les trois :<br><code>db.films.find({ annee: 2001, duree: { &#36;gt: 100 } }).sort({ titre: 1 })</code><br><span class="petit"><b style="color: var(--bleu-fonce)">E</b> : <code>annee</code> · <b style="color: var(--vert-mongo)">S</b> : <code>titre</code> · <b style="color: var(--orange-fonce)">R</b> : <code>duree</code></span></p>
 
 | Index essayé | Ordre | Plan obtenu | Clés lues | Pourquoi |
 |---|---|---|---|---|
@@ -2383,16 +2393,16 @@ td code { font-size: 0.95em; }
 | `{ titre: 1, annee: 1, duree: 1 }` | S E R | `FETCH ← IXSCAN` | **4** | toutes les clés |
 | `{ annee: 1, titre: 1, duree: 1 }` | **E S R** | `FETCH ← IXSCAN` | 2 | bloc déjà trié |
 
-<div class="warn" style="margin-top: 0.6rem; font-size: 0.8em;">
+<div class="bandeau" style="margin-top: 0.6rem; font-size: 0.8em; text-align: left;">
 
-**`SORT`** charge tous les résultats avant de renvoyer le premier : lent, et limité à 100 Mo en mémoire.
+**E** isole un seul bloc de clés, sans lecture pour rien · **S** vient ensuite, déjà trié dans ce bloc : pas de `SORT` · **R** en dernier : un intervalle placé avant le tri obligerait à retrier.
 
 </div>
 
 <!--
 (1 min)
 
-La même requête que l'énoncé (partie 4). Chaque ligne : la collection films avec ce seul index, exécutée sur MongoDB 9.0.4 ; plans et compteurs recopiés de explain("executionStats"), 2 documents lus et 2 renvoyés à chaque fois.
+La synthèse des deux diapos précédentes : l'égalité isole un bloc (diapo « des documents lus pour rien »), le tri vient après l'égalité (diapo précédente), l'intervalle en dernier. SORT charge tous les résultats avant de renvoyer le premier : lent, et limité à 100 Mo en mémoire. La même requête que l'énoncé (partie 4). Chaque ligne : la collection films avec ce seul index, exécutée sur MongoDB 9.0.4 ; plans et compteurs recopiés de explain("executionStats"), 2 documents lus et 2 renvoyés à chaque fois.
 
 - Égalité d'abord : annee = 2001 désigne un seul bloc de clés (2 lues au lieu de 4).
 - Tri ensuite : dans ce bloc, les clés sont déjà rangées par titre, pas de SORT.
