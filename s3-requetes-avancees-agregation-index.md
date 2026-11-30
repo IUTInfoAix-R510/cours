@@ -2416,24 +2416,31 @@ memLimit vaut 104857600 octets dans l'étape SORT ; au-delà, le tri passe par l
 
 <p class="etiquette">🎯 Question 11 · 0 document lu</p>
 
-## Encore 2 documents lus pour 2 renvoyés. Et zéro ?
+## Requête couverte : répondre sans lire aucun document
 
-<img src="assets/schemas/s3-couverte.svg" alt="Avec l'index { annee: 1, titre: 1, duree: 1 }, la requête find({ annee: 2001, duree: { $gt: 100 } }, projection).sort({ titre: 1 }) lit la clé (2001, Amélie Poulain, 122). À gauche, projection { _id: 0, titre: 1, duree: 1 } : titre et duree sont pris dans la clé, le résultat se construit sans document ; plan PROJECTION_COVERED ← IXSCAN, totalDocsExamined 0. À droite, projection { titre: 1, duree: 1 } : _id, projeté par défaut, est absent de la clé ; MongoDB lit le document (FETCH) pour le prendre ; plan PROJECTION_SIMPLE ← FETCH ← IXSCAN, totalDocsExamined 2." style="display:block; width:100%; margin:0.1rem auto 0;">
+<style scoped>
+.g2 { gap: 0.8rem; margin-top: 0.5rem; align-items: stretch; font-size: 0.72em; }
+.g2 > div { margin: 0; }
+.g2 p { margin: 0.2em 0; }
+</style>
 
-<div class="dense">
+<div class="box" style="margin-top: 0; font-size: 0.8em; padding-top: 0.5em; padding-bottom: 0.5em;">
 
-```js
-db.films.createIndex({ annee: 1, titre: 1, duree: 1 });
-const e = db.films.find({ annee: 2001, duree: { $gt: 100 } }, { _id: 0, titre: 1, duree: 1 })
-                  .sort({ titre: 1 }).explain("executionStats");
-[e.queryPlanner.winningPlan.stage, e.executionStats.totalDocsExamined]   // [ 'PROJECTION_COVERED', 0 ]
-```
+**Ce qu'on veut** : avec l'index ESR, chaque film renvoyé est encore **lu** (2 lus pour 2 renvoyés). Si l'index contient tous les champs demandés, MongoDB peut répondre avec les **clés seules** : 0 document lu.
 
 </div>
 
-<div class="carte vert" style="font-size: 0.66em;">
-<b class="t">🤖 Requête couverte : l'index contient tout ce qui est filtré, trié et projeté</b>
-<code>_id</code> est projeté par défaut : écrire <code>_id: 0</code>. Exercices 11 et 12 : le correcteur automatique lit aussi le <b>plan</b>. Créez l'index, <b>puis</b> la requête, dans la même réponse. Pas de <code>Ctrl+Alt+R</code>.
+<img src="assets/schemas/s3-couverte.svg" alt="Avec l'index { annee: 1, titre: 1, duree: 1 }, la requête find({ annee: 2001, duree: { $gt: 100 } }, projection).sort({ titre: 1 }) lit la clé (2001, Amélie Poulain, 122). À gauche, projection { _id: 0, titre: 1, duree: 1 } : titre et duree sont pris dans la clé, le résultat se construit sans document ; plan PROJECTION_COVERED ← IXSCAN, totalDocsExamined 0. À droite, projection { titre: 1, duree: 1 } : _id, projeté par défaut, est absent de la clé ; MongoDB lit le document (FETCH) pour le prendre ; plan PROJECTION_SIMPLE ← FETCH ← IXSCAN, totalDocsExamined 2." style="display:block; width:90%; margin:0.3rem auto 0;">
+
+<div class="g2">
+<div class="carte vert">
+<b class="t">La règle</b>
+<p>L'index contient tout ce qui est <b>filtré</b>, <b>trié</b> et <b>projeté</b>. Et <code>_id: 0</code> : <code>_id</code> est projeté par défaut, et il n'est pas dans l'index.</p>
+</div>
+<div class="carte">
+<b class="t">🤖 Exercices 11 et 12</b>
+<p>Le correcteur automatique lit aussi le <b>plan</b>. Créez l'index, <b>puis</b> la requête, dans la même réponse. Pas de <code>Ctrl+Alt+R</code>.</p>
+</div>
 </div>
 
 <!--
@@ -2441,7 +2448,12 @@ const e = db.films.find({ annee: 2001, duree: { $gt: 100 } }, { _id: 0, titre: 1
 
 Le besoin, à l'écran : depuis le début de la partie, le meilleur plan lit autant de documents qu'il en renvoie. Peut-on n'en lire aucun ? Oui, si l'index contient tous les champs filtrés, triés et projetés : MongoDB construit le résultat avec les clés. C'est une requête couverte, comme le sommaire d'un livre.
 
-Plans obtenus sur MongoDB 9.0.4 avec le seul index { annee: 1, titre: 1, duree: 1 } : avec { _id: 0, titre: 1, duree: 1 }, PROJECTION_COVERED ← IXSCAN, totalKeysExamined 2, totalDocsExamined 0 ; avec { titre: 1, duree: 1 }, PROJECTION_SIMPLE ← FETCH ← IXSCAN, totalDocsExamined 2. Sans projection du tout, FETCH ← IXSCAN. Le code s'exécute tel quel, points-virgules compris (sans le « ; » après explain, mongosh lit la ligne suivante comme un accès à une propriété) : mongosh affiche [ 'PROJECTION_COVERED', 0 ].
+Plans obtenus sur MongoDB 9.0.4 avec le seul index { annee: 1, titre: 1, duree: 1 } : avec { _id: 0, titre: 1, duree: 1 }, PROJECTION_COVERED ← IXSCAN, totalKeysExamined 2, totalDocsExamined 0 ; avec { titre: 1, duree: 1 }, PROJECTION_SIMPLE ← FETCH ← IXSCAN, totalDocsExamined 2. Sans projection du tout, FETCH ← IXSCAN. Pour le vérifier en séance (code exécuté tel quel, points-virgules compris : sans le « ; » après explain, mongosh lit la ligne suivante comme un accès à une propriété), mongosh affiche [ 'PROJECTION_COVERED', 0 ] :
+
+db.films.createIndex({ annee: 1, titre: 1, duree: 1 });
+const e = db.films.find({ annee: 2001, duree: { $gt: 100 } }, { _id: 0, titre: 1, duree: 1 })
+                  .sort({ titre: 1 }).explain("executionStats");
+[e.queryPlanner.winningPlan.stage, e.executionStats.totalDocsExamined]
 
 Le correcteur automatique lit le profileur de MongoDB : il voit le plan réellement exécuté. Le bon résultat obtenu sans l'index demandé vaut 0 aux exercices 11 et 12. Exercice 11 : index utilisé, pas de SORT, documents lus = renvoyés. Exercice 12 : index utilisé, pas de SORT, totalDocsExamined à 0. La grille « bon ou mauvais signe » est en annexe. Ctrl+Alt+R exécuterait tout le playground et créerait tous les index d'un coup ; r510-recharger remet la base à zéro.
 -->
