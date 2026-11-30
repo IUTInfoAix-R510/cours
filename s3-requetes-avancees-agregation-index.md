@@ -2719,9 +2719,13 @@ Début du second temps : à projeter quand la majorité du groupe attaque la par
 
 ---
 
-## Dans quel quartier ? Décrire un lieu en GeoJSON
+## Où ? D'abord décrire lieux et zones en GeoJSON
 
-<p class="petit" style="margin-bottom: 0.2rem;">Dans quel quartier est ce lieu ? Quels lieux sont dans ce quartier ? Un quartier n'est pas un rectangle : des <code>&#36;gt</code> sur les coordonnées n'y suffisent pas.</p>
+<div class="box" style="margin-top: 0; font-size: 0.78em; padding-top: 0.5em; padding-bottom: 0.5em;">
+
+**Ce qu'on veut** : savoir dans quel quartier est un lieu, et quels lieux sont dans un quartier. Un quartier n'est pas un rectangle : des `$gt` sur les coordonnées n'y suffisent pas. Il faut un format que MongoDB comprend.
+
+</div>
 
 <img src="assets/schemas/s3-geojson.svg" alt="Décrire un lieu en GeoJSON, sur les lieux inventés d'Aix-en-Provence. À gauche, une carte : la longitude en abscisse (x), la latitude en ordonnée (y). La zone Centre est un rectangle, de longitude 5.440 à 5.455 et de latitude 43.525 à 43.535, coins numérotés de 1 à 4. La Mairie est dedans, la Gare juste au sud, l'IUT plus au sud. À droite, les documents : dans lieux, { nom: &quot;Mairie&quot;, position: { type: &quot;Point&quot;, coordinates: [5.4474, 43.5297] } }, la longitude d'abord ; dans zones, { nom: &quot;Centre&quot;, contour: { type: &quot;Polygon&quot;, coordinates: [ [ cinq points ] ] } }, le cinquième point répète le premier." style="display:block; width:100%; margin:0.1rem auto 0;">
 
@@ -2752,7 +2756,13 @@ Dans les vraies données : neighborhoods.geometry est un Polygon (168 quartiers)
 
 ---
 
-## Deux opérateurs, deux questions inverses
+## Interroger les lieux : deux questions inverses
+
+<div class="box" style="margin-top: 0; font-size: 0.78em; padding-top: 0.5em; padding-bottom: 0.5em;">
+
+**Ce qu'on veut** : quels lieux sont dans le Centre ? Et, dans l'autre sens, dans quelle zone est la Mairie ? Un opérateur pour chaque question.
+
+</div>
 
 <img src="assets/schemas/s3-geo.svg" alt="Deux opérateurs, deux questions inverses. À gauche, $geoWithin répond à « quels points sont dans la zone ? » : { position: { $geoWithin: { $geometry: centre } } } sur la collection lieux ; la zone est donnée dans la requête, la position est lue dans chaque document. La Mairie est dedans, retenue ; la Gare et l'IUT sont dehors. À droite, $geoIntersects répond à « quelles zones touchent le point ? » : { contour: { $geoIntersects: { $geometry: point } } } sur la collection zones ; le point est donné dans la requête, le contour est lu dans chaque document. Point de la Mairie : [ { nom: 'Centre' } ] ; point de la Gare : []." style="display:block; width:100%; margin:0.1rem auto 0;">
 
@@ -2776,11 +2786,13 @@ Exercice 14 : des points dans une zone. Exercice 13 : la zone d'un point.
 
 ---
 
-## Pas à pas : la forme vient d'un document
+## Interroger les lieux : la forme vient d'un document
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.74em; }
 </style>
+
+<p class="petit" style="margin: 0 0 0.3rem;"><b>Réponse</b> : <code>[]</code>, sans erreur, car inversée, la Mairie tombe en Éthiopie. Pour ne pas recopier les coordonnées à la main, on lit la forme dans le document qui la contient.</p>
 
 <div class="dense">
 
@@ -2853,11 +2865,13 @@ Même titre que la partie 6 de l'énoncé (ex. 15 à 18), faite en autonomie. Tr
 
 ---
 
-## Du navigateur à la base, et retour
+## Servir le tableau de bord : du navigateur à la base, et retour
+
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : afficher le tableau de bord dans un navigateur, alors que le navigateur ne parle pas à MongoDB.</p>
 
 <img src="assets/schemas/s3-api-aller-retour.svg" alt="L'aller-retour d'une requête dans le projet, sur les films, en six messages entre quatre acteurs : le navigateur, Javalin, Java avec le pilote MongoDB, et MongoDB. Aller : 1, le navigateur demande GET /api/annees/2001/films ; 2, la route Javalin appelle la méthode Java filmsDeLAnnee(2001) ; 3, le pilote envoie à MongoDB la requête find({ annee: 2001 }). Retour : 4, MongoDB renvoie 2 documents, Amélie et Chihiro ; 5, la méthode rend une List de Document de 2 éléments ; 6, Javalin répond avec le statut 200 et un corps JSON." style="display:block; width:100%; margin:0.1rem auto 0;">
 
-<div class="g2" style="margin-top: 0.4rem; align-items: stretch;">
+<div class="g2" style="margin-top: 0.3rem; align-items: stretch; font-size: 0.9em;">
 <div class="box">
 
 **Javalin** associe une URL à une méthode Java. Le front du projet ne parle jamais à MongoDB : il demande une URL à une **API REST**.
@@ -2882,7 +2896,9 @@ Dans le TP : 3 méthodes à écrire dans RequetesRestaurants.java (exercices 15 
 
 ---
 
-## Du shell au pilote : une méthode, un appel par étape
+## Servir le tableau de bord : un appel Java par étape du shell
+
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : écrire en Java les requêtes du playground, sans rien changer à leur logique.</p>
 
 <div class="cols" style="align-items: start;">
 <div class="dense">
@@ -2950,7 +2966,9 @@ Méthode à conseiller pour les exercices 15 à 17 : écrire la requête dans es
 
 ---
 
-## Une route : lire l'URL, choisir le statut
+## Une route Javalin : lire l'URL, choisir le statut
+
+<p class="petit" style="margin: 0 0 0.3rem;"><b>Ce qu'on veut</b> : une même route pour n'importe quelle durée ou n'importe quel titre. Elle lit l'URL, et répond même quand la demande est mauvaise.</p>
 
 <div class="dense">
 
@@ -2989,12 +3007,14 @@ Prédiction de la partie 6 : laisser répondre. Réponses fréquentes : une erre
 
 ---
 
-## Ce que renvoie la route : un statut et un corps
+## Une route Javalin : ce qu'elle renvoie, statut et corps
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.74em; }
 td code { white-space: nowrap; }
 </style>
+
+<p class="petit" style="margin: 0 0 0.3rem;"><b>Réponse</b>, URL par URL :</p>
 
 | URL | Statut | Corps |
 |---|---|---|
@@ -3032,7 +3052,7 @@ Au premier ./mvnw, Maven télécharge ses dépendances (une à deux minutes). Ct
 
 ## À retenir : où, et comment servir
 
-<div class="g2" style="font-size: 0.76em; align-items: stretch;">
+<div class="g2" style="font-size: 0.86em; align-items: stretch;">
 <div class="carte vert">
 <b class="t">Où ?</b>
 
@@ -3421,7 +3441,7 @@ Diapo de référence. Vérifié avec le pilote 5.14.0 sur MongoDB 9.0.4 : Projec
 <p class="petit" style="margin-top: 0.5rem;">Les deux arrivent en <code>String</code>. <code>ctx.pathParamAsClass("annee", Integer.class).get()</code> et <code>ctx.queryParamAsClass(…).getOrDefault(…)</code> convertissent, et répondent 400 si la conversion échoue.</p>
 
 <!--
-Diapo de référence. À gauche, la route des films de la diapo « Du navigateur à la base » ; à droite, la route fournie dans ApiRestaurants.java. Vérifié avec Javalin 7.2.4 sur MongoDB 9.0.4 : pathParam("annee") renvoie la chaîne "2001" ; queryParam("cuisine") renvoie "Pizza", ou null quand l'URL n'a pas de ?cuisine=.
+Diapo de référence. À gauche, la route des films de la diapo « Servir le tableau de bord : du navigateur à la base, et retour » ; à droite, la route fournie dans ApiRestaurants.java. Vérifié avec Javalin 7.2.4 sur MongoDB 9.0.4 : pathParam("annee") renvoie la chaîne "2001" ; queryParam("cuisine") renvoie "Pizza", ou null quand l'URL n'a pas de ?cuisine=.
 -->
 
 ---
