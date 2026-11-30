@@ -1768,7 +1768,7 @@ Le besoin d'abord, avec le résultat attendu (exemple de l'énoncé) : 4 films, 
 
 <p class="etiquette">🎯 Question 5 · rang dans l'année · 4 → 4 documents</p>
 
-## Le rang de chaque film dans son année : `$setWindowFields`
+## Le rang de chaque film dans son année : `$setWindowFields`<span id="ancre-rang-fenetre"></span>
 
 <p class="petit" style="margin: 0 0 0.2rem;">Une <b>fenêtre</b> calcule sur le groupe <b>sans fusionner</b> les films, en trois temps : partitionner, trier, calculer.</p>
 
@@ -1779,7 +1779,7 @@ Le besoin d'abord, avec le résultat attendu (exemple de l'énoncé) : 4 films, 
                       output: { rang: { $rank: {} } } } }
 ```
 
-<p class="petit">Les 4 films ressortent, avec tous leurs champs et <code>rang</code>. Deux ex aequo ont le même rang, puis un rang est sauté (annexe : <code>&#36;denseRank</code>).</p>
+<p class="petit">Les 4 films ressortent, avec tous leurs champs et <code>rang</code>. Deux ex aequo ont le même rang, puis un rang est sauté (<a href="#ancre-annexe-rangs">en annexe</a> : <code>&#36;denseRank</code>).</p>
 
 <!--
 (1 min)
@@ -2072,9 +2072,17 @@ Le dernier encadré est le TIP de l'exercice 7, en mots : compter d'abord (5 bor
 
 <p class="etiquette">🎯 Question 9 · courts, moyens, longs · 4 → 3 documents</p>
 
-## `$bucket` : une tranche par plage de valeurs
+## Courts, moyens, longs : ranger chaque film dans une tranche<span id="ancre-tranches"></span>
 
-<img src="assets/schemas/s3-bucket.svg" alt="Mécanisme de $bucket: { groupBy: &quot;$duree&quot;, boundaries: [0, 90, 120], default: &quot;long&quot;, output: { nb: { $sum: 1 } } }. Les bornes découpent l'axe des durées en deux tranches, de 0 inclus à 90 exclu et de 90 inclus à 120 exclu ; default reçoit le reste. Les Glaneurs, 82 minutes, tombent dans la tranche de 0 à 90 ; La Haine, 98, dans celle de 90 à 120 ; Amélie, 122, et Chihiro, 125, dans default. En sortie, un document par tranche : { _id: 0, nb: 1 }, { _id: 90, nb: 1 }, { _id: &quot;long&quot;, nb: 2 } ; l'_id est la borne basse, ou la valeur de default." style="display:block; width:100%; margin:0.1rem auto 0;">
+<div class="box" style="margin-top: 0; font-size: 0.8em;">
+
+**Ce qu'on veut** : combien de films courts (moins de 90 min), moyens (de 90 à 119), longs (120 et plus) ? Le réflexe, un `$group` sur `duree`, fait un groupe par durée **exacte** : 4 groupes d'un film.
+
+</div>
+
+<p class="etiquette" style="margin-top: 0.5rem;">Avec <code>&#36;bucket</code> : des bornes découpent les durées en tranches</p>
+
+<img src="assets/schemas/s3-bucket.svg" alt="Mécanisme de $bucket: { groupBy: &quot;$duree&quot;, boundaries: [0, 90, 120], default: &quot;long&quot;, output: { nb: { $sum: 1 } } }. Les bornes découpent l'axe des durées en deux tranches, de 0 inclus à 90 exclu et de 90 inclus à 120 exclu ; default reçoit le reste. Les Glaneurs, 82 minutes, tombent dans la tranche de 0 à 90 ; La Haine, 98, dans celle de 90 à 120 ; Amélie, 122, et Chihiro, 125, dans default. En sortie, un document par tranche : { _id: 0, nb: 1 }, { _id: 90, nb: 1 }, { _id: &quot;long&quot;, nb: 2 } ; l'_id est la borne basse, ou la valeur de default." style="display:block; width:88%; margin:0 auto;">
 
 <div class="dense">
 
@@ -2086,7 +2094,7 @@ db.films.aggregate([ { $bucket: { groupBy: "$duree", boundaries: [0, 90, 120],
 
 </div>
 
-<p class="petit">Un <code>&#36;group</code> sur <code>duree</code> ferait un groupe par durée exacte : quatre groupes d'un film. Borne <b>basse incluse</b>, borne <b>haute exclue</b> : « de 90 à 119 min » s'écrit avec 90 et 120. <code>groupBy</code> accepte une expression. Les autres règles : en annexe.</p>
+<p class="petit">Borne <b>basse incluse</b>, borne <b>haute exclue</b> : « de 90 à 119 min » s'écrit avec 90 et 120. Les autres règles : <a href="#ancre-annexe-bucket">en annexe</a>.</p>
 
 <!--
 (1 min)
@@ -3030,7 +3038,7 @@ Diapo de référence : elle résume la partie 2 (questions 3 à 5 de la grille).
 
 ---
 
-## `$rank`, `$denseRank`, `$documentNumber` : les égalités
+## `$rank`, `$denseRank`, `$documentNumber` : les égalités<span id="ancre-annexe-rangs"></span>
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.76em; }
@@ -3046,6 +3054,8 @@ table { display: table; width: 100%; font-size: 0.76em; }
 | F4 | 98 | **4** | **3** | 4 |
 
 <p class="petit">F2 et F3 ont la même durée. <code>&#36;rank</code> leur donne le même rang, puis saute un rang ; <code>&#36;denseRank</code> ne saute pas ; <code>&#36;documentNumber</code> numérote sans égalité (l'ordre entre F2 et F3 n'est alors pas garanti). Ces trois opérateurs exigent un <code>sortBy</code>, et n'ont pas de <code>window</code>.</p>
+
+<p class="petit" style="text-align: right; margin-top: 0.4rem;"><a href="#ancre-rang-fenetre">↩ Retour au rang dans l'année</a></p>
 
 <!--
 Diapo de référence. Tableau obtenu sur MongoDB 9.0.4, sur une collection d'essai de quatre films (F1 125, F2 122, F3 122, F4 98), sans partitionBy. L'exercice 5 demande $rank.
@@ -3152,7 +3162,7 @@ $sum + $cond reste utile pour compter sous condition dans un groupe (bonus 4 du 
 
 ---
 
-## `$bucket` : quatre règles à connaître
+## `$bucket` : quatre règles à connaître<span id="ancre-annexe-bucket"></span>
 
 <style scoped>
 .g2 { gap: 0.6em; align-items: stretch; }
@@ -3211,6 +3221,8 @@ boundaries: [0, 26, 30], default: "plus"
 
 </div>
 </div>
+
+<p class="petit" style="text-align: right; margin-top: 0.4rem;"><a href="#ancre-tranches">↩ Retour à « Courts, moyens, longs »</a></p>
 
 <!--
 Diapo de référence. Tout est vérifié sur MongoDB 9.0.4, sur les 4 films : les résultats et le message d'erreur affichés (précédé de « Executor error during aggregate command on namespace: tp2.films :: caused by :: ») ; sans output, les tranches sont { _id: 0, count: 1 }, { _id: 90, count: 1 }, { _id: 'long', count: 2 }. Des bornes non triées sont refusées, et default doit être hors des bornes.

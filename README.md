@@ -123,6 +123,7 @@ Une **prédiction** par partie : une diapo « question » (« combien de documen
 - La durée de chaque diapo dans ses notes, le total de chaque temps dans les notes de « À vous ».
 - Le résultat d'une requête en commentaire `// …` sous la requête, dans le même bloc de code, recopié de la sortie réelle (apostrophes simples de mongosh). Le détail document par document, s'il en faut un, dans un tableau. Une erreur dans un bloc `err` (fond rouge), jamais dans un bloc vert.
 - Les données d'exemple sont présentées sur une diapo, et le script qui les recharge est dans les notes.
+- Un renvoi vers une autre diapo (vers l'annexe, et le retour) est un lien **par nom**, jamais par numéro. La diapo cible porte un marqueur `<span id="ancre-NOM"></span>` (à la fin de son titre), et le lien s'écrit `<a href="#ancre-NOM">en annexe</a>`. À la construction, `marp.config.js` remplace le nom par le numéro de la diapo ; un nom inconnu, ou défini deux fois, fait échouer la construction.
 
 **Repères communs à tous les supports**
 - Les critères « embarquer ou référencer » sont toujours ceux de l'énoncé du TP1 (Modéliser la médiathèque), mot pour mot.
