@@ -36,16 +36,16 @@ Séance 3 · TP2 · semaine du 30 novembre 2026
 Question directrice de la séance, posée ici, reprise en sous-titre de chaque intercalaire et conclue dans les deux « À retenir ». Ses trois morceaux suivent le TP : quelles questions (parties 1 à 3), y répondre vite (partie 4), le servir (partie 6, en Java). La partie 5 (« où ? ») ajoute une question de plus au tableau de bord.
 
 Le point cours se fait en deux temps (somme des durées notées en tête de chaque diapo) :
-- premier temps, en début de séance, 39 min 20 en tout : ouverture (diapos 1 et 2), rattrapage du pipeline de la séance 2 (diapos 3 à 19, 15 min 30), puis le tableau de bord : intercalaire, films, grille, parties 1 à 4 et « À retenir » (diapos 20 à 47, 20 min 25), enfin les restaurants du TP et les deux diapos « À vous » (diapos 48 à 50, 2 min 5) ;
-- second temps, quand la majorité du groupe attaque la partie 5 : diapos 51 à 61 (géospatial, Java et Javalin, « À retenir », « Des questions ? ») en 7 min 30. Les diapos Java servent aussi de référence pour la partie 6, faite en autonomie.
+- premier temps, en début de séance, 39 min 50 en tout : ouverture (diapos 1 et 2), rattrapage du pipeline de la séance 2 (diapos 3 à 19, 15 min 30), puis le tableau de bord : intercalaire, films, grille, parties 1 à 4 et « À retenir » (diapos 20 à 48, 20 min 55), enfin les restaurants du TP et les deux diapos « À vous » (diapos 49 à 51, 2 min 5) ;
+- second temps, quand la majorité du groupe attaque la partie 5 : diapos 52 à 62 (géospatial, Java et Javalin, « À retenir », « Des questions ? ») en 7 min 30. Les diapos Java servent aussi de référence pour la partie 6, faite en autonomie.
 
-Si le temps manque : les diapos 16 (variante B, une moyenne par capteur), 48 (les restaurants, décrits dans l'énoncé) et 44 (le schéma de l'index composé, que la règle ESR reprend) se lisent vite.
+Si le temps manque : les diapos 16 (variante B, une moyenne par capteur), 49 (les restaurants, décrits dans l'énoncé) et 45 (le schéma de l'index composé, que la règle ESR reprend) se lisent vite.
 
 Le rattrapage est le second temps de la séance 2, qui n'a pas pu être fait : ses diapos sont celles du support S2 (diapos 25 à 41), reprises telles quelles sur les capteurs, avec leurs renvois aux exercices 60 à 67 du TP1. Il installe la lecture qui sert ensuite toute la séance : avant chaque étape, combien de documents entrent, combien sortent, de quelle forme.
 
-Le fil du premier temps est la grille de la diapo 22 : onze questions du tableau de bord, chacune résolue par une étape nouvelle. Chaque diapo des parties 1 à 4 porte une étiquette « 🎯 Question N », avec le nombre de documents qui entrent et qui sortent ; « À retenir » (diapo 47) est la grille remplie.
+Le fil du premier temps est la grille de la diapo 22 : onze questions du tableau de bord, chacune résolue par une étape nouvelle. Chaque diapo des parties 1 à 4 porte une étiquette « 🎯 Question N », avec le nombre de documents qui entrent et qui sortent ; « À retenir » (diapo 48) est la grille remplie.
 
-Une prédiction par partie (diapo question, puis diapo réponse) : diapos 7-8 au rattrapage, 26-27, 30-31, 36-37, 42-43, puis 53-54 et 58-59 au second temps.
+Une prédiction par partie (diapo question, puis diapo réponse) : diapos 7-8 au rattrapage, 26-27, 30-31, 37-38, 43-44, puis 54-55 et 59-60 au second temps.
 
 L'annexe, après les Crédits, n'est pas projetée : champs et documents, rangs ($denseRank), fenêtre en image, index et lecture d'un plan, comptage par $cond, règles secondaires de $bucket, lecture d'un $facet, pilote Java, paramètres et statuts d'une route, types BSON. $merge (bonus 4 du TP2) et $jsonSchema (TP3) sont enseignés au point cours S4 : ils ne sont plus dans ce support.
 
@@ -1103,9 +1103,9 @@ p.note-dates { font-size: 0.62em; margin: 0.35rem 0 0; }
 
 La même collection films qu'en S1 et S2, troisième état : plate en S1, imbriquée en S2 (realisation: { nom, pays }), référencée en S3 (realisateur: "Miyazaki", et le pays dans realisateurs). Ce sont aussi les films d'entraînement de l'énoncé et des skills du tuteur (approfondir-une-notion, quiz-thematique) ; Totoro n'y est pas. Chaque film a un _id ObjectId généré, que les diapos masquent.
 
-Kassovitz manque exprès dans realisateurs : c'est le film sans correspondance de la jointure (diapo 36, « La Haine » reçoit un tableau vide). Le dire ici évite qu'on le prenne pour un oubli.
+Kassovitz manque exprès dans realisateurs : c'est le film sans correspondance de la jointure (diapo 37, « La Haine » reçoit un tableau vide). Le dire ici évite qu'on le prenne pour un oubli.
 
-Les notes sont rangées de la plus ancienne à la plus récente (presse, puis public). Les dates ne servent qu'à la diapo 34 (« la tendance ») ; le bloc de l'énoncé, sans dates, suffit pour toutes les autres, et leurs résultats sont identiques.
+Les notes sont rangées de la plus ancienne à la plus récente (presse, puis public). Les dates ne servent qu'à la diapo 35 (les notes par mois) ; le bloc de l'énoncé, sans dates, suffit pour toutes les autres, et leurs résultats sont identiques.
 
 Script à coller dans essais.mongodb.js pour rejouer toutes les diapos (il vide d'abord les deux collections) :
 
@@ -1144,8 +1144,8 @@ td:nth-child(1), td:nth-child(2), td:nth-child(4), td:nth-child(5) { text-align:
 | 🧮 2 | 3 | Combien de notes a chaque film ? | ? | ? |
 | | 4 | Pour chaque source : combien d'années notées, quelle meilleure moyenne ? | ? | ? |
 | | 5 | Quel rang a chaque film dans son année ? | ? | ? |
-| | 6 | Combien de notes chaque mois ? | ? | ? |
-| | 7 | Combien de minutes au catalogue, sortie après sortie ? | ? | ? |
+| | 6 | Combien de minutes au catalogue, sortie après sortie ? | ? | ? |
+| | 7 | Combien de notes chaque mois ? | ? | ? |
 | 🔗 3 | 8 | De quel pays est le réalisateur ? | ? | ? |
 | | 9 | Combien de films courts, moyens, longs ? | ? | ? |
 | | 10 | Tout l'écran d'accueil en une seule requête ? | ? | ? |
@@ -1726,72 +1726,130 @@ L'exercice 5 demande $rank : deux ex aequo ont le même rang.
 
 ---
 
-<p class="etiquette">🎯 Questions 6 et 7 · par mois : 5 → 4 · cumul : 4 → 4 documents</p>
+<p class="etiquette">🎯 Question 6 · minutes au catalogue · 4 → 4 documents</p>
 
-## La tendance : `$dateTrunc`, puis une fenêtre
+## Minutes au catalogue : une fenêtre qui avance
 
-<div class="cols" style="align-items: start;">
-<div class="dense">
+<style scoped>
+.g2 { gap: 0.8rem; align-items: stretch; font-size: 0.85em; }
+.g2 > div { margin: 0; }
+.carte pre { margin: 0.3em 0 0; font-size: 0.92em; }
+.carte p { margin: 0.4em 0 0; font-size: 0.85em; }
+</style>
 
-**6. Combien de notes chaque mois ?**
+<div class="box" style="margin-top: 0; font-size: 0.8em;">
+
+**Ce qu'on veut** : à chaque sortie, le total des minutes du catalogue, soit 98, puis 98 + 82 = 180, puis 302, puis 427. Encore `$setWindowFields`, sans partition cette fois : tous les films, dans l'ordre de sortie.
+
+</div>
+
+<div class="g2" style="margin-top: 0.5rem;">
+<div class="carte rouge">
+<b class="t">❌ Sans <code>window</code> : 427 partout</b>
 
 ```js
-db.films.aggregate([
-  { $unwind: "$notes" },
-  { $group: { _id: { $dateTrunc:
-      { date: "$notes.date", unit: "month" } },
-      nb: { $sum: 1 } } },
-  { $sort: { _id: 1 } }
-])
+{ $setWindowFields: {
+    sortBy: { annee: 1, titre: 1 },
+    output: { duree_cumulee:
+      { $sum: "$duree" } } } }
+// { annee: 1995, duree: 98, duree_cumulee: 427 }
+// { annee: 2000, duree: 82, duree_cumulee: 427 }
+// { annee: 2001, duree: 122, duree_cumulee: 427 }
+// { annee: 2001, duree: 125, duree_cumulee: 427 }
+```
+
+<p><code>&#36;sum</code> additionne <b>toute la partition</b>, ici tous les films.</p>
+</div>
+<div class="carte vert">
+<b class="t">✅ <code>window</code> : du premier film au film courant</b>
+
+```js
+{ $setWindowFields: {
+    sortBy: { annee: 1, titre: 1 },
+    output: { duree_cumulee: {
+      $sum: "$duree",
+      window: { documents:
+        ["unbounded", "current"] } } } } }
+// { annee: 1995, duree: 98, duree_cumulee: 98 }
+// { annee: 2000, duree: 82, duree_cumulee: 180 }
+// { annee: 2001, duree: 122, duree_cumulee: 302 }
+// { annee: 2001, duree: 125, duree_cumulee: 427 }
+```
+
+<p>Autre fenêtre : <code>[-2, 0]</code>, le film courant et les deux précédents.</p>
+</div>
+</div>
+
+<!--
+(50 s)
+
+Le lien avec la question 5 : la même étape, $setWindowFields, mais sans partitionBy (une seule partition, tous les films) et avec une fenêtre qui avance avec le document courant. Le besoin d'abord : combien de minutes de projection compte le catalogue, à mesure que les films sortent ?
+
+À gauche, le réflexe : $sum sans window porte sur toute la partition, 427 pour chaque film. À droite, window: { documents: ["unbounded", "current"] } : du premier document (dans l'ordre de sortBy) au document courant, d'où le cumul. Les deux résultats ont été obtenus sur MongoDB 9.0.4, chacun suivi de { $project: { _id: 0, annee: 1, duree: 1, duree_cumulee: 1 } } : la durée de chaque film à côté du cumul fait voir l'addition (l'énoncé garde aussi le titre : { titre: 'La Haine', annee: 1995, duree: 98, duree_cumulee: 98 }...). Dans l'ordre : La Haine, les Glaneurs, Amélie, Chihiro. C'est l'exemple de l'énoncé. documents: [-2, 0] figure dans l'énoncé ; en début de série, la fenêtre contient moins de documents. Le schéma du cumul est en annexe.
+-->
+
+---
+
+<p class="etiquette">🎯 Question 7 · notes par mois · 5 → 4 documents</p>
+
+## Notes par mois : regrouper avec `$dateTrunc`
+
+<style scoped>
+.g2 { gap: 0.8rem; align-items: stretch; font-size: 0.85em; }
+.g2 > div { margin: 0; }
+.carte pre { margin: 0.3em 0 0; font-size: 0.92em; }
+.carte p { margin: 0.4em 0 0; font-size: 0.85em; }
+</style>
+
+<div class="box" style="margin-top: 0; font-size: 0.8em;">
+
+**Ce qu'on veut** : après le fil des sorties, le fil des **notes**, mois par mois. C'est un regroupement, comme à la question 4, mais sa clé doit être **le mois** de la date, pas la date.
+
+</div>
+
+<div class="g2" style="margin-top: 0.5rem;">
+<div class="carte rouge">
+<b class="t">❌ Sur la date exacte : 5 groupes d'une note</b>
+
+```js
+{ $unwind: "$notes" },                        // 4 → 5
+{ $group: { _id: "$notes.date",               // 5 → 5
+            nb: { $sum: 1 } } },
+{ $sort: { _id: 1 } }
+// { _id: ISODate('2026-01-14T00:00:00.000Z'), nb: 1 }
+// { _id: ISODate('2026-01-28T00:00:00.000Z'), nb: 1 }
+// { _id: ISODate('2026-02-09T00:00:00.000Z'), nb: 1 }
+// { _id: ISODate('2026-03-02T00:00:00.000Z'), nb: 1 }
+// { _id: ISODate('2026-04-20T00:00:00.000Z'), nb: 1 }
+```
+
+<p>Deux notes de janvier, deux jours différents : deux groupes.</p>
+</div>
+<div class="carte vert">
+<b class="t">✅ <code>&#36;dateTrunc</code> : un groupe par mois</b>
+
+```js
+{ $unwind: "$notes" },                        // 4 → 5
+{ $group: { _id: { $dateTrunc:                // 5 → 4
+    { date: "$notes.date", unit: "month" } },
+    nb: { $sum: 1 } } },
+{ $sort: { _id: 1 } }
 // { _id: ISODate('2026-01-01T00:00:00.000Z'), nb: 2 }
 // { _id: ISODate('2026-02-01T00:00:00.000Z'), nb: 1 }
 // { _id: ISODate('2026-03-01T00:00:00.000Z'), nb: 1 }
 // { _id: ISODate('2026-04-01T00:00:00.000Z'), nb: 1 }
 ```
 
-</div>
-<div class="dense">
-
-**7. Minutes au catalogue, sortie après sortie**
-
-```js
-db.films.aggregate([
-  { $setWindowFields: {
-      sortBy: { annee: 1, titre: 1 },
-      output: { duree_cumulee: { $sum: "$duree",
-        window: { documents:
-                  ["unbounded", "current"] } } } } },
-  { $project: { _id: 0, titre: 1, duree_cumulee: 1 } }
-])
-// { titre: 'La Haine', duree_cumulee: 98 }
-// { titre: 'Les Glaneurs et la Glaneuse',
-//   duree_cumulee: 180 }
-// { titre: 'Amélie Poulain', duree_cumulee: 302 }
-// { titre: 'Le Voyage de Chihiro', duree_cumulee: 427 }
-```
-
-</div>
-</div>
-
-<div class="g2" style="margin-top: 0.3rem; align-items: stretch;">
-<div class="box">
-
-`$dateTrunc` ramène une date au **1<sup>er</sup> de son mois** : 14/01 et 28/01 donnent 01/01. Sur la date exacte : 5 groupes d'une note.
-
-</div>
-<div class="box">
-
-`window` : `["unbounded", "current"]`, du premier au courant, fait un **cumul** ; `[-2, 0]`, le courant et les deux précédents.
-
+<p>Chaque date est ramenée au <b>1<sup>er</sup> de son mois</b> : 14/01 et 28/01 donnent 01/01.</p>
 </div>
 </div>
 
 <!--
-(1 min 10)
+(50 s)
 
-Le besoin : combien de notes chaque mois ? Un $group sur la date exacte donne un groupe par jour (5 groupes d'une note, vérifié sur MongoDB 9.0.4) ; $dateTrunc calcule, pour chaque note, le premier jour de son mois (unit: "month" ; aussi "week", "year"...), et devient la clé du $group : un groupe par mois. Résultat obtenu sur MongoDB 9.0.4.
+Le lien avec la question 6 : après le fil des sorties, le fil des notes. Et avec la question 4 : c'est un $group, mais sur une clé calculée. Le besoin : combien de notes chaque mois ?
 
-À droite, la question 7 : combien de minutes de projection compte le catalogue, à mesure que les films sortent ? Une fenêtre porte sur des documents voisins, dans l'ordre de sortBy, par rapport au document courant : c'est l'exemple de l'énoncé, ici sur les films par année. Résultat obtenu sur MongoDB 9.0.4 (la projection garde aussi annee et duree dans l'énoncé : { titre: 'La Haine', annee: 1995, duree: 98, duree_cumulee: 98 }...). Sans window, $sum porte sur toute la partition : 427 pour chaque film. documents: [-2, 0] figure dans l'énoncé ; en début de série, la fenêtre contient moins de documents. Le schéma du cumul est en annexe.
+À gauche, le réflexe : un $group sur la date exacte donne un groupe par jour, 5 groupes d'une note. À droite, $dateTrunc calcule, pour chaque note, le premier jour de son mois (unit: "month" ; aussi "week", "year"...), et devient la clé du $group : un groupe par mois. Les deux résultats ont été obtenus sur MongoDB 9.0.4.
 
 L'exercice 6 a besoin de $dateTrunc et d'une fenêtre, sur une autre question : ne pas en dire plus, et ne pas assembler les deux briques devant la salle.
 -->
@@ -2022,7 +2080,7 @@ Un index coûte de la place et du travail à chaque écriture. Il **reste** d'un
 <!--
 (1 min 5)
 
-Ici les vraies données, comme dans l'énoncé (Exemple C du playground) : sur 4 films, rien ne se voit ; sur 25 359 restaurants, si. La collection restaurants n'est présentée qu'à la diapo 48, avant « À vous » : ici, dire seulement qu'il s'agit des 25 359 restaurants de New York du TP. Chiffres obtenus sur MongoDB 9.0.4, base tp2 : sans index, COLLSCAN, nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 ; avec { borough: 1 }, FETCH ← IXSCAN (index borough_1), 2338 partout. Plus de 90 % du travail était perdu sans index.
+Ici les vraies données, comme dans l'énoncé (Exemple C du playground) : sur 4 films, rien ne se voit ; sur 25 359 restaurants, si. La collection restaurants n'est présentée qu'à la diapo 49, avant « À vous » : ici, dire seulement qu'il s'agit des 25 359 restaurants de New York du TP. Chiffres obtenus sur MongoDB 9.0.4, base tp2 : sans index, COLLSCAN, nReturned 2338, totalKeysExamined 0, totalDocsExamined 25359 ; avec { borough: 1 }, FETCH ← IXSCAN (index borough_1), 2338 partout. Plus de 90 % du travail était perdu sans index.
 
 "executionStats" exécute la requête et compte ; explain() seul ne donne que le plan (vérifié : pas de champ executionStats). Lire le plan de l'intérieur vers l'extérieur : l'étape la plus imbriquée (inputStage) s'exécute en premier. executionTimeMillis varie d'une exécution à l'autre ; les compteurs, non.
 
@@ -2199,8 +2257,8 @@ td:nth-child(1), td:nth-child(4) { text-align: center; }
 | 3 | Notes par film | `$addFields` | 4 → 4 | ajoute un champ, garde les autres |
 | 4 | Chaque source | `$group`, puis `$group` | 5 → 5 → 2 | la clé est dans `_id` : `"$_id.source"` |
 | 5 | Rang dans l'année | `$setWindowFields` | 4 → 4 | `$group` aurait fusionné : 4 → 3 |
-| 6 | Notes par mois | `$dateTrunc` | 5 → 4 | la date ramenée au 1<sup>er</sup> du mois |
-| 7 | Minutes au catalogue | `window` | 4 → 4 | du premier document au courant |
+| 6 | Minutes au catalogue | `window` | 4 → 4 | du premier document au courant |
+| 7 | Notes par mois | `$dateTrunc` | 5 → 4 | la date ramenée au 1<sup>er</sup> du mois |
 | 8 | Pays du réalisateur | `$lookup` | 4 → 4 | un tableau ; `$unwind` ensuite : 4 → 3 |
 | 9 | Courts, moyens, longs | `$bucket` | 4 → 3 | borne basse incluse |
 | 10 | Écran d'accueil | `$facet` | 3 → 1 | un seul document ; filtrer avant |
@@ -2298,11 +2356,11 @@ Partie 6, Java et Javalin (1 h à 1 h 15). Quatre bonus, hors barème.
 <!--
 (50 s)
 
-Fin du premier temps : diapos 1 à 48 en 38 min (dont le rattrapage, 15 min 30, et les restaurants du TP, diapo 48), plus les deux diapos « À vous » (50 s + 30 s), soit 39 min 20. Second temps (diapos 51 à 61) : 7 min 30.
+Fin du premier temps : diapos 1 à 49 en 38 min 30 (dont le rattrapage, 15 min 30, et les restaurants du TP, diapo 49), plus les deux diapos « À vous » (50 s + 30 s), soit 39 min 50. Second temps (diapos 52 à 62) : 7 min 30.
 
 Trois rendus au plus : fin de séance 3, un rendu intermédiaire facultatif, puis le rendu final au plus tard le dimanche 13 décembre 2026 à 23 h 59. r510-sauver sauvegarde sans noter ; seul r510-rendre déclenche la correction.
 
-Le minutage suppose le premier temps du point cours déjà fait (39 min 20, rattrapage compris) : 15 + 50 + 35 + 30 + 30 + 10 = 2 h 50 de travail, plus le point cours ; il reste un peu plus d'une demi-heure de marge sur les 4 heures. La partie 6 (exercices 15 à 18) se termine en autonomie ; les diapos 56 à 59 et l'annexe servent de référence. Le bonus 4 ($merge) sera vu au point cours S4.
+Le minutage suppose le premier temps du point cours déjà fait (39 min 50, rattrapage compris) : 15 + 50 + 35 + 30 + 30 + 10 = 2 h 50 de travail, plus le point cours ; il reste un peu plus d'une demi-heure de marge sur les 4 heures. La partie 6 (exercices 15 à 18) se termine en autonomie ; les diapos 57 à 60 et l'annexe servent de référence. Le bonus 4 ($merge) sera vu au point cours S4.
 
 Lancer ./mvnw -q compile dès la mise en place : le premier lancement télécharge Maven et les dépendances (une à deux minutes).
 -->
