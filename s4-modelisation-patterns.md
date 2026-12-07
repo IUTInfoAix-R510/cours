@@ -158,7 +158,30 @@ Les diapos suivantes s'exécutent dans l'ordre, sur ces données : chaque diapo 
 
 # Partie 1 - 🧭 Partir des requêtes : mesurer
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Combien de documents une page lit-elle, pour combien d'affichés ?
+
+<div class="box" style="font-size: 0.85em;">
+
+**Modéliser autrement** : en S2, on rangeait d'après les données, embarquer ou référencer. On part maintenant des **requêtes** de l'application, et de leur **fréquence**.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>embarquer ou référencer, et ses critères · <code>&#36;lookup</code> · <code>explain("executionStats")</code></p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p>le tableau de charge : actions, fréquences, données<br>ce que lit une jointure, compté par <code>explain</code></p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -218,13 +241,14 @@ Conséquence : il n'y a pas un bon schéma dans l'absolu. Deux applications qui 
 
 ---
 
-<!-- _class: aere z130 -->
+<!-- _class: aere z125 -->
 
 ## Étape 1 : le tableau de charge
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.7em; }
 td, th { padding: 0.2em 0.6em; }
+td:nth-child(2), td:nth-child(3) { white-space: nowrap; }
 </style>
 
 | Action, sur la plateforme de podcasts | Type | Fréquence | Données |
@@ -233,7 +257,7 @@ td, th { padding: 0.2em 0.6em; }
 | publier un commentaire | écriture | 500 / jour | un commentaire |
 | lire tous les commentaires | lecture | 200 / jour | une page de commentaires |
 | relever les auditeurs | écriture | chaque minute | une mesure |
-| tracer la courbe d'une journée | lecture | 300 / jour | ❓ |
+| tracer la courbe d'une journée | lecture | 300 / jour | <span class="a-trouver">?</span> |
 | enregistrer un brouillon | écriture | toutes les 30 s | un brouillon, inutile 1 h plus tard |
 
 <div class="warn" style="margin-top: 0.5rem;">
@@ -258,7 +282,7 @@ Lien avec l'exercice 1 : il mesure la charge réelle du réseau de vélos (avis 
 
 <!-- _class: aere z125 -->
 
-## Combien de documents pour la page de E1 ?
+## La page de E1 : combien de documents lus ?
 
 <style scoped>
 .g3 { gap: 0.8em; align-items: stretch; }
@@ -296,7 +320,7 @@ Faire voter à main levée, sans commenter. La réponse est sur la diapo suivant
 
 <!-- _class: aere -->
 
-## Réponse : sans index, toute la collection jointe
+## La page de E1 : sans index, toute la collection jointe
 
 <div>
 
@@ -377,7 +401,30 @@ L'exercice 1 : deux $lookup depuis stations, puis $size et $avg sur les tableaux
 
 # Partie 2 - ✂️ Le pattern Subset
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 La page montre 2 commentaires sur 10 000 : comment n'en lire que 2 ?
+
+<div class="box" style="font-size: 0.85em;">
+
+**Premier pattern** : une liste n'est plus embarquée en entier ni rangée tout entière à part. On en embarque **une partie**, celle que la page affiche ; la liste complète reste à part.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p><code>&#36;push</code> · <code>&#36;group</code> · <code>&#36;sort</code> · <code>&#36;lookup</code></p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p>le pattern Subset<br><code>&#36;topN</code> : les N premiers de chaque groupe<br><code>&#36;merge</code>, <code>&#36;out</code> : ranger un résultat<br><code>&#36;push</code> avec <code>&#36;each</code>, <code>&#36;sort</code>, <code>&#36;slice</code></p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -387,15 +434,15 @@ Même titre que la partie 2 de l'énoncé du TP3 (exercices 2 et 3).
 
 ---
 
-<!-- _class: aere -->
+## Deux commentaires sur 10 000 : un sous-ensemble embarqué
 
-## Un sous-ensemble embarqué, la liste complète à part
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : la page de l'épisode affiche ses 2 derniers commentaires, sans lire les autres.</p>
 
 <img src="assets/schemas/s4-subset.svg" alt="Le pattern Subset sur les podcasts. Au centre gauche, l'épisode E1 dans la collection episodes embarque un tableau derniersCommentaires de 2 éléments, les plus récents : { auteur: ana, note: 4, … } et { auteur: sam, note: 3, … }. Au centre droit, la collection commentaires garde tous les commentaires (K1, K2, K3…). À gauche, en vert, la lecture fréquente : la page de l'épisode lit le seul document E1. À droite, en gris, la lecture rare : la liste complète lit la collection commentaires. En bas, en orange, l'écriture : un nouveau commentaire est inséré dans commentaires et ajouté au tableau de l'épisode, qui garde les 2 plus récents." style="display:block; width:100%; margin:0.2rem auto 0;">
 
-<p class="petit" style="margin-top: 0.3rem;">K2 et K3 ont la même date : un <b>second critère</b> de tri décide (l'<code>_id</code> décroissant : ana, K3, avant sam, K2). Chaque élément ne garde que ce que la page <b>affiche</b>.</p>
+<p class="petit" style="margin-top: 0.3rem;">Chaque élément ne garde que ce que la page <b>affiche</b>. À date égale, un <b>second critère</b> : l'<code>_id</code> décroissant.</p>
 
-<div class="bandeau" style="margin-top: 0.3rem;">La page fréquente lit <b>un</b> document, de taille <b>bornée</b> ; la liste rare paie la jointure.</div>
+<div class="bandeau" style="margin-top: 0.3rem; font-size: 0.86em;">La page fréquente lit <b>un</b> document, de taille <b>bornée</b> ; la liste rare paie la jointure.</div>
 
 <!--
 (1 min)
@@ -427,7 +474,7 @@ K1 n'est pas dans le sous-ensemble : c'est le plus ancien. Lien avec l'exercice 
 
 ## Les N premiers de chaque groupe, d'un coup : `$topN`
 
-Remplir le sous-ensemble de **tous** les documents d'un coup, c'est garder les N premiers de chaque groupe. Les 2 épisodes les plus longs de chaque émission :
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : remplir le sous-ensemble de <b>tous</b> les documents d'un coup, donc garder les N premiers de chaque groupe. Ici, les 2 épisodes les plus longs de chaque émission.</p>
 
 <div>
 
@@ -464,6 +511,8 @@ La question en bas amène $merge : un pipeline ne fait que lire.
 
 ## Enregistrer le résultat : que devient `resumes` ?
 
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : ranger le résultat dans la collection <code>resumes</code>, sans perdre ce qu'elle contient déjà.</p>
+
 <style scoped>
 .cols { align-items: stretch; }
 </style>
@@ -486,7 +535,10 @@ db.episodes.aggregate([
 <div class="cols" style="margin-top: 0.4rem;">
 <div class="box">
 
-`$merge`, en **dernière** étape, écrit chaque document du résultat dans `into` : il y cherche le même `on`, puis applique `whenMatched` s'il le trouve, `whenNotMatched` sinon.
+`$merge`, en **dernière** étape, écrit chaque document du résultat dans `into`, où il le cherche par `on` :
+
+- trouvé : `whenMatched` ;
+- absent : `whenNotMatched`.
 
 </div>
 <div class="box violet">
@@ -508,7 +560,7 @@ Pour rejouer : db.resumes.deleteMany({}) avant l'insertMany.
 
 <!-- _class: aere -->
 
-## Réponse : fusionné, insérés, laissé
+## Enregistrer le résultat : fusionné, insérés, ou laissé
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.68em; }
@@ -551,9 +603,9 @@ C'est ce qui permet de recalculer de temps en temps une vue matérialisée sans 
 
 ---
 
-<!-- _class: aere -->
-
 ## Tenir le sous-ensemble à jour : `$push` borné
+
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : à chaque nouveau commentaire, l'ajouter au tableau de l'épisode, qui ne garde que les 2 plus récents.</p>
 
 <img src="assets/schemas/s4-push-slice.svg" alt="$push avec $each, $sort et $slice, en trois temps, sur l'épisode E3, qui n'a pas encore de champ derniersCommentaires ($push le crée). 1, $each ajoute les trois nouveaux éléments, dans l'ordre donné : lou (21 septembre, 8 h), sam (23 septembre, 19 h 30), zoe (22 septembre, 12 h 15). 2, $sort: { date: -1 } trie tout le tableau du plus récent au plus ancien : sam, zoe, lou. 3, $slice: 2 garde les 2 premiers : sam et zoe ; lou quitte le tableau, pas la collection commentaires." style="display:block; width:100%; margin:0.2rem auto 0;">
 
@@ -634,7 +686,30 @@ Exercice 3 : les trajets anciens ont été archivés, ils ne sont plus dans traj
 
 # Partie 3 - 🧮 Le pattern Computed
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Un nombre lu 50 000 fois et changé 500 fois : pourquoi le recompter ?
+
+<div class="box" style="font-size: 0.85em;">
+
+**Payer à l'écriture** : au lieu de recompter à chaque lecture, on tient la valeur à jour à chaque écriture, et on contrôle de temps en temps.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p><code>&#36;inc</code> · <code>countDocuments</code> · <code>&#36;lookup</code>, <code>&#36;size</code>, <code>&#36;expr</code></p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p>le pattern Computed<br><code>forEach</code> : rejouer des événements<br>le recalcul de contrôle<br>la transaction : tout ou rien sur plusieurs documents</p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -644,14 +719,13 @@ Même titre que la partie 3 de l'énoncé du TP3 (exercice 4).
 
 ---
 
-<!-- _class: aere -->
+## Afficher un nombre sans le recompter : `$inc` à l'écriture
 
-## Compter à l'écriture : un `$inc`
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : la page affiche le nombre de commentaires 50 000 fois par jour ; il ne change que 500 fois.</p>
 
 <div class="dense">
 
 ```js
-// à la lecture : countDocuments({ episode: "E1" }) → 3, recompté 50 000 fois par jour
 // à l'écriture : E1 porte nbCommentaires: 3 ; un nouveau commentaire, K6, l'augmente de 1
 db.commentaires.insertOne({ _id: "K6", episode: "E1", auteur: "zoe", note: 5,
                             date: ISODate("2026-09-12T09:00:00Z") });
@@ -669,7 +743,7 @@ db.episodes.findOne({ _id: "E1" }, { _id: 0, titre: 1, nbCommentaires: 1 })
 
 Le symptôme et le principe : une valeur dérivée (un compte, une somme) calculée au moment de l'écriture et rangée dans le document qui l'affiche. La valeur est lue 100 fois plus souvent qu'elle ne change : compter à la lecture, c'est relire 50 000 fois par jour les commentaires (ou leur index) pour un nombre qui n'a pas changé. En SQL : une colonne dénormalisée, tenue à jour par l'application ou par un trigger.
 
-Sur le schéma : en haut, le chemin d'écriture (insérer K6, puis $inc : 3 devient 4) ; en bas, le chemin de lecture (la page lit E1, qui contient déjà le nombre) ; à droite, le recalcul par lot de contrôle (diapo « Personne ne voit la dérive »).
+Sur le schéma : en haut, le chemin d'écriture (insérer K6, puis $inc : 3 devient 4) ; en bas, le chemin de lecture (la page lit E1, qui contient déjà le nombre) ; à droite, le recalcul par lot de contrôle (diapo « Un message reçu deux fois : seul un recalcul voit la dérive »).
 
 Entre l'insertOne et le $inc, les deux collections ne sont pas d'accord : K6 existe, le compteur vaut encore 3 (diapo « Une panne entre deux écritures »). $inc est atomique : deux commentaires écrits en même temps ajoutent bien 2. Pour une moyenne, on range la somme et le nombre, et on divise à la lecture.
 
@@ -680,9 +754,9 @@ Pour rejouer : le compteur de départ se pose une fois, db.episodes.updateOne({ 
 
 <!-- _class: aere -->
 
-## Rejouer des événements : une boucle, un calcul
+## Un lot de commentaires : une boucle, un `$inc` chacun
 
-Deux nouveaux commentaires sont enregistrés d'un coup : K7 sur E1, K8 sur E3. Puis, pour chacun, le compteur de son épisode :
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : deux commentaires arrivent d'un coup, K7 sur E1 et K8 sur E3 : le compteur de chaque épisode doit suivre.</p>
 
 <div>
 
@@ -718,7 +792,7 @@ Exercices 3, 4 et 6 : la boucle sur trajets_nouveaux ou releves_nouveaux est dan
 
 <!-- _class: aere z130 -->
 
-## Un message reçu deux fois
+## Un message reçu deux fois : que vaut le compteur ?
 
 <div>
 
@@ -754,9 +828,9 @@ Faire répondre la salle. Rappel de S1 : $set se rejoue sans dommage (même rés
 
 <!-- _class: aere z130 -->
 
-## Personne ne voit la dérive : un recalcul la révèle
+## Un message reçu deux fois : seul un recalcul voit la dérive
 
-<div class="cols" style="grid-template-columns: 0.8fr 1.2fr; align-items: start;">
+<div class="cols egal" style="grid-template-columns: 0.8fr 1.2fr;">
 <div>
 
 <p class="etiquette">Le compteur ment</p>
@@ -1011,7 +1085,30 @@ Les invites de quiz de l'énoncé, à la fin de chaque partie :
 
 # Reprise : partie 4 - 🪣 Le pattern Bucket
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 1 440 mesures par jour : un document chacune, ou un pour toutes ?
+
+<div class="box" style="font-size: 0.85em;">
+
+**Second temps de la séance** : après une liste et un compteur, des **mesures** qui arrivent sans fin, et qu'on lit par période.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>les capteurs de S2, une journée par document · l'upsert · <code>&#36;dateTrunc</code></p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p>le pattern Bucket<br><code>&#36;dateToString</code>, <code>&#36;concat</code> : la clé d'un bucket<br><code>&#36;sortArray</code> : trier un tableau<br>le fuseau d'un jour · <code>&#36;setOnInsert</code> dans un bucket</p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -1023,7 +1120,7 @@ Début du second temps : à projeter quand la majorité du groupe attaque la par
 
 <!-- _class: aere z130 -->
 
-## Les capteurs de S2 : une journée par document
+## 1 440 mesures par jour : deux rangements qui échouent
 
 <style scoped>
 .cols { align-items: stretch; }
@@ -1063,7 +1160,7 @@ Les deux extrêmes échouent, comme pour le Subset : ni un document par mesure, 
 
 <!-- _class: aere -->
 
-## Un document par épisode et par jour<span id="ancre-episode-jour"></span>
+## 1 440 mesures par jour : un document par épisode et par jour<span id="ancre-episode-jour"></span>
 
 <img src="assets/schemas/s4-bucket.svg" alt="Le pattern Bucket sur les écoutes. À gauche, la collection ecoutes, une mesure par document : E1 le 7 septembre à 23 h 50 (40 auditeurs), E1 le 8 à 0 h 10 (35), E1 le 8 à 7 h 30 (52), E4 le 10 à 19 h (18), E4 le 10 à 19 h 30 (21). À droite, un document par épisode et par jour UTC : E1-2026-09-07 avec 1 mesure (nb 1, max 40), E1-2026-09-08 avec 2 mesures (nb 2, max 52), E4-2026-09-10 avec 2 mesures (nb 2, max 21). Chaque bucket a un _id lisible (épisode et jour), l'épisode, le jour, le nombre de mesures nb, le maximum max, et le tableau mesures trié par heure. Les deux premières écoutes de E1 ne vont pas dans le même bucket : le jour UTC change à minuit." style="display:block; width:100%; margin:0.2rem auto 0;">
 
@@ -1089,9 +1186,11 @@ Trois sens du mot : l'étape $bucket range des documents existants dans des tran
 
 ---
 
-<!-- _class: aere z130 -->
+<!-- _class: aere z110 -->
 
-## Fabriquer la clé d'un bucket, trier ses mesures
+## La clé d'un bucket, ses mesures dans l'ordre
+
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : un <code>_id</code> lisible pour chaque bucket (l'épisode et le jour), et des mesures triées.</p>
 
 <div>
 
@@ -1127,7 +1226,7 @@ Vérifié sur MongoDB 9.0.4 : les deux résultats affichés (mis en forme sur mo
 
 <!-- _class: aere -->
 
-## Dans quel jour tombe chaque écoute ?
+## Le jour de chaque écoute : en UTC, à Paris ?
 
 <style scoped>
 pre { font-size: 0.88em !important; }
@@ -1149,9 +1248,9 @@ db.ecoutes.aggregate([
 
 | Écoute de E1 (`t`, en UTC) | `jourUTC` | `jourParis` |
 |---|---|---|
-| 7 septembre, 23 h 50 | ❓ | ❓ |
-| 8 septembre, 0 h 10 | ❓ | ❓ |
-| 8 septembre, 7 h 30 | ❓ | ❓ |
+| 7 septembre, 23 h 50 | <span class="a-trouver">?</span> | <span class="a-trouver">?</span> |
+| 8 septembre, 0 h 10 | <span class="a-trouver">?</span> | <span class="a-trouver">?</span> |
+| 8 septembre, 7 h 30 | <span class="a-trouver">?</span> | <span class="a-trouver">?</span> |
 
 <div class="box violet">
 
@@ -1169,7 +1268,7 @@ $dateTrunc a été vu en S3. Faire remplir le tableau à voix haute. Réponse su
 
 <!-- _class: aere z125 -->
 
-## Réponse : le jour dépend du fuseau
+## Le jour de chaque écoute : il dépend du fuseau
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.8em; }
@@ -1199,7 +1298,9 @@ Le choix du fuseau est une décision de modèle, comme la période : il faut le 
 
 <!-- _class: aere z130 -->
 
-## Écrire une mesure dans son bucket
+## Une nouvelle mesure : la ranger dans son bucket, ou le créer
+
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : chaque nouvelle écoute dans le bucket de son épisode et de son jour, même si ce bucket n'existe pas encore.</p>
 
 <img src="assets/schemas/s4-bucket-ecriture.svg" alt="Deux nouvelles écoutes arrivent, une à la fois. 1, E1 le 8 septembre à 12 h, 61 auditeurs : le bucket E1-2026-09-08 existe ; la mesure est ajoutée à la fin du tableau mesures, nb passe de 2 à 3, max de 52 à 61 (61 est plus grand). 2, E4 le 11 septembre à 7 h, 9 auditeurs : le bucket E4-2026-09-11 n'existe pas ; il est créé, avec episode et jour, nb: 1, max: 9 et un tableau d'une mesure. Une même écriture « trouve le bucket ou crée-le » : c'est un upsert (TP1)." style="display:block; width:100%; margin:0.2rem auto 0;">
 
@@ -1210,14 +1311,16 @@ Le choix du fuseau est une décision de modèle, comme la période : il faut le 
 
 Deux nouvelles écoutes, une à la fois. La première (E1, le 8 à 12 h, 61 auditeurs) trouve son bucket : la mesure va en fin de tableau, nb passe de 2 à 3, max de 52 à 61. La seconde (E4, le 11 à 7 h, 9 auditeurs) n'en trouve pas : le bucket est créé, avec l'épisode et le jour, nb: 1, max: 9 et un tableau d'une mesure.
 
-Vérifié sur MongoDB 9.0.4 : les deux états « après » du schéma sont ceux obtenus à partir des buckets de la diapo « Un document par épisode et par jour » (E1-2026-09-08 : nb 3, max 61, trois mesures dans l'ordre des heures ; E4-2026-09-11 créé avec episode, jour, nb 1, max 9). Le code de cette écriture n'est pas montré : c'est l'exercice 6. Les opérateurs sont dans l'énoncé, un par un ; la diapo suivante montre $setOnInsert sur un autre exemple.
+Vérifié sur MongoDB 9.0.4 : les deux états « après » du schéma sont ceux obtenus à partir des buckets de la diapo « 1 440 mesures par jour : un document par épisode et par jour » (E1-2026-09-08 : nb 3, max 61, trois mesures dans l'ordre des heures ; E4-2026-09-11 créé avec episode, jour, nb 1, max 9). Le code de cette écriture n'est pas montré : c'est l'exercice 6. Les opérateurs sont dans l'énoncé, un par un ; la diapo suivante montre $setOnInsert sur un autre exemple.
 -->
 
 ---
 
-<!-- _class: aere z130 -->
+<!-- _class: aere z115 -->
 
 ## Créer le document s'il manque : `$setOnInsert`
+
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : une date de création écrite une seule fois, au premier upsert, puis jamais modifiée.</p>
 
 <div>
 
@@ -1304,7 +1407,30 @@ Le bandeau amène la partie 5.
 
 # Partie 5 - ⏱️ Séries temporelles, rétention et validation
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Des mesures sans fin, des données périmées, des formes qui changent : qui s'en occupe, le serveur ou l'application ?
+
+<div class="box" style="font-size: 0.85em;">
+
+**Déléguer au serveur** : regrouper les mesures, supprimer ce qui est périmé, refuser un document mal formé.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>le pattern Bucket · les index · <code>&#36;merge</code></p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p>les collections time series<br>l'index TTL : faire expirer<br><code>&#36;jsonSchema</code>, posé par <code>collMod</code> : une règle de validation</p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -1316,7 +1442,9 @@ Même titre que la partie 5 de l'énoncé du TP3 (exercices 7 à 9).
 
 <!-- _class: aere -->
 
-## Le bucket que le serveur écrit : une collection time series<span id="ancre-time-series"></span>
+## Laisser le serveur regrouper : une collection time series<span id="ancre-time-series"></span>
+
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : écrire une mesure par document, comme avant le Bucket, et laisser le serveur les regrouper.</p>
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.7em; }
@@ -1369,6 +1497,8 @@ Lien avec l'exercice 7 : choisir la granularité adaptée à des relevés toutes
 
 ## Les mesures s'accumulent : supprimer (TTL) ou déplacer ?
 
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : que ce qui est périmé ne s'accumule pas, sans perdre ce qu'on doit garder.</p>
+
 <style scoped>
 .cols { align-items: stretch; }
 .carte { font-size: 0.7em; }
@@ -1413,9 +1543,11 @@ Pour essayer : db.brouillons.insertOne({ _id: "B1", episode: "E4", modifie: new 
 
 <!-- _class: aere z125 -->
 
-## La page suppose une forme de document : qui la garantit ?
+## Refuser un document mal formé : une règle `$jsonSchema`
 
-<div class="cols-62" style="align-items: start;">
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : la page d'un épisode lit son titre et son format. Un épisode à paraître est <b>audio</b>, avec sa durée, <b>ou vidéo</b>, avec sa définition ; tout le reste est refusé.</p>
+
+<div class="cols-62 egal">
 <div>
 
 ```js
@@ -1438,8 +1570,6 @@ db.runCommand({ collMod: "nouveautes", validator: { $jsonSchema: {
 
 </div>
 <div class="carte" style="font-size: 0.68em;"><b class="t">Une règle de validation</b>
-
-La page d'un épisode lit son titre et son format. Un épisode à paraître est **audio** (avec sa durée) **ou vidéo** (avec sa définition).
 
 - `required` : les champs présents
 - `properties` : le schéma d'un champ, **s'il est là**
@@ -1500,7 +1630,7 @@ Faire voter insertion par insertion. La quatrième est le piège : un champ que 
 
 <!-- _class: aere -->
 
-## Réponse : deux acceptées, deux refusées
+## Quatre insertions : deux acceptées, deux refusées
 
 <div>
 
@@ -1547,7 +1677,30 @@ Le bandeau relie la règle au Schema Versioning (annexe et bonus 4) en une phras
 
 # Partie 7 - ☕ Du modèle au code
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Comment lire un document, puis son tableau, sans `NullPointerException` ?
+
+<div class="box" style="font-size: 0.85em;">
+
+**Le modèle, lu depuis Java** : un document trouvé ou non, un tableau présent ou non. Chaque cas se teste avant de s'en servir.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>le pilote : <code>Filters</code>, <code>find(…)</code> · Java</p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p><code>first()</code> : un document, ou <code>null</code><br><code>getList</code> : un tableau de documents, avec une valeur par défaut</p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -1557,9 +1710,9 @@ Même titre que la partie 7 de l'énoncé du TP3 (exercice 12 ; la route Javalin
 
 ---
 
-<!-- _class: aere -->
+## Un épisode et ses commentaires, lus en Java
 
-## Lire un document, puis son tableau
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : les derniers commentaires d'un épisode, qu'il existe ou non, sans <code>NullPointerException</code>.</p>
 
 <div class="dense">
 
@@ -1656,7 +1809,30 @@ Fin du second temps (10 min 55). Reste la décision, relation par relation : ell
 
 # Reprise : partie 6 - 🧩 Synthèse : décider, puis la fiche station
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Ni tout embarquer, ni tout référencer : quel rangement pour chaque relation ?
+
+<div class="box" style="font-size: 0.85em;">
+
+**Troisième temps** : les patterns sont construits. Il reste à **choisir**, relation par relation, puis à les assembler dans une fiche.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>embarquer, référencer · Subset · Computed · Bucket · TTL, <code>&#36;jsonSchema</code></p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p>le symptôme qui désigne le pattern<br>cinq autres patterns, en annexe (bonus)<br>la fiche : un document, trois patterns</p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -1741,7 +1917,7 @@ Une discrimination entrelacée : quatre situations courtes, sur d'autres objets 
 
 <!-- _class: aere z130 -->
 
-## Réponse : le symptôme désigne le pattern
+## Quatre situations : le symptôme désigne le rangement
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.72em; }
@@ -1806,9 +1982,11 @@ Archive est fusionné avec « supprimer ou déplacer » (partie 5). CQRS est cou
 
 ## La fiche : un document, trois patterns<span id="ancre-fiche"></span>
 
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : la page d'un épisode lit, en <b>un</b> document, tout ce qu'elle affiche.</p>
+
 <img src="assets/schemas/s4-synthese.svg" alt="La fiche d'un épisode, lue par la page à chaque ouverture, assemble trois patterns dans un seul document. Le titre et l'émission viennent de l'épisode. nbCommentaires vient du pattern Computed (compté à l'écriture). derniersCommentaires vient du pattern Subset (les plus récents). derniereJournee (le jour, le maximum d'auditeurs) vient du pattern Bucket (le résumé du dernier bucket). Trois flèches partent des collections episodes, commentaires et ecoutes_par_jour vers la fiche. En bas : une lecture, un document, aucune jointure ; trois sources à tenir à jour." style="display:block; width:100%; margin:0.2rem auto 0;">
 
-<p class="petit" style="margin-top: 0.3rem;">Un document fait pour <b>une page</b> : tout ce qu'elle affiche, rien d'autre, sans jointure. 🚲 <b>Exercice 11</b> : la fiche d'une station, en une seule agrégation.</p>
+<p class="petit" style="margin-top: 0.3rem;">Tout ce que la page affiche, rien d'autre, sans jointure. 🚲 <b>Exercice 11</b> : la fiche d'une station, en une seule agrégation.</p>
 
 <p class="renvoi">En annexe : <a href="#ancre-annexe-first-slice">&#36;first et &#36;slice</a>.</p>
 
@@ -1933,7 +2111,7 @@ Tout y a été exécuté sur MongoDB 9.0.4, sur les podcasts, sauf la transactio
 
 <div class="bandeau" style="margin-top: 0.5rem;">Dans ce cours, « bucket » seul désigne le pattern. Les deux autres disent toujours « l'étape <code>&#36;bucket</code> » ou « les buckets internes ».</div>
 
-<p class="renvoi"><a href="#ancre-episode-jour">↩ Retour à « Un document par épisode et par jour »</a></p>
+<p class="renvoi"><a href="#ancre-episode-jour">↩ Retour à « 1 440 mesures par jour : un document par épisode et par jour »</a></p>
 
 <!--
 La confusion est fréquente et légitime : les trois parlent de « ranger dans des seaux ». L'étape $bucket du TP2 range des documents existants dans des tranches au moment d'une requête ; le pattern change la forme des documents stockés ; les buckets internes sont invisibles et gérés par le serveur. L'énoncé a le même encadré (« Trois sens du mot bucket »).
@@ -1973,7 +2151,7 @@ On écrit et on lit **une mesure par document** ; MongoDB les range lui-même en
 
 </div>
 
-<p class="renvoi"><a href="#ancre-time-series">↩ Retour à « Le bucket que le serveur écrit »</a></p>
+<p class="renvoi"><a href="#ancre-time-series">↩ Retour à « Laisser le serveur regrouper »</a></p>
 
 <!--
 Les deux buckets du schéma sont ceux obtenus sur MongoDB 9.0.4 avec la collection ecoutes_ts (granularité hours) : les 3 écoutes de E1 tiennent dans un seul bucket interne, là où le pattern en faisait deux (un par jour). La diapo « Les buckets internes, vus de près » les montre tels que MongoDB les range (rawData). La documentation de MongoDB le dit : ne pas utiliser le pattern Bucket dans une collection time series.
@@ -2223,7 +2401,7 @@ table { display: table; width: 100%; font-size: 0.68em; }
 
 </div>
 
-<p class="renvoi"><a href="#ancre-time-series">↩ Retour à « Le bucket que le serveur écrit »</a></p>
+<p class="renvoi"><a href="#ancre-time-series">↩ Retour à « Laisser le serveur regrouper »</a></p>
 
 <!--
 Tous les messages sont recopiés de MongoDB 9.0.4 ; le dernier, sur la collection ecoutes_recentes, créée dans les notes de la diapo « Les mesures s'accumulent : supprimer (TTL) ou déplacer ? ». Une collection time series est faite pour des mesures qu'on ajoute et qu'on ne touche plus. C'est la même liste que dans l'énoncé (partie 5).
@@ -2258,7 +2436,7 @@ table { display: table; width: 100%; font-size: 0.72em; }
 |---|---|---|---|---|---|
 | Pattern Bucket (partie 4) | `episode` | `jour` (arrondi) | `nb` | `max` | `mesures` (en colonnes compressées) |
 
-<p class="renvoi"><a href="#ancre-time-series">↩ Retour à « Le bucket que le serveur écrit »</a></p>
+<p class="renvoi"><a href="#ancre-time-series">↩ Retour à « Laisser le serveur regrouper »</a></p>
 
 <!--
 La commande find avec rawData: true lit les buckets internes tels que MongoDB les range ; c'est un outil d'observation, pas une requête d'application. L'ancien accès par system.buckets.ecoutes_ts est refusé en 9.0 (« Direct access to timeseries buckets namespaces is not allowed anymore… Use the rawData API »).
