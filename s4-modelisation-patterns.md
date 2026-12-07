@@ -271,7 +271,7 @@ Et la **croissance** : 4 épisodes, des commentaires **sans limite**, des mesure
 
 Des chiffres inventés, mais du bon ordre de grandeur. Faire lire la colonne Fréquence : la page d'un épisode est lue 100 fois plus souvent qu'un commentaire n'est écrit (50 000 contre 500). C'est ce rapport qui va décider des choix de modèle. Un épisode viral peut recevoir 10 000 commentaires.
 
-La salle remplit la case ❓ : la courbe d'une journée lit toutes les mesures d'un épisode sur un jour, soit 1 440 si l'on relève chaque minute. Puis demander quelle ligne pèse le plus : la première (la plus fréquente), et la quatrième (celle qui grandit le plus vite).
+La salle remplit la case « ? » : la courbe d'une journée lit toutes les mesures d'un épisode sur un jour, soit 1 440 si l'on relève chaque minute (réponse écrite sur la diapo « La page de E1 : sans index, toute la collection jointe »). Puis demander quelle ligne pèse le plus : la première (la plus fréquente), et la quatrième (celle qui grandit le plus vite).
 
 La dernière ligne servira à la partie 5 : des données qui ne servent plus au bout d'une heure (la rétention). On a pris des brouillons, et non des sessions, pour ne pas toucher à la collection sessions du TP dans la base tp3.
 
@@ -322,7 +322,7 @@ Faire voter à main levée, sans commenter. La réponse est sur la diapo suivant
 
 ## La page de E1 : sans index, toute la collection jointe
 
-<p class="petit" style="margin: 0 0 0.2rem;"><b>Réponse B</b> sans index : 1 épisode, puis les <b>5</b> commentaires examinés. <b>A</b> avec un index sur <code>episode</code> (3 commentaires), <b>C</b> s'ils sont embarqués (1 document).</p>
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Réponse B</b> sans index : 1 + <b>5</b> documents examinés. <b>A</b> avec un index (1 + 3), <b>C</b> s'ils sont embarqués (1).<br>Et la case « ? » du tableau de charge : la courbe d'une journée lit <b>1 440</b> mesures, une par minute.</p>
 
 <div>
 
