@@ -34,24 +34,24 @@ Séance 4 · TP3 · semaine du 30 novembre 2026
 
 Question directrice de la séance : « Une page lue cent fois plus qu'elle n'est écrite : combien de documents doit-elle lire, et qui paie la différence ? » Elle porte sur la page d'un épisode de podcast (les exemples) ; la fiche d'une station (le TP) sert de transfert. Le fil de toute la séance : ni tout embarquer, ni tout référencer. Elle est reprise en sous-titre des intercalaires et conclue dans le dernier « À retenir ».
 
-Le point cours se fait en trois temps (somme des durées notées en tête de chaque diapo), 35 minutes en tout.
+Le point cours se fait en trois temps (somme des durées notées en tête de chaque diapo), 35 min 40 en tout.
 
-Premier temps, en début de séance, 20 min (« À vous » compris) :
+Premier temps, en début de séance, 20 min 45 (« À vous » compris) :
 - titre, objectifs, données (diapos 1 à 3) : 2 min 35 ;
 - partie 1, mesurer (diapos 4 à 10) : 5 min 15, prédiction diapo 8 ;
-- partie 2, Subset et $merge (diapos 11 à 17) : 5 min 35, prédiction diapo 14 ;
-- partie 3, Computed (diapos 18 à 24) : 4 min 25, prédiction diapo 21 ;
-- « À retenir » (25), « À vous » (26), « Nouveau dans ce TP » (27) : 2 min 10.
+- partie 2, Subset et $merge (diapos 11 à 18) : 6 min 20, prédiction diapo 14 ;
+- partie 3, Computed (diapos 19 à 25) : 4 min 25, prédiction diapo 22 ;
+- « À retenir » (26), « À vous » (27), « Nouveau dans ce TP » (28) : 2 min 10.
 
 Second temps, quand la majorité du groupe attaque la partie 4, 9 min 50 :
-- partie 4, Bucket (diapos 28 à 36) : 5 min 05, prédiction diapo 32 ;
-- partie 5, séries temporelles, rétention et validation (diapos 37 à 43) : 4 min 10, prédiction diapo 42 ;
-- « À retenir » (44) : 35 s.
+- partie 4, Bucket (diapos 29 à 37) : 5 min 05, prédiction diapo 33 ;
+- partie 5, séries temporelles, rétention et validation (diapos 38 à 44) : 4 min 10, prédiction diapo 43 ;
+- « À retenir » (45) : 35 s.
 
 Troisième temps, quand la majorité du groupe attaque la partie 6, 5 min 05 :
-- partie 6, synthèse (diapos 45 à 50) : 3 min 10 ; la discrimination à quatre situations (diapo 47) sert de prédiction ;
-- partie 7, Java (diapos 51 et 52) : 1 min 10, dans l'ordre de l'énoncé ;
-- « À retenir » final (53) et « Des questions ? » (54) : 45 s.
+- partie 6, synthèse (diapos 46 à 51) : 3 min 10 ; la discrimination à quatre situations (diapo 48) sert de prédiction ;
+- partie 7, Java (diapos 52 et 53) : 1 min 10, dans l'ordre de l'énoncé ;
+- « À retenir » final (54) et « Des questions ? » (55) : 45 s.
 
 L'annexe (après les Crédits, 13 diapos) n'est pas projetée : schémas de référence (trois sens de « bucket », cinq rangements dessinés, une collection time series vue de l'intérieur), $first et $slice, autres patterns (bonus 1 à 4), limites d'une collection time series, buckets internes vus de près, transaction exécutée, tableau complet des symptômes.
 
@@ -606,6 +606,58 @@ C'est ce qui permet de recalculer de temps en temps une vue matérialisée sans 
 
 ---
 
+<!-- _class: aere -->
+
+## Remplir le sous-ensemble : `$topN`, puis `$merge`
+
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : les 2 derniers commentaires de chaque épisode, en une requête sur tous les commentaires.</p>
+
+<div>
+
+```js
+db.commentaires.aggregate([
+  { $group: { _id: "$episode",                               // un groupe par épisode
+      derniersCommentaires: { $topN: { n: 2,
+          sortBy: { date: -1, _id: -1 },                     // à date égale, l'_id
+          output: { auteur: "$auteur", note: "$note", date: "$date" } } } } },
+  { $merge: { into: "episodes", on: "_id",                   // l'_id du groupe : l'épisode
+              whenMatched: "merge", whenNotMatched: "discard" } }
+]);
+db.episodes.findOne({ _id: "E1" }, { _id: 0, derniersCommentaires: 1 })
+// { derniersCommentaires: [
+//     { auteur: 'ana', note: 4, date: ISODate('2026-09-08T21:40:00.000Z') },
+//     { auteur: 'sam', note: 3, date: ISODate('2026-09-08T21:40:00.000Z') } ] }
+```
+
+</div>
+
+<div class="cols egal" style="margin-top: 0.4rem; font-size: 0.92em;">
+<div class="box">
+
+**`"merge"`** ajoute le champ, sans toucher au reste de l'épisode ; **`"discard"`** n'invente aucun épisode.
+
+</div>
+<div class="warn">
+
+**Sans le second critère**, ana et sam (même date) sortent dans un ordre non garanti : ici, sam d'abord.
+
+</div>
+</div>
+
+<!--
+(45 s)
+
+La construction complète, de bout en bout : $topN (diapo « Les N premiers de chaque groupe, d'un coup ») calcule le sous-ensemble de chaque épisode, $merge (diapo « Enregistrer le résultat ») l'écrit dans la collection des épisodes. Le regroupement se fait sur la clé étrangère, episode : l'_id de chaque groupe est donc l'_id d'un épisode, et c'est par lui que $merge retrouve le document (on: "_id"). whenMatched: "merge" ajoute derniersCommentaires et garde titre, duree, etc. ; whenNotMatched: "discard" écarte un groupe sans épisode (un commentaire orphelin), au lieu de créer un faux épisode.
+
+Le second critère de tri : K2 (sam) et K3 (ana) ont la même date. Avec sortBy: { date: -1 } seul, mongo:9.0.4 rend ici K2 puis K3 ; l'ordre entre égaux n'est pas garanti. L'_id décroissant fixe l'ordre : ana (K3) avant sam (K2), comme sur le schéma du Subset et sur la fiche de la partie 6.
+
+Choix de Sébastien (7/12/2026) : cette diapo est très proche de l'exercice 2 (les 3 derniers avis de chaque station, par $merge). Elle montre la construction sur les podcasts ; l'exercice la transpose aux vélos.
+
+Vérifié sur MongoDB 9.0.4, après le chargement des podcasts : E1 reçoit ana puis sam, E2 un commentaire (lou), E4 un commentaire (max) ; E3, sans commentaire, n'a pas de groupe : il reste sans champ derniersCommentaires, que la diapo suivante crée avec $push.
+-->
+
+---
+
 ## Tenir le sous-ensemble à jour : `$push` borné
 
 <p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : à chaque nouveau commentaire, l'ajouter au tableau de l'épisode, qui ne garde que les 2 plus récents.</p>
@@ -1024,7 +1076,7 @@ dimanche 13 décembre 2026, 23&nbsp;h&nbsp;59
 
 Fin du premier temps : 20 min de diapos, cette diapo et la suivante comprises.
 
-Minutage de la séance : premier temps du point cours, 20 min ; mise en place, 10 min ; parties 1 à 3 (ex. 1 à 4), 50 min ; second temps (10 min) puis partie 4 (ex. 5 et 6), 45 min ; partie 5 (ex. 7 à 9), 35 min ; troisième temps (5 min) puis partie 6 (ex. 10 et 11), 35 min ; partie 7 (ex. 12) et le premier rendu, 20 min. Total : 3 h 35, il reste environ 25 minutes de marge. Les bonus prolongent en autonomie (la route Javalin est le bonus 8).
+Minutage de la séance : premier temps du point cours, 21 min ; mise en place, 10 min ; parties 1 à 3 (ex. 1 à 4), 50 min ; second temps (10 min) puis partie 4 (ex. 5 et 6), 45 min ; partie 5 (ex. 7 à 9), 35 min ; troisième temps (5 min) puis partie 6 (ex. 10 et 11), 35 min ; partie 7 (ex. 12) et le premier rendu, 20 min. Total : 3 h 36, il reste environ 24 minutes de marge. Les bonus prolongent en autonomie (la route Javalin est le bonus 8).
 
 Trois rendus au plus : fin de séance 4, un rendu intermédiaire facultatif, puis le rendu final au plus tard le dimanche 13 décembre 2026 à 23 h 59. r510-rendre lance r510-verifier, puis rend ; r510-sauver sauvegarde sans noter. La mise en place comprend ./mvnw -q compile dans requetes-java/ (une à deux minutes au premier lancement). Les exercices portent sur les vélos, dans le playground ; les essais, sur les podcasts, dans essais.mongodb.js. Le minutage est indicatif, sur une séance de 4 h.
 
