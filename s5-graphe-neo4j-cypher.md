@@ -205,7 +205,7 @@ Ne pas compter ici les requêtes de Q4 pour 10 niveaux : c'est une question ✍�
 
 <img src="assets/schemas/s5-adjacence.svg" alt="Suivre un lien, en relationnel et dans un graphe. À gauche, en relationnel : la table suit(source, cible), avec les lignes (Ana, Bilal), (Ana, Camille), (Bilal, Dario), (Camille, Dario), (Dario, Elif), (Elif, Farah), et un index en arbre B sur la colonne source. Saut 1 : chercher Ana dans l'index, qui donne les lignes (Ana, Bilal) et (Ana, Camille). Saut 2 : chercher Bilal, puis Camille, dans le même index. Chaque saut repasse par l'index : c'est une jointure. À droite, dans un graphe : le nœud Ana garde ses deux relations SUIT, qui pointent directement vers Bilal et Camille, qui pointent vers Dario ; l'index ne sert qu'à trouver Ana, le départ. Un saut, c'est suivre une relation." style="display:block; width:100%; margin:0 auto;">
 
-<div class="warn" style="margin-top: 0.3rem; font-size: 0.72em;">Sur un ou deux sauts, une base relationnelle bien indexée fait <b>aussi bien</b>. Et au-delà ? Réponse à la clôture, mesures à l'appui.</div>
+<div class="warn" style="margin-top: 0.3rem; font-size: 0.72em;">Sur un ou deux sauts, une base relationnelle bien indexée fait <b>aussi bien</b>. Et au-delà ? Réponse à la clôture.</div>
 
 <p class="renvoi">En annexe : <a href="#ancre-annexe-cout-mesures">nos mesures</a>.</p>
 
@@ -375,7 +375,7 @@ MATCH (a:Personne {nom: 'Ana'}) RETURN a.ville AS ville;
 
 <div class="cols" style="margin-top: 0.4rem; font-size: 0.76em; align-items: stretch;">
 <div class="carte rouge"><b class="t">CREATE crée tout son motif</b> Il ne regarde pas ce qui existe : <code>(:Personne {nom: 'Ana'})</code> y décrit une <b>nouvelle</b> Ana.</div>
-<div class="carte vert"><b class="t">La bonne forme</b> <code>MATCH</code> chaque nœud existant, puis <code>CREATE</code> la relation entre les variables (« Nœuds, relations, propriétés »).</div>
+<div class="carte vert"><b class="t">La bonne forme</b> <code>MATCH</code> chaque nœud existant, puis <code>CREATE</code> la relation entre les variables («&nbsp;Nœuds, relations, propriétés&nbsp;»). Relancée, elle double la relation&nbsp;: remède en partie&nbsp;4.</div>
 </div>
 
 <!--
@@ -1284,6 +1284,8 @@ Début du second temps : à projeter quand la majorité du groupe attaque la par
 
 ## Q4 : un motif par longueur ? Un quantificateur<span id="ancre-quantificateur"></span>
 
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : tous ceux qu'Ana atteint, à 1, 2 ou 3 sauts, en un seul motif.</p>
+
 <pre style="font-size: 0.62em; margin: 0 0 0.4rem;">(:Personne {nom: 'Ana'})-[:SUIT]->(p)                           1 saut
 (:Personne {nom: 'Ana'})-[:SUIT]->()-[:SUIT]->(p)               2 sauts
 (:Personne {nom: 'Ana'})-[:SUIT]->()-[:SUIT]->()-[:SUIT]->(p)   3 sauts   … et « autant qu'il faut » ?</pre>
@@ -1395,7 +1397,7 @@ Dans un même chemin, Neo4j ne repasse jamais par la même relation : un cycle n
 
 ## Le plus court chemin : SHORTEST
 
-<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : le chemin le plus court d'Ana à Farah, et par où il passe.</p>
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : le plus court chemin d'Ana à Farah, sa longueur, et s'il est unique.</p>
 
 <img src="assets/schemas/s5-shortest.svg" alt="Les plus courts chemins d'Ana à Farah sur le graphe SUIT de l'exemple d'essai. Deux chemins de 4 relations chacun, à égalité : en bleu, Ana, Bilal, Dario, Elif, Farah ; en violet, Ana, Camille, Dario, Elif, Farah ; les relations de Dario à Elif et d'Elif à Farah sont communes aux deux. SHORTEST 1 en renvoie un seul, choisi par Neo4j ; ALL SHORTEST renvoie les deux. Plus court compte les relations, pas une distance ou une durée." style="display:block; width:100%; margin:0.1rem auto 0;">
 
@@ -1416,7 +1418,7 @@ RETURN count(c) AS chemins;
 </div>
 <div>
 
-<p class="petit" style="margin: 0 0 0.3rem;"><code>nodes(c)</code> donne des nœuds <b>entiers</b> ; on renvoie des propriétés. Une <b>compréhension de liste</b> applique une expression à chaque élément d'une liste, comme <code>&#36;map</code> :</p>
+<p class="petit" style="margin: 0 0 0.3rem;"><b>Par où passe-t-il ?</b> <code>nodes(c)</code> donne ses nœuds, <b>entiers</b> ; on renvoie des propriétés. Une <b>compréhension de liste</b> applique une expression à chaque élément d'une liste, comme <code>&#36;map</code> :</p>
 <div>
 
 ```cypher
