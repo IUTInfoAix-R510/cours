@@ -40,18 +40,18 @@ Premier temps, en début de séance, 20 min (« À vous » compris) :
 - titre, objectifs, données (diapos 1 à 3) : 2 min 35 ;
 - partie 1, mesurer (diapos 4 à 10) : 5 min 15, prédiction diapo 8 ;
 - partie 2, Subset et $merge (diapos 11 à 17) : 5 min 35, prédiction diapo 14 ;
-- partie 3, Computed (diapos 18 à 23) : 4 min 25, prédiction diapo 21 ;
-- « À retenir » (24), « À vous » (25), « Nouveau dans ce TP » (26) : 2 min 10.
+- partie 3, Computed (diapos 18 à 24) : 4 min 25, prédiction diapo 21 ;
+- « À retenir » (25), « À vous » (26), « Nouveau dans ce TP » (27) : 2 min 10.
 
 Second temps, quand la majorité du groupe attaque la partie 4, 11 min :
-- partie 4, Bucket (diapos 27 à 35) : 5 min 05, prédiction diapo 31 ;
-- partie 5, séries temporelles, rétention et validation (diapos 36 à 41) : 4 min 10, prédiction diapo 40 ;
-- partie 7, Java (diapos 42 et 43) : 1 min 10, projetée ici pour que le troisième temps reste court ;
-- « À retenir » (44) : 35 s.
+- partie 4, Bucket (diapos 28 à 36) : 5 min 05, prédiction diapo 32 ;
+- partie 5, séries temporelles, rétention et validation (diapos 37 à 43) : 4 min 10, prédiction diapo 42 ;
+- partie 7, Java (diapos 44 et 45) : 1 min 10, projetée ici pour que le troisième temps reste court ;
+- « À retenir » (46) : 35 s.
 
 Troisième temps, quand la majorité du groupe attaque la partie 6, 3 min 55 :
-- partie 6, synthèse (diapos 45 à 50) : 3 min 10 ; la discrimination à quatre situations (diapo 47) sert de prédiction ;
-- « À retenir » final (51) et « Des questions ? » (52) : 45 s.
+- partie 6, synthèse (diapos 47 à 52) : 3 min 10 ; la discrimination à quatre situations (diapo 49) sert de prédiction ;
+- « À retenir » final (53) et « Des questions ? » (54) : 45 s.
 
 L'annexe (après les Crédits, 13 diapos) n'est pas projetée : schémas de référence (trois sens de « bucket », cinq rangements dessinés, une collection time series vue de l'intérieur), $first et $slice, autres patterns (bonus 1 à 4), limites d'une collection time series, buckets internes vus de près, transaction exécutée, tableau complet des symptômes.
 
@@ -322,6 +322,8 @@ Faire voter à main levée, sans commenter. La réponse est sur la diapo suivant
 
 ## La page de E1 : sans index, toute la collection jointe
 
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Réponse B</b> sans index : 1 épisode, puis les <b>5</b> commentaires examinés. <b>A</b> avec un index sur <code>episode</code> (3 commentaires), <b>C</b> s'ils sont embarqués (1 document).</p>
+
 <div>
 
 ```js
@@ -334,10 +336,11 @@ db.episodes.explain("executionStats").aggregate([ /* le même pipeline */ ]).sta
 
 <img src="assets/schemas/s4-jointure.svg" alt="La page de l'épisode E1 lue par une jointure, en deux cas. En haut, sans index sur commentaires.episode : l'épisode E1 est lu (1 document), puis $lookup parcourt toute la collection commentaires (K1 à K5, 5 documents examinés) pour garder ceux de E1 (K1, K2, K3). En bas, avec un index sur episode : l'index donne directement les trois commentaires de E1 (3 clés, 3 documents examinés). À droite, troisième cas : les commentaires utiles sont embarqués dans l'épisode, la page lit 1 seul document." style="display:block; width:100%; margin:0.2rem auto 0;">
 
-<p class="petit" style="margin-top: 0.3rem;">Vous savez lire un <code>explain</code> depuis S3. Pour un pipeline, les compteurs de la jointure sont dans l'étape <code>&#36;lookup</code> du tableau <code>stages</code>.</p>
 
 <!--
 (50 s)
+
+Rappel oral : vous savez lire un explain depuis S3 ; pour un pipeline, les compteurs de la jointure sont dans l'étape $lookup du tableau stages.
 
 Vérifié sur MongoDB 9.0.4 : sans index, totalDocsExamined: 5 et collectionScans: 1 (sortie abrégée : les « ... » remplacent des champs) ; après db.commentaires.createIndex({ episode: 1 }), totalDocsExamined: 3, totalKeysExamined: 3, collectionScans: 0, indexesUsed: [ 'episode_1' ] ; un find sur _id, totalDocsExamined: 1. Le schéma reprend les trois cas.
 
@@ -493,7 +496,7 @@ db.episodes.aggregate([
 
 </div>
 
-<p class="petit" style="margin-top: 0.4rem;"><code>sortBy</code> donne l'ordre (un second critère départage les égalités), <code>output</code> la forme de chaque élément. Mais le résultat s'affiche, puis disparaît : comment le <b>ranger</b> dans une collection ?</p>
+<p class="petit" style="margin-top: 0.4rem;"><code>sortBy</code> donne l'ordre (un second critère départage les égalités), <code>output</code> la forme de chaque élément. Mais un résultat d'agrégation s'affiche, puis disparaît : comment le <b>ranger</b> dans une collection ?</p>
 
 <!--
 (45 s)
@@ -884,14 +887,21 @@ Exercice 4 : deux stations par trajet (départ et arrivée), et la durée du tra
 
 <!-- _class: aere -->
 
-## Une panne entre deux écritures : qui garantit les deux ?<span id="ancre-panne"></span>
-
-<style scoped>
-.cols { align-items: stretch; }
-.carte { font-size: 0.72em; }
-</style>
+## Une panne entre deux écritures : qui garantit les deux ?
 
 <img src="assets/schemas/s4-transaction.svg" alt="Deux écritures, deux documents. Pour publier un commentaire : 1, insérer K6 dans commentaires ; 2, ajouter 1 à nbCommentaires de l'épisode E1. Si le programme s'arrête entre 1 et 2 (un éclair), K6 existe mais le compteur n'a pas bougé : les deux collections ne sont plus d'accord. Chaque écriture, seule, est atomique : elle se fait entièrement ou pas du tout. Rien ne lie les deux." style="display:block; width:100%; margin:0.2rem auto 0;">
+
+<!--
+(30 s)
+
+Une seule ligne de rappel : l'atomicité d'un document a été vue en S2 (l'emprunt de la médiathèque, écrit deux fois), et l'énoncé du TP3 le redit (« Atomicité : un document à la fois »). Le schéma : le programme insère K6, puis s'arrête avant le $inc ; chaque écriture, seule, est atomique, mais rien ne lie les deux. C'est le prix de Subset et de Computed : chacun ajoute une seconde écriture.
+-->
+
+---
+
+<!-- _class: aere z120 -->
+
+## Une panne entre deux écritures : deux parades<span id="ancre-panne"></span>
 
 <div class="cols" style="margin-top: 0.3rem;">
 <div class="carte vert"><b class="t">D'abord : ranger ensemble ce qui change ensemble</b>
@@ -909,15 +919,12 @@ Tout ou rien, sur plusieurs documents. Elle demande un *replica set* : le serveu
 <p class="renvoi">En annexe : <a href="#ancre-annexe-transaction">une transaction, exécutée</a>.</p>
 
 <!--
-(1 min)
-
-Une seule ligne de rappel : l'atomicité d'un document a été vue en S2 (l'emprunt de la médiathèque, écrit deux fois), et l'énoncé du TP3 le redit (« Atomicité : un document à la fois »). Le schéma : le programme insère K6, puis s'arrête avant le $inc ; chaque écriture, seule, est atomique, mais rien ne lie les deux. C'est le prix de Subset et de Computed : chacun ajoute une seconde écriture.
+(30 s)
 
 L'énoncé du TP3 dit que les transactions sont « présentées au point cours » : c'est cette diapo. Une transaction multi-documents rend un ensemble d'écritures atomique ; elle coûte plus cher qu'une écriture simple, et demande un replica set (plusieurs serveurs qui gardent chacun une copie des données). La documentation de MongoDB le dit : une transaction ne remplace pas un bon modèle ; d'abord ranger ensemble ce qui change ensemble. Le cas d'école : un virement entre deux comptes, qui ne peuvent pas être fusionnés en un document.
 
 Dans le codespace, mongosh refuse dès la première écriture : « This MongoDB deployment does not support retryable writes. Please add retryWrites=false to your connection string. » Les exercices n'en ont pas besoin ; le recalcul de contrôle (bonus 6) est l'autre garde-fou.
 -->
-
 ---
 
 <!-- header: Séance 4 · premier temps -->
@@ -1282,7 +1289,7 @@ table { display: table; width: 100%; font-size: 0.8em; }
 
 <div class="warn" style="margin-top: 0.6rem;">
 
-Une même écoute change de bucket selon le **fuseau**. Dans le TP, un jour commence à **0 h UTC** (1 h du matin à Paris en novembre) : c'est `$dateTrunc` sans `timezone`.
+**Deux jours en UTC, un seul à Paris** : une même écoute change de bucket selon le **fuseau**. Dans le TP, un jour commence à **0 h UTC** (1 h du matin à Paris en novembre) : c'est `$dateTrunc` sans `timezone`.
 
 </div>
 
@@ -1541,19 +1548,45 @@ Pour essayer : db.brouillons.insertOne({ _id: "B1", episode: "E4", modifie: new 
 
 ---
 
-<!-- _class: aere z125 -->
+<!-- _class: aere z130 -->
 
-## Refuser un document mal formé : une règle `$jsonSchema`
+## Un document mal formé : MongoDB l'accepte
 
 <p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : la page d'un épisode lit son titre et son format. Un épisode à paraître est <b>audio</b>, avec sa durée, <b>ou vidéo</b>, avec sa définition ; tout le reste est refusé.</p>
 
-<div class="cols-62 egal">
 <div>
 
 ```js
 db.nouveautes.insertOne({ titre: 12, format: "podcast" })
 // { acknowledged: true, insertedId: ObjectId('…') }   accepté !
+```
 
+</div>
+
+<div class="warn">
+
+**Aucune erreur** : MongoDB n'impose aucune forme. Un titre en nombre, un format inconnu : la page lira ce document comme les autres.
+
+</div>
+
+<!--
+(25 s)
+
+La phrase-pont : chaque page suppose la forme du document qu'elle lit (un titre en chaîne, un format connu) ; MongoDB, lui, n'impose aucune forme. C'est ce qui permet de faire coexister deux formes d'un même objet, mais aussi d'insérer un document mal formé, comme le premier.
+
+Pour rejouer : le premier insertOne crée la collection ; puis db.nouveautes.drop(); db.createCollection("nouveautes"); avant le collMod (sinon le document mal formé reste dans la collection : collMod ne vérifie pas les documents déjà là).
+-->
+
+---
+
+<!-- _class: aere z115 -->
+
+## Un document mal formé : une règle `$jsonSchema` le refuse
+
+<div class="cols-62 egal">
+<div>
+
+```js
 db.runCommand({ collMod: "nouveautes", validator: { $jsonSchema: {
   required: ["titre", "format"],
   properties: { titre: { bsonType: "string" } },
@@ -1581,19 +1614,16 @@ db.runCommand({ collMod: "nouveautes", validator: { $jsonSchema: {
 </div>
 
 <!--
-(55 s)
+(30 s)
 
-La phrase-pont : chaque page suppose la forme du document qu'elle lit (un titre en chaîne, un format connu) ; MongoDB, lui, n'impose aucune forme. C'est ce qui permet de faire coexister deux formes d'un même objet, mais aussi d'insérer un document mal formé, comme le premier. Une règle de validation $jsonSchema décrit les documents acceptés ; elle se pose à la création (createCollection avec validator) ou, sur une collection qui existe déjà, par collMod. Un champ non cité dans properties reste permis.
+Une règle de validation $jsonSchema décrit les documents acceptés ; elle se pose à la création (createCollection avec validator) ou, sur une collection qui existe déjà, par collMod. Un champ non cité dans properties reste permis.
 
 C'est l'exemple de l'énoncé (section « Un garde-fou pour le schéma ») : deux formes d'un épisode, audio ou vidéo.
-
-Pour rejouer : le premier insertOne crée la collection ; puis db.nouveautes.drop(); db.createCollection("nouveautes"); avant le collMod (sinon le document mal formé reste dans la collection : collMod ne vérifie pas les documents déjà là).
 
 Vérifié sur MongoDB 9.0.4 : l'insertion sans règle est acceptée ; collMod répond { ok: 1 }.
 
 Ne pas montrer, même sur les podcasts, comment interdire un champ ni comment décrire un tableau de documents : c'est l'exercice 9 (le tuteur a la même consigne). Les mots-clés not et items sont dans le tableau de l'énoncé, à lire.
 -->
-
 ---
 
 <!-- _class: aere z130 -->
