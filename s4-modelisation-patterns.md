@@ -34,7 +34,7 @@ Séance 4 · TP3 · semaine du 30 novembre 2026
 
 Question directrice de la séance : « Une page lue cent fois plus qu'elle n'est écrite : combien de documents doit-elle lire, et qui paie la différence ? » Elle porte sur la page d'un épisode de podcast (les exemples) ; la fiche d'une station (le TP) sert de transfert. Le fil de toute la séance : ni tout embarquer, ni tout référencer. Elle est reprise en sous-titre des intercalaires et conclue dans le dernier « À retenir ».
 
-Le point cours se fait en trois temps (somme des durées notées en tête de chaque diapo), 35 min 40 en tout.
+Le point cours se fait en trois temps (somme des durées notées en tête de chaque diapo), 35 min 45 en tout.
 
 Premier temps, en début de séance, 20 min 45 (« À vous » compris) :
 - titre, objectifs, données (diapos 1 à 3) : 2 min 35 ;
@@ -43,15 +43,15 @@ Premier temps, en début de séance, 20 min 45 (« À vous » compris) :
 - partie 3, Computed (diapos 19 à 25) : 4 min 25, prédiction diapo 22 ;
 - « À retenir » (26), « À vous » (27), « Nouveau dans ce TP » (28) : 2 min 10.
 
-Second temps, quand la majorité du groupe attaque la partie 4, 9 min 50 :
+Second temps, quand la majorité du groupe attaque la partie 4, 9 min 55 :
 - partie 4, Bucket (diapos 29 à 37) : 5 min 05, prédiction diapo 33 ;
-- partie 5, séries temporelles, rétention et validation (diapos 38 à 44) : 4 min 10, prédiction diapo 43 ;
-- « À retenir » (45) : 35 s.
+- partie 5, séries temporelles, rétention et validation (diapos 38 à 45) : 4 min 15, prédiction diapo 44 ;
+- « À retenir » (46) : 35 s.
 
 Troisième temps, quand la majorité du groupe attaque la partie 6, 5 min 05 :
-- partie 6, synthèse (diapos 46 à 51) : 3 min 10 ; la discrimination à quatre situations (diapo 48) sert de prédiction ;
-- partie 7, Java (diapos 52 et 53) : 1 min 10, dans l'ordre de l'énoncé ;
-- « À retenir » final (54) et « Des questions ? » (55) : 45 s.
+- partie 6, synthèse (diapos 47 à 52) : 3 min 10 ; la discrimination à quatre situations (diapo 49) sert de prédiction ;
+- partie 7, Java (diapos 53 et 54) : 1 min 10, dans l'ordre de l'énoncé ;
+- « À retenir » final (55) et « Des questions ? » (56) : 45 s.
 
 L'annexe (après les Crédits, 13 diapos) n'est pas projetée : schémas de référence (trois sens de « bucket », cinq rangements dessinés, une collection time series vue de l'intérieur), $first et $slice, autres patterns (bonus 1 à 4), limites d'une collection time series, buckets internes vus de près, transaction exécutée, tableau complet des symptômes.
 
@@ -1552,11 +1552,41 @@ Lien avec l'exercice 7 : choisir la granularité adaptée à des relevés toutes
 
 ---
 
-<!-- _class: aere -->
+<!-- _class: aere z130 -->
 
-## Les mesures s'accumulent : supprimer (TTL) ou déplacer ?
+## Les mesures s'accumulent : que faire de ce qui vieillit ?
 
 <p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : que ce qui est périmé ne s'accumule pas, sans perdre ce qu'on doit garder.</p>
+
+<style scoped>
+table { display: table; width: 100%; font-size: 0.8em; }
+td, th { padding: 0.25em 0.6em; }
+</style>
+
+<p class="etiquette">Deux lignes du tableau de charge</p>
+
+| Action | Fréquence | Données | Une fois vieilles |
+|---|---|---|---|
+| enregistrer un brouillon | toutes les 30 s | un brouillon | inutile 1 h plus tard |
+| relever les auditeurs | chaque minute | une mesure | lue rarement, mais à garder |
+
+<div class="warn">
+
+**Sans rien faire**, les deux collections grandissent sans fin, et leurs index avec elles : le disque et la mémoire se remplissent de ce qu'on ne lit plus.
+
+</div>
+
+<!--
+(20 s)
+
+La dernière ligne du tableau de charge : des brouillons inutiles une heure après leur dernière modification. La quatrième : des mesures sans fin, rarement relues une fois vieilles, mais qu'on ne peut pas jeter. Deux sorts différents pour ce qui vieillit : le supprimer, ou le déplacer. Faire dire à la salle lequel convient à chaque ligne avant de passer à la diapo suivante.
+-->
+
+---
+
+<!-- _class: aere -->
+
+## Les mesures s'accumulent : supprimer (TTL), ou déplacer
 
 <style scoped>
 .cols { align-items: stretch; }
@@ -1579,9 +1609,9 @@ Ce qu'on lit rarement mais qu'on doit garder : `$merge` vers une collection d'ar
 </div>
 
 <!--
-(55 s)
+(40 s)
 
-La dernière ligne du tableau de charge : des brouillons inutiles une heure après leur dernière modification. Le schéma : un index TTL sur un champ date, avec un délai expireAfterSeconds ; un document expire quand sa date plus le délai est passée, et une tâche de fond, le moniteur TTL, le supprime à son passage suivant (environ toutes les 60 secondes, avec du retard sous forte charge). Une date écrite en chaîne n'expire jamais. L'index TTL porte sur un seul champ.
+Le brouillon, supprimé. Le schéma : un index TTL sur un champ date, avec un délai expireAfterSeconds ; un document expire quand sa date plus le délai est passée, et une tâche de fond, le moniteur TTL, le supprime à son passage suivant (environ toutes les 60 secondes, avec du retard sous forte charge). Une date écrite en chaîne n'expire jamais. L'index TTL porte sur un seul champ.
 
 Vérifié sur MongoDB 9.0.4 : db.brouillons.createIndex({ modifie: 1 }, { expireAfterSeconds: 3600 }) renvoie 'modifie_1', et getIndexes() montre { v: 2, key: { modifie: 1 }, name: 'modifie_1', expireAfterSeconds: 3600 }.
 
@@ -1790,7 +1820,7 @@ Des mesures sans fin : les **regrouper**, faire **expirer** ce qui est périmé,
 <!--
 (35 s)
 
-Fin du second temps (9 min 45). Reste la décision, relation par relation : elle a son propre temps, au début de la partie 6.
+Fin du second temps (9 min 50). Reste la décision, relation par relation : elle a son propre temps, au début de la partie 6.
 -->
 
 ---
