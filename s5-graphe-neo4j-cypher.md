@@ -32,25 +32,25 @@ Séance 5 · TP4 · Neo4j et Cypher · semaine du 7 décembre 2026
 <!--
 (20 s)
 
-Question directrice de la séance : « Au TP1, deux questions sont restées sans bonne réponse : que faut-il à une base pour suivre des liens, sans recopier et sans une requête par niveau ? » Ce sont les questions de modélisation 4 (les parrainages) et 5 (les lecteurs de Dune). Deux jalons : Q5 est cochée au premier temps (un motif de longueur fixe, diapo 16), Q4 au second (un quantificateur, diapo 38). La réponse est dans les deux « À retenir » ; la clôture dit quand ce choix vaut la peine.
+Question directrice de la séance : « Au TP1, deux questions sont restées sans bonne réponse : que faut-il à une base pour suivre des liens, sans recopier et sans une requête par niveau ? » Ce sont les questions de modélisation 4 (les parrainages) et 5 (les lecteurs de Dune). Deux jalons : Q5 est cochée au premier temps (un motif de longueur fixe, diapo 16), Q4 au second (un quantificateur, diapo 40). La réponse est dans les deux « À retenir » ; la clôture dit quand ce choix vaut la peine.
 
 Le point cours se fait en trois temps (somme des durées notées en tête de chaque diapo) :
 
-Premier temps, en début de séance, 23 min 10 (« À vous » compris) :
+Premier temps, en début de séance, 23 min 30 (« À vous » compris) :
 - titre, objectifs, données (diapos 1 à 3) : 1 min 55 ;
 - le besoin (diapos 4 et 5) : 2 min ;
 - partie 1, traduire (diapos 6 à 10) : 3 min 40, prédiction diapo 9 ;
 - partie 2, lire (diapos 11 à 16) : 3 min 55, prédiction diapo 14 ;
-- partie 3, agréger (diapos 17 à 22) : 4 min 50, prédiction diapo 21 ;
-- partie 4, écrire (diapos 23 à 28) : 4 min 45, prédiction diapo 25 ;
-- « À retenir » (29), « À vous » (30), « Nouveau dans ce TP » (31) : 2 min 05.
+- partie 3, agréger (diapos 17 à 23) : 5 min, prédiction diapo 22 ;
+- partie 4, écrire (diapos 24 à 30) : 4 min 55, prédiction diapo 26 ;
+- « À retenir » (31), « À vous » (32), « Nouveau dans ce TP » (33) : 2 min 05.
 
 Second temps, quand la majorité du groupe attaque la partie 5, 9 min 15 :
-- partie 5, parcourir (diapos 32 à 36) : 4 min 55, prédiction diapo 34 ;
-- partie 6, comparer (diapos 37 à 40) : 3 min 35, prédiction diapo 39 ;
-- « À retenir » (41) : 45 s.
+- partie 5, parcourir (diapos 34 à 38) : 4 min 55, prédiction diapo 36 ;
+- partie 6, comparer (diapos 39 à 42) : 3 min 35, prédiction diapo 41 ;
+- « À retenir » (43) : 45 s.
 
-Clôture, en fin de séance, une fois les exercices 11 et 12 faits (diapos 42 et 43) : 4 min 30, comptées dans le créneau « Partie 6, puis clôture » de « À vous » ; puis « Des questions ? » (10 s).
+Clôture, en fin de séance, une fois les exercices 11 et 12 faits (diapos 44 et 45) : 4 min 30, comptées dans le créneau « Partie 6, puis clôture » de « À vous » ; puis « Des questions ? » (10 s).
 
 L'annexe (après les Crédits, 6 diapos) n'est pas projetée : PROFILE détaillé, le coût d'un parcours (le chiffre souvent cité, nos mesures), LOAD CSV, GQL et l'ancienne syntaxe, Cypher depuis Java.
 
@@ -228,7 +228,30 @@ La nuance, à l'écran, et ne pas la trancher ici : sur un ou deux sauts, une ba
 
 # Partie 1 - 🔗 Du relationnel au graphe
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Où ranger un lien, sinon dans une clé étrangère ?
+
+<div class="box" style="font-size: 0.85em;">
+
+**Le lien devient une donnée** : au lieu d'une clé étrangère qu'on joint à chaque lecture, une relation rangée entre deux nœuds.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>Tables, clés étrangères, tables de jointure (SQL) · <code>&#36;lookup</code> (S3)</p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p>Nœud, label, relation, propriété · <code>CREATE</code>, <code>MATCH</code>, <code>DETACH DELETE</code></p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -238,11 +261,11 @@ Même titre que la partie 1 de l'énoncé du TP4 (exercices 1 et 2, sur les paqu
 
 ---
 
-<!-- _class: aere -->
-
 ## Du relationnel au graphe : cinq règles, ligne par ligne
 
-<img src="assets/schemas/s5-relationnel-graphe.svg" alt="Traduire un schéma relationnel en graphe, avec quatre vraies lignes des données du TP. À gauche, les tables : developpeur(id, pseudo, ville) avec la ligne (8, 'nora-f', 'Marseille') ; maintenance(developpeur_id, paquet_id, depuis) avec (8, 12, '2026-07-19') ; paquet(id, nom, …) avec (12, 'rapporteur', …) ; faille(code, gravite, publiee_le, paquet_id) avec ('FV-2026-0073', 'critique', '2026-03-01', 12). À droite, le graphe obtenu : le nœud :Developpeur {pseudo: 'nora-f', ville: 'Marseille'} ; le nœud :Paquet {nom: 'rapporteur', …}, ses autres colonnes étant laissées à l'exercice 1 ; le nœud :Faille {code: 'FV-2026-0073', gravite: 'critique', publiee_le: date('2026-03-01')} ; la relation MAINTIENT {depuis: date('2026-07-19')} du développeur vers le paquet, et la relation TOUCHE de la faille vers le paquet. Des pastilles renvoient aux cinq règles : 1, une ligne devient un nœud et la table son label ; 2, la clé technique id disparaît ; 3, la clé étrangère faille.paquet_id devient TOUCHE ; 4, la table de jointure maintenance devient MAINTIENT, et sa colonne depuis une propriété ; 5, une date en texte devient une date." style="display:block; width:100%; margin:0.1rem auto 0;">
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : ranger chaque lien une fois, sans clé à joindre.</p>
+
+<img src="assets/schemas/s5-relationnel-graphe.svg" alt="Traduire un schéma relationnel en graphe, avec quatre vraies lignes des données du TP. À gauche, les tables : developpeur(id, pseudo, ville) avec la ligne (8, 'nora-f', 'Marseille') ; maintenance(developpeur_id, paquet_id, depuis) avec (8, 12, '2026-07-19') ; paquet(id, nom, …) avec (12, 'rapporteur', …) ; faille(code, gravite, publiee_le, paquet_id) avec ('FV-2026-0073', 'critique', '2026-03-01', 12). À droite, le graphe obtenu : le nœud :Developpeur {pseudo: 'nora-f', ville: 'Marseille'} ; le nœud :Paquet {nom: 'rapporteur', …}, ses autres colonnes étant laissées à l'exercice 1 ; le nœud :Faille {code: 'FV-2026-0073', gravite: 'critique', publiee_le: date('2026-03-01')} ; la relation MAINTIENT {depuis: date('2026-07-19')} du développeur vers le paquet, et la relation TOUCHE de la faille vers le paquet. Des pastilles renvoient aux cinq règles : 1, une ligne devient un nœud et la table son label ; 2, la clé technique id disparaît ; 3, la clé étrangère faille.paquet_id devient TOUCHE ; 4, la table de jointure maintenance devient MAINTIENT, et sa colonne depuis une propriété ; 5, une date en texte devient une date." style="display:block; width:93%; margin:0.1rem auto 0;">
 
 <div class="g2" style="margin-top: 0.3rem; font-size: 0.7em; gap: 0.2rem 1.2rem;">
 <div><b>1</b> une ligne → un <b>nœud</b> ; la table → son <b>label</b></div>
@@ -269,9 +292,9 @@ Renvoi : l'exercice 1 traduit une ligne de paquet, l'exercice 2 deux lignes de l
 
 ---
 
-<!-- _class: aere -->
-
 ## Nœuds, relations, propriétés : les créer
+
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : ajouter Gaspard, avec sa date d'inscription, puis le relier à Ana.</p>
 
 <img src="assets/schemas/s5-vocabulaire.svg" alt="Le vocabulaire d'un graphe, sur deux nœuds de l'exemple d'essai. Le nœud Ana, de label :Personne, a les propriétés nom: 'Ana' et ville: 'Aix'. Le nœud Archipel, de label :Jeu, a les propriétés titre: 'Archipel' et joueurs: 4, un entier. Une relation va d'Ana vers Archipel : son type est AIME, son sens est donné par la flèche, et elle porte la propriété note: 5." style="display:block; width:100%; margin:0.1rem auto 0;">
 
@@ -340,7 +363,7 @@ Faire voter à main levée, sans commenter. Réponse : B, sur la diapo suivante.
 
 <!-- _class: aere z130 -->
 
-## Réponse : deux Ana, la nouvelle sans ville
+## Hugo suit Ana : deux Ana, la nouvelle sans ville
 
 ```cypher
 MATCH (a:Personne {nom: 'Ana'}) RETURN count(a) AS ana;
@@ -352,7 +375,7 @@ MATCH (a:Personne {nom: 'Ana'}) RETURN a.ville AS ville;
 
 <div class="cols" style="margin-top: 0.4rem; font-size: 0.76em; align-items: stretch;">
 <div class="carte rouge"><b class="t">CREATE crée tout son motif</b> Il ne regarde pas ce qui existe : <code>(:Personne {nom: 'Ana'})</code> y décrit une <b>nouvelle</b> Ana.</div>
-<div class="carte vert"><b class="t">La bonne forme</b> <code>MATCH</code> chaque nœud existant, puis <code>CREATE</code> la relation entre les variables (diapo 8).</div>
+<div class="carte vert"><b class="t">La bonne forme</b> <code>MATCH</code> chaque nœud existant, puis <code>CREATE</code> la relation entre les variables (« Nœuds, relations, propriétés »).</div>
 </div>
 
 <!--
@@ -372,7 +395,30 @@ Remise en état, avant la partie 2 : relancer le bloc de chargement de l'exemple
 
 # Partie 2 - ✏️ Lire un motif
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Comment demander un chemin plutôt qu'une jointure ?
+
+<div class="box" style="font-size: 0.85em;">
+
+**Dessiner au lieu de joindre** : la requête décrit la forme cherchée, Neo4j la pose sur le graphe.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p><code>JOIN</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>NOT EXISTS</code> (SQL)</p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p>Le motif <code>(a)-[:TYPE]-&gt;(b)</code> et le sens de sa flèche · <code>MATCH … RETURN … AS</code> · <code>EXISTS { … }</code></p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -382,9 +428,9 @@ Exercices 3 et 4, sur les paquets.
 
 ---
 
-<!-- _class: aere -->
-
 ## De SQL à Cypher : la jointure devient une flèche
+
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : les personnes que suit Ana, sans écrire de jointure.</p>
 
 <style scoped>
 table { display: table; font-size: 0.76em; width: 100%; }
@@ -446,7 +492,7 @@ Le réflexe du TP : dessiner le motif avant de l'écrire. Les études sur les er
 
 <!-- _class: aere z130 -->
 
-## Dario, avec ou sans pointe de flèche
+## Dario, avec ou sans pointe de flèche : qui sort ?
 
 <style scoped>
 .g3 { gap: 0.8em; align-items: stretch; }
@@ -461,7 +507,7 @@ MATCH (:Personne {nom: 'Dario'})-[:SUIT]-(p:Personne)
 RETURN p.nom AS nom ORDER BY nom;
 ```
 
-<p style="font-size: 0.8em;">Que renvoient-elles ? (graphe : diapo 3)</p>
+<p style="font-size: 0.8em;">Que renvoient-elles ? (graphe : « Trois jeux de données »)</p>
 
 <div class="g3" style="margin-top: 0.3rem;">
 <div class="carte violet"><b class="t">A</b>Elif, puis Elif</div>
@@ -479,7 +525,7 @@ Faire voter, sans commenter. Réponse : B, sur la diapo suivante.
 
 <!-- _class: aere z130 -->
 
-## Réponse : sans flèche, une autre question
+## Dario, avec ou sans pointe de flèche : les deux sens
 
 ```cypher
 MATCH (:Personne {nom: 'Dario'})-[:SUIT]->(p:Personne)
@@ -509,6 +555,8 @@ Renvoi : exercice 3 (« qui dépend de lui ? ») : où est le paquet, et d'où p
 
 ## Filtrer, tester l'existence d'un motif
 
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : les coups de cœur (note 5), puis ceux qui n'aiment pas Archipel.</p>
+
 ```cypher
 MATCH (p:Personne)-[a:AIME]->(j:Jeu)
 WHERE a.note >= 5
@@ -532,7 +580,7 @@ Les quatre lignes du premier résultat sont écrites sur une seule ligne pour te
 
 Renvoi : exercice 4 (les paquets que personne ne maintient).
 
-Premier jalon de la question directrice : Q5 ne demande qu'un motif de longueur fixe, que le graphe suit sans recopie. Ne pas dessiner ce motif : c'est l'exercice 12, en partie 6, où le graphe de la médiathèque sera projeté (diapo 38).
+Premier jalon de la question directrice : Q5 ne demande qu'un motif de longueur fixe, que le graphe suit sans recopie. Ne pas dessiner ce motif : c'est l'exercice 12, en partie 6, où le graphe de la médiathèque sera projeté (diapo 40).
 -->
 
 ---
@@ -544,7 +592,30 @@ Premier jalon de la question directrice : Q5 ne demande qu'un motif de longueur 
 
 # Partie 3 - 🧮 Agréger
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Combien de liens autour de chaque nœud, zéro compris ?
+
+<div class="box" style="font-size: 0.85em;">
+
+**Pas de GROUP BY** : la clé de groupe se déduit du <code>RETURN</code>, et un nœud sans lien doit garder sa ligne.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p><code>GROUP BY</code>, <code>HAVING</code>, <code>LEFT JOIN</code> (SQL) · <code>&#36;group</code> puis <code>&#36;match</code> (S2)</p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p>Le regroupement implicite · <code>WITH … WHERE</code> · <code>OPTIONAL MATCH</code> · <code>COUNT { … }</code></p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -554,9 +625,9 @@ Exercices 5 à 7, sur les paquets.
 
 ---
 
-<!-- _class: aere -->
-
 ## Combien de fans par jeu ? Sans GROUP BY
+
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : pour chaque jeu, son nombre de fans et sa note moyenne.</p>
 
 <div class="dense">
 
@@ -567,7 +638,7 @@ RETURN j.titre AS jeu, count(p) AS fans, round(avg(a.note), 1) AS moyenne ORDER 
 
 </div>
 
-<img src="assets/schemas/s5-regroupement.svg" alt="Le regroupement implicite, pour RETURN j.titre AS jeu, count(p) AS fans, round(avg(a.note), 1) AS moyenne. 1, les 11 lignes du MATCH (p, j, note) : Ana Archipel 5, Ana Comète 3, Bilal Archipel 4, Bilal Marée haute 5, Camille Comète 4, Camille Sortilège 5, Dario Marée haute 4, Dario Sortilège 2, Elif Archipel 3, Elif Marée haute 4, Farah Comète 5. 2, les lignes rangées par jeu, la colonne qui n'est pas agrégée : Archipel (Ana 5, Bilal 4, Elif 3), Comète (Ana 3, Camille 4, Farah 5), Marée haute (Bilal 5, Dario 4, Elif 4), Sortilège (Camille 5, Dario 2). 3, une ligne par jeu : Archipel, 3 fans, moyenne 4.0 ; Comète, 3, 4.0 ; Marée haute, 3, 4.3 ; Sortilège, 2, 3.5." style="display:block; width:100%; margin:0.2rem auto 0;">
+<img src="assets/schemas/s5-regroupement.svg" alt="Le regroupement implicite, pour RETURN j.titre AS jeu, count(p) AS fans, round(avg(a.note), 1) AS moyenne. 1, les 11 lignes du MATCH (p, j, note) : Ana Archipel 5, Ana Comète 3, Bilal Archipel 4, Bilal Marée haute 5, Camille Comète 4, Camille Sortilège 5, Dario Marée haute 4, Dario Sortilège 2, Elif Archipel 3, Elif Marée haute 4, Farah Comète 5. 2, les lignes rangées par jeu, la colonne qui n'est pas agrégée : Archipel (Ana 5, Bilal 4, Elif 3), Comète (Ana 3, Camille 4, Farah 5), Marée haute (Bilal 5, Dario 4, Elif 4), Sortilège (Camille 5, Dario 2). 3, une ligne par jeu : Archipel, 3 fans, moyenne 4.0 ; Comète, 3, 4.0 ; Marée haute, 3, 4.3 ; Sortilège, 2, 3.5." style="display:block; width:93%; margin:0.2rem auto 0;">
 
 <div class="box" style="margin-top: 0.2rem; font-size: 0.68em;"><b>Les colonnes non agrégées forment la clé de groupe</b> : le <code>&#36;group</code> de S2, sans l'écrire. <code>collect(j.titre)</code> rassemble un groupe en liste, sans ordre garanti.</div>
 
@@ -587,12 +658,11 @@ Renvoi : exercice 5 (compter et collecter).
 
 ---
 
-<!-- _class: aere z130 -->
+<!-- _class: aere z125 -->
 
-## Filtrer après l'agrégation : WITH
+## Les jeux notés 4 en moyenne : avg dans le WHERE, refusé
 
-<div class="cols" style="align-items: stretch;">
-<div>
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : les jeux dont la note moyenne atteint 4.</p>
 
 ```cypher
 MATCH (j:Jeu)<-[a:AIME]-(:Personne)
@@ -610,8 +680,22 @@ context.
 ```
 
 </div>
-</div>
-<div>
+
+<div class="warn" style="margin-top: 0.4rem; font-size: 0.76em;">Le <code>WHERE</code> d'un <code>MATCH</code> filtre ses lignes <b>une à une</b> : la moyenne de chaque jeu n'existe pas encore. Il faut agréger d'abord, puis filtrer.</div>
+
+<!--
+(30 s)
+
+C'est la difficulté numéro 1 de Cypher dans les études sur les débutants (UIUC, 40 000 soumissions) : vouloir filtrer un agrégat dans le WHERE du MATCH. Message complet de cypher-shell : 42I24 (… in this context. (line 2, column 7 (offset: 42))), puis 42001: syntax error or access rule violation - invalid syntax ; il est coupé ici à la première cause.
+
+Demander à la salle ce qu'il faudrait : agréger, puis filtrer le résultat. La solution est sur la diapo suivante.
+-->
+
+---
+
+<!-- _class: aere z130 -->
+
+## Les jeux notés 4 en moyenne : WITH, puis WHERE
 
 ```cypher
 MATCH (j:Jeu)<-[a:AIME]-(:Personne)
@@ -624,15 +708,10 @@ ORDER BY jeu;
 // "Marée haute", 4.333333333333333
 ```
 
-</div>
-</div>
-
 <div class="bandeau" style="margin-top: 0.4rem; font-size: 0.84em;"><code>WITH</code> termine une étape : <code>WITH … WHERE</code> après une agrégation, c'est <code>&#36;group</code> puis <code>&#36;match</code> (S2), ou <code>HAVING</code></div>
 
 <!--
-(1 min 10)
-
-C'est la difficulté numéro 1 de Cypher dans les études sur les débutants (UIUC, 40 000 soumissions) : vouloir filtrer un agrégat dans le WHERE du MATCH. Message complet de cypher-shell : 42I24 (… in this context. (line 2, column 7 (offset: 42))), puis 42001: syntax error or access rule violation - invalid syntax ; il est coupé ici à la première cause.
+(50 s)
 
 WITH termine une étape et passe ses colonnes à la suivante, comme une étape de pipeline. Second piège : après un WITH, seules les variables qu'il liste existent encore. Une variable oubliée qu'on réutilise dans un MATCH suivant devient une nouvelle variable, sans erreur.
 
@@ -644,6 +723,8 @@ Renvoi : exercice 7 (filtrer après avoir compté).
 <!-- _class: aere z130 -->
 
 ## Zéro compris : OPTIONAL MATCH
+
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : le nombre d'abonnés de chaque personne, Ana comprise.</p>
 
 <img src="assets/schemas/s5-optional.svg" alt="MATCH et OPTIONAL MATCH sur le graphe SUIT de l'exemple d'essai, pour chaque personne p et ses abonnés a. À gauche, MATCH (p)<-[:SUIT]-(a), comme un JOIN : six lignes (p ← a) : Bilal ← Ana, Camille ← Ana, Dario ← Bilal, Dario ← Camille, Elif ← Dario, Farah ← Elif ; Ana, que personne ne suit, disparaît. À droite, OPTIONAL MATCH (p)<-[:SUIT]-(a), comme un LEFT JOIN : les mêmes six lignes, plus la ligne Ana ← null, surlignée : Ana est gardée, et a vaut null. count(a) ne compte pas null : 0 pour Ana ; count(*) compte la ligne : 1." style="display:block; width:100%; margin:0.2rem auto 0;">
 
@@ -668,7 +749,7 @@ Renvoi : exercice 6 (zéro compris). Son astuce renvoie à count(DISTINCT …), 
 
 <!-- _class: aere z130 -->
 
-## Dario : 2 jeux aimés, 2 abonnés. Et ici ?
+## Dario, 2 jeux et 2 abonnés : que comptent-ils ?
 
 <style scoped>
 .g3 { gap: 0.8em; align-items: stretch; }
@@ -698,7 +779,7 @@ Faire voter. Indice si la salle hésite : combien de lignes arrivent au RETURN ?
 
 <!-- _class: aere z130 -->
 
-## Réponse : 4 et 4, les lignes se multiplient
+## Dario, 2 jeux et 2 abonnés : 4 et 4, les lignes se multiplient
 
 <div class="cols" style="align-items: stretch;">
 <div>
@@ -754,7 +835,30 @@ Pas de remise en état : ces requêtes ne font que lire.
 
 # Partie 4 - ✍️ Modifier le graphe
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Comment ajouter un lien sans le doubler, même quand on relance ?
+
+<div class="box" style="font-size: 0.85em;">
+
+**Chercher, sinon créer** : une écriture qu'on relance sans doublon, et une contrainte qui refuse le doublon.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>L'upsert et <code>&#36;setOnInsert</code> (S1) · <code>UNIQUE</code> (SQL) · <code>explain()</code> (S3)</p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p><code>MERGE</code>, <code>ON CREATE SET</code> · la contrainte d'unicité · <code>PROFILE</code></p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -768,7 +872,7 @@ Exercice 8, sur les paquets.
 
 ## MERGE : l'upsert de Cypher
 
-<p style="font-size: 0.78em; margin: 0 0 0.4rem;">Relancer un <code>CREATE</code>, c'est créer un doublon (les deux Ana, diapo 10). Il faut <b>chercher, sinon créer</b> : l'upsert de S1.</p>
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : une écriture qu'on relance sans doublon, pas comme les deux Ana de la partie 1. Il faut <b>chercher, sinon créer</b> : l'upsert de S1.</p>
 
 <div class="cols" style="align-items: stretch;">
 <div>
@@ -846,7 +950,7 @@ Faire voter. Réponse : C, sur la diapo suivante.
 
 <!-- _class: aere -->
 
-## Réponse : deux Gaspard. MERGE compare tout son motif
+## Gaspard existe : deux Gaspard, tout le motif compte
 
 <img src="assets/schemas/s5-merge-principe.svg" alt="Le principe de MERGE, en organigramme. MERGE motif mène à la question : tout le motif existe-t-il ? Si oui, le motif trouvé est renvoyé, rien n'est créé, et ON MATCH SET s'applique. Si non, tout le motif est créé, et ON CREATE SET s'applique. Jamais de cas intermédiaire : une partie trouvée n'est pas réutilisée." style="display:block; width:100%; margin:0.1rem auto 0;">
 
@@ -921,17 +1025,11 @@ Remise en état : relancer le chargement de l'exemple d'essai.
 
 ---
 
-<!-- _class: aere z125 -->
+<!-- _class: aere z130 -->
 
-## Une contrainte : le doublon devient une erreur, la recherche passe par l'index<span id="ancre-contrainte"></span>
+## Une contrainte : le doublon d'Ana devient une erreur<span id="ancre-contrainte"></span>
 
-<style scoped>
-h2 { font-size: 1.1em; }
-table { display: table; font-size: 0.7em; width: 100%; }
-</style>
-
-<div class="cols" style="align-items: stretch;">
-<div>
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : que Neo4j refuse une seconde Ana, au lieu de la créer en silence.</p>
 
 ```cypher
 CREATE CONSTRAINT personne_nom
@@ -939,7 +1037,6 @@ FOR (p:Personne) REQUIRE p.nom IS UNIQUE;
 CREATE (:Personne {nom: 'Ana'});
 ```
 
-</div>
 <div class="err">
 
 ```
@@ -949,9 +1046,34 @@ with label `Personne` and property `nom` = 'Ana'.
 ```
 
 </div>
-</div>
 
-<p style="font-size: 0.72em; margin: 0.4rem 0 0.2rem;"><code>PROFILE</code> devant la requête : son plan et ses accès à la base (db hits), comme <code>explain()</code> en S3. Trouver Elif, base de 232 nœuds :</p>
+<div class="box" style="margin-top: 0.4rem; font-size: 0.76em;">La contrainte d'unicité crée aussi un <b>index</b> sur <code>nom</code>. Neo4j Community n'a que celle-là : pas de contrainte d'existence ni de type.</div>
+
+<!--
+(35 s)
+
+Sans contrainte, Neo4j ne vérifie rien : un MERGE mal écrit crée un doublon en silence. Avec une contrainte d'unicité, le doublon devient une erreur (22N80, puis 22N79 « property uniqueness constraint violated »), et la contrainte crée un index. Exécuté sur l'exemple d'essai rechargé ; le numéro du nœud change d'une base à l'autre (on a obtenu Node(242) et Node(269) ; l'énoncé affiche Node(222), qu'on reprend ici). Une contrainte ne se crée pas sur des doublons : les supprimer d'abord.
+
+Neo4j Community n'a que l'unicité : existence (IS NOT NULL), type (IS :: STRING) et clé (IS NODE KEY) sont réservées à Enterprise. Exécuté : CREATE CONSTRAINT jeu_titre_existe FOR (j:Jeu) REQUIRE j.titre IS NOT NULL; échoue en 51N27 « Property existence constraint is not supported in community edition ».
+
+Renvoi : exercice 8 (les développeurs ont une contrainte d'unicité sur pseudo).
+
+Garder la contrainte pour la diapo suivante (troisième ligne du tableau).
+-->
+
+---
+
+<!-- _class: aere z125 -->
+
+## Trouver Elif : de tous les nœuds à l'index<span id="ancre-profile"></span>
+
+<style scoped>
+table { display: table; font-size: 0.74em; width: 100%; }
+</style>
+
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : trouver Elif sans parcourir toute la base (232 nœuds).</p>
+
+<p style="font-size: 0.78em; margin: 0.4rem 0 0.4rem;"><code>PROFILE</code> devant la requête : son plan et ses accès à la base (db hits), comme <code>explain()</code> en S3.</p>
 
 | `PROFILE MATCH … RETURN p.ville AS ville` | Première opération | db hits |
 |---|---|---|
@@ -959,20 +1081,16 @@ with label `Personne` and property `nom` = 'Ana'.
 | `(p:Personne {nom: 'Elif'})` | `NodeByLabelScan` : les 6 personnes | 14 |
 | la même, contrainte posée | `NodeUniqueIndexSeek` : l'index | 3 |
 
-<p class="petit" style="margin-top: 0.3rem;">Neo4j Community : contraintes d'<b>unicité</b> seulement. L'index ne sert qu'au <b>départ</b> d'un motif.</p>
+<div class="bandeau" style="margin-top: 0.6rem; font-size: 0.78em;">Le <b>label</b> divise le travail, l'<b>index</b> le réduit à presque rien. Il ne sert qu'au <b>départ</b> d'un motif.</div>
 
 <p class="renvoi">En annexe : <a href="#ancre-annexe-profile">PROFILE, trois plans</a>.</p>
 
 <!--
-(1 min 10)
+(45 s)
 
-Sans contrainte, Neo4j ne vérifie rien : un MERGE mal écrit crée un doublon en silence. Avec une contrainte d'unicité, le doublon devient une erreur (22N80, puis 22N79 « property uniqueness constraint violated »), et la contrainte crée un index. Exécuté sur l'exemple d'essai rechargé ; le numéro du nœud change d'une base à l'autre (on a obtenu Node(242) et Node(269) ; l'énoncé affiche Node(222), qu'on reprend ici). Une contrainte ne se crée pas sur des doublons : les supprimer d'abord.
+PROFILE, mesuré dans une base qui contient les données du TP et l'exemple d'essai (232 nœuds, comme celle de l'étudiant après r510-recharger et le chargement de l'exemple) : 466, 14 et 3 db hits ; les deux premières lignes sans contrainte (avant de la créer, ou après DROP CONSTRAINT personne_nom). Le plan se lit de bas en haut. Le label divise déjà le travail ; l'index le réduit à presque rien : c'est aussi pour cela qu'on écrit toujours le label d'un nœud. La suite d'un motif suit les relations (« Suivre un lien : une jointure à chaque saut »). Le plan complet est en annexe ; le tuteur sait lire un plan collé (skill lire-une-erreur).
 
-Neo4j Community n'a que l'unicité : existence (IS NOT NULL), type (IS :: STRING) et clé (IS NODE KEY) sont réservées à Enterprise. Exécuté : CREATE CONSTRAINT jeu_titre_existe FOR (j:Jeu) REQUIRE j.titre IS NOT NULL; échoue en 51N27 « Property existence constraint is not supported in community edition ».
-
-PROFILE, mesuré dans une base qui contient les données du TP et l'exemple d'essai (232 nœuds, comme celle de l'étudiant après r510-recharger et le chargement de l'exemple) : 466, 14 et 3 db hits ; les deux premières lignes sans contrainte (avant de la créer, ou après DROP CONSTRAINT personne_nom). Le plan se lit de bas en haut. Le label divise déjà le travail ; l'index le réduit à presque rien : c'est aussi pour cela qu'on écrit toujours le label d'un nœud. La suite d'un motif suit les relations (diapo 5). Le plan complet est en annexe ; le tuteur sait lire un plan collé (skill lire-une-erreur).
-
-Renvoi : exercice 8 (les développeurs ont une contrainte d'unicité sur pseudo), bonus 4.
+Renvoi : bonus 4.
 
 Remise en état : DROP CONSTRAINT personne_nom; (r510-recharger supprime aussi les contraintes créées).
 -->
@@ -1055,13 +1173,13 @@ Le <b>label</b> dans chaque nœud ; lire les <b>avertissements</b> (<code>01N51<
 <!--
 (55 s)
 
-Fin du premier temps : diapos 1 à 29 en 21 min 40, plus cette diapo et la suivante (55 s + 35 s), soit 23 min 10.
+Fin du premier temps : diapos 1 à 31 en 22 min, plus cette diapo et la suivante (55 s + 35 s), soit 23 min 30.
 
-Trois réflexes, ceux de l'énoncé : un label oublié fait parcourir tous les nœuds (diapo 28) ; Neo4j n'a pas de schéma, un label ou un type mal écrit ne fait pas d'erreur mais zéro ligne et un avertissement, exécuté : MATCH (p:Personne)-[:SUIVRE]->(q:Personne) RETURN q.nom AS nom; donne 01N51 « The relationship type `SUIVRE` does not exist in database `neo4j`. Verify that the spelling is correct. » (l'extension l'affiche sous le résultat, le correcteur automatique le recopie) ; le correcteur automatique compare des valeurs, RETURN p est refusé.
+Trois réflexes, ceux de l'énoncé : un label oublié fait parcourir tous les nœuds (« Trouver Elif ») ; Neo4j n'a pas de schéma, un label ou un type mal écrit ne fait pas d'erreur mais zéro ligne et un avertissement, exécuté : MATCH (p:Personne)-[:SUIVRE]->(q:Personne) RETURN q.nom AS nom; donne 01N51 « The relationship type `SUIVRE` does not exist in database `neo4j`. Verify that the spelling is correct. » (l'extension l'affiche sous le résultat, le correcteur automatique le recopie) ; le correcteur automatique compare des valeurs, RETURN p est refusé.
 
 L'extension : Ctrl+Entrée exécute la requête sous le curseur ; Ctrl+Alt+Entrée exécute la sélection ou, sans sélection, tout le fichier, et toutes les écritures du playground s'enchaîneraient. Un émoji dans un .cypher décale les positions de l'extension : Ctrl+Entrée lance alors une requête coupée.
 
-Minutage de la séance : premier temps du point cours, 23 min ; mise en place et exemple d'essai, 10 min ; parties 1 à 4 (ex. 1 à 8), 1 h 30 ; second temps (9 min 15) puis partie 5 (ex. 9 et 10), 45 min ; partie 6 (ex. 11 et 12) puis la clôture (4 min 30, comprise dans ces 35 min), 35 min ; premier rendu, 5 min. Total : 3 h 28, il reste environ 30 minutes de marge. Les bonus prolongent en autonomie (le bonus 12, en Java, prépare le module graphe du projet).
+Minutage de la séance : premier temps du point cours, 23 min 30 ; mise en place et exemple d'essai, 10 min ; parties 1 à 4 (ex. 1 à 8), 1 h 30 ; second temps (9 min 15) puis partie 5 (ex. 9 et 10), 45 min ; partie 6 (ex. 11 et 12) puis la clôture (4 min 30, comprise dans ces 35 min), 35 min ; premier rendu, 5 min. Total : 3 h 29, il reste environ 30 minutes de marge. Les bonus prolongent en autonomie (le bonus 12, en Java, prépare le module graphe du projet).
 
 Trois rendus au plus : fin de séance 5, un rendu intermédiaire facultatif, puis le rendu final au plus tard le dimanche 20 décembre 2026 à 23 h 59. r510-rendre lance r510-verifier, puis rend ; r510-sauver sauvegarde sans noter. Base abîmée : r510-recharger vide la base et recharge les données (puis relancer l'exemple d'essai).
 -->
@@ -1129,7 +1247,30 @@ Les invites de quiz de l'énoncé, à la fin de chaque partie :
 
 # Reprise : partie 5 - 🧭 Suivre des chemins
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Et quand on ne connaît pas la longueur du chemin ?
+
+<div class="box" style="font-size: 0.85em;">
+
+**Répéter une relation** : un seul motif pour 1, 2, … n sauts, au lieu d'une requête par niveau.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>Le motif de longueur fixe (partie 2) · <code>count</code>, <code>DISTINCT</code> (partie 3)</p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p>Les quantificateurs <code>{1,3}</code>, <code>+</code> · le chemin nommé, <code>length</code>, <code>nodes</code> · <code>SHORTEST</code></p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -1199,7 +1340,7 @@ MATCH (:Personne {nom: 'Ana'})-[:SUIT]->{1,3}(p:Personne)
 RETURN p.nom AS nom ORDER BY nom;
 ```
 
-<p style="font-size: 0.8em;">Ana atteint Bilal, Camille, Dario et Elif (graphe : diapo 3).</p>
+<p style="font-size: 0.8em;">Ana atteint Bilal, Camille, Dario et Elif (graphe : « Trois jeux de données »).</p>
 
 <div class="g3" style="margin-top: 0.4rem;">
 <div class="carte violet"><b class="t">A</b>4 lignes</div>
@@ -1217,7 +1358,7 @@ Faire voter. Indice : par combien de chemins arrive-t-on à Dario ? Réponse : C
 
 <!-- _class: aere -->
 
-## Réponse : 6 lignes, une par chemin
+## Ana, à 1, 2 ou 3 sauts : 6 lignes, une par chemin
 
 <img src="assets/schemas/s5-parcours.svg" alt="Un parcours de longueur variable, (:Personne {nom: 'Ana'})-[:SUIT]->{1,3}(p), sur le graphe SUIT de l'exemple d'essai, une colonne par distance. Départ : Ana. 1 saut : Bilal et Camille, un chemin chacun. 2 sauts : Dario, atteint par deux chemins (par Bilal et par Camille), d'où la pastille ×2. 3 sauts : Elif, atteint par deux chemins, ×2. 4 sauts : Farah, en gris, hors de {1,3}. Une ligne par chemin : Bilal, Camille, Dario, Dario, Elif, Elif." style="display:block; width:100%; margin:0.1rem auto 0;">
 
@@ -1254,7 +1395,7 @@ Dans un même chemin, Neo4j ne repasse jamais par la même relation : un cycle n
 
 ## Le plus court chemin : SHORTEST
 
-<p style="font-size: 0.76em; margin: 0 0 0.2rem;">❓ D'Ana à Farah, <b>par où</b> passe-t-on, au plus court ?</p>
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : le chemin le plus court d'Ana à Farah, et par où il passe.</p>
 
 <img src="assets/schemas/s5-shortest.svg" alt="Les plus courts chemins d'Ana à Farah sur le graphe SUIT de l'exemple d'essai. Deux chemins de 4 relations chacun, à égalité : en bleu, Ana, Bilal, Dario, Elif, Farah ; en violet, Ana, Camille, Dario, Elif, Farah ; les relations de Dario à Elif et d'Elif à Farah sont communes aux deux. SHORTEST 1 en renvoie un seul, choisi par Neo4j ; ALL SHORTEST renvoie les deux. Plus court compte les relations, pas une distance ou une durée." style="display:block; width:100%; margin:0.1rem auto 0;">
 
@@ -1312,7 +1453,30 @@ Ancienne syntaxe : shortestPath(), qui marche encore (annexe).
 
 # Partie 6 - 📚 La médiathèque, deux paradigmes
 
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
 Q4 et Q5 sur les mêmes données : qu'y gagne-t-on, qu'y perd-on ?
+
+<div class="box" style="font-size: 0.85em;">
+
+**Les mêmes questions, l'autre modèle** : la médiathèque du TP1 en graphe répond à Q4 et Q5 ; un motif aller-retour recommande.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>La médiathèque, Q4 et Q5 (TP1) · le motif, le quantificateur, le regroupement</p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p>Le filtrage collaboratif : « ceux qui aiment ceci aiment aussi… » · comparer deux paradigmes</p>
+</div>
+</div>
 
 <!--
 (10 s)
@@ -1349,7 +1513,7 @@ Le modèle document choisit un ordre de lecture (le membre et ses emprunts) ; le
 
 <!-- _class: aere z130 -->
 
-## Ceux qui aiment Archipel aiment aussi quoi ?
+## Ceux qui aiment Archipel : qu'aiment-ils d'autre ?
 
 ```cypher
 MATCH (:Jeu {titre: 'Archipel'})<-[:AIME]-(p:Personne)
@@ -1359,23 +1523,23 @@ ORDER BY score DESC, jeu;
 ```
 
 <div class="cols" style="margin-top: 0.6rem; font-size: 0.8em; align-items: stretch;">
-<div class="carte violet"><b class="t">1</b> Quel jeu arrive en tête, avec quel score ?</div>
+<div class="carte violet"><b class="t">1</b> Quel jeu en tête, avec quel score ?</div>
 <div class="carte violet"><b class="t">2</b> Archipel lui-même peut-il sortir ?</div>
 </div>
 
-<p class="petit" style="margin-top: 0.6rem;">Le tableau AIME est sur la diapo 3.</p>
+<p class="petit" style="margin-top: 0.6rem;">Le tableau AIME : « Trois jeux de données ».</p>
 
 <!--
 (40 s)
 
-Laisser chercher sur le tableau de la diapo 3 (les fans d'Archipel : Ana, Bilal, Elif ; ce qu'ils aiment d'autre). Réponses sur la diapo suivante.
+Laisser chercher sur le tableau de la diapo « Trois jeux de données » (les fans d'Archipel : Ana, Bilal, Elif ; ce qu'ils aiment d'autre). Réponses sur la diapo suivante.
 -->
 
 ---
 
 <!-- _class: aere -->
 
-## Réponse : Marée haute, 2 ; Archipel, pas ici
+## Ceux qui aiment Archipel : Marée haute, 2 ; Archipel, pas ici
 
 <img src="assets/schemas/s5-filtrage-collaboratif.svg" alt="Le filtrage collaboratif sur l'exemple d'essai, en quatre étapes, pour le motif (:Jeu {titre: 'Archipel'})<-[:AIME]-(p:Personne)-[:AIME]->(autre:Jeu). Étape 1 : partir d'Archipel. Étape 2 : qui l'aime ? Ana, Bilal et Elif. Étape 3 : ce qu'ils aiment d'autre : Ana aime Comète, Bilal et Elif aiment Marée haute. Étape 4 : compter les personnes pour chaque autre jeu : Marée haute 2, Comète 1. Ceux qui aiment Archipel aiment aussi Marée haute, puis Comète." style="display:block; width:100%; margin:0 auto;">
 
@@ -1422,7 +1586,7 @@ Pour suivre des liens sans recopier ni requête par niveau, une base **range les
 
 Réponse à la question directrice : ranger les liens eux-mêmes (premier temps), les dessiner (Q5, longueur fixe), les répéter (Q4, longueur inconnue). La clôture, en fin de séance, dira quand ce choix vaut la peine.
 
-Fin du second temps : diapos 32 à 41, 9 min 15.
+Fin du second temps : diapos 34 à 43, 9 min 15.
 -->
 
 ---
@@ -1472,9 +1636,9 @@ RETURN DISTINCT p.nom AS nom ORDER BY nom;
 
 | La médiathèque | 📄 MongoDB | 🔗 Neo4j |
 |---|---|---|
-| Q4 : combien de requêtes ? | ❓ | ❓ |
-| Q5 : faut-il recopier ? | ❓ | ❓ |
-| Changer un titre : où ? | ❓ | ❓ |
+| Q4 : combien de requêtes ? | <span class="a-trouver">?</span> | <span class="a-trouver">?</span> |
+| Q5 : faut-il recopier ? | <span class="a-trouver">?</span> | <span class="a-trouver">?</span> |
+| Changer un titre : où ? | <span class="a-trouver">?</span> | <span class="a-trouver">?</span> |
 
 <div class="bandeau" style="margin-top: 0.5rem; font-size: 0.74em; text-align: left;">❔ Le graphe gagne-t-il en <b>vitesse</b>, ou à l'<b>écriture</b> de la requête ?</div>
 
@@ -1486,7 +1650,7 @@ RETURN DISTINCT p.nom AS nom ORDER BY nom;
 <!--
 (2 min 30)
 
-Clôture : à projeter en fin de séance, une fois les exercices 11 et 12 faits par la majorité du groupe ; elle est comptée dans le créneau « Partie 6, puis clôture » (35 min) de « À vous ». Elle sert de mise en commun des questions ✍️ de la partie 6 : la salle remplit les ❓, les réponses ci-dessous ne sont pas projetées.
+Clôture : à projeter en fin de séance, une fois les exercices 11 et 12 faits par la majorité du groupe ; elle est comptée dans le créneau « Partie 6, puis clôture » (35 min) de « À vous ». Elle sert de mise en commun des questions ✍️ de la partie 6 : la salle remplit les « ? » en violet, les réponses ci-dessous ne sont pas projetées.
 
 Les deux requêtes ont été exécutées sur le même petit réseau (PostgreSQL 18.4, tables personne(nom PK, ville) et suit(source, cible), les noms comme clés, comme le schéma de la diapo 5 ; Neo4j 2026.10.1, exemple d'essai) : mêmes personnes. La requête récursive SQL construit les niveaux un par un, UNION élimine les doublons ; Cypher dessine le chemin, et garde les chemins (length, nodes, SHORTEST). Troisième langage, $graphLookup (énoncé, partie 6, sur les membres) : le parcours en une agrégation, mais seulement les documents atteints et leur profondeur, comptée à partir de 0, dans un ordre quelconque, ni chemin ni plus court chemin.
 
@@ -1596,7 +1760,7 @@ Tout y a été exécuté sur Neo4j 2026.10.1 Community, sauf les mesures (11/11/
 
 <div class="box" style="margin-top: 0.3rem; font-size: 0.72em;">Le planificateur estime aussi le nombre de lignes ; on compare les <b>db hits</b> réellement faits, pas les estimations. Bonus 4 du TP.</div>
 
-<p class="renvoi"><a href="#ancre-contrainte">↩ Retour à « Une contrainte »</a></p>
+<p class="renvoi"><a href="#ancre-profile">↩ Retour à « Trouver Elif »</a></p>
 
 <!--
 Les chiffres sont mesurés dans une base qui contient les données du TP et l'exemple d'essai (232 nœuds) ; vérifiés de nouveau le 13/11/2026 avec cypher-shell --format verbose : (a) AllNodesScan 232 lignes, 233 db hits, Filter 232, Projection 1, ProduceResults 0 ; (b) NodeByLabelScan 10 lignes estimées, 6 lues, 7 db hits, Filter 6, Projection 1 ; (c) NodeUniqueIndexSeek 2, Projection 1. Les nombres changent un peu avec le RETURN (renvoyer le nœud entier coûte un accès de plus) : comparer des requêtes qui ne diffèrent que par le label ou la contrainte.
