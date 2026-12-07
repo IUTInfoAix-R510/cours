@@ -43,14 +43,14 @@ Premier temps, en début de séance, 20 min (« À vous » compris) :
 - partie 3, Computed (diapos 18 à 24) : 4 min 25, prédiction diapo 21 ;
 - « À retenir » (25), « À vous » (26), « Nouveau dans ce TP » (27) : 2 min 10.
 
-Second temps, quand la majorité du groupe attaque la partie 4, 11 min :
+Second temps, quand la majorité du groupe attaque la partie 4, 9 min 50 :
 - partie 4, Bucket (diapos 28 à 36) : 5 min 05, prédiction diapo 32 ;
 - partie 5, séries temporelles, rétention et validation (diapos 37 à 43) : 4 min 10, prédiction diapo 42 ;
-- partie 7, Java (diapos 44 et 45) : 1 min 10, projetée ici pour que le troisième temps reste court ;
-- « À retenir » (46) : 35 s.
+- « À retenir » (44) : 35 s.
 
-Troisième temps, quand la majorité du groupe attaque la partie 6, 3 min 55 :
-- partie 6, synthèse (diapos 47 à 52) : 3 min 10 ; la discrimination à quatre situations (diapo 49) sert de prédiction ;
+Troisième temps, quand la majorité du groupe attaque la partie 6, 5 min 05 :
+- partie 6, synthèse (diapos 45 à 50) : 3 min 10 ; la discrimination à quatre situations (diapo 47) sert de prédiction ;
+- partie 7, Java (diapos 51 et 52) : 1 min 10, dans l'ordre de l'énoncé ;
 - « À retenir » final (53) et « Des questions ? » (54) : 45 s.
 
 L'annexe (après les Crédits, 13 diapos) n'est pas projetée : schémas de référence (trois sens de « bucket », cinq rangements dessinés, une collection time series vue de l'intérieur), $first et $slice, autres patterns (bonus 1 à 4), limites d'une collection time series, buckets internes vus de près, transaction exécutée, tableau complet des symptômes.
@@ -1024,7 +1024,7 @@ dimanche 13 décembre 2026, 23&nbsp;h&nbsp;59
 
 Fin du premier temps : 20 min de diapos, cette diapo et la suivante comprises.
 
-Minutage de la séance : premier temps du point cours, 20 min ; mise en place, 10 min ; parties 1 à 3 (ex. 1 à 4), 50 min ; second temps (11 min) puis partie 4 (ex. 5 et 6), 45 min ; partie 5 (ex. 7 à 9), 35 min ; troisième temps (4 min) puis partie 6 (ex. 10 et 11), 35 min ; partie 7 (ex. 12) et le premier rendu, 20 min. Total : 3 h 35, il reste environ 25 minutes de marge. Les bonus prolongent en autonomie (la route Javalin est le bonus 8).
+Minutage de la séance : premier temps du point cours, 20 min ; mise en place, 10 min ; parties 1 à 3 (ex. 1 à 4), 50 min ; second temps (10 min) puis partie 4 (ex. 5 et 6), 45 min ; partie 5 (ex. 7 à 9), 35 min ; troisième temps (5 min) puis partie 6 (ex. 10 et 11), 35 min ; partie 7 (ex. 12) et le premier rendu, 20 min. Total : 3 h 35, il reste environ 25 minutes de marge. Les bonus prolongent en autonomie (la route Javalin est le bonus 8).
 
 Trois rendus au plus : fin de séance 4, un rendu intermédiaire facultatif, puis le rendu final au plus tard le dimanche 13 décembre 2026 à 23 h 59. r510-rendre lance r510-verifier, puis rend ; r510-sauver sauvegarde sans noter. La mise en place comprend ./mvnw -q compile dans requetes-java/ (une à deux minutes au premier lancement). Les exercices portent sur les vélos, dans le playground ; les essais, sur les podcasts, dans essais.mongodb.js. Le minutage est indicatif, sur une séance de 4 h.
 
@@ -1700,95 +1700,6 @@ Le bandeau relie la règle au Schema Versioning (annexe et bonus 4) en une phras
 
 ---
 
-<!-- header: Partie 7 · coder -->
-
-<!-- _class: lead -->
-<!-- _header: "" -->
-
-# Partie 7 - ☕ Du modèle au code
-
-<style scoped>
-.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
-.g2 p { margin: 0.4em 0; }
-.box { margin-top: 1.4rem; }
-</style>
-
-Comment lire un document, puis son tableau, sans `NullPointerException` ?
-
-<div class="box" style="font-size: 0.85em;">
-
-**Le modèle, lu depuis Java** : un document trouvé ou non, un tableau présent ou non. Chaque cas se teste avant de s'en servir.
-
-</div>
-
-<div class="g2">
-<div class="carte">
-<b class="t">Déjà vu</b>
-<p>le pilote : <code>Filters</code>, <code>find(…)</code> · Java</p>
-</div>
-<div class="carte vert">
-<b class="t">Nouveau</b>
-<p><code>first()</code> : un document, ou <code>null</code><br><code>getList</code> : un tableau de documents, avec une valeur par défaut</p>
-</div>
-</div>
-
-<!--
-(10 s)
-
-Même titre que la partie 7 de l'énoncé du TP3 (exercice 12 ; la route Javalin est le bonus 8). Projetée dans le second temps, avant la synthèse, pour que le second temps couvre toutes les parties « à construire » ; les étudiants la feront après la partie 6.
--->
-
----
-
-## Un épisode et ses commentaires, lus en Java
-
-<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : les derniers commentaires d'un épisode, qu'il existe ou non, sans <code>NullPointerException</code>.</p>
-
-<div class="dense">
-
-```java
-// le document, ou null
-Document episode = episodes.find(Filters.eq("titre", "Les volcans")).first();
-if (episode == null) {
-    System.out.println("aucun épisode de ce titre");
-} else {
-    for (Document c : episode.getList("derniersCommentaires", Document.class, List.of())) {
-        System.out.println(c.getString("auteur") + " : " + c.getInteger("note"));
-    }
-}
-// sam : 5
-// zoe : 3
-```
-
-</div>
-
-<div class="cols" style="margin-top: 0.4rem;">
-<div class="box">
-
-**`first()`** termine une requête qui vise un seul document ; s'il n'y en a pas, `null`, à tester **avant** de s'en servir.
-
-</div>
-<div class="box">
-
-**`getList`** lit un tableau de documents imbriqués. Sans le 3ᵉ argument, un champ **absent** donne `null`, et la boucle lève une `NullPointerException`.
-
-</div>
-</div>
-
-<p class="petit" style="margin-top: 0.4rem;">🚲 Exercice 12 : les créneaux d'un bucket d'<code>occupation</code>. Bonus 8 : les servir par une route Javalin, avec un 404 si le bucket manque.</p>
-
-<!--
-(1 min)
-
-Le pilote et ses classes d'aide sont ceux du TP2 ; la nouveauté est de lire un document précis et un tableau imbriqué. La méthode d'exemple station(id) de l'énoncé montre find(...).first().
-
-Vérifié : ce code compile avec le pilote du TP3 (mongodb-driver-sync 5.14.0, ./mvnw -q compile dans une copie de requetes-java/), et s'exécute sur les podcasts après la diapo « $push borné » : « Les volcans » affiche sam : 5 puis zoe : 3 ; « Le sommeil », sans derniersCommentaires, n'affiche rien (List.of() évite la NullPointerException) ; un titre inconnu affiche « aucun épisode de ce titre ».
-
-Exercice 12 : l'_id d'un document d'occupation se fabrique à partir de la station et du jour ; une projection évite de transférer le reste. Ne pas en dire plus.
--->
-
----
-
 <!-- header: Séance 4 · second temps -->
 
 <!-- _class: aere z130 -->
@@ -1820,14 +1731,14 @@ Un garde-fou posé par `collMod` : **plusieurs** formes permises, aucune autre.
 
 <div class="bandeau" style="margin-top: 0.8rem; font-size: 0.86em;">
 
-Et en Java : `first()` peut rendre `null`, `getList` aussi, sauf avec une valeur par défaut.
+Des mesures sans fin : les **regrouper**, faire **expirer** ce qui est périmé, **refuser** ce qui est mal formé.
 
 </div>
 
 <!--
 (35 s)
 
-Fin du second temps (10 min 55). Reste la décision, relation par relation : elle a son propre temps, au début de la partie 6.
+Fin du second temps (9 min 45). Reste la décision, relation par relation : elle a son propre temps, au début de la partie 6.
 -->
 
 ---
@@ -2034,6 +1945,95 @@ Une fiche assemblée à part est un modèle de lecture, séparé du modèle d'é
 
 ---
 
+<!-- header: Partie 7 · coder -->
+
+<!-- _class: lead -->
+<!-- _header: "" -->
+
+# Partie 7 - ☕ Du modèle au code
+
+<style scoped>
+.g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
+.g2 p { margin: 0.4em 0; }
+.box { margin-top: 1.4rem; }
+</style>
+
+Comment lire un document, puis son tableau, sans `NullPointerException` ?
+
+<div class="box" style="font-size: 0.85em;">
+
+**Le modèle, lu depuis Java** : un document trouvé ou non, un tableau présent ou non. Chaque cas se teste avant de s'en servir.
+
+</div>
+
+<div class="g2">
+<div class="carte">
+<b class="t">Déjà vu</b>
+<p>le pilote : <code>Filters</code>, <code>find(…)</code> · Java</p>
+</div>
+<div class="carte vert">
+<b class="t">Nouveau</b>
+<p><code>first()</code> : un document, ou <code>null</code><br><code>getList</code> : un tableau de documents, avec une valeur par défaut</p>
+</div>
+</div>
+
+<!--
+(10 s)
+
+Même titre que la partie 7 de l'énoncé du TP3 (exercice 12 ; la route Javalin est le bonus 8). Projetée dans le troisième temps, après la synthèse : dans l'ordre de l'énoncé, que les étudiants suivent.
+-->
+
+---
+
+## Un épisode et ses commentaires, lus en Java
+
+<p class="petit" style="margin: 0 0 0.2rem;"><b>Ce qu'on veut</b> : les derniers commentaires d'un épisode, qu'il existe ou non, sans <code>NullPointerException</code>.</p>
+
+<div class="dense">
+
+```java
+// le document, ou null
+Document episode = episodes.find(Filters.eq("titre", "Les volcans")).first();
+if (episode == null) {
+    System.out.println("aucun épisode de ce titre");
+} else {
+    for (Document c : episode.getList("derniersCommentaires", Document.class, List.of())) {
+        System.out.println(c.getString("auteur") + " : " + c.getInteger("note"));
+    }
+}
+// sam : 5
+// zoe : 3
+```
+
+</div>
+
+<div class="cols" style="margin-top: 0.4rem;">
+<div class="box">
+
+**`first()`** termine une requête qui vise un seul document ; s'il n'y en a pas, `null`, à tester **avant** de s'en servir.
+
+</div>
+<div class="box">
+
+**`getList`** lit un tableau de documents imbriqués. Sans le 3ᵉ argument, un champ **absent** donne `null`, et la boucle lève une `NullPointerException`.
+
+</div>
+</div>
+
+<p class="petit" style="margin-top: 0.4rem;">🚲 Exercice 12 : les créneaux d'un bucket d'<code>occupation</code>. Bonus 8 : les servir par une route Javalin, avec un 404 si le bucket manque.</p>
+
+<!--
+(1 min)
+
+Le pilote et ses classes d'aide sont ceux du TP2 ; la nouveauté est de lire un document précis et un tableau imbriqué. La méthode d'exemple station(id) de l'énoncé montre find(...).first().
+
+Vérifié : ce code compile avec le pilote du TP3 (mongodb-driver-sync 5.14.0, ./mvnw -q compile dans une copie de requetes-java/), et s'exécute sur les podcasts après la diapo « $push borné » : « Les volcans » affiche sam : 5 puis zoe : 3 ; « Le sommeil », sans derniersCommentaires, n'affiche rien (List.of() évite la NullPointerException) ; un titre inconnu affiche « aucun épisode de ce titre ».
+
+Exercice 12 : l'_id d'un document d'occupation se fabrique à partir de la station et du jour ; une projection évite de transférer le reste. Ne pas en dire plus.
+-->
+
+---
+
 <!-- header: Séance 4 · troisième temps -->
 
 <!-- _class: aere z130 -->
@@ -2041,16 +2041,19 @@ Une fiche assemblée à part est un modèle de lecture, séparé du modèle d'é
 ## À retenir : décider, relation par relation
 
 <style scoped>
-.g2 { gap: 0.6em; align-items: stretch; }
-.carte { font-size: 0.74em; }
+.g3 { gap: 0.7em; align-items: stretch; }
+.carte { font-size: 0.72em; }
 </style>
 
-<div class="g2" style="margin-top: 0.3rem;">
+<div class="g3" style="margin-top: 0.3rem;">
 <div class="carte"><b class="t">Décider</b>
 Partir du <b>symptôme</b> : embarquer, référencer, sous-ensemble, calcul ou bucket. Sans symptôme, pas de pattern.
 </div>
 <div class="carte"><b class="t">Assembler</b>
 Une page fréquente lit <b>un</b> document fait pour elle : plusieurs patterns dans une même fiche.
+</div>
+<div class="carte"><b class="t">Lire en Java</b>
+<code>first()</code> peut rendre <code>null</code>, <code>getList</code> aussi, sauf avec une valeur par défaut : tester avant de s'en servir.
 </div>
 </div>
 
