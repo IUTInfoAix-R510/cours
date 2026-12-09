@@ -214,8 +214,8 @@ Qualité et documentation (**35 pts**) :
 </div>
 </div>
 
-<div class="warn" style="margin-top: 0.35rem; font-size: 0.7em;">
-⚠️ <b>Le socle d'abord</b> : sous 24/40 sur les 7 sceaux, les quêtes secondaires comptent moins. Leur score est multiplié par votre <b>cohérence</b> (40 % à 100 %).
+<div class="warn" style="margin-top: 0.35rem; font-size: 0.68em;">
+⚠️ <b>Deux conditions pour toucher 100 % des quêtes secondaires</b> : atteindre <b>24/40 sur les 7 sceaux</b> (sinon prorata, ex. ÷ 2 à 12/40) et livrer une application <b>cohérente</b> (note d'aboutissement /15 → coefficient de 40 % à 100 %).
 </div>
 
 <!--
@@ -224,6 +224,10 @@ Qualité et documentation (**35 pts**) :
 Expliquer l'esprit :
 - Pas besoin de tout faire : un trio choisit 3 quêtes secondaires (issue s0 donne des parcours types : Prudent, Équilibré, Ambitieux, Grand Œuvre).
 - Mieux vaut 3 quêtes bien intégrées dans l'Almanach (atteignables depuis la fiche d'un prénom, avec unités et explications) que 3 quêtes dures mais décousues.
+- Exemple chiffré à donner à l'oral pour 20 pts réussis en quêtes secondaires (formule S × min(1, QP/24) × (0,4 + 0,6 × Ab/15)) :
+  - 30/40 aux sceaux + 15/15 en aboutissement → 20 × 1 × 1,0 = 20 pts ;
+  - 30/40 aux sceaux + 0/15 (appli décousue) → 20 × 1 × 0,4 = 8 pts ;
+  - 12/40 aux sceaux + 15/15 en aboutissement → 20 × 0,5 × 1,0 = 10 pts.
 - Les Veillées V1 à V7 ne se font pas le 2 janvier à minuit : elles se remplissent au fil de l'eau (tailles collStats après P1, explain après P1/P3, IA.md dès aujourd'hui).
 -->
 
@@ -243,7 +247,7 @@ td, th { padding: 0.25em 0.5em; }
 | Composante | Points | Comment c'est vérifié |
 |---|---:|---|
 | **7 sceaux (P1 à P7)** | **40** | Correcteur automatique (34 pts) + 6 pts lus (vues P2–P6, `ORACLE.md` P7) |
-| **Quêtes secondaires** (3 en trio) | **25** | Valeur × justesse × **cohérence** (40 % à 100 %) ; atténué si sceaux < 24/40 |
+| **Quêtes secondaires** (3 en trio) | **25** | Valeur × justesse × **cohérence** (40 à 100 %, selon l'aboutissement /15) × prorata si sceaux < 24/40 |
 | **Note technique et artistique** | **35** | 20 pts qualité technique + 15 pts aboutissement (35 critères dans V1–V7) |
 | **Bonus graphe (Neo4j)** | **+10** | Hors emplacements, note d'équipe plafonnée à 100 |
 
