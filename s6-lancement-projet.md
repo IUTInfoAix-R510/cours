@@ -49,7 +49,7 @@ Un seul temps, en début de séance, 15 min 55 (somme des durées notées en tê
 
 Version courte, environ 15 min 10 : passer la diapo 13 (l'ordre des contrôles est déjà dans la réponse de la diapo 12) et la diapo 24 (les guides sont cités diapo par diapo).
 
-Pas d'annexe : ce qui ne tient pas ici est dans les douze guides du projet (docs/guides/ du dépôt de chaque équipe), cités diapo par diapo.
+Les treize guides du projet sont dans docs/guides/ du dépôt de chaque équipe. demarrage-pas-a-pas.md accompagne les cinq paliers de P1.
 
 L'exemple est inventé : le ciné-club de S1 à S3 (collection films, avec ses notes) et une petite API écrite pour le cours (trois routes, un outil MCP, un mode seed qui construit sa collection précalculée), jamais les prénoms ni un sceau sous un autre nom. Aucun chiffre du projet n'est cité : les données sont en cours de recalcul.
 
@@ -350,7 +350,7 @@ Trois morceaux de la petite API, compilés et exécutés.
 2. La route, fournie dans chaque classe de sceau : une ligne, qui passe le texte au service. Le gestionnaire d'erreurs du gabarit (Serveur) transforme l'ErreurMetier en {"erreur": "..."} avec son statut. Exécuté : GET /api/films/La%20Haine/note répond 200 {"titre":"La Haine","moyenne":3.5,"nombre":2} ; Titanic, 404 {"erreur":"Film inconnu : Titanic"}.
 3. L'outil : Oracle.outil (gabarit) appelle le même service et transforme l'ErreurMetier en isError: true. Exécuté : pour La Haine, structuredContent = {"donnees":{"titre":"La Haine","moyenne":3.5,"nombre":2},"avertissements":[],"source":"…"} ; pour Titanic, isError true et {"donnees":null,"avertissements":["Film inconnu : Titanic"],"source":"…"}. La description de l'outil et son schéma d'entrée (permissif) sont dans le guide mcp-et-agent.md ; le client JUnit d'abord, Copilot ensuite (crédits limités).
 
-Le pont avec S3 (l'étiquette du haut) : là-bas, la route décidait du 404 (ctx.status(404)) et convertissait avec queryParamAsClass. Ici, les paramètres arrivent en texte jusqu'au service, pour que l'outil les valide exactement comme la route (le commentaire de l'outil : un argument MCP se contrôle comme un paramètre d'URL ; le cast (String) suffit pour l'exemple) : c'est la classe Parametres du gabarit, publique et livrée vide, à écrire une fois, en premier (sexe, entier, bornes). Ne pas en montrer le code.
+Le pont avec S3 (l'étiquette du haut) : là-bas, la route décidait du 404 (ctx.status(404)) et convertissait avec queryParamAsClass. Ici, le service valide les paramètres communs à la route et à l'outil avec Parametres, fournie par le gabarit. Le cast (String) suffit dans l'exemple du ciné-club. Dans le projet, Oracle.decrire aide à déclarer le schéma d'un outil et Oracle.parSexe gère le cas où le sexe est facultatif. Le guide de démarrage montre ces aides en P1.
 -->
 
 ---
@@ -831,15 +831,15 @@ Réponse à la question directrice : où écrire le calcul (dans MongoDB, exécu
 </style>
 
 <div class="bandeau" style="font-size: 0.92em; padding: 0.45rem 1.2rem;">
-<a href="https://iutinfoaix-r510.github.io/projet/">iutinfoaix-r510.github.io/projet</a> : accepter le devoir d'équipe, lire l'issue 00, le Codex et s0
+<a href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/projet/accept">Accepter le devoir d'équipe</a> · <a href="https://iutinfoaix-r510.github.io/projet/">Énoncé</a> · Lire l'issue 00, le Codex et s0
 </div>
 
 <div class="g2" style="margin-top: 0.6rem; font-size: 0.68em; grid-template-columns: 1.15fr 1fr; align-items: stretch;">
 <div>
 
 1. Lire, répartir les sceaux : **30&nbsp;min**
-2. Mise en place (`lancement.md`) : **15&nbsp;min**
-3. Le socle de P1, `./mvnw -q package -DskipTests`, `seed` ; dès qu'il est en base, P1, P2 et P3 en parallèle : **2&nbsp;h&nbsp;45**
+2. Codespace et premier `200` (`demarrage-pas-a-pas.md`, § 1) : **15&nbsp;min**
+3. P1 en 5 paliers. Dès que le socle est validé et partagé, poursuivre P1 et entamer P2 et P3 : **2&nbsp;h&nbsp;45**
 4. `r510-sauver` : **5&nbsp;min**
 
 <div class="carte orange">
@@ -852,7 +852,7 @@ dimanche 3 janvier 2027, 23&nbsp;h&nbsp;59. Cinq rendus au plus.
 
 <div class="carte">
 <b class="t">Dès aujourd'hui</b>
-<code>Parametres</code> d'abord ; pas de <code>COLLSCAN</code> ; <code>IA.md</code> à jour.
+Réutiliser la classe <code>Parametres</code> fournie. Vérifier les routes ciblées avec <code>explain</code> (zéro <code>COLLSCAN</code>). Tenir <code>IA.md</code> à jour.
 </div>
 
 <div class="carte violet">
@@ -870,9 +870,9 @@ Tout ce que vous avez écrit ou relu (historique arrêté le mer. 16/12 au soir)
 
 Fin du point cours : diapos 1 à 22 en 14 min 35, plus cette diapo et les deux suivantes (55 s + 15 s + 10 s), soit 15 min 55.
 
-Minutage de la séance (4 h) : point cours, 16 min ; lecture de l'issue 00, du Codex et de s0, puis répartition des sept sceaux (un auteur et un relecteur par sceau, notés dans le premier commentaire de chaque issue), 30 min ; mise en place (le codespace, ./mvnw -q package -DskipTests, java -jar target/app.jar seed, puis serve, /api/sante à 200, ./mvnw test -Dgroups=gabarit ; détail dans docs/guides/lancement.md), 15 min ; le socle de P1 (Construction.construireSocle), puis ./mvnw -q package -DskipTests et seed ; dès que prenoms et totaux sont en base, les services de P1 (autocomplétion, fiche, année, statistiques), de P2 et de P3 en parallèle, 2 h 45 ; r510-sauver, 5 min. Total : 3 h 51, un peu de marge. Jalon de l'issue 00 : « S6 · La Forge et les Courbes » (P1 à P3) ; S7 : P4 à P7.
+Minutage de la séance (4 h). Point cours : 16 min. Lecture de l'issue 00, du Codex et de s0, puis répartition des sceaux : 30 min. Mise en place avec le § 1 de docs/guides/demarrage-pas-a-pas.md : 15 min. Travail guidé : 2 h 45. Faire vérifier le premier 200 sur /api/sante et le résultat des tests du gabarit. Puis explorer brut_nat et construire le socle de P1. Une fois prenoms et totaux vérifiés après seed, partager le socle par une PR relue afin que les branches de P2 et de P3 puissent partir du même main. Terminer l'autocomplétion, la fiche et les outils MCP de P1 sur une branche dédiée. Sauvegarde avec r510-sauver : 5 min. Total : 3 h 51. Jalon S6 : P1 à P3. Jalon S7 : P4 à P7.
 
-Parametres est livrée vide : la lire en premier évite que chaque membre réécrive la lecture du sexe ou d'un entier, différemment dans la route et dans l'outil.
+Parametres fournit la validation commune des paramètres de route et des outils MCP. Pour leur premier outil, montrer où trouver Oracle.decrire pour le schéma et Oracle.parSexe pour le sexe facultatif.
 
 La Loi du Régulateur (issue Codex) : les routes ciblées de P1 (autocomplétion, fiche) et de P3 (série) ne doivent pas faire de COLLSCAN ; le correcteur automatique lit les plans exécutés. Méthode et pièges dans le guide regulateur-et-explain.md. IA.md : les outils utilisés, ce qui a été généré, ce qui a été vérifié et comment ; sans lui, un critère de la note technique et artistique est perdu.
 
@@ -882,14 +882,14 @@ Questions individuelles (S8, 6 minutes : expliquer, puis modifier son code, sans
 
 La note (issue 00, « Comment le projet est noté ») : note individuelle = min(100, note d'équipe × c), c = 0,6 + 0,5 × q, donc entre 0,6 et 1,1 ; q vient pour 70 % des questions individuelles et pour 30 % des contributions (historique git, PR écrites et relues). Le détecteur d'IA ne modifie pas q : il peut déclencher un entretien, jamais une pénalité automatique. Le travail livré après S8 compte pleinement dans la note d'équipe.
 
-À vérifier avant la séance : le lien de l'énoncé du projet (Pages de IUTInfoAix-R510/projet, supposé ici) et le lien « Accepter » du syllabus ; dans projet/main (régénérer depuis 1207dca), les douze guides de docs/guides/, quetes.yml et la classe Parametres publique : ces trois éléments n'y sont pas encore.
+Avant la séance, vérifier le lien d'acceptation avec un compte étudiant. Les équipes peuvent suivre demarrage-pas-a-pas.md dans leur dépôt dès sa création. Si les issues sont encore en cours de création, ouvrir le guide depuis le README.
 -->
 
 ---
 
 <!-- _class: aere z125 -->
 
-## Nouveau dans le projet : douze guides
+## Nouveau dans le projet : treize guides
 
 <style scoped>
 .g3 > div { font-size: 0.74em; }
@@ -900,6 +900,8 @@ La note (issue 00, « Comment le projet est noté ») : note individuelle = min(
 
 <div class="g3" style="align-items: stretch;">
 <div class="carte"><b class="t">Démarrer</b>
+
+`demarrage-pas-a-pas.md` : P1 en 5 paliers
 
 `lancement.md` : codespace, `seed`, `serve`
 
@@ -937,7 +939,7 @@ La note (issue 00, « Comment le projet est noté ») : note individuelle = min(
 <!--
 (15 s)
 
-Les douze guides du projet, dans docs/guides/ du dépôt de chaque équipe. Ils remplacent l'annexe et la carte « Nouveau dans ce TP » des séances 1 à 5. Ce que ce support a laissé de côté y est : écritures, ObjectId dans le chemin, getMatchedCount et replaceOne (mongodb-java.md, api-http.md, pour P6 en S7) ; l'enveloppe des outils MCP, les schémas d'entrée permissifs, le client JUnit avant Copilot (mcp-et-agent.md, P7) ; explain sur les routes ciblées (regulateur-et-explain.md) ; parts et dénominateurs, lissage, secret statistique (statistiques.md) ; Cle.de et l'encodage des accents dans l'URL (unicode-et-cle.md).
+Les treize guides sont dans docs/guides/ du dépôt d'équipe. Ouvrir demarrage-pas-a-pas.md en premier. Les autres guides se consultent selon l'étape, par exemple tests.md au premier test rouge et mcp-et-agent.md au premier appel d'outil. Garder questions-individuelles.md comme référence pour S8.
 -->
 
 ---
