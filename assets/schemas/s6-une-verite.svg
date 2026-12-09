@@ -1,66 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 372" font-family="sans-serif" role="img" aria-labelledby="t">
-  <title id="t">Un calcul, quatre fenêtres, sur l'Almanach. MongoDB fait le calcul dans un pipeline. Le service Java fiche(sexe, cle) l'exécute : il reçoit du texte, rend un Document, ou lève une ErreurMetier. Le service est appelé par deux portes : 1, la route GET /api/prenoms/{sexe}/{cle}, fournie, qui fait seulement ctx.json(fiche(…)) ; 2, l'outil MCP fiche_prenom, qui fait seulement Enveloppe.resultat(fiche(…), …). Entre les deux, le même Json.MAPPER donne le même JSON. La route sert 3, la vue (la fiche prénom dans le navigateur) ; l'outil sert l'agent IA (Copilot, Claude Code, Codex). 4, le test d'acceptation appelle la route et l'outil : la route doit donner l'attendu, l'outil la même chose que la route (parité).</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 368" font-family="sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Un seul service pour quatre usages (une vérité, quatre fenêtres). À gauche, le calcul est écrit une seule fois : un pipeline MongoDB exécuté par un service Java (Forge.fiche). Au centre, deux accès appellent ce même service sans rien recalculer : la route REST GET /api/prenoms/{sexe}/{cle} (déjà fournie) et l'outil MCP fiche_prenom (à écrire), qui produisent le même JSON. À droite, les consommateurs : le tableau de bord dans le navigateur, l'agent IA (Copilot, Claude Code, Codex) et le test d'acceptation qui vérifie la route et la parité entre la route et l'outil MCP.</title>
   <defs>
-    <marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
-    <marker id="fl-gris" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5c6c75"/></marker>
+    <marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="fl-vert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00684a"/></marker>
   </defs>
 
+  <!-- En-têtes de colonnes -->
+  <text x="228" y="24" font-size="17" font-weight="bold" fill="#00684a" text-anchor="middle">1 · UN SEUL CALCUL (à écrire une fois)</text>
+  <text x="646" y="24" font-size="17" font-weight="bold" fill="#2c3e50" text-anchor="middle">2 · DEUX PORTES (même JSON)</text>
+  <text x="1014" y="24" font-size="17" font-weight="bold" fill="#4f6578" text-anchor="middle">3 · QUI CONSOMME ?</text>
+
+  <!-- Cadre groupe "Une seule vérité" -->
+  <rect x="6" y="38" width="444" height="318" rx="14" fill="#f3faf6" stroke="#00684a" stroke-width="2" stroke-dasharray="7 5"/>
+
   <!-- MongoDB -->
-  <rect x="6" y="126" width="176" height="120" rx="10" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
-  <text x="94" y="164" font-size="21" font-weight="bold" fill="#333" text-anchor="middle">MongoDB</text>
-  <text x="94" y="194" font-size="19" fill="#444" text-anchor="middle">le pipeline</text>
-  <text x="94" y="220" font-size="19" fill="#444" text-anchor="middle">fait le calcul</text>
+  <rect x="24" y="128" width="160" height="138" rx="10" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
+  <text x="104" y="166" font-size="20" font-weight="bold" fill="#2c3e50" text-anchor="middle">MongoDB</text>
+  <text x="104" y="198" font-size="18" fill="#444" text-anchor="middle">Pipeline</text>
+  <text x="104" y="222" font-size="18" fill="#444" text-anchor="middle">d'agrégation</text>
+  <text x="104" y="248" font-size="15" font-style="italic" fill="#2f6db0" text-anchor="middle">fait le calcul</text>
 
-  <line x1="182" y1="186" x2="226" y2="186" stroke="#555" stroke-width="2.5" marker-end="url(#fl)"/>
+  <line x1="184" y1="197" x2="216" y2="197" stroke="#00684a" stroke-width="2.5" marker-end="url(#fl-vert)"/>
 
-  <!-- service -->
-  <rect x="230" y="104" width="240" height="164" rx="10" fill="#e3f4ee" stroke="#00684a" stroke-width="3"/>
-  <text x="350" y="138" font-size="21" font-weight="bold" fill="#00684a" text-anchor="middle">le service</text>
-  <text x="350" y="168" font-size="19" font-family="monospace" fill="#333" text-anchor="middle">fiche(sexe, cle)</text>
-  <text x="350" y="198" font-size="19" fill="#444" text-anchor="middle">du texte en entrée,</text>
-  <text x="350" y="224" font-size="19" fill="#444" text-anchor="middle">un Document en sortie,</text>
-  <text x="350" y="250" font-size="19" fill="#c0392b" text-anchor="middle">ou une ErreurMetier</text>
+  <!-- Service Java -->
+  <rect x="220" y="98" width="212" height="198" rx="10" fill="#e3f4ee" stroke="#00684a" stroke-width="3"/>
+  <text x="326" y="132" font-size="20" font-weight="bold" fill="#00684a" text-anchor="middle">Service Java</text>
+  <text x="326" y="160" font-size="17" font-family="monospace" fill="#1e293b" text-anchor="middle">fiche(sexe, cle)</text>
+  <line x1="242" y1="176" x2="410" y2="176" stroke="#99d5be" stroke-width="1.5"/>
+  <text x="326" y="204" font-size="17" fill="#333" text-anchor="middle">valide (Parametres)</text>
+  <text x="326" y="230" font-size="17" fill="#333" text-anchor="middle">lance le pipeline</text>
+  <text x="326" y="256" font-size="17" fill="#333" text-anchor="middle">rend un Document</text>
+  <text x="326" y="280" font-size="16" fill="#c0392b" text-anchor="middle">(ou ErreurMetier)</text>
 
-  <line x1="470" y1="140" x2="514" y2="78" stroke="#555" stroke-width="2.5" marker-end="url(#fl)"/>
-  <line x1="470" y1="232" x2="514" y2="294" stroke="#555" stroke-width="2.5" marker-end="url(#fl)"/>
+  <!-- Flèches Service -> Portes -->
+  <line x1="432" y1="158" x2="494" y2="108" stroke="#00684a" stroke-width="2.5" marker-end="url(#fl-vert)"/>
+  <line x1="432" y1="236" x2="494" y2="286" stroke="#00684a" stroke-width="2.5" marker-end="url(#fl-vert)"/>
 
-  <!-- route -->
-  <rect x="518" y="8" width="364" height="104" rx="10" fill="#e6ebf0" stroke="#34495e" stroke-width="2.5"/>
-  <text x="700" y="38" font-size="20" font-weight="bold" fill="#2c3e50" text-anchor="middle">① la route (fournie)</text>
-  <text x="700" y="68" font-size="17" font-family="monospace" fill="#333" text-anchor="middle">GET /api/prenoms/{sexe}/{cle}</text>
-  <text x="700" y="96" font-size="18" font-family="monospace" fill="#333" text-anchor="middle">ctx.json(fiche(…))</text>
+  <!-- Porte 1 : Route REST (fournie) -->
+  <rect x="498" y="46" width="296" height="114" rx="10" fill="#eef2f6" stroke="#34495e" stroke-width="2.5"/>
+  <rect x="698" y="54" width="88" height="24" rx="6" fill="#13aa52"/>
+  <text x="742" y="71" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">FOURNIE</text>
+  <text x="514" y="74" font-size="19" font-weight="bold" fill="#2c3e50">Route REST</text>
+  <text x="646" y="108" font-size="15.5" font-family="monospace" fill="#1e293b" text-anchor="middle">GET /api/prenoms/{sexe}/{cle}</text>
+  <text x="646" y="138" font-size="16.5" font-family="monospace" fill="#00684a" text-anchor="middle">→ ctx.json(fiche(…))</text>
 
-  <!-- même JSON -->
-  <rect x="518" y="134" width="364" height="104" rx="10" fill="#ffffff" stroke="#13aa52" stroke-width="2.5" stroke-dasharray="8 5"/>
-  <text x="700" y="166" font-size="20" font-weight="bold" fill="#00684a" text-anchor="middle">le même Json.MAPPER</text>
-  <text x="700" y="194" font-size="19" fill="#333" text-anchor="middle">donne le même JSON</text>
-  <text x="700" y="221" font-size="19" fill="#333" text-anchor="middle">dans ① et dans ②</text>
+  <!-- Pastille égalité JSON entre les deux portes -->
+  <line x1="646" y1="160" x2="646" y2="234" stroke="#13aa52" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="540" y="176" width="212" height="42" rx="21" fill="#ffffff" stroke="#13aa52" stroke-width="2"/>
+  <text x="646" y="203" font-size="16" font-weight="bold" fill="#00684a" text-anchor="middle">même JSON (parité)</text>
 
-  <!-- outil -->
-  <rect x="518" y="260" width="364" height="104" rx="10" fill="#eef2f6" stroke="#6b8299" stroke-width="2.5"/>
-  <text x="700" y="290" font-size="20" font-weight="bold" fill="#3d5468" text-anchor="middle">② l'outil MCP fiche_prenom</text>
-  <text x="700" y="320" font-size="18" font-family="monospace" fill="#333" text-anchor="middle">Enveloppe.resultat(</text>
-  <text x="700" y="346" font-size="18" font-family="monospace" fill="#333" text-anchor="middle">    fiche(…), …)</text>
+  <!-- Porte 2 : Outil MCP (à écrire) -->
+  <rect x="498" y="234" width="296" height="114" rx="10" fill="#f5effb" stroke="#8e44ad" stroke-width="2.5"/>
+  <rect x="694" y="242" width="92" height="24" rx="6" fill="#8e44ad"/>
+  <text x="740" y="259" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">À ÉCRIRE</text>
+  <text x="514" y="262" font-size="19" font-weight="bold" fill="#5b2c6f">Outil MCP</text>
+  <text x="646" y="294" font-size="16.5" font-family="monospace" fill="#1e293b" text-anchor="middle">fiche_prenom</text>
+  <text x="646" y="324" font-size="15.5" font-family="monospace" fill="#5b2c6f" text-anchor="middle">→ Enveloppe.resultat(fiche(…))</text>
 
-  <!-- consommateurs -->
-  <line x1="882" y1="60" x2="932" y2="60" stroke="#555" stroke-width="2.5" marker-end="url(#fl)"/>
-  <line x1="882" y1="312" x2="932" y2="312" stroke="#555" stroke-width="2.5" marker-end="url(#fl)"/>
-  <line x1="882" y1="96" x2="932" y2="150" stroke="#5c6c75" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#fl-gris)"/>
-  <line x1="882" y1="276" x2="932" y2="222" stroke="#5c6c75" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#fl-gris)"/>
+  <!-- Flèches Portes -> Consommateurs -->
+  <line x1="794" y1="90" x2="870" y2="90" stroke="#475569" stroke-width="2.5" marker-end="url(#fl)"/>
+  <line x1="794" y1="304" x2="870" y2="304" stroke="#475569" stroke-width="2.5" marker-end="url(#fl)"/>
+  <line x1="794" y1="126" x2="870" y2="176" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#fl)"/>
+  <line x1="794" y1="268" x2="870" y2="218" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#fl)"/>
 
-  <rect x="936" y="8" width="218" height="104" rx="10" fill="#f6f8fa" stroke="#9aabbd" stroke-width="2.5"/>
-  <text x="1045" y="40" font-size="20" font-weight="bold" fill="#4f6578" text-anchor="middle">③ la vue</text>
-  <text x="1045" y="70" font-size="19" fill="#444" text-anchor="middle">la fiche prénom,</text>
-  <text x="1045" y="96" font-size="19" fill="#444" text-anchor="middle">dans le navigateur</text>
+  <!-- Consommateur 1 : Tableau de bord -->
+  <rect x="874" y="46" width="280" height="88" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="1014" y="80" font-size="19" font-weight="bold" fill="#2c3e50" text-anchor="middle">Tableau de bord</text>
+  <text x="1014" y="108" font-size="17" fill="#444" text-anchor="middle">vue web (navigateur)</text>
 
-  <rect x="936" y="128" width="218" height="116" rx="10" fill="#e6ebf0" stroke="#34495e" stroke-width="2.5" stroke-dasharray="7 5"/>
-  <text x="1045" y="158" font-size="20" font-weight="bold" fill="#2c3e50" text-anchor="middle">④ le test</text>
-  <text x="1045" y="186" font-size="19" fill="#444" text-anchor="middle">① = l'attendu</text>
-  <text x="1045" y="212" font-size="19" fill="#444" text-anchor="middle">② = ①</text>
-  <text x="1045" y="236" font-size="18" fill="#5c6c75" text-anchor="middle">(la parité)</text>
+  <!-- Consommateur 2 : Tests d'acceptation -->
+  <rect x="874" y="152" width="280" height="90" rx="10" fill="#fff8e1" stroke="#e8a838" stroke-width="2.5"/>
+  <text x="1014" y="185" font-size="19" font-weight="bold" fill="#9a6400" text-anchor="middle">Tests d'acceptation</text>
+  <text x="1014" y="213" font-size="16.5" fill="#444" text-anchor="middle">vérifient Route et MCP == Route</text>
 
-  <rect x="936" y="260" width="218" height="104" rx="10" fill="#eef2f6" stroke="#6b8299" stroke-width="2.5"/>
-  <text x="1045" y="292" font-size="20" font-weight="bold" fill="#333" text-anchor="middle">l'agent IA</text>
-  <text x="1045" y="322" font-size="18" fill="#444" text-anchor="middle">Copilot, Claude Code,</text>
-  <text x="1045" y="348" font-size="18" fill="#444" text-anchor="middle">Codex (mode agent)</text>
+  <!-- Consommateur 3 : Agent IA -->
+  <rect x="874" y="260" width="280" height="88" rx="10" fill="#f5effb" stroke="#8e44ad" stroke-width="2"/>
+  <text x="1014" y="292" font-size="19" font-weight="bold" fill="#5b2c6f" text-anchor="middle">Agent IA</text>
+  <text x="1014" y="320" font-size="16.5" fill="#444" text-anchor="middle">Copilot, Claude Code, Codex</text>
 </svg>

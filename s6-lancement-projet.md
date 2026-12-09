@@ -346,14 +346,21 @@ Transition vers le deuxième temps (~5 minutes) : les 4 réflexes techniques qui
 
 <!-- _class: aere -->
 
-## 1. Une vérité, quatre fenêtres
+## 1. Un seul service pour l'API, la vue, l'agent IA et les tests
 
-<img src="assets/schemas/s6-une-verite.svg" alt="Un calcul, quatre fenêtres, sur l'Almanach. MongoDB fait le calcul dans un pipeline. Le service Java fiche(sexe, cle) l'exécute : il reçoit du texte, rend un Document, ou lève une ErreurMetier. Le service est appelé par deux portes : 1, la route GET /api/prenoms/{sexe}/{cle}, fournie, qui fait seulement ctx.json(fiche(…)) ; 2, l'outil MCP fiche_prenom, qui fait seulement Enveloppe.resultat(fiche(…), …). Entre les deux, le même Json.MAPPER donne le même JSON. La route sert 3, la vue (la fiche prénom dans le navigateur) ; l'outil sert l'agent IA (Copilot, Claude Code, Codex). 4, le test d'acceptation appelle la route et l'outil : la route doit donner l'attendu, l'outil la même chose que la route (parité)." style="display:block; width:100%; margin:0.1rem auto 0;">
+<img src="assets/schemas/s6-une-verite.svg" alt="Un seul service pour quatre usages (une vérité, quatre fenêtres). À gauche, le calcul est écrit une seule fois : un pipeline MongoDB exécuté par un service Java (Forge.fiche). Au centre, deux accès appellent ce même service sans rien recalculer : la route REST GET /api/prenoms/{sexe}/{cle} (déjà fournie) et l'outil MCP fiche_prenom (à écrire), qui produisent le même JSON. À droite, les consommateurs : le tableau de bord dans le navigateur, l'agent IA (Copilot, Claude Code, Codex) et le test d'acceptation qui vérifie la route et la parité entre la route et l'outil MCP." style="display:block; width:100%; margin:0.05rem auto 0;">
 
-<div class="box" style="margin-top: 0.4rem; font-size: 0.74em;">
+<div class="g2" style="margin-top: 0.35rem; font-size: 0.7em; align-items: stretch;">
+<div class="box">
 
-**Une seule implémentation** : le pipeline MongoDB, appelé par **un seul service** Java. La route (déjà fournie) et l'outil MCP ne recalculent rien : ils **traduisent**, d'où la **parité** automatique. 📜 `docs/guides/architecture.md`.
+✅ **Une vérité, quatre fenêtres** : 1 pipeline + 1 service → la route (fournie) et l'outil MCP appellent le même code et renvoient le même JSON.
 
+</div>
+<div class="warn">
+
+❌ **À éviter** : recopier la requête ou arrondir autrement dans l'outil MCP → les réponses divergent, le test de **parité** échoue. 📜 `architecture.md`.
+
+</div>
 </div>
 
 <!--
