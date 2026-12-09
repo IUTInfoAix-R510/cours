@@ -36,7 +36,7 @@ Séance 6 · le projet · semaine du 7 décembre 2026
 (30 s)
 
 Présentation complète de lancement du projet (environ 15 à 18 minutes, 15 diapos + crédits) :
-- Temps 1 (diapos 2 à 7, ~7 min) : le projet lui-même — données, ce qu'on construit, ce qui est fourni, les 7 sceaux, les 12 quêtes secondaires, les Veillées, le trésor Neo4j, le barème, le Grand Tableau, les rendus et les questions individuelles.
+- Temps 1 (diapos 2 à 7, ~7 min) : le projet lui-même (données, ce qu'on construit, ce qui est fourni, les 7 sceaux, les 12 quêtes secondaires, les Veillées, le trésor Neo4j, le barème, le Grand Tableau, les rendus et les questions individuelles).
 - Temps 2 (diapos 8 à 12, ~5 min) : les 4 réflexes techniques essentiels (une vérité / quatre fenêtres, statuts HTTP et ordre D17, pièges pilote MongoDB, boucle tests d'acceptation).
 - Temps 3 (diapos 13 à 15, ~3 min) : vos 2 premières heures en 5 paliers (guide demarrage-pas-a-pas.md), les 13 guides, questions.
 -->
@@ -48,6 +48,10 @@ Présentation complète de lancement du projet (environ 15 à 18 minutes, 15 dia
 <!-- _class: aere z110 -->
 
 ## Le sujet : l'Almanach des prénoms (1900–2025)
+
+<style scoped>
+.g2 code { white-space: nowrap; }
+</style>
 
 <div class="g2" style="font-size: 0.74em; align-items: stretch;">
 <div class="carte">
@@ -108,7 +112,7 @@ Insister sur la règle d'éthique et de vie privée : aucun prénom réel de mem
 
 Pour chaque mission, une **tranche verticale** complète :
 
-1. **Modèle & pipeline MongoDB** (`seed`, `precalcul`, agrégations — le calcul vit dans MongoDB)
+1. **Modèle & pipeline MongoDB** (`seed`, `precalcul`, agrégations : le calcul vit dans MongoDB)
 2. **Service Java** dans la classe de la mission (`p1/Forge.java`, `p2/Podium.java`…)
 3. **Outil MCP** en parité exacte avec la route (`outils()`)
 4. **Vue du tableau de bord** (`api.js`, `almanach.js`)
@@ -117,7 +121,7 @@ Pour chaque mission, une **tranche verticale** complète :
 </div>
 </div>
 
-<p class="petit" style="margin-top: 0.4rem;">Commandes figées (appelées par le correcteur automatique) : <code>./mvnw -q package -DskipTests</code> · <code>java -jar target/app.jar seed | precalcul --quetes … | serve --port 7070</code></p>
+<p class="petit" style="margin-top: 0.35rem; font-size: 0.74em;">Commandes figées (appelées par le correcteur automatique) :<br><code style="white-space: nowrap;">./mvnw -q package -DskipTests</code> · <code style="white-space: nowrap;">java -jar target/app.jar seed | precalcul --quetes … | serve --port 7070</code></p>
 
 <!--
 (1 min)
@@ -151,16 +155,16 @@ td:first-child { white-space: nowrap; }
 | **P6 · Le Grimoire** | **S7** | Collection `influences` (validateur `$jsonSchema` + `$expr` dans MongoDB), CRUD, avant/après | **6** |
 | **P7 · L'Oracle** | **S7** | Outil composite `comparer_prenoms`, ressource Codex, 3 conversations réelles (`ORACLE.md`) | **4** |
 
-<div class="box" style="margin-top: 0.4rem; font-size: 0.72em;">
-🔑 <b>P1 débloque tous les autres sceaux</b> : dès que <code>prenoms</code> et <code>totaux</code> sont forgés, P2 et P3 (puis P4, P5, P6) se font <b>en parallèle</b>.
+<div class="box" style="margin-top: 0.4rem; font-size: 0.69em;">
+🔑 <b>P1 débloque tous les autres sceaux</b> : dès que <code>prenoms</code> et <code>totaux</code> sont forgés, P2 et P3 (puis P4 à P6) se font <b>en parallèle</b>.
 </div>
 
 <!--
 (1 min 15)
 
 Parcourir rapidement les 7 sceaux pour donner la vue d'ensemble :
-- S6 (cette semaine) : P1, P2, P3 — que des lectures + construction du socle P1.
-- S7 (semaine prochaine) : P4 à P7 — dont les écritures + validateur MongoDB (P6) et le serveur MCP complet avec un agent IA (Copilot, Claude Code, Codex) (P7).
+- S6 (cette semaine) : P1, P2, P3 (que des lectures + construction du socle P1).
+- S7 (semaine prochaine) : P4 à P7 (dont les écritures + validateur MongoDB en P6 et le serveur MCP complet avec Copilot, Claude Code ou Codex en P7).
 - Sur les 40 pts : 34 vérifiés par le correcteur automatique + 6 points lus (1 par sceau P2 à P7 pour la vue ou ORACLE.md).
 - Binômes : dispensés de P5 dans le socle (ramené sur 40), et peuvent prendre P5 comme quête secondaire.
 -->
@@ -204,7 +208,7 @@ Qualité et documentation (**35 pts**) :
 
 </div>
 <div class="carte violet">
-<b class="t">🕸️ Trésor Neo4j (bonus)</b>
+<b class="t">💎 Trésor Neo4j (bonus)</b>
 
 `S-GRAPHE` · **La Toile des Échos** (★★★) :
 - **Hors emplacements** (à part dans `quetes.yml`)
@@ -282,6 +286,10 @@ Clarifier les deux notions clés :
 
 ## Travail en équipe, rendus et questions individuelles (S8)
 
+<style scoped>
+.g3 code { white-space: nowrap; }
+</style>
+
 <div class="g3" style="font-size: 0.68em; align-items: stretch;">
 <div class="carte">
 <b class="t">🌿 Branches, issues et PR</b>
@@ -298,7 +306,7 @@ Clarifier les deux notions clés :
 - `r510-sauver "msg"` : sauvegarde sur GitHub (**pas** un rendu)
 - `r510-rendre` (depuis `main`) : pose un tag `submit/…` → accusé de réception dans **Releases** (ce n'est pas une note)
 - **5 rendus au plus** (fin S7, fin S8, puis final)
-- Clôture : **dim. 3 janvier 2027, 23 h 59** (heure du push)
+- Clôture : **dim. 3 janvier 2027, 23&nbsp;h&nbsp;59** (heure du push)
 
 </div>
 <div class="carte violet">
@@ -306,7 +314,7 @@ Clarifier les deux notions clés :
 
 - **Séance S8** : **6 minutes**, dans votre codespace, **sans IA ni autre aide**
 - Expliquer puis **modifier** n'importe quelle fonctionnalité **écrite ou relue** (historique arrêté le **mer. 16/12 au soir**)
-- `Note = min(100, équipe × (0,6 + 0,5 q))`
+- **Note** = min(100, équipe × (0,6 + 0,5&nbsp;q))
 - `q` = 70 % questions + 30 % contributions (git/PR)
 
 </div>
@@ -441,7 +449,7 @@ Même contrôle pour la route et l'outil MCP (qui renvoie `isError: true`, `donn
 
 Insister sur trois points simples :
 1. La différence 400 vs 422 : 400 quand le contrat refuse la forme, le domaine ou la cohérence (limite=0, debut > fin) ; 422 quand la valeur est bien formée mais hors des données [1900, 2025] (annee=2026).
-2. La bonne nouvelle : la classe Parametres est fournie dans le gabarit (sexe, entier, entierEntre, dansLesActes, periode, cle). En l'appelant dans le service, les erreurs 400 et 422 sortent dans le bon ordre D17 — et Oracle.outil les traduit automatiquement en isError: true côté MCP.
+2. La bonne nouvelle : la classe Parametres est fournie dans le gabarit (sexe, entier, entierEntre, dansLesActes, periode, cle). En l'appelant dans le service, les erreurs 400 et 422 sortent dans le bon ordre D17, et Oracle.outil les traduit automatiquement en isError: true côté MCP.
 3. Un 501 au départ est tout à fait normal (le service lève encore Sceau.aFaire) ; un 503 signale en général un opérateur MongoDB mal écrit dans un Document.parse.
 -->
 
@@ -456,6 +464,7 @@ Insister sur trois points simples :
 <style scoped>
 .cols-code { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 0.9rem; align-items: stretch; }
 .cols-code > div { display: flex; flex-direction: column; }
+.cols-code .etiquette code { text-transform: none; }
 .cols-code pre { font-size: 0.58em; line-height: 1.32; flex: 1; margin-bottom: 0; }
 .g3-pieges { display: grid; grid-template-columns: 0.94fr 1.18fr 0.88fr; gap: 0.85rem; align-items: stretch; font-size: 0.66em; }
 .g3-pieges code { white-space: nowrap; }
@@ -549,7 +558,7 @@ Cas P1-annee-2024 (GET /api/annees/2024) : 1 écart
   - $.naissances.F : attendu 293980, obtenu 293985
 ```
 
-1<sup>re</sup> ligne : le **cas** et l'**URL** à rejouer au `curl` ; le chemin JSON pointe l'écart — `501` est normal au départ.
+1<sup>re</sup> ligne : le **cas** et l'**URL** à rejouer au `curl` ; le chemin JSON pointe l'écart. Au départ, `501` est normal.
 
 </div>
 <div class="carte orange">
@@ -579,13 +588,13 @@ Insister sur la boucle de rétroaction :
 ## Vos 2 premières heures : P1 en 5 paliers guidés
 
 <div class="bandeau" style="font-size: 0.84em; padding: 0.4rem 1rem; text-align: left;">
-🧭 Suivez <code>docs/guides/demarrage-pas-a-pas.md</code> dans l'ordre — un point de contrôle à chaque palier !
+🧭 Suivez <code>docs/guides/demarrage-pas-a-pas.md</code> dans l'ordre : un point de contrôle à chaque palier !
 </div>
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.67em; }
 td, th { padding: 0.28em 0.45em; }
-td:first-child, td:nth-child(2) { white-space: nowrap; }
+td:first-child, td:nth-child(2), td code { white-space: nowrap; }
 </style>
 
 | Palier | Durée | Ce que vous faites | Vérification immédiate |
@@ -617,8 +626,10 @@ Insister sur l'approche progressive :
 ## Treize guides dans `docs/guides/`
 
 <style scoped>
-.g3 > div { font-size: 0.72em; }
-.g3 p { margin: 0.22em 0; }
+.g3 > div { font-size: 0.69em; }
+.g3 ul { margin: 0.15em 0 0; padding-left: 1.05em; }
+.g3 li { margin: 0.34em 0; line-height: 1.32; }
+.g3 code { white-space: nowrap; }
 </style>
 
 <p class="petit" style="margin: 0 0 0.4rem;">Des exemples exécutés sur votre gabarit, cités section par section dans chaque issue.</p>
@@ -626,35 +637,26 @@ Insister sur l'approche progressive :
 <div class="g3" style="align-items: stretch;">
 <div class="carte vert"><b class="t">Démarrer</b>
 
-**`demarrage-pas-a-pas.md`** : les 5 paliers
-
-`lancement.md` : `seed`, `serve`, base propre
-
-`architecture.md` : couches, `ARCHITECTURE.md`
-
-`equipe-et-rendu.md` : PR, `quetes.yml`, rendu
+- **`demarrage-pas-a-pas.md`** : les 5 paliers
+- `lancement.md` : `seed`, `serve`, base propre
+- `architecture.md` : couches, `ARCHITECTURE.md`
+- `equipe-et-rendu.md` : PR, `quetes.yml`, rendu
 
 </div>
 <div class="carte"><b class="t">Coder</b>
 
-`api-http.md` : contrats, statuts D17, `curl`
-
-`mongodb-java.md` : pilote, `$out`, écritures
-
-`tests.md` : tests d'acceptation et vos tests
-
-`front.md` : `api.js`, `courbe.js`, `carte.js`
+- `api-http.md` : contrats, statuts D17, `curl`
+- `mongodb-java.md` : pilote, `$out`, écritures
+- `tests.md` : tests d'acceptation et vos tests
+- `front.md` : `api.js`, `courbe.js`, `carte.js`
 
 </div>
 <div class="carte"><b class="t">Approfondir</b>
 
-`mcp-et-agent.md` : outils MCP, agents IA
-
-`regulateur-et-explain.md` : index, `explain`
-
-`statistiques.md` : parts, lissage, seuils
-
-`unicode-et-cle.md` : accents, `Cle.de`
+- `mcp-et-agent.md` : outils MCP, agents IA
+- `regulateur-et-explain.md` : index, `explain`
+- `statistiques.md` : parts, lissage, seuils
+- `unicode-et-cle.md` : accents, `Cle.de`
 
 </div>
 </div>
@@ -686,14 +688,14 @@ sebastien.nedjar@univ-amu.fr · leila.SAKLI@univ-amu.fr
 
 <div class="bandeau" style="margin-top: 1.6rem; text-align: left; font-size: 0.88em;">
 
-🎯 **Dès maintenant** : ouvrir le codespace, lire l'issue `00` puis suivre <code style="white-space: nowrap;">docs/guides/demarrage-pas-a-pas.md</code> — Palier 0 vert dans les 30 premières minutes, <code style="white-space: nowrap;">r510-sauver</code> avant de sortir.
+🎯 **Dès maintenant** : ouvrir le codespace, lire l'issue `00` puis suivre <code style="white-space: nowrap;">docs/guides/demarrage-pas-a-pas.md</code> (Palier 0 vert dans les 15 premières minutes, <code style="white-space: nowrap;">r510-sauver</code> avant de sortir).
 
 </div>
 
 <!--
 (20 s)
 
-Laisser place aux questions sur la constitution des équipes, le fonctionnement de Classroom 50, le barème ou le démarrage, puis lancer les équipes sur le Palier 0.
+Laisser place aux questions sur la constitution des équipes, le fonctionnement de GitHub Classroom, le barème ou le démarrage, puis lancer les équipes sur le Palier 0.
 -->
 
 ---
