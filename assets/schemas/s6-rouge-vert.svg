@@ -1,71 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 304" font-family="sans-serif" role="img" aria-labelledby="t">
-  <title id="t">Du rouge au vert, avec un test d'acceptation. Une fois : 1, retirer @Disabled du test de la mission ; 2, construire le jar avec ./mvnw -q package -DskipTests ; 3, charger les données et construire les collections avec java -jar target/app.jar seed. Puis la boucle : 4, jouer le test avec ./mvnw test -Dgroups=P1 ; s'il est rouge, 5, lire le message et corriger le service, puis rejouer 4 si seul le service a changé. Si c'est un pipeline de construction qui a changé, repartir de 2 puis 3 avant de rejouer le test. Quand le test est vert : 6, une Pull Request relue, qui référence l'issue (Refs #N). En marge : le correcteur automatique rejoue sa propre copie des tests, sur le jeu public E et sur le jeu privé E′ : une valeur écrite en dur échoue.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 278" font-family="sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Boucle des tests d'acceptation, du rouge au vert. Étape 1 : retirer @Disabled dans le test de la mission. Étape 2 : construire le jar et charger la base avec ./mvnw -q package -DskipTests puis java -jar target/app.jar seed. Étape 3 : lancer ./mvnw test -Dgroups=P1. Si c'est rouge : corriger le service et relancer directement l'étape 3 ; si le pipeline de seed a changé, repasser par l'étape 2. Si c'est vert : étape 4, ouvrir une Pull Request relue (Refs #N).</title>
   <defs>
-    <marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
-    <marker id="fl-rouge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
-    <marker id="fl-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a6400"/></marker>
-    <marker id="fl-vert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00684a"/></marker>
+    <marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="fl-vert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00684a"/></marker>
+    <marker id="fl-rouge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="fl-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a6400"/></marker>
   </defs>
 
-  <!-- une fois -->
-  <g text-anchor="middle">
-    <rect x="6" y="6" width="360" height="80" rx="10" fill="#f0f4f8" stroke="#5c6c75" stroke-width="2.5"/>
-    <text x="186" y="38" font-size="20" font-weight="bold" fill="#2c3e50">① retirer @Disabled</text>
-    <text x="186" y="68" font-size="19" fill="#444">du test de la mission</text>
+  <!-- Étape 1 -->
+  <rect x="6" y="16" width="218" height="106" rx="10" fill="#eef2f6" stroke="#34495e" stroke-width="2.5"/>
+  <text x="115" y="48" font-size="19" font-weight="bold" fill="#2c3e50" text-anchor="middle">① Activer le test</text>
+  <text x="115" y="78" font-size="16" font-family="monospace" fill="#1e293b" text-anchor="middle">retirer @Disabled</text>
+  <text x="115" y="102" font-size="15.5" fill="#5c6c75" text-anchor="middle">(1 fois par mission)</text>
 
-    <rect x="6" y="112" width="360" height="80" rx="10" fill="#eaf2fb" stroke="#2f6db0" stroke-width="2.5"/>
-    <text x="186" y="144" font-size="20" font-weight="bold" fill="#2f6db0">② construire le jar</text>
-    <text x="186" y="174" font-size="18" font-family="monospace" fill="#333">./mvnw -q package -DskipTests</text>
+  <line x1="224" y1="69" x2="264" y2="69" stroke="#475569" stroke-width="2.5" marker-end="url(#fl)"/>
 
-    <rect x="6" y="218" width="360" height="80" rx="10" fill="#eaf2fb" stroke="#2f6db0" stroke-width="2.5"/>
-    <text x="186" y="250" font-size="20" font-weight="bold" fill="#2f6db0">③ charger, construire</text>
-    <text x="186" y="280" font-size="18" font-family="monospace" fill="#333">java -jar target/app.jar seed</text>
-  </g>
-  <g stroke="#555" stroke-width="2.5">
-    <line x1="186" y1="86" x2="186" y2="108" marker-end="url(#fl)"/>
-    <line x1="186" y1="192" x2="186" y2="214" marker-end="url(#fl)"/>
-    <line x1="366" y1="258" x2="516" y2="258" marker-end="url(#fl)"/>
-  </g>
+  <!-- Étape 2 -->
+  <rect x="268" y="16" width="298" height="106" rx="10" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2.5"/>
+  <text x="417" y="46" font-size="19" font-weight="bold" fill="#2f6db0" text-anchor="middle">② Construire &amp; charger</text>
+  <text x="417" y="76" font-size="14" font-family="monospace" fill="#1e293b" text-anchor="middle">./mvnw -q package -DskipTests &amp;&amp;</text>
+  <text x="417" y="102" font-size="14" font-family="monospace" fill="#1e293b" text-anchor="middle">java -jar target/app.jar seed</text>
 
-  <!-- la boucle -->
-  <g text-anchor="middle">
-    <rect x="520" y="218" width="360" height="80" rx="10" fill="#eaf2fb" stroke="#2f6db0" stroke-width="2.5"/>
-    <text x="700" y="250" font-size="20" font-weight="bold" fill="#2f6db0">④ jouer le test</text>
-    <text x="700" y="280" font-size="18" font-family="monospace" fill="#333">./mvnw test -Dgroups=P1</text>
+  <line x1="566" y1="69" x2="606" y2="69" stroke="#475569" stroke-width="2.5" marker-end="url(#fl)"/>
 
-    <rect x="520" y="6" width="360" height="110" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2.5"/>
-    <text x="700" y="40" font-size="20" font-weight="bold" fill="#c0392b">⑤ lire le message,</text>
-    <text x="700" y="68" font-size="20" font-weight="bold" fill="#c0392b">corriger le service</text>
-    <text x="700" y="98" font-size="18" fill="#444">au départ, tout répond 501</text>
-  </g>
-  <line x1="610" y1="218" x2="610" y2="120" stroke="#c0392b" stroke-width="2.5" marker-end="url(#fl-rouge)"/>
-  <text x="622" y="174" font-size="19" font-weight="bold" fill="#c0392b">rouge</text>
-  <line x1="790" y1="116" x2="790" y2="214" stroke="#555" stroke-width="2.5" marker-end="url(#fl)"/>
-  <text x="778" y="160" font-size="18" fill="#333" text-anchor="end">service</text>
-  <text x="778" y="184" font-size="18" fill="#333" text-anchor="end">modifié</text>
+  <!-- Étape 3 -->
+  <rect x="610" y="16" width="276" height="106" rx="10" fill="#eaf2fb" stroke="#2f6db0" stroke-width="3"/>
+  <text x="748" y="48" font-size="19" font-weight="bold" fill="#2c3e50" text-anchor="middle">③ Lancer le test</text>
+  <text x="748" y="79" font-size="15.5" font-family="monospace" fill="#1e293b" text-anchor="middle">./mvnw test -Dgroups=P1</text>
+  <text x="748" y="103" font-size="15" fill="#5c6c75" text-anchor="middle">(recompile vos services)</text>
 
-  <!-- pipeline de construction modifié -->
-  <path d="M520,92 C470,100 420,140 370,150" fill="none" stroke="#9a6400" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#fl-orange)"/>
-  <g font-size="18" fill="#9a6400" text-anchor="middle" font-weight="bold">
-    <text x="443" y="26">pipeline de</text>
-    <text x="443" y="48">construction</text>
-    <text x="443" y="70">modifié</text>
-  </g>
+  <!-- Flèche vert -> Étape 4 -->
+  <line x1="886" y1="69" x2="942" y2="69" stroke="#00684a" stroke-width="3" marker-end="url(#fl-vert)"/>
+  <text x="914" y="56" font-size="16" font-weight="bold" fill="#00684a" text-anchor="middle">vert</text>
 
-  <!-- vert -->
-  <line x1="880" y1="258" x2="926" y2="258" stroke="#00684a" stroke-width="2.5" marker-end="url(#fl-vert)"/>
-  <text x="903" y="244" font-size="18" font-weight="bold" fill="#00684a" text-anchor="middle">vert</text>
-  <rect x="930" y="218" width="224" height="80" rx="10" fill="#00684a" stroke="#00684a" stroke-width="2.5"/>
-  <text x="1042" y="250" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">⑥ une PR relue</text>
-  <text x="1042" y="280" font-size="19" fill="#ffffff" text-anchor="middle">Refs #N</text>
+  <!-- Étape 4 -->
+  <rect x="946" y="16" width="208" height="106" rx="10" fill="#00684a" stroke="#00684a" stroke-width="2.5"/>
+  <text x="1050" y="54" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">④ PR relue</text>
+  <text x="1050" y="84" font-size="16.5" font-family="monospace" fill="#d9f2e6" text-anchor="middle">Refs #N / Closes #N</text>
+  <text x="1050" y="108" font-size="15" fill="#d9f2e6" text-anchor="middle">puis fusion sur main</text>
 
-  <!-- correcteur automatique -->
-  <rect x="930" y="6" width="224" height="186" rx="10" fill="#f0f4f8" stroke="#5c6c75" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <g font-size="18" fill="#333" text-anchor="middle">
-    <text x="1042" y="38">Le correcteur</text>
-    <text x="1042" y="64">automatique rejoue</text>
-    <text x="1042" y="90">sa copie des tests,</text>
-    <text x="1042" y="116">sur E et sur E′ :</text>
-    <text x="1042" y="150" font-weight="bold" fill="#c0392b">rien en dur</text>
-  </g>
+  <!-- Boucle rouge -> Corriger -->
+  <line x1="748" y1="122" x2="748" y2="174" stroke="#c0392b" stroke-width="2.5" marker-end="url(#fl-rouge)"/>
+  <text x="760" y="155" font-size="16" font-weight="bold" fill="#c0392b">rouge</text>
+
+  <!-- Boîte Corriger -->
+  <rect x="576" y="178" width="344" height="84" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="748" y="210" font-size="19" font-weight="bold" fill="#c0392b" text-anchor="middle">Lire l'échec &amp; corriger</text>
+  <text x="748" y="238" font-size="15.5" fill="#444" text-anchor="middle">les cas passent au vert palier par palier</text>
+
+  <!-- Retour rapide : service modifié -> ③ -->
+  <path d="M920,220 L954,220 L954,148 L820,148 L820,126" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#fl)"/>
+  <rect x="962" y="158" width="192" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1058" y="180" font-size="15" font-weight="bold" fill="#2c3e50" text-anchor="middle">service modifié</text>
+  <text x="1058" y="201" font-size="14.5" fill="#475569" text-anchor="middle">relancer ③ seul</text>
+
+  <!-- Retour seed modifié -> ② -->
+  <path d="M576,220 L417,220 L417,126" fill="none" stroke="#9a6400" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#fl-orange)"/>
+  <rect x="292" y="194" width="250" height="52" rx="8" fill="#fff8e1" stroke="#e8a838" stroke-width="1.5"/>
+  <text x="417" y="216" font-size="15" font-weight="bold" fill="#9a6400" text-anchor="middle">pipeline seed modifié</text>
+  <text x="417" y="237" font-size="14.5" fill="#7c5200" text-anchor="middle">refaire ② (package + seed)</text>
 </svg>

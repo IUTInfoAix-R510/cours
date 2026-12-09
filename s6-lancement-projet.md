@@ -377,77 +377,139 @@ Suivre le schéma de gauche à droite :
 
 <!-- header: Réflexe 2 · contrats D17 -->
 
-<!-- _class: aere -->
+<!-- _class: aere z105 -->
 
-## 2. Statuts HTTP et ordre des contrôles (Codex D17)
+## 2. Statuts HTTP : qui renvoie quoi ? (Codex D17)
 
-<img src="assets/schemas/s6-statuts.svg" alt="Qui produit chaque statut d'une réponse, dans l'ordre des contrôles du Codex (D17). Le service lève une ErreurMetier, dans cet ordre : 1, le contrat accepte-t-il la valeur (un entier de 1 à 50 pour limite) ? sinon 400, par exemple limite=0 ; 2, les données la couvrent-elles (les Actes vont de 1900 à 2025) ? sinon 422, par exemple annee=2026 ; 3, les paramètres sont-ils cohérents entre eux (debut avant fin) ? sinon 400 ; 4, la ressource existe-t-elle (le prénom est-il connu) ? sinon 404, par exemple ZZYZX. Enfin le service rend le calcul, un Document : 200, même pour une liste vide ; 201 et 204 sont posés par la route, fournie. En bas, ce que le gabarit répond sans que vous l'écriviez : 404 avec routeAbsente pour une route non déclarée, 501 quand le service n'est pas encore écrit (Sceau.aFaire), 500 pour une exception non prévue, 503 quand MongoDB refuse la requête." style="display:block; width:100%; margin:0.05rem auto 0;">
+<style scoped>
+table { display: table; width: 100%; font-size: 0.67em; }
+td, th { padding: 0.32em 0.45em; }
+td:first-child { white-space: nowrap; font-weight: bold; text-align: center; }
+td code { white-space: nowrap; }
+.s400 { color: #c0392b; }
+.s200 { color: #00684a; }
+.cols-statuts { display: grid; grid-template-columns: 1.28fr 0.92fr; gap: 1rem; align-items: stretch; }
+.pile { display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.68em; }
+.pile pre { font-size: 0.88em; margin: 0.25em 0 0; }
+</style>
 
-<div class="box" style="margin-top: 0.3rem; font-size: 0.72em;">
+<div class="cols-statuts">
+<div>
 
-**Bonne nouvelle** : la classe `Parametres` est **fournie dans le gabarit** (`sexe`, `entier`, `entierEntre`, `dansLesActes`, `periode`, `cle`). Utilisez-la dans chaque service : même contrôle côté route (400/422) et côté outil MCP (`isError: true`, `donnees: null`). 📜 `docs/guides/api-http.md`.
+| Statut | Quand (ordre D17) | Exemple du projet |
+|---|---|---|
+| <span class="s400">400</span> | Paramètre refusé par le contrat ou incohérent | `limite=0`, `sexe=X`, `debut > fin` |
+| <span class="s400">422</span> | Valide, mais hors des données `[1900, 2025]` | `annee=2026`, `r5` avant `1905` |
+| <span class="s400">404</span> | Prénom ou identifiant inconnu | `/api/prenoms/F/ZZYZX` |
+| <span class="s200">200</span> | Réponse normale (**même liste vide**) | `debut=XQZ` → `{"resultats": []}` |
 
+<p class="petit" style="margin-top: 0.35rem;">Les statuts <b>201</b> (création) et <b>204</b> (suppression) de P6 sont déjà posés par la route fournie.</p>
+
+</div>
+<div class="pile">
+
+<div class="carte vert">
+<b class="t">📦 <code>Parametres</code> fait 400 et 422 pour vous</b>
+
+```java
+int a = Parametres.dansLesActes(
+    Parametres.entier(annee, "annee"), "annee");
+```
+
+Même contrôle pour la route et l'outil MCP (qui renvoie `isError: true`, `donnees: null`).
+
+</div>
+
+<div class="carte">
+<b class="t">⚙️ Réponses automatiques du gabarit</b>
+
+- **501** : service pas encore écrit (`Sceau.aFaire`)
+- **500** : exception imprévue (voir la trace)
+- **503** : requête refusée par MongoDB
+
+</div>
+
+</div>
+</div>
+
+<div class="warn" style="margin-top: 0.35rem; font-size: 0.7em;">
+⚠️ <b>Deux pièges classiques</b> : ne ramenez jamais une borne en silence (<code>limite=0</code> → <b>400</b>, pas <code>1</code>) ; une recherche sans résultat renvoie <b>200</b>, jamais 404. 📜 <code>docs/guides/api-http.md</code>.
 </div>
 
 <!--
 (1 min 15)
 
-Insister sur deux points qui font perdre des tests si on les oublie :
-1. 400 vs 422 : 400 quand le contrat refuse la forme ou le domaine (limite=0, jamais ramenée en silence à 1) ; 422 quand la valeur est bien formée mais hors des données [1900, 2025] (annee=2026). Une recherche sans résultat (debut=XQZ) renvoie 200 {"resultats": []}, jamais 404.
-2. En utilisant Parametres + ErreurMetier dans le service, Serveur et Oracle.outil traduisent tout automatiquement (HTTP 400/422/404 ou MCP isError: true).
+Insister sur trois points simples :
+1. La différence 400 vs 422 : 400 quand le contrat refuse la forme, le domaine ou la cohérence (limite=0, debut > fin) ; 422 quand la valeur est bien formée mais hors des données [1900, 2025] (annee=2026).
+2. La bonne nouvelle : la classe Parametres est fournie dans le gabarit (sexe, entier, entierEntre, dansLesActes, periode, cle). En l'appelant dans le service, les erreurs 400 et 422 sortent dans le bon ordre D17 — et Oracle.outil les traduit automatiquement en isError: true côté MCP.
+3. Un 501 au départ est tout à fait normal (le service lève encore Sceau.aFaire) ; un 503 signale en général un opérateur MongoDB mal écrit dans un Document.parse.
 -->
 
 ---
 
 <!-- header: Réflexe 3 · pilote MongoDB -->
 
-<!-- _class: aere z105 -->
+<!-- _class: aere -->
 
 ## 3. Du playground à Java : 3 pièges à éviter dès P1
 
-<div class="cols" style="align-items: start; font-size: 0.74em;">
-<div class="dense">
+<style scoped>
+.cols-code { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 0.9rem; align-items: stretch; }
+.cols-code > div { display: flex; flex-direction: column; }
+.cols-code pre { font-size: 0.58em; line-height: 1.32; flex: 1; margin-bottom: 0; }
+.g3-pieges { display: grid; grid-template-columns: 0.94fr 1.18fr 0.88fr; gap: 0.85rem; align-items: stretch; font-size: 0.66em; }
+.g3-pieges code { white-space: nowrap; }
+</style>
 
-<p class="etiquette">deux écritures équivalentes d'un même <code>Bson</code></p>
+<div class="cols-code">
+<div>
 
-```java
-// 1. Classes d'aide (vues en S3)
-Bson etape1 = Aggregates.match(Filters.ne("rares", true));
+<p class="etiquette">1. prototyper dans VS Code (<code>Ctrl+Alt+R</code>)</p>
 
-// 2. Document.parse (collé depuis le playground)
-Bson etape2 = Document.parse("""
-        {$group: {_id: {cle: '$cle', sexe: '$sexe'},
-                  total: {$sum: '$n'}}}""");
-
-// Finir une construction par .allowDiskUse(true).toCollection()
-brut.aggregate(List.of(etape1, etape2, new Document("$out", "prenoms")))
-        .allowDiskUse(true)
-        .toCollection();
+```js
+db.brut_nat.aggregate([
+  { $match: { rares: { $ne: true } } },
+  { $group: {
+      _id: { cle: "$cle", sexe: "$sexe" },
+      total: { $sum: "$n" } } }
+])
 ```
 
 </div>
 <div>
 
-<div class="carte rouge" style="margin-bottom: 0.5rem;">
-<b class="t">Piège 1 : oublier <code>.toCollection()</code></b>
-Sans <code>toCollection()</code> après <code>&#36;out</code> ou <code>&#36;merge</code>, le pipeline n'est <b>pas envoyé</b> : collection vide, zéro erreur.
+<p class="etiquette">2. porter en Java (classes d'aide ou <code>Document.parse</code>)</p>
+
+```java
+brut.aggregate(List.of(
+    Aggregates.match(Filters.ne("rares", true)),
+    Document.parse("""
+        {$group: {_id: {cle: '$cle', sexe: '$sexe'},
+                  total: {$sum: '$n'}}}"""),
+    new Document("$out", "prenoms")
+)).allowDiskUse(true).toCollection();
+```
+
+</div>
 </div>
 
-<div class="carte orange" style="margin-bottom: 0.5rem;">
-<b class="t">Piège 2 : la Loi du Régulateur</b>
-<code>find({_id: {cle, sexe}})</code> → <b>IXSCAN</b> (1 doc).<br>
-<code>find({"_id.cle": …, "_id.sexe": …})</code> → <b>COLLSCAN</b> (refusé).
+<div class="g3-pieges" style="margin-top: 0.45rem;">
+<div class="carte rouge">
+<b class="t">① Toujours <code>.toCollection()</code></b>
+Sans <code>toCollection()</code> après <code>&#36;out</code> ou <code>&#36;merge</code>, rien n'est exécuté : collection vide, zéro erreur.
 </div>
-
+<div class="carte orange">
+<b class="t">② Loi du Régulateur</b>
+✅ <code>find({_id: {cle, sexe}})</code> → <b>IXSCAN</b><br>
+❌ <code>find({"_id.cle": …})</code> → <b>COLLSCAN</b> (refusé)
+</div>
 <div class="carte">
-<b class="t">Piège 3 : la boucle Java</b>
-Les calculs vivent dans les pipelines MongoDB, jamais dans une boucle Java sur les documents.
-</div>
-
+<b class="t">③ Calcul dans MongoDB</b>
+Jamais de boucle Java sur les documents (exigé par la DoD et le délai <code>seed</code> de 4 min).
 </div>
 </div>
 
-<p class="petit" style="margin-top: 0.3rem;">📜 Prototypez d'abord dans VS Code (<code>Ctrl+Alt+R</code>), puis collez dans Java. Guide <code>docs/guides/mongodb-java.md</code> et <code>regulateur-et-explain.md</code>.</p>
+<p class="petit" style="margin-top: 0.3rem;">📜 Guides <code>docs/guides/mongodb-java.md</code> (pipelines, écritures P6) et <code>regulateur-et-explain.md</code> (index, <code>explain</code>).</p>
 
 <!--
 (1 min 15)
@@ -468,12 +530,35 @@ Insister sur les 3 pièges de P1 :
 
 ## 4. Du rouge au vert : les tests d'acceptation
 
-<img src="assets/schemas/s6-rouge-vert.svg" alt="Du rouge au vert, avec un test d'acceptation. Une fois : 1, retirer @Disabled du test de la mission ; 2, construire le jar avec ./mvnw -q package -DskipTests ; 3, charger les données et construire les collections avec java -jar target/app.jar seed. Puis la boucle : 4, jouer le test avec ./mvnw test -Dgroups=P1 ; s'il est rouge, 5, lire le message et corriger le service, puis rejouer 4 si seul le service a changé. Si c'est un pipeline de construction qui a changé, repartir de 2 puis 3 avant de rejouer le test. Quand le test est vert : 6, une Pull Request relue, qui référence l'issue (Refs #N). En marge : le correcteur automatique rejoue sa propre copie des tests, sur le jeu public E et sur le jeu privé E′ : une valeur écrite en dur échoue." style="display:block; width:100%; margin:0.15rem auto 0;">
+<style scoped>
+.cols-test { display: grid; grid-template-columns: 1.32fr 0.88fr; gap: 0.9rem; align-items: stretch; font-size: 0.68em; }
+.cols-test .etiquette code { text-transform: none; }
+.cols-test .err pre { font-size: 0.84em; margin: 0.2em 0 0.35em; white-space: pre; }
+.cols-test .carte p.ref { margin: 0.35em 0 0; }
+</style>
 
-<div class="box" style="margin-top: 0.4rem; font-size: 0.72em;">
+<img src="assets/schemas/s6-rouge-vert.svg" alt="Boucle des tests d'acceptation, du rouge au vert. 1 : retirer @Disabled. 2 : construire le jar et lancer seed. 3 : lancer ./mvnw test -Dgroups=P1. Si rouge : corriger puis relancer 3 si seul le service a changé, ou repasser par 2 si seed a changé. Si vert : 4, PR relue puis fusion sur main." style="display:block; width:100%; margin:0.05rem auto 0;">
 
-**Lire un échec** : la **1<sup>re</sup> ligne** nomme le cas, la requête et le chemin JSON fautif (`$.naissances.F : attendu …, obtenu …`). Un `501` est normal tant que le service n'est pas encore écrit. 📜 `docs/guides/tests.md`.
+<div class="cols-test" style="margin-top: 0.35rem;">
+<div class="err">
 
+<p class="etiquette">lire un échec en 5 secondes (<code>P1ForgeAcceptationTest</code>)</p>
+
+```text
+Cas P1-annee-2024 (GET /api/annees/2024) : 1 écart
+  - $.naissances.F : attendu 293980, obtenu 293985
+```
+
+1<sup>re</sup> ligne : le **cas** et l'**URL** à rejouer au `curl` ; le chemin JSON pointe l'écart — `501` est normal au départ.
+
+</div>
+<div class="carte orange">
+<b class="t">🪞 Miroir privé E′</b>
+
+Le correcteur automatique joue **sa propre copie** des tests, sur `E ∪ Ɛ` **et** sur `E′` : rien en dur, ne modifiez pas les tests livrés.
+
+<p class="ref">📜 <code>docs/guides/tests.md</code></p>
+</div>
 </div>
 
 <!--
