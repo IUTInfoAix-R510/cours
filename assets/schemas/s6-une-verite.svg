@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 372" font-family="sans-serif" role="img" aria-labelledby="t">
-  <title id="t">Un calcul, quatre fenêtres, sur l'Almanach. MongoDB fait le calcul dans un pipeline. Le service Java fiche(sexe, cle) l'exécute : il reçoit du texte, rend un Document, ou lève une ErreurMetier. Le service est appelé par deux portes : 1, la route GET /api/prenoms/{sexe}/{cle}, fournie, qui fait seulement ctx.json(fiche(…)) ; 2, l'outil MCP fiche_prenom, qui fait seulement Enveloppe.resultat(fiche(…), …). Entre les deux, le même Json.MAPPER donne le même JSON. La route sert 3, la vue (la fiche prénom dans le navigateur) ; l'outil sert l'agent IA (Copilot en mode agent). 4, le test d'acceptation appelle la route et l'outil : la route doit donner l'attendu, l'outil la même chose que la route (parité).</title>
+  <title id="t">Un calcul, quatre fenêtres, sur l'Almanach. MongoDB fait le calcul dans un pipeline. Le service Java fiche(sexe, cle) l'exécute : il reçoit du texte, rend un Document, ou lève une ErreurMetier. Le service est appelé par deux portes : 1, la route GET /api/prenoms/{sexe}/{cle}, fournie, qui fait seulement ctx.json(fiche(…)) ; 2, l'outil MCP fiche_prenom, qui fait seulement Enveloppe.resultat(fiche(…), …). Entre les deux, le même Json.MAPPER donne le même JSON. La route sert 3, la vue (la fiche prénom dans le navigateur) ; l'outil sert l'agent IA (Copilot, Claude Code, Codex). 4, le test d'acceptation appelle la route et l'outil : la route doit donner l'attendu, l'outil la même chose que la route (parité).</title>
   <defs>
     <marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
     <marker id="fl-gris" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5c6c75"/></marker>
@@ -61,6 +61,6 @@
 
   <rect x="936" y="260" width="218" height="104" rx="10" fill="#eef2f6" stroke="#6b8299" stroke-width="2.5"/>
   <text x="1045" y="292" font-size="20" font-weight="bold" fill="#333" text-anchor="middle">l'agent IA</text>
-  <text x="1045" y="322" font-size="19" fill="#444" text-anchor="middle">Copilot,</text>
-  <text x="1045" y="348" font-size="19" fill="#444" text-anchor="middle">en mode agent</text>
+  <text x="1045" y="322" font-size="18" fill="#444" text-anchor="middle">Copilot, Claude Code,</text>
+  <text x="1045" y="348" font-size="18" fill="#444" text-anchor="middle">Codex (mode agent)</text>
 </svg>

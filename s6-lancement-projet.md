@@ -67,7 +67,7 @@ On tape un prénom dans l'**Almanach** et on découvre sa vie :
 - sa **courbe** en part des naissances, son **zénith** et son **déclin**
 - sa **carte** par département
 - les **échos** (influences potentielles) autour de ses vagues
-- un **Oracle (serveur MCP)** que Copilot interroge à votre place
+- un **Oracle (serveur MCP)** qu'un agent IA (Copilot, Claude Code, Codex…) interroge à votre place
 
 </div>
 </div>
@@ -160,7 +160,7 @@ td:first-child { white-space: nowrap; }
 
 Parcourir rapidement les 7 sceaux pour donner la vue d'ensemble :
 - S6 (cette semaine) : P1, P2, P3 — que des lectures + construction du socle P1.
-- S7 (semaine prochaine) : P4 à P7 — dont les écritures + validateur MongoDB (P6) et le serveur MCP complet avec Copilot (P7).
+- S7 (semaine prochaine) : P4 à P7 — dont les écritures + validateur MongoDB (P6) et le serveur MCP complet avec un agent IA (Copilot, Claude Code, Codex) (P7).
 - Sur les 40 pts : 34 vérifiés par le correcteur automatique + 6 points lus (1 par sceau P2 à P7 pour la vue ou ORACLE.md).
 - Binômes : dispensés de P5 dans le socle (ramené sur 40), et peuvent prendre P5 comme quête secondaire.
 -->
@@ -312,7 +312,7 @@ Clarifier les deux notions clés :
 </div>
 </div>
 
-<p class="petit" style="margin-top: 0.4rem;">🤖 <b>IA autorisée</b> (Copilot en mode agent, documenté dans <code>IA.md</code>). Un détecteur d'IA peut déclencher un entretien, jamais une pénalité automatique : c'est votre compréhension qui compte.</p>
+<p class="petit" style="margin-top: 0.4rem;">🤖 <b>IA autorisée</b> (Copilot en mode agent, Claude Code, Codex… documentés dans <code>IA.md</code>). Un détecteur d'IA peut déclencher un entretien, jamais une pénalité automatique : c'est votre compréhension qui compte.</p>
 
 <!--
 (1 min 15)
@@ -348,7 +348,7 @@ Transition vers le deuxième temps (~5 minutes) : les 4 réflexes techniques qui
 
 ## 1. Une vérité, quatre fenêtres
 
-<img src="assets/schemas/s6-une-verite.svg" alt="Un calcul, quatre fenêtres, sur l'Almanach. MongoDB fait le calcul dans un pipeline. Le service Java fiche(sexe, cle) l'exécute : il reçoit du texte, rend un Document, ou lève une ErreurMetier. Le service est appelé par deux portes : 1, la route GET /api/prenoms/{sexe}/{cle}, fournie, qui fait seulement ctx.json(fiche(…)) ; 2, l'outil MCP fiche_prenom, qui fait seulement Enveloppe.resultat(fiche(…), …). Entre les deux, le même Json.MAPPER donne le même JSON. La route sert 3, la vue (la fiche prénom dans le navigateur) ; l'outil sert l'agent IA (Copilot en mode agent). 4, le test d'acceptation appelle la route et l'outil : la route doit donner l'attendu, l'outil la même chose que la route (parité)." style="display:block; width:100%; margin:0.1rem auto 0;">
+<img src="assets/schemas/s6-une-verite.svg" alt="Un calcul, quatre fenêtres, sur l'Almanach. MongoDB fait le calcul dans un pipeline. Le service Java fiche(sexe, cle) l'exécute : il reçoit du texte, rend un Document, ou lève une ErreurMetier. Le service est appelé par deux portes : 1, la route GET /api/prenoms/{sexe}/{cle}, fournie, qui fait seulement ctx.json(fiche(…)) ; 2, l'outil MCP fiche_prenom, qui fait seulement Enveloppe.resultat(fiche(…), …). Entre les deux, le même Json.MAPPER donne le même JSON. La route sert 3, la vue (la fiche prénom dans le navigateur) ; l'outil sert l'agent IA (Copilot, Claude Code, Codex). 4, le test d'acceptation appelle la route et l'outil : la route doit donner l'attendu, l'outil la même chose que la route (parité)." style="display:block; width:100%; margin:0.1rem auto 0;">
 
 <div class="box" style="margin-top: 0.4rem; font-size: 0.74em;">
 
@@ -556,7 +556,7 @@ Insister sur l'approche progressive :
 </div>
 <div class="carte"><b class="t">Approfondir</b>
 
-`mcp-et-agent.md` : outils MCP, Copilot
+`mcp-et-agent.md` : outils MCP, agents IA
 
 `regulateur-et-explain.md` : index, `explain`
 
