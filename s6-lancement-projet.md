@@ -115,7 +115,7 @@ Garder pour la suite la dernière légende d'Anselin (« plus personne ne s'appe
 
 <div class="appel">
 <div>
-<img src="assets/illustrations/s6-sceaux.jpg" alt="Illustration : un grand almanach relié de cuir, fermé par des rubans et scellé de sept sceaux de cire de couleurs différentes, chacun frappé d'un symbole : une enclume, un podium, une courbe, un soleil, une carte, un grimoire et un œil. Une bougie, une plume et un encrier sont posés à côté.">
+<img src="assets/illustrations/s6-sceaux.jpg" alt="Illustration : un grand almanach relié de cuir, fermé par des rubans et scellé de sept sceaux de cire rouge, chacun frappé d'un symbole : une enclume, un podium, une courbe, un soleil, une carte, un grimoire et un œil. Une bougie, une plume et un encrier sont posés à côté.">
 <div class="carte vert mission">
 <b class="t">🎯 Votre quête</b>
 
