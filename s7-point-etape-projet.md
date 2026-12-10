@@ -19,7 +19,12 @@ section {
   background-size: 340px;
 }
 h1 { font-size: 1.9em; }
+.couv { display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 1.4rem; align-items: center; margin-top: -2.2em; }
+.couv > img { width: 100%; height: auto; max-height: 420px; object-fit: contain; }
 </style>
+
+<div class="couv">
+<div>
 
 # Point d'étape
 
@@ -28,6 +33,10 @@ h1 { font-size: 1.9em; }
 Séance 7 · le projet · semaine du 14 décembre 2026
 
 <p class="question">L'Almanach sera-t-il ouvert mercredi soir ?</p>
+
+</div>
+<img src="assets/illustrations/s7-couverture.jpg" alt="Illustration : le soir, trois jeunes clercs penchés sur l'Almanach, un grand livre fermé par sept sceaux de cire rouge ; les trois premiers sont brisés, et l'un des clercs pose le doigt sur le quatrième, à la lueur d'une bougie, sous un croissant de lune.">
+</div>
 
 <!--
 (15 s)
@@ -101,6 +110,8 @@ Rappels, sans les détailler (ils sont dans les issues et les guides) :
 **Ce support** : R5.Real.10, IUT d'Aix-Marseille, sous licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr).
 
 **Le projet** : issues, Codex et guides du dépôt de chaque équipe (`docs/guides/`) ; données du fichier des prénoms de l'INSEE (Licence Ouverte).
+
+**Illustration** (`assets/illustrations/s7-couverture.jpg`) : générée par IA avec Magnific pour ce cours, d'après le récit de l'issue 00 du projet.
 
 </div>
 
