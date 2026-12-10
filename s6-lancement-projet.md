@@ -298,6 +298,7 @@ Clarifier les deux notions clés :
 - Un **auteur** et un **relecteur** par mission (notés en commentaire)
 - **1 branche** par morceau (`feat/p1-socle`), commits clairs, **PR relue pour de vrai** (`Refs #N` / `Closes #N`)
 - `quetes.yml` + `IA.md` à tenir dès aujourd'hui
+- **Contrat** : l'issue et ses **errata datés** ; elle fait foi
 
 </div>
 <div class="carte orange">
