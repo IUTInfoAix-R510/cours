@@ -35,10 +35,255 @@ Séance 6 · le projet · semaine du 7 décembre 2026
 <!--
 (30 s)
 
-Présentation complète de lancement du projet (environ 15 à 18 minutes, 15 diapos + crédits) :
-- Temps 1 (diapos 2 à 7, ~7 min) : le projet lui-même (données, ce qu'on construit, ce qui est fourni, les 7 sceaux, les 12 quêtes secondaires, les Veillées, le trésor Neo4j, le barème, le Grand Tableau, les rendus et les questions individuelles).
-- Temps 2 (diapos 8 à 12, ~5 min) : les 4 réflexes techniques essentiels (une vérité / quatre fenêtres, statuts HTTP et ordre D17, pièges pilote MongoDB, boucle tests d'acceptation).
-- Temps 3 (diapos 13 à 15, ~3 min) : vos 2 premières heures en 5 paliers (guide demarrage-pas-a-pas.md), les 13 guides, questions.
+Présentation complète de lancement du projet (environ 20 à 23 minutes, 20 diapos + crédits) :
+- Temps 0 (diapos 2 à 6, ~5 min) : l'univers et le résultat (le Banquet, l'appel aux Clercs et le lexique, la fiche d'un prénom, le podium, la carte et le Grimoire, une vraie conversation avec l'Oracle).
+- Temps 1 (diapos 7 à 12, ~7 min) : le projet lui-même (données, ce qu'on construit, ce qui est fourni, les 7 sceaux, les 12 quêtes secondaires, les Veillées, le trésor Neo4j, le barème, le Grand Tableau, les rendus et les questions individuelles).
+- Temps 2 (diapos 13 à 17, ~5 min) : les 4 réflexes techniques essentiels (une vérité / quatre fenêtres, statuts HTTP et ordre D17, pièges pilote MongoDB, boucle tests d'acceptation).
+- Temps 3 (diapos 18 à 20, ~3 min) : vos 2 premières heures en 5 paliers (guide demarrage-pas-a-pas.md), les 13 guides, questions.
+-->
+
+---
+
+<!-- header: Le projet · l'univers -->
+
+<!-- _class: aere -->
+
+## Le Banquet de la Greffe-Haute
+
+<style scoped>
+.recit { display: grid; grid-template-columns: 0.66fr 1.34fr; gap: 1.1rem; align-items: stretch; }
+.recit > img { width: 100%; height: 100%; max-height: 535px; object-fit: cover; border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.recit .texte { font-size: 0.68em; display: flex; flex-direction: column; gap: 0.55rem; }
+.recit .texte p { margin: 0; }
+.recit .carte ul { margin: 0; }
+</style>
+
+<div class="recit">
+<img src="assets/illustrations/s6-banquet.jpg" alt="Illustration : un soir de givre, dans une cuisine aux murs de pierre, quatre convives se disputent autour d'une soupe de châtaignes. La greffière en chef, plume à l'oreille, son frère marchand de cartes au sourire malicieux, son époux maître de rhétorique qui vient de reposer son verre si fort que le vin a sauté, et un contrôleur à lunettes qui tient son carnet à souches.">
+<div class="texte">
+
+**Nommelande** tient le compte de ses enfants depuis 1900. Chaque année, chaque prénom, chaque bailliage : tout est inscrit dans les **Actes**, qui dorment aux Archives de la Greffe-Haute.
+
+Un soir de givre, chez Ermengarde, greffière en chef, son frère Bertolde annonce le prénom de son fils à naître : **Attila**. Le ton monte autour de la soupe de châtaignes.
+
+<div class="carte orange">
+<b class="t">🍷 Trois sentences restent sur la table</b>
+
+« C'est **une mode**, elle passera. » « C'est **un fléau**. » « C'est **un signe des temps**. » Chacun est sûr de lui, et personne ne peut rien prouver.
+
+</div>
+
+<div class="carte vert">
+<b class="t">📜 Le lendemain, Ermengarde ouvre les Actes</b>
+
+- ATTILA : **255** garçons depuis 1900, dont **20 en 2024**, son plus haut niveau
+- avec ATILLA (565) et ATILA (115), le prénom est près de **4 fois** plus porté qu'on ne le croyait
+- ARYA : **725** filles pour la seule année 2025
+
+</div>
+</div>
+</div>
+
+<!--
+(1 min 15)
+
+Raconter l'issue 00 « Le Banquet », qui est le point de départ du dépôt de chaque équipe : à lire en entier avant d'écrire une ligne de code.
+
+Le ressort : quatre convives cultivés, sûrs d'eux, qui se disputent sur des prénoms… et aucun ne peut prouver ce qu'il avance. Les chiffres de la carte verte viennent des Actes (fichier INSEE 2025) : chacun avait un peu raison et beaucoup tort.
+
+Garder pour la suite la dernière légende d'Anselin (« plus personne ne s'appelle Adolphe depuis la guerre ») : ne pas la trancher ici, c'est le travail du Carnet des légendes (Veillée V5).
+-->
+
+---
+
+<!-- header: Le projet · l'univers -->
+
+<!-- _class: aere -->
+
+## Clercs, la Greffe vous appelle
+
+<style scoped>
+.appel { display: grid; grid-template-columns: 0.62fr 1.38fr; gap: 1.1rem; align-items: start; }
+.appel > div:first-child { display: flex; flex-direction: column; gap: 0.5rem; }
+.appel img { width: 100%; border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.appel .mission { font-size: 0.62em; }
+.appel .mission p { margin: 0; }
+.appel table { display: table; width: 100%; font-size: 0.6em; }
+.appel td, .appel th { padding: 0.22em 0.5em; }
+.appel td:first-child { white-space: nowrap; }
+</style>
+
+<div class="appel">
+<div>
+<img src="assets/illustrations/s6-sceaux.jpg" alt="Illustration : un grand almanach relié de cuir, fermé par des rubans et scellé de sept sceaux de cire de couleurs différentes, chacun frappé d'un symbole : une enclume, un podium, une courbe, un soleil, une carte, un grimoire et un œil. Une bougie, une plume et un encrier sont posés à côté.">
+<div class="carte vert mission">
+<b class="t">🎯 Votre quête</b>
+
+Ouvrir l'**Almanach**, scellé par sept sceaux, pour que chacun y lise la vie d'un prénom. Puis tenir le **Carnet des légendes** et choisir vos **quêtes secondaires**.
+
+</div>
+</div>
+<div>
+
+| Dans le récit | Dans le projet |
+|---|---|
+| **Les Actes**, **les Archives** | le fichier des prénoms de l'INSEE ; les collections `brut_*` de MongoDB |
+| **Clercs**, **études** | vous, vos équipes |
+| **L'Almanach** et ses **sept sceaux** | votre application ; les missions P1 à P7 de la quête principale |
+| **L'Oracle** | votre serveur MCP sur `/mcp`, qu'interroge un agent IA |
+| **Le Grimoire**, **un écho** | la collection `influences` ; une influence **potentielle**, jamais une cause |
+| **Le Voile** | le secret statistique : prénoms rares absents, valeurs arrondies à 5 |
+| **Les Chimères**, **les Miroirs** | des prénoms inventés pièges ; le jeu public E et le jeu privé E′ |
+| **Le Carnet**, **les Veillées** | `CARNET.md`, des idées reçues tranchées ; la documentation et les tests (V1 à V7) |
+
+<div class="bandeau" style="margin-top: 0.45rem; font-size: 0.66em; text-align: left;">
+⚖️ <b>La Greffe ne juge pas un prénom : elle l'enregistre.</b> Le récit est pour le plaisir, le contrat pour le travail : aucun terme du récit n'apparaît dans un contrat.
+</div>
+
+</div>
+</div>
+
+<!--
+(1 min)
+
+Le lexique complet est dans l'issue 00. Ici, seulement les mots qu'ils entendront dès cette séance.
+
+Insister sur la dernière ligne : les issues parlent deux langues. Le récit donne envie, le contrat dit ce qui est noté. En cas de doute, c'est le contrat de l'issue (et ses errata datés) qui fait foi, jamais le récit.
+-->
+
+---
+
+<!-- header: Le projet · le résultat -->
+
+<!-- _class: aere -->
+
+## Le résultat : la vie d'un prénom, en une page
+
+<style scoped>
+.resultat { display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 1.1rem; align-items: start; }
+.resultat > div:first-child { display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.64em; }
+.resultat > div:first-child p { margin: 0; }
+.resultat img { width: 100%; border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.resultat ul { margin: 0; padding-left: 1.1em; }
+</style>
+
+<div class="resultat">
+<div>
+<img src="assets/illustrations/s6-ouvert.jpg" alt="Illustration : l'almanach grand ouvert, ses sept sceaux brisés éparpillés sur la table. Sur ses pages de parchemin, dessinés à l'encre : une courbe qui monte jusqu'à un sommet puis redescend, la carte d'un pays découpé en provinces teintées de bleu et un podium à trois marches.">
+
+On tape un prénom, l'Almanach raconte sa vie :
+
+- combien de naissances, et quand (**P1**)
+- sa **courbe** en part des naissances (**P3**)
+- son **zénith** et son déclin, ou sa montée (**P4**)
+
+</div>
+<div>
+<img src="assets/captures/s6-fiche-arya.jpg" alt="Capture de la fiche d'ARYA (filles) dans l'Almanach de référence : badge « Astre montant », 5 670 naissances de 1997 à 2025, zénith en 2025 à 2,50 ‰ (part lissée), montée en 8 ans, pas encore de demi-vie (censure à droite). La courbe en part des naissances du même sexe, brute et lissée, reste à zéro jusqu'en 2010 puis monte en flèche jusqu'à 2025, avec la ligne de mi-hauteur.">
+<p class="legende">Capture de l'Almanach de référence, sur les vraies données. Le vôtre peut être plus sobre : il doit être juste, cohérent et expliqué.</p>
+</div>
+</div>
+
+<!--
+(1 min)
+
+Montrer que la fiche répond déjà à la dispute du Banquet : ARYA n'est pas « une mode qui passe », c'est un astre montant, qui n'a pas encore atteint son zénith en 2025.
+
+Préciser que ces captures viennent de la solution de référence : elles donnent une idée du résultat, pas un modèle graphique à copier. Le tableau de bord n'a pas d'exigence graphique forte ; ce qui compte, c'est la justesse des calculs, les unités affichées et la cohérence entre les vues.
+-->
+
+---
+
+<!-- header: Le projet · le résultat -->
+
+<!-- _class: aere -->
+
+## Et aussi : le podium, la carte et le Grimoire
+
+<style scoped>
+.vues { display: grid; grid-template-columns: 0.78fr 1.22fr; gap: 1rem; align-items: start; }
+.vues .pile { display: flex; flex-direction: column; gap: 0.6rem; }
+.vues figure { margin: 0; }
+.vues img { width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.vues figcaption { font-size: 0.56em; margin-top: 0.3rem; line-height: 1.3; }
+</style>
+
+<div class="vues">
+<figure>
+<img src="assets/captures/s6-carte-arya.jpg" alt="Capture de la carte d'ARYA (filles) de 2015 à 2025 : les départements sont coloriés selon l'indice géographique, du bleu (moins qu'en moyenne) au rouge (plus qu'en moyenne), avec les départements d'outre-mer en vignettes et un zoom sur Paris et la petite couronne.">
+<figcaption><b>P5 · Carte</b> : où un prénom est plus ou moins donné qu'ailleurs, département par département.</figcaption>
+</figure>
+<div class="pile">
+<figure>
+<img src="assets/captures/s6-podium.jpg" alt="Capture de la vue Podium de 1900 à 2025, tous sexes : le top 10 rassemble 10,5 % des 87 686 660 naissances recensées ; MARIE (2 230 220), JEAN, PIERRE, MICHEL, ANDRE, JEANNE, LOUIS, PHILIPPE, RENE et ALAIN.">
+<figcaption><b>P2 · Podium</b> : les prénoms les plus donnés d'une période, et la place d'un prénom dans son année.</figcaption>
+</figure>
+<figure>
+<img src="assets/captures/s6-grimoire.jpg" alt="Capture du Grimoire : « Échos de ARYA (F) : influence potentielle », Game of Thrones arrivé en France en 2011, part moyenne 0,01 ‰ les 5 ans avant et 0,19 ‰ les 3 ans après.">
+<figcaption><b>P6 · Grimoire</b> : les échos d'un prénom (avant, après) et le catalogue des influences, qu'on peut modifier.</figcaption>
+</figure>
+<div class="box" style="margin: 0; font-size: 0.6em;">
+🔗 Toutes les vues parlent du <b>même prénom</b> : on passe de la fiche à la carte et aux échos sans le retaper. C'est la <b>cohérence</b> qui fait l'aboutissement, et elle compte dans la note.
+</div>
+</div>
+</div>
+
+<!--
+(1 min)
+
+Parcourir les trois vues, toujours avec ARYA quand c'est possible :
+- le podium répond à « qu'est-ce qui était à la mode à telle époque ? » et situe un prénom dans son année (rien n'est conservé de ce qu'on tape) ;
+- la carte (P5, facultative en binôme) montre un indice géographique, pas un nombre de naissances ;
+- le Grimoire relie ARYA à Game of Thrones : 0,01 ‰ avant, 0,19 ‰ après. Toujours dire « influence potentielle » : la série n'est pas une cause prouvée.
+-->
+
+---
+
+<!-- header: Le projet · le résultat -->
+
+<!-- _class: aere -->
+
+## L'Oracle consulte l'Almanach à votre place
+
+<style scoped>
+.oracle { display: grid; grid-template-columns: 0.6fr 1.4fr; gap: 1.1rem; align-items: start; }
+.oracle > img { width: 100%; border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.conv { font-size: 0.62em; display: flex; flex-direction: column; gap: 0.5rem; }
+.conv p { margin: 0; }
+.conv .outils code { white-space: nowrap; }
+</style>
+
+<div class="oracle">
+<img src="assets/illustrations/s6-oracle.jpg" alt="Illustration : dans une petite salle d'archives, une sphère de cristal bleu lumineuse repose sur un piédestal de pierre ; des fils de lumière en partent vers un almanach ouvert couvert de courbes et vers les rayonnages de registres. Un jeune clerc en robe simple, debout à côté, lui pose une question.">
+<div class="conv">
+
+<div class="carte violet">
+<b class="t">🧑 La question, posée à un agent IA dans le codespace</b>
+
+« Mon oncle dit que le prénom Arya, pour une fille, c'est une mode passagère qui va retomber. Qu'en disent les Actes de l'Almanach ? »
+
+</div>
+
+<p class="outils">🔧 L'agent choisit seul deux outils de l'Oracle : <code>cycle_prenom</code> (P4), puis <code>verdicts_prenoms</code> (quête secondaire S-PARENT).</p>
+
+<div class="carte vert">
+<b class="t">🔮 La réponse</b>
+
+« D'après les Actes de l'Almanach (fichier INSEE 1900-2025), Arya chez les filles n'a pas encore atteint son sommet : son point le plus haut est en 2025, la dernière année connue. […] Sa montée s'étale sur environ 8 ans et l'Almanach ne la classe pas comme une « mode éclair ». Comme le prénom monte encore, les données ne permettent pas de mesurer la vitesse à laquelle il retombera : votre oncle n'a donc ni tort ni raison pour l'instant. »
+
+</div>
+
+<p class="legende">Conversation réelle : Claude Code relié à l'Oracle de la solution de référence, le 10/12/2026. Copilot et Codex se branchent de la même façon (guide <code>mcp-et-agent.md</code>).</p>
+
+</div>
+</div>
+
+<!--
+(1 min)
+
+C'est le sceau P7 et la Veillée V4 : vos outils MCP rendent le même JSON que vos routes, et un agent IA s'en sert pour répondre à une question en français. Les trois conversations de ORACLE.md seront de cette forme.
+
+Faire remarquer la prudence de la réponse : l'agent ne dit que ce que les outils lui ont rendu. Si vos outils sont faux, la réponse sera fausse avec la même assurance : d'où les tests de parité entre route et outil.
 -->
 
 ---
@@ -83,7 +328,7 @@ On tape un prénom dans l'**Almanach** et on découvre sa vie :
 <!--
 (1 min 15)
 
-Raconter en 30 s le point de départ : les Actes de l'INSEE de 1900 à 2025, le récit de la Greffe-Haute (issue 00 « Le Banquet ») qui pose des idées reçues sur les prénoms (mode, fléau, signe des temps, légende d'Adolphe…) que les chiffres seuls permettent de trancher.
+Le récit vient d'être posé (diapos 2 et 3) : ici, ce qu'il y a de réel derrière les Actes, le fichier INSEE de 1900 à 2025, et ce que l'application en fait. Les idées reçues du Banquet (mode, fléau, signe des temps, légende d'Adolphe…) ne se tranchent qu'avec ces chiffres.
 
 Insister sur la règle d'éthique et de vie privée : aucun prénom réel de membre ou de proche dans les tests ou captures, aucun stockage/journal des prénoms consultés (le journal des requêtes Javalin est coupé dans le gabarit), et corrélation ≠ causalité.
 -->
@@ -708,6 +953,8 @@ Laisser place aux questions sur la constitution des équipes, le fonctionnement 
 **Ce support** : R5.Real.10, IUT d'Aix-Marseille, sous licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr). Schémas (`assets/schemas/s6-*.svg`) conçus pour ce cours ; pile technique : Java 25, MongoDB 9.0.4, pilote Java `mongodb-driver-sync` 5.14.0, Javalin 7.2.4, SDK MCP 2.1.0.
 
 **Données du projet** : fichier des prénoms de l'INSEE, édition 2025 (Licence Ouverte) ; extraits Wikidata (CC0) ; fonds de carte IGN.
+
+**Illustrations** (`assets/illustrations/s6-*.jpg`) : générées par IA avec Magnific pour ce cours, d'après le récit de l'issue 00 du projet. **Captures** (`assets/captures/s6-*.jpg`) : l'Almanach de la solution de référence du projet, sur les données ci-dessus.
 
 **Pour aller plus loin** : [pilote Java, agrégation](https://www.mongodb.com/docs/drivers/java/sync/current/aggregation/) · [`$merge`](https://www.mongodb.com/docs/manual/reference/operator/aggregation/merge/) · [codes de statut HTTP (MDN)](https://developer.mozilla.org/fr/docs/Web/HTTP/Status) · [Model Context Protocol](https://modelcontextprotocol.io/) · [JUnit 5](https://docs.junit.org/current/user-guide/)
 

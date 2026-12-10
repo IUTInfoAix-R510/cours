@@ -76,7 +76,9 @@ cours/
 │   └── r510.css                           # thème Marp commun (« theme: r510 »)
 ├── assets/
 │   ├── logo.png, logo-amu.png             # logo d'Aix-Marseille Université
-│   └── schemas/                           # schémas SVG faits pour le cours (préfixe sN- par séance)
+│   ├── schemas/                           # schémas SVG faits pour le cours (préfixe sN- par séance)
+│   ├── illustrations/                     # illustrations générées par IA (Magnific), préfixe sN-
+│   └── captures/                          # captures d'écran (Almanach de référence en S6), préfixe sN-
 ├── .vscode/settings.json                  # déclare le thème pour l'aperçu Marp de VS Code
 ├── scripts/
 │   ├── build-all.sh                       # build local complet (miroir du workflow)

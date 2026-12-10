@@ -7,6 +7,8 @@
 | Supports des points cours : `s*.md`, leurs versions HTML et PDF, schémas de `assets/` créés pour ces supports | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr) |
 | Éléments repris de MongoDB for Academia : `assets/mongodb-academia/` | [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.fr), leur licence d'origine |
 | Chaîne de publication : `scripts/`, `.github/`, `package.json`, `marp.config.js` | [GPL-3.0](LICENSE) |
+| Illustrations de l'univers du projet : `assets/illustrations/` | générées par IA avec Magnific pour ce cours (S6), diffusées avec les supports sous [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr) |
+| Captures de l'Almanach de référence : `assets/captures/` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr) ; données affichées : fichier des prénoms de l'INSEE (Licence Ouverte), fonds de carte IGN |
 | Logo d'Aix-Marseille Université : `assets/logo.png`, `assets/logo-amu.png` | aucune de ces licences : propriété de l'université |
 
 Pour réutiliser les supports : citer « R5.Real.10, IUT d'Aix-Marseille, https://github.com/IUTInfoAix-R510/cours » avec le lien vers la licence et l'indication des modifications, ne pas en faire un usage commercial, et diffuser les adaptations sous la même licence.
