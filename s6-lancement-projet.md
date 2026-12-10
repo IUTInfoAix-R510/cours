@@ -950,7 +950,9 @@ Les 13 guides remplacent les annexes de cours. Insister sur le premier en vert :
 
 <style scoped>
 .fin { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 1.2rem; align-items: center; }
-.fin > img { width: 100%; height: auto; max-height: 330px; object-fit: contain; }
+.fin figure { margin: 0; text-align: center; }
+.fin figure img { width: 100%; height: auto; max-height: 300px; object-fit: contain; }
+.fin figcaption { font-size: 0.62em; font-style: italic; color: var(--gris, #5b6573); margin-top: 0.2em; }
 </style>
 
 <div class="fin">
@@ -968,7 +970,10 @@ sebastien.nedjar@univ-amu.fr · leila.SAKLI@univ-amu.fr
 
 </div>
 </div>
-<img src="assets/illustrations/s6-depart.jpg" alt="Illustration : trois jeunes clercs poussent la porte des Archives de la Greffe-Haute ; l'un tient une lanterne, un autre un rouleau, et le premier se retourne en tendant la main pour inviter à les suivre.">
+<figure>
+<img src="assets/illustrations/s6-suite.jpg" alt="Illustration : le soir, trois jeunes clercs penchés sur l'Almanach, un grand livre fermé par sept sceaux de cire rouge ; les trois premiers sont brisés, et l'un des clercs pose le doigt sur le quatrième.">
+<figcaption>En S7 : trois sceaux déjà brisés ?</figcaption>
+</figure>
 </div>
 
 <div class="bandeau" style="margin-top: 1.6rem; text-align: left; font-size: 0.88em;">
