@@ -295,10 +295,13 @@ Faire remarquer la prudence de la réponse : l'agent ne dit que ce que les outil
 ## Le sujet : l'Almanach des prénoms (1900–2025)
 
 <style scoped>
-.g2 code { white-space: nowrap; }
+.sujet { display: grid; grid-template-columns: 0.5fr 1fr 1fr; gap: 0.9rem; align-items: stretch; font-size: 0.68em; }
+.sujet code { white-space: nowrap; }
+.sujet > img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
 </style>
 
-<div class="g2" style="font-size: 0.74em; align-items: stretch;">
+<div class="sujet">
+<img src="assets/illustrations/s6-archives.jpg" alt="Illustration : Ermengarde, greffière en chef, une lanterne à la main, descend l'escalier de pierre des Archives de la Greffe-Haute : de hautes voûtes, des rayonnages sans fin chargés de registres reliés, et sur un pupitre un grand registre ouvert couvert de colonnes.">
 <div class="carte">
 <b class="t">📊 Les données (Actes)</b>
 
