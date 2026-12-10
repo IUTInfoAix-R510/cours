@@ -923,6 +923,14 @@ Les 13 guides remplacent les annexes de cours. Insister sur le premier en vert :
 <!-- header: "" -->
 <!-- _class: lead -->
 
+<style scoped>
+.fin { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 1.2rem; align-items: center; }
+.fin > img { width: 100%; height: auto; max-height: 330px; object-fit: contain; }
+</style>
+
+<div class="fin">
+<div>
+
 # Des questions ?
 
 **Sébastien Nedjar** (GA1) · **Leïla Sakli Miled** (GA2)
@@ -933,6 +941,9 @@ IUT d'Aix-Marseille, département Informatique
 [iutinfoaix-r510.github.io/projet](https://iutinfoaix-r510.github.io/projet/)
 sebastien.nedjar@univ-amu.fr · leila.SAKLI@univ-amu.fr
 
+</div>
+</div>
+<img src="assets/illustrations/s6-depart.jpg" alt="Illustration : trois jeunes clercs poussent la porte des Archives de la Greffe-Haute ; l'un tient une lanterne, un autre un rouleau, et le premier se retourne en tendant la main pour inviter à les suivre.">
 </div>
 
 <div class="bandeau" style="margin-top: 1.6rem; text-align: left; font-size: 0.88em;">
