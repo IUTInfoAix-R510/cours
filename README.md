@@ -6,7 +6,8 @@
 * **Équipe pédagogique :**
   * [Sébastien Nedjar](mailto:sebastien.nedjar@univ-amu.fr), responsable de la ressource, groupe GA1
   * [Leïla Sakli Miled](mailto:leila.SAKLI@univ-amu.fr), groupe GA2
-* **Syllabus :** [IUTInfoAix-R510/syllabus](https://github.com/IUTInfoAix-R510/syllabus) : calendrier, évaluation, environnement de travail
+* **Page d'accueil du module :** [iutinfoaix-r510.github.io](https://iutinfoaix-r510.github.io/) : tous les liens sur une seule page
+* **Syllabus :** [syllabus R5.Real.10](https://iutinfoaix-r510.github.io/syllabus/) : calendrier, évaluation, environnement de travail
 * **Besoin d'aide ?**
   * Consultez ou créez une [issue](https://github.com/IUTInfoAix-R510/syllabus/issues) sur le dépôt du syllabus.
   * Pour une question d'ordre privé, écrivez à l'enseignant de votre groupe.
@@ -36,7 +37,7 @@ Les jours et horaires de chaque groupe sont dans ADE.
 - [TP2 : MongoDB, requêtes avancées, agrégation, index, géospatial, pilote Java](https://iutinfoaix-r510.github.io/tp2/) (S3)
 - [TP3 : MongoDB, modéliser à partir des requêtes, patterns de conception, séries temporelles, pilote Java](https://iutinfoaix-r510.github.io/tp3/) (S4)
 - [TP4 : Neo4j, du relationnel au graphe, Cypher, chemins, recommandation](https://iutinfoaix-r510.github.io/tp4/) (S5)
-- Projet : à venir. Le lien sera ajouté ici et dans le [syllabus](https://github.com/IUTInfoAix-R510/syllabus).
+- [Projet : application en équipe, Java, Javalin, MongoDB, outils MCP ; bonus Neo4j](https://iutinfoaix-r510.github.io/projet/) (S6-S8)
 
 ### Environnement
 
@@ -213,7 +214,7 @@ Autres références :
 
 - [Manuel MongoDB](https://www.mongodb.com/docs/manual/), la référence complète ;
 - [MongoDB University](https://learn.mongodb.com/), cours gratuits en anglais ;
-- les autres ressources du [syllabus](https://github.com/IUTInfoAix-R510/syllabus).
+- les autres ressources du [syllabus](https://iutinfoaix-r510.github.io/syllabus/).
 
 ## Licences
 

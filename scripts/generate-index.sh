@@ -111,8 +111,8 @@ ${ROWS}
   </table>
   </div>
 
-  <p>Énoncés en ligne : <a href="https://iutinfoaix-r510.github.io/tp1/">TP1</a>, <a href="https://iutinfoaix-r510.github.io/tp2/">TP2</a>, <a href="https://iutinfoaix-r510.github.io/tp3/">TP3</a>, <a href="https://iutinfoaix-r510.github.io/tp4/">TP4</a>.
-     Calendrier, évaluation et environnement de travail : <a href="https://github.com/IUTInfoAix-R510/syllabus">syllabus</a>.</p>
+  <p>Énoncés en ligne : <a href="https://iutinfoaix-r510.github.io/tp1/">TP1</a>, <a href="https://iutinfoaix-r510.github.io/tp2/">TP2</a>, <a href="https://iutinfoaix-r510.github.io/tp3/">TP3</a>, <a href="https://iutinfoaix-r510.github.io/tp4/">TP4</a>, <a href="https://iutinfoaix-r510.github.io/projet/">projet</a>.
+     Calendrier, évaluation et environnement de travail : <a href="https://iutinfoaix-r510.github.io/syllabus/">syllabus</a>. Tous les liens du module : <a href="https://iutinfoaix-r510.github.io/">page d'accueil</a>.</p>
 
   <footer>
     <p>Supports générés depuis les sources Markdown avec <a href="https://marp.app/">Marp</a>.
