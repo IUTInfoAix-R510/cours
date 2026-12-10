@@ -20,7 +20,12 @@ section {
 }
 h1 { font-size: 1.9em; }
 p.clin { font-size: 0.66em; color: var(--orange-fonce); margin-top: 0.4em; }
+.couv { display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 1.4rem; align-items: center; margin-top: -2.2em; }
+.couv > img { width: 100%; height: auto; max-height: 420px; object-fit: contain; }
 </style>
+
+<div class="couv">
+<div>
 
 # Lancer le projet
 
@@ -31,6 +36,10 @@ Séance 6 · le projet · semaine du 7 décembre 2026
 <p class="question">Comment passer des fichiers INSEE bruts à l'Almanach : une application web et un serveur MCP fiables, testés et expliqués ?</p>
 
 <p class="clin">« La Greffe ne juge pas un prénom : elle l'enregistre. »</p>
+
+</div>
+<img src="assets/illustrations/s6-couverture.jpg" alt="Illustration : à l'aube, trois jeunes clercs descendent les marches de la tour de la Greffe-Haute vers la ville ; l'un tient une lanterne, un autre un rouleau, le troisième un registre, et un long parchemin vierge se déroule devant eux.">
+</div>
 
 <!--
 (30 s)
@@ -587,9 +596,25 @@ Points de vigilance à bien marteler :
 <!-- _class: lead -->
 <!-- _header: "" -->
 
+<style scoped>
+.titre-img { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.6rem; align-items: center; }
+.titre-img ol { font-size: 0.95em; margin-top: 0.6em; }
+.titre-img > img { width: 100%; height: auto; max-height: 420px; object-fit: contain; }
+</style>
+
+<div class="titre-img">
+<div>
+
 # 4 réflexes techniques pour bien coder
 
-Architecture · Contrats D17 · Pilote MongoDB · Tests d'acceptation
+1. Architecture
+2. Contrats D17
+3. Pilote MongoDB
+4. Tests d'acceptation
+
+</div>
+<img src="assets/illustrations/s6-reflexes.jpg" alt="Illustration : l'établi d'un clerc, éclairé à la bougie, où sont rangés côte à côte quatre instruments : un compas sur un plan de façade, une balance, un trousseau de clés scellé et une loupe posée sur une liste de cases cochées.">
+</div>
 
 <!--
 (10 s)
