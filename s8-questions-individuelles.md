@@ -19,7 +19,12 @@ section {
   background-size: 340px;
 }
 h1 { font-size: 1.9em; }
+.couv { display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 1.4rem; align-items: center; margin-top: -2.2em; }
+.couv > img { width: 100%; height: auto; max-height: 420px; object-fit: contain; }
 </style>
+
+<div class="couv">
+<div>
 
 # Questions individuelles
 
@@ -28,6 +33,10 @@ h1 { font-size: 1.9em; }
 Séance 8 · le projet · semaine du 14 décembre 2026
 
 <p class="question">Ce que vous avez écrit ou relu, sauriez-vous l'expliquer et le modifier seul ?</p>
+
+</div>
+<img src="assets/illustrations/s8-couverture.jpg" alt="Illustration : seul devant un pupitre, un jeune clerc explique une page de l'Almanach ouvert, dont les sept sceaux de cire gisent brisés ; assise en face, la greffière en chef l'écoute, une plume à la main, près d'un petit sablier.">
+</div>
 
 <!--
 (15 s)
@@ -95,6 +104,8 @@ Annoncer ici l'ordre de passage du groupe.
 **Ce support** : R5.Real.10, IUT d'Aix-Marseille, sous licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr).
 
 **Le projet** : issue 00 (« Comment le projet est noté ») et guide `docs/guides/questions-individuelles.md` du dépôt de chaque équipe.
+
+**Illustration** (`assets/illustrations/s8-couverture.jpg`) : générée par IA avec Magnific pour ce cours, d'après le récit de l'issue 00 du projet.
 
 </div>
 
