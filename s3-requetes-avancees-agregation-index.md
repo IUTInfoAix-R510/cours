@@ -21,13 +21,20 @@ section {
 h1 { font-size: 1.9em; }
 </style>
 
+<div class="couv">
+<div>
+
 # Requêtes avancées, agrégation, index
 
 **R5.Real.10 - Nouveaux paradigmes de base de données**
 
 Séance 3 · TP2 · semaine du 30 novembre 2026
 
-<p class="question">Le tableau de bord d'une cinémathèque : quelles questions lui poser, comment y répondre vite, comment le servir ?</p>
+<p class="question">Le tableau de bord d'une cinémathèque : quelles questions lui poser, comment y répondre vite, comment le servir ?</p>
+
+</div>
+<img src="assets/illustrations/s3-couverture.jpg" alt="Illustration : devant un grand tableau mural couvert de petits tableaux épinglés, un jeune clerc tend une réponse roulée à la greffière en chef, pendant qu'un autre, sur une échelle, épingle un nouveau tableau.">
+</div>
 
 <!--
 (20 s)
@@ -105,13 +112,15 @@ Les objectifs 1 à 4 reprennent les « Objectif » des parties de l'énoncé, re
 
 # ⚙️ Premiers pipelines d'agrégation
 
+<div class="vignette"><img src="assets/illustrations/s2-pipelines.jpg" alt="Illustration : sur une longue table, des feuillets passent d'un clerc à l'autre : le premier les tamise, le deuxième les range en piles, le troisième compte au boulier et écrit le résultat."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Comment calculer une **moyenne** sur des mesures rangées dans un tableau ?
+Comment calculer une **moyenne** sur des mesures rangées dans un tableau ?
 
 
 <div class="box" style="font-size: 0.85em;">
@@ -1107,13 +1116,15 @@ Transition vers la séance 3 : les nouvelles étapes ($expr dans un filtre, $add
 
 # 📊 Le tableau de bord d'une cinémathèque
 
+<div class="vignette"><img src="assets/illustrations/s3-cinematheque.jpg" alt="Illustration : dans une salle voûtée, des clercs préparent une séance de lanterne magique : l'image d'un château est projetée sur un drap, des plaques de verre peintes attendent dans une boîte."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Quelles **questions** lui poser, comment y répondre **vite**, comment le **servir** ?
+Quelles **questions** lui poser, comment y répondre **vite**, comment le **servir** ?
 
 
 <div class="box" style="font-size: 0.85em;">
@@ -1254,13 +1265,15 @@ Les questions suivent les parties de l'énoncé (1 et 2 : partie 1 ; 3 à 7 : pa
 
 # Partie 1 - 🔎 Requêtes avancées
 
+<div class="vignette"><img src="assets/illustrations/s3-p1.jpg" alt="Illustration : un jeune clerc pèse deux tablettes sur une petite balance et examine à la loupe une fiche tachée d'encre."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Quels films la presse a-t-elle préférés au public ? Quelles fiches sont mal saisies ?
+Quels films la presse a-t-elle préférés au public ? Quelles fiches sont mal saisies ?
 
 
 <div class="box" style="font-size: 0.85em;">
@@ -1528,13 +1541,15 @@ C'est l'exercice 3 : une consigne qui dit « enregistré à null (le champ exist
 
 # Partie 2 - 🧮 Calculer
 
+<div class="vignette"><img src="assets/illustrations/s3-p2.jpg" alt="Illustration : un jeune clerc fait glisser un cadre de bois, large de trois registres, le long d'une étagère de registres identiques ; un boulier attend sur la table."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Pour chaque film : combien de notes, quel rang dans son année ? Et la tendance, mois après mois ?
+Pour chaque film : combien de notes, quel rang dans son année ? Et la tendance, mois après mois ?
 
 <div class="box" style="font-size: 0.85em;">
 
@@ -1978,13 +1993,15 @@ L'exercice 6 a besoin de $dateTrunc et d'une fenêtre, sur une autre question : 
 
 # Partie 3 - 🔗 Joindre, classer, résumer
 
+<div class="vignette"><img src="assets/illustrations/s3-p3.jpg" alt="Illustration : deux tours d'archives reliées par une passerelle couverte, qu'un clerc traverse un dossier à la main ; au premier plan, trois paniers rangent les rouleaux par longueur."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-De quel pays sont les réalisateurs ? Combien de films courts, moyens, longs ? Et tout le tableau de bord en une requête ?
+De quel pays sont les réalisateurs ? Combien de films courts, moyens, longs ? Et tout le tableau de bord en une requête ?
 
 
 <div class="box" style="font-size: 0.85em;">
@@ -2208,13 +2225,15 @@ Lien avec l'exercice 9, le tableau de bord de Brooklyn : un filtre commun avant 
 
 # Partie 4 - ⚡ Index
 
+<div class="vignette"><img src="assets/illustrations/s3-p4.jpg" alt="Illustration : guidé par un petit tiroir de fiches, un jeune clerc va droit au bon rayon, pendant qu'au fond un autre clerc, épuisé, lit des piles de livres une à une."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Le tableau de bord rame : comment savoir ce qu'une requête **lit**, et lui éviter de tout lire ?
+Le tableau de bord rame : comment savoir ce qu'une requête **lit**, et lui éviter de tout lire ?
 
 
 <div class="box" style="font-size: 0.85em;">
@@ -2745,13 +2764,15 @@ Les quiz de fin de partie restent dans l'énoncé (« Fais-moi un quiz sur… »
 
 # Reprise : partie 5 - 🗺️ Géospatial
 
+<div class="vignette"><img src="assets/illustrations/s3-p5.jpg" alt="Illustration : penché sur un grand plan de la ville, un jeune clerc plante des épingles de laiton et tend un fil rouge autour d'un quartier, une boussole à côté."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Une question de plus au tableau de bord : **où** ?
+Une question de plus au tableau de bord : **où** ?
 
 
 <div class="box" style="font-size: 0.85em;">
@@ -2911,13 +2932,15 @@ $geoWithin et $geoIntersects fonctionnent sans index ; un index 2dsphere les acc
 
 # Partie 6 - ☕ Du shell au code
 
+<div class="vignette"><img src="assets/illustrations/s3-p6.jpg" alt="Illustration : à un guichet de bois, un jeune clerc reçoit une demande glissée par une main et rend une réponse scellée ; une tasse de café fume sur le comptoir."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Comment **servir** le tableau de bord : une URL, une requête Java, une réponse JSON ?
+Comment **servir** le tableau de bord : une URL, une requête Java, une réponse JSON ?
 
 
 <div class="box" style="font-size: 0.85em;">
@@ -3216,6 +3239,8 @@ Questions sur le cours : en séance, ou par courriel à l'enseignant de son grou
 <div class="petit">
 
 **Ce support** : R5.Real.10, IUT d'Aix-Marseille, sous licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr). Exemples (films, lieux d'Aix-en-Provence) écrits pour ce cours ; tous exécutés sur MongoDB 9.0.4, le code Java avec le pilote 5.14.0 et Javalin 7.2.4.
+
+**Illustrations** (`assets/illustrations/s3-*.jpg` et `s2-pipelines.jpg`) : générées par IA avec Magnific pour ce cours, dans l'univers de la Greffe-Haute du projet.
 
 **Données du TP** : `sample_restaurants` de MongoDB, issu de *DOHMH New York City Restaurant Inspection Results* (NYC Open Data) ; quartiers *Pediacities NYC Neighborhoods* sous licence [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/) ; populations et superficies du US Census Bureau (recensement de 2020). Détail : `data/PROVENANCE.md` du TP2.
 

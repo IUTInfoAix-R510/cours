@@ -54,6 +54,24 @@ section.lead {
   place-content: safe center center !important;
 }
 
+/* Vignette d'un intercalaire : <div class="vignette"><img src="…" alt="…"></div> juste après le titre.
+ * Hors du flux, en haut à droite ; le titre, la question et l'encadré lui laissent la place,
+ * les cartes « Déjà vu » et « Nouveau » gardent toute la largeur. */
+section > .vignette {
+  position: absolute;
+  top: 28px;
+  right: 52px;
+  width: 232px;
+}
+section > .vignette img { display: block; width: 100%; height: auto; }
+section:has(> .vignette) > h1,
+section:has(> .vignette) > p,
+section:has(> .vignette) > .box { margin-right: 252px; }
+
+/* Couverture illustrée : <div class="couv"><div>titre…</div><img …></div> */
+section .couv { display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 1.4rem; align-items: center; margin-top: -2.2em; }
+section .couv > img { width: 100%; height: auto; max-height: 420px; object-fit: contain; }
+
 /* Diapo « aérée » : <!-- _class: aere -->. Quand le contenu laisse du bas libre,
  * l'espace est réparti : un écart régulier entre les blocs, et le bloc sous le titre
  * centré dans la hauteur restante (le titre reste en haut). */

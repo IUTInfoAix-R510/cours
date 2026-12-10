@@ -21,11 +21,18 @@ section {
 h1 { font-size: 1.9em; }
 </style>
 
+<div class="couv">
+<div>
+
 # Documents imbriqués, tableaux et premiers pipelines
 
 **R5.Real.10 - Nouveaux paradigmes de base de données**
 
 Séance 2 · TP1, parties 5 à 7 · semaine du 23 novembre 2026
+
+</div>
+<img src="assets/illustrations/s2-couverture.jpg" alt="Illustration : des jeunes clercs ouvrent un grand coffre où des boîtes s'emboîtent les unes dans les autres ; l'une contient une rangée de petits rouleaux.">
+</div>
 
 <!--
 (Hors minutage : plan des temps du point cours.)
@@ -276,13 +283,15 @@ Les démos portent sur les films, pas sur la médiathèque : la colonne « Dans 
 
 # Partie 5 - 🔎 Interroger des documents imbriqués et des tableaux
 
+<div class="vignette"><img src="assets/illustrations/s2-p5.jpg" alt="Illustration : à la lueur d'une lanterne, un jeune clerc attrape avec une longue pince un feuillet rangé au fond d'un tiroir, lui-même rangé dans un autre tiroir."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Comment atteindre un champ rangé **dans** un document imbriqué ou **dans** un tableau ?
+Comment atteindre un champ rangé **dans** un document imbriqué ou **dans** un tableau ?
 
 
 <div class="box" style="font-size: 0.85em;">
@@ -693,13 +702,15 @@ Renvoi : ex. 43.
 
 # Partie 6 - 🔧 Modifier des documents imbriqués et des tableaux
 
+<div class="vignette"><img src="assets/illustrations/s2-p6.jpg" alt="Illustration : une plume dans chaque main, un jeune clerc court d'un registre à l'autre pour écrire la même correction dans les deux."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Comment changer **un** champ, **un** élément précis, et que coûte une donnée écrite deux fois ?
+Comment changer **un** champ, **un** élément précis, et que coûte une donnée écrite deux fois ?
 
 
 <div class="box" style="font-size: 0.85em;">
@@ -1089,9 +1100,17 @@ Les assistants du codespace sont configurés en tuteurs : ils expliquent une not
 <!-- _class: lead -->
 <!-- _header: "" -->
 
+<div class="couv" style="margin-top: 0;">
+<div>
+
 # Reprise : partie 7 - ⚙️ Premiers pipelines d'agrégation
 
-Comment calculer une **moyenne** sur des mesures rangées dans un tableau ?
+
+Comment calculer une **moyenne** sur des mesures rangées dans un tableau ?
+
+</div>
+<img src="assets/illustrations/s2-pipelines.jpg" alt="Illustration : sur une longue table, des feuillets passent d'un clerc à l'autre : le premier les tamise, le deuxième les range en piles, le troisième compte au boulier et écrit le résultat.">
+</div>
 
 <!--
 (10 s)
@@ -2105,6 +2124,8 @@ Les adresses sont celles du syllabus. Questions sur le cours : en séance, ou pa
 Détail des reprises : `ATTRIBUTION.md` du dépôt [IUTInfoAix-R510/cours](https://github.com/IUTInfoAix-R510/cours).
 
 **Ce support** : R5.Real.10, IUT d'Aix-Marseille, sous licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr). Exemples (films, capteurs) écrits pour ce cours et exécutés sur MongoDB 9.0.4.
+
+**Illustrations** (`assets/illustrations/s2-*.jpg`) : générées par IA avec Magnific pour ce cours, dans l'univers de la Greffe-Haute du projet.
 
 **Pour aller plus loin** : [requêtes sur les documents imbriqués](https://www.mongodb.com/docs/manual/tutorial/query-embedded-documents/) · [sur les tableaux](https://www.mongodb.com/docs/manual/tutorial/query-arrays/) · [opérateur positionnel](https://www.mongodb.com/docs/manual/reference/operator/update/positional/) · [`$[<identifiant>]` et `arrayFilters`](https://www.mongodb.com/docs/manual/reference/operator/update/positional-filtered/) · [pipeline d'agrégation](https://www.mongodb.com/docs/manual/core/aggregation-pipeline/) · [embarquer ou référencer](https://www.mongodb.com/docs/manual/data-modeling/concepts/embedding-vs-references/)
 

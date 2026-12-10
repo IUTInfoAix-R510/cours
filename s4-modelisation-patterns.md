@@ -21,13 +21,20 @@ section {
 h1 { font-size: 1.9em; }
 </style>
 
+<div class="couv">
+<div>
+
 # Modéliser à partir des requêtes
 
 **R5.Real.10 - Nouveaux paradigmes de base de données**
 
 Séance 4 · TP3 · semaine du 30 novembre 2026
 
-<p class="question">Une page lue cent fois plus qu'elle n'est écrite : combien de documents doit-elle lire, et qui paie la différence ?</p>
+<p class="question">Une page lue cent fois plus qu'elle n'est écrite : combien de documents doit-elle lire, et qui paie la différence ?</p>
+
+</div>
+<img src="assets/illustrations/s4-couverture.jpg" alt="Illustration : dans la grande salle, une foule lit un vaste tableau d'affichage, pendant qu'un seul jeune clerc, sur une échelle, écrit l'avis suivant.">
+</div>
 
 <!--
 (20 s)
@@ -158,13 +165,15 @@ Les diapos suivantes s'exécutent dans l'ordre, sur ces données : chaque diapo 
 
 # Partie 1 - 🧭 Partir des requêtes : mesurer
 
+<div class="vignette"><img src="assets/illustrations/s4-p1.jpg" alt="Illustration : un jeune clerc compte, avec un boulier et un sablier, les lourds registres qu'il faut ouvrir pour afficher une seule petite page encadrée sur un pupitre."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Combien de documents une page lit-elle, pour combien d'affichés ?
+Combien de documents une page lit-elle, pour combien d'affichés ?
 
 <div class="box" style="font-size: 0.85em;">
 
@@ -404,13 +413,15 @@ L'exercice 1 : deux $lookup depuis stations, puis $size et $avg sur les tableaux
 
 # Partie 2 - ✂️ Le pattern Subset
 
+<div class="vignette"><img src="assets/illustrations/s4-p2.jpg" alt="Illustration : sur un pupitre, deux lettres seulement sont présentées ; derrière, un coffre déborde de milliers d'autres, et un jeune clerc y prend les deux plus récentes."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-La page montre 2 commentaires sur 10 000 : comment n'en lire que 2 ?
+La page montre 2 commentaires sur 10 000 : comment n'en lire que 2 ?
 
 <div class="box" style="font-size: 0.85em;">
 
@@ -741,13 +752,15 @@ Exercice 3 : les trajets anciens ont été archivés, ils ne sont plus dans traj
 
 # Partie 3 - 🧮 Le pattern Computed
 
+<div class="vignette"><img src="assets/illustrations/s4-p3.jpg" alt="Illustration : pendant qu'un visiteur signe le livre d'or, un jeune clerc fait avancer d'un cran un grand compteur de laiton, au lieu de recompter les signatures des registres empilés derrière."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Un nombre lu 50 000 fois et changé 500 fois : pourquoi le recompter ?
+Un nombre lu 50 000 fois et changé 500 fois : pourquoi le recompter ?
 
 <div class="box" style="font-size: 0.85em;">
 
@@ -1144,13 +1157,15 @@ Les invites de quiz de l'énoncé, à la fin de chaque partie :
 
 # Reprise : partie 4 - 🪣 Le pattern Bucket
 
+<div class="vignette"><img src="assets/illustrations/s4-p4.jpg" alt="Illustration : sur la terrasse de la tour, près d'une girouette et d'un pluviomètre, un jeune clerc glisse ses relevés dans un seau de bois ; les seaux des jours précédents s'alignent le long du parapet."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-1 440 mesures par jour : un document chacune, ou un pour toutes ?
+1 440 mesures par jour : un document chacune, ou un pour toutes ?
 
 <div class="box" style="font-size: 0.85em;">
 
@@ -1466,13 +1481,15 @@ Le bandeau amène la partie 5.
 
 # Partie 5 - ⏱️ Séries temporelles, rétention et validation
 
+<div class="vignette"><img src="assets/illustrations/s4-p5.jpg" alt="Illustration : à la porte des archives, un clerc gardien compare un rouleau à un gabarit de bois et refuse celui qui n'y entre pas ; dans un coin, près d'un grand sablier, de vieux papiers tombent en poussière."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Des mesures sans fin, des données périmées, des formes qui changent : qui s'en occupe, le serveur ou l'application ?
+Des mesures sans fin, des données périmées, des formes qui changent : qui s'en occupe, le serveur ou l'application ?
 
 <div class="box" style="font-size: 0.85em;">
 
@@ -1832,13 +1849,15 @@ Fin du second temps (9 min 50). Reste la décision, relation par relation : elle
 
 # Reprise : partie 6 - 🧩 Synthèse : décider, puis la fiche station
 
+<div class="vignette"><img src="assets/illustrations/s4-p6.jpg" alt="Illustration : la greffière en chef et un jeune clerc assemblent dans un seul grand recueil trois outils posés sur la table : un pupitre à deux lettres, un compteur de laiton et un seau de relevés."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Ni tout embarquer, ni tout référencer : quel rangement pour chaque relation ?
+Ni tout embarquer, ni tout référencer : quel rangement pour chaque relation ?
 
 <div class="box" style="font-size: 0.85em;">
 
@@ -2034,13 +2053,15 @@ Une fiche assemblée à part est un modèle de lecture, séparé du modèle d'é
 
 # Partie 7 - ☕ Du modèle au code
 
+<div class="vignette"><img src="assets/illustrations/s4-p7.jpg" alt="Illustration : une lanterne à la main, un jeune clerc ouvre un tiroir d'archives, le trouve vide et lève la main par prudence avant d'y plonger l'autre."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Comment lire un document, puis son tableau, sans `NullPointerException` ?
+Comment lire un document, puis son tableau, sans `NullPointerException` ?
 
 <div class="box" style="font-size: 0.85em;">
 
@@ -2187,6 +2208,8 @@ Questions sur le cours : en séance, ou par courriel à l'enseignant de son grou
 <div class="petit">
 
 **Ce support** : R5.Real.10, IUT d'Aix-Marseille, sous licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr). Exemples (podcasts) écrits pour ce cours ; tous exécutés sur MongoDB 9.0.4.
+
+**Illustrations** (`assets/illustrations/s4-*.jpg`) : générées par IA avec Magnific pour ce cours, dans l'univers de la Greffe-Haute du projet.
 
 **Données du TP** : le réseau de vélos de Valcerise, ville et données inventées pour ce cours (`data/PROVENANCE.md` du TP3).
 

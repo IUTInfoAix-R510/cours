@@ -20,13 +20,20 @@ section {
 h1 { font-size: 1.9em; }
 </style>
 
+<div class="couv">
+<div>
+
 # La ressource, MongoDB et le CRUD
 
 **R5.Real.10 - Nouveaux paradigmes de base de données**
 
 Séance 1 · TP1, parties 1 à 4 · semaine du 23 novembre 2026
 
-<p class="question">Un film que le relationnel éclate en trois tables : comment le ranger entier, puis le manipuler ?</p>
+<p class="question">Un film que le relationnel éclate en trois tables : comment le ranger entier, puis le manipuler ?</p>
+
+</div>
+<img src="assets/illustrations/s1-couverture.jpg" alt="Illustration : un jeune clerc de la Greffe rassemble trois piles de feuillets, jusque-là rangées dans trois casiers séparés, dans un seul portefeuille de cuir, sous le regard de la greffière en chef.">
+</div>
 
 <!--
 (20 s)
@@ -177,13 +184,15 @@ Les films reviennent en S2, enrichis (réalisation imbriquée, séances), puis e
 
 # 🍃 Du relationnel au document
 
+<div class="vignette"><img src="assets/illustrations/s1-document.jpg" alt="Illustration : la greffière en chef montre à un jeune clerc deux façons de tenir un registre : à gauche, un meuble à tiroirs reliés par des ficelles ; à droite, un seul dossier relié, complet, posé sur un pupitre."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Un film en trois tables : comment le ranger entier ?
+Un film en trois tables : comment le ranger entier ?
 
 
 <div class="box" style="font-size: 0.85em;">
@@ -396,13 +405,15 @@ mongosh 2.14.1 est aussi disponible dans le terminal : mongosh tp1. r510-recharg
 
 # Partie 1 - 📝 Premiers documents
 
+<div class="vignette"><img src="assets/illustrations/s1-p1.jpg" alt="Illustration : un jeune clerc pose le premier dossier sur une étagère neuve encore vide et y fixe un petit sceau de cire rouge."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Comment ranger les films dans une collection ?
+Comment ranger les films dans une collection ?
 
 
 <div class="box" style="font-size: 0.85em;">
@@ -601,13 +612,15 @@ Renvoi : exercices 1 et 2 (les conseils de l'énoncé redisent ces deux pièges)
 
 # Partie 2 - 🔎 Lire des documents
 
+<div class="vignette"><img src="assets/illustrations/s1-p2.jpg" alt="Illustration : un jeune clerc fait passer des fiches à travers trois tamis de laiton de plus en plus fins ; seules quelques fiches arrivent dans le dernier plateau."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Quel film projeter au ciné-club ? La question s'affine, un opérateur à la fois.
+Quel film projeter au ciné-club ? La question s'affine, un opérateur à la fois.
 
 
 <div class="box" style="font-size: 0.85em;">
@@ -1004,13 +1017,15 @@ Renvoi : exercice 17.
 
 # Partie 3 - 🔧 Modifier des documents
 
+<div class="vignette"><img src="assets/illustrations/s1-p3.jpg" alt="Illustration : un jeune clerc corrige une seule ligne d'un dossier ouvert avec une plume fine, sans toucher au reste de la page."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Comment changer un film sans le réécrire, et sans rien casser si on rejoue ?
+Comment changer un film sans le réécrire, et sans rien casser si on rejoue ?
 
 
 <div class="box" style="font-size: 0.85em;">
@@ -1284,13 +1299,15 @@ L'upsert s'écrit avec updateOne et l'option { upsert: true }. update(), qu'on v
 
 # Partie 4 - 🗑️ Supprimer des documents
 
+<div class="vignette"><img src="assets/illustrations/s1-p4.jpg" alt="Illustration : sous le regard grave de la greffière en chef, un jeune clerc retire deux dossiers choisis d'une étagère pleine et les dépose dans un panier près d'un brasero ; les autres restent en place."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Comment retirer des films, et seulement ceux-là ?
+Comment retirer des films, et seulement ceux-là ?
 
 
 <div class="box" style="font-size: 0.85em;">
@@ -1581,6 +1598,8 @@ Les adresses sont celles du syllabus. Questions sur le cours : en séance, ou pa
 <div class="petit">
 
 **Ce support** : R5.Real.10, IUT d'Aix-Marseille, sous licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr). Exemples (films, capteurs) écrits pour ce cours ; tous exécutés sur MongoDB 9.0.4 avec mongosh (la requête SQL sur PostgreSQL 17), et les résultats affichés sont ceux obtenus. Le logo d'Aix-Marseille Université n'est pas couvert par cette licence.
+
+**Illustrations** (`assets/illustrations/s1-*.jpg`) : générées par IA avec Magnific pour ce cours, dans l'univers de la Greffe-Haute du projet.
 
 **Pour aller plus loin** : [MongoDB Manual](https://www.mongodb.com/docs/manual/) · [correspondance SQL et MongoDB](https://www.mongodb.com/docs/manual/reference/sql-comparison/) · [opérations CRUD](https://www.mongodb.com/docs/manual/crud/) · [types BSON](https://www.mongodb.com/docs/manual/reference/bson-types/) · [opérateurs de requête](https://www.mongodb.com/docs/manual/reference/operator/query/) · [opérateurs de mise à jour](https://www.mongodb.com/docs/manual/reference/operator/update/)
 

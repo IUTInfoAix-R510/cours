@@ -21,13 +21,20 @@ section {
 h1 { font-size: 1.9em; }
 </style>
 
+<div class="couv">
+<div>
+
 # Du relationnel au graphe
 
 **R5.Real.10 - Nouveaux paradigmes de base de données**
 
-Séance 5 · TP4 · Neo4j et Cypher · semaine du 7 décembre 2026
+Séance 5 · TP4 · Neo4j et Cypher · semaine du 7 décembre 2026
 
-<p class="question">Au TP1, deux questions sont restées sans bonne réponse : que faut-il à une base pour suivre des liens, sans recopier et sans une requête par niveau ?</p>
+<p class="question">Au TP1, deux questions sont restées sans bonne réponse : que faut-il à une base pour suivre des liens, sans recopier et sans une requête par niveau ?</p>
+
+</div>
+<img src="assets/illustrations/s5-couverture.jpg" alt="Illustration : devant une grande tapisserie où de petits portraits épinglés sont reliés par des fils rouges en réseau, la greffière en chef et un jeune clerc suivent un fil du doigt.">
+</div>
 
 <!--
 (20 s)
@@ -228,13 +235,15 @@ La nuance, à l'écran, et ne pas la trancher ici : sur un ou deux sauts, une ba
 
 # Partie 1 - 🔗 Du relationnel au graphe
 
+<div class="vignette"><img src="assets/illustrations/s5-p1.jpg" alt="Illustration : autour d'une grande table, des clercs nouent des rubans rouges entre des fiches de parchemin, chaque ruban étant un lien à part entière ; un vieux registre à colonnes reste fermé sur le côté."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Où ranger un lien, sinon dans une clé étrangère ?
+Où ranger un lien, sinon dans une clé étrangère ?
 
 <div class="box" style="font-size: 0.85em;">
 
@@ -395,13 +404,15 @@ Remise en état, avant la partie 2 : relancer le bloc de chargement de l'exemple
 
 # Partie 2 - ✏️ Lire un motif
 
+<div class="vignette"><img src="assets/illustrations/s5-p2.jpg" alt="Illustration : un jeune clerc tient devant un mur de fils rouges une feuille de corne transparente où est dessinée une petite forme de trois points et deux flèches, et cherche où elle s'ajuste."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Comment demander un chemin plutôt qu'une jointure ?
+Comment demander un chemin plutôt qu'une jointure ?
 
 <div class="box" style="font-size: 0.85em;">
 
@@ -592,13 +603,15 @@ Premier jalon de la question directrice : Q5 ne demande qu'un motif de longueur 
 
 # Partie 3 - 🧮 Agréger
 
+<div class="vignette"><img src="assets/illustrations/s5-p3.jpg" alt="Illustration : un jeune clerc compte sur une ardoise les fils rouges de chaque épingle d'un mur ; il désigne une épingle seule, à laquelle aucun fil n'est attaché."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Combien de liens autour de chaque nœud, zéro compris ?
+Combien de liens autour de chaque nœud, zéro compris ?
 
 <div class="box" style="font-size: 0.85em;">
 
@@ -835,13 +848,15 @@ Pas de remise en état : ces requêtes ne font que lire.
 
 # Partie 4 - ✍️ Modifier le graphe
 
+<div class="vignette"><img src="assets/illustrations/s5-p4.jpg" alt="Illustration : avant de nouer un ruban rouge entre deux épingles, un jeune clerc vérifie à la loupe qu'aucun ruban ne les relie déjà."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Comment ajouter un lien sans le doubler, même quand on relance ?
+Comment ajouter un lien sans le doubler, même quand on relance ?
 
 <div class="box" style="font-size: 0.85em;">
 
@@ -1247,13 +1262,15 @@ Les invites de quiz de l'énoncé, à la fin de chaque partie :
 
 # Reprise : partie 5 - 🧭 Suivre des chemins
 
+<div class="vignette"><img src="assets/illustrations/s5-p5.jpg" alt="Illustration : dans un labyrinthe de hautes étagères, un jeune clerc suit à la lanterne un long fil rouge déroulé d'une bobine, dont on ne voit pas la fin."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Et quand on ne connaît pas la longueur du chemin ?
+Et quand on ne connaît pas la longueur du chemin ?
 
 <div class="box" style="font-size: 0.85em;">
 
@@ -1455,13 +1472,15 @@ Ancienne syntaxe : shortestPath(), qui marche encore (annexe).
 
 # Partie 6 - 📚 La médiathèque, deux paradigmes
 
+<div class="vignette"><img src="assets/illustrations/s5-p6.jpg" alt="Illustration : dans la bibliothèque, deux jeunes clercs comparent deux façons de suivre les emprunts : un meuble à fiches d'un côté, un mur de fils rouges reliant lecteurs et livres de l'autre."></div>
+
 <style scoped>
 .g2 { margin-top: 1.6rem; font-size: 0.8em; align-items: stretch; }
 .g2 p { margin: 0.4em 0; }
 .box { margin-top: 1.4rem; }
 </style>
 
-Q4 et Q5 sur les mêmes données : qu'y gagne-t-on, qu'y perd-on ?
+Q4 et Q5 sur les mêmes données : qu'y gagne-t-on, qu'y perd-on ?
 
 <div class="box" style="font-size: 0.85em;">
 
@@ -1723,6 +1742,8 @@ Questions sur le cours : en séance, ou par courriel à l'enseignant de son grou
 <div class="petit">
 
 **Ce support** : R5.Real.10, IUT d'Aix-Marseille, sous licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr). Exemples (personnes et jeux de société) écrits pour ce cours ; tous exécutés sur Neo4j 2026.10.1 Community, MongoDB 9.0.4 et PostgreSQL 18.4. Mesures de coût faites pour ce cours, le 11/11/2026 (protocole et requêtes dans le dépôt enseignant du TP4).
+
+**Illustrations** (`assets/illustrations/s5-*.jpg`) : générées par IA avec Magnific pour ce cours, dans l'univers de la Greffe-Haute du projet.
 
 **Données du TP** : le registre de paquets Ruche, inventé pour ce cours, et la médiathèque du TP1 (`data/PROVENANCE.md` du TP4). Le TP4 s'appuie sur l'ébauche de TP Neo4j et les ressources Neo4j de Leïla Sakli Miled.
 
