@@ -874,10 +874,10 @@ td:first-child, td:nth-child(2), td code { white-space: nowrap; }
 | Palier | Durée | Ce que vous faites | Vérification immédiate |
 |---|---:|---|---|
 | **0 · Prise en main** | 15 min | `package`, `seed`, `serve`, `quetes.yml`, branche `feat/p1-socle` | `/api/sante` 200 · `-Dgroups=gabarit` vert (57 tests) |
-| **1 · Socle P1** | 30 min | Playground `explorer-archives.mongodb.js` → `Forge.construire` + `seed` | `mongosh` : `46 493` prénoms, `252` totaux |
-| **2 · 1<sup>res</sup> routes** | 20 min | `Forge.stats()` + `Forge.annee()` (avec `Parametres`), retirer `@Disabled` | `curl` + **premiers cas P1 verts !** |
+| **1 · Socle P1** | 30 min | Le code est **donné** : l'exécuter étape par étape sur LEA, puis `Forge.construire` + `seed` | `mongosh` : `46 493` prénoms, `252` totaux |
+| **2 · 1<sup>re</sup> mission complète** | 30 min | `/api/stats`, du pipeline au bandeau ; puis `Forge.annee()`, retirer `@Disabled` | **46 493 prénoms** à l'écran · PR du socle relue → **P2 & P3 en parallèle** |
 | **3 · Recherche + MCP** | 30 min | `autocompletion()` + index `{cle, sexe}` + 1<sup>er</sup> outil `chercher_prenoms` | Barre de recherche vivante · `IXSCAN` |
-| **4 · Fiche + PR** | 30 min | `fiche()` (densifié) + `fiche_prenom` (`Oracle.parSexe`) + bandeau front | **`P1` 100 % vert** · 1<sup>re</sup> PR relue → **P2 & P3 en parallèle** |
+| **4 · Fiche + PR** | 30 min | `fiche()` (densifié) + `fiche_prenom` (`Oracle.parSexe`) + vue de la fiche | **`P1` 100 % vert** · PR relue, qui ferme l'issue P1 |
 
 <p class="petit" style="margin-top: 0.3rem;">Avant de sortir : <code>r510-sauver "feat(p1): ..."</code> et renseignez <code>IA.md</code> dès aujourd'hui.</p>
 
@@ -887,8 +887,8 @@ td:first-child, td:nth-child(2), td code { white-space: nowrap; }
 Insister sur l'approche progressive :
 - Ne pas essayer de tout lire ni de tout coder d'un coup.
 - Le Palier 0 prend 15 min et valide que tout marche.
-- Le Palier 1 démarre dans un playground VS Code exactement comme aux TP1–TP3 (explorer-archives.mongodb.js) avant de porter le pipeline dans Forge.construire.
-- Dès le Palier 2, on a déjà des tests d'acceptation verts ; au Palier 3, le tableau de bord prend vie en direct ; au Palier 4, P1 est fusionné et l'équipe se sépare sur P2 et P3 en parallèle.
+- Le Palier 1 démarre dans un playground VS Code exactement comme aux TP1–TP3 : le code du socle est donné dans le guide (§ 2), à exécuter étape par étape et à savoir expliquer, avant de le porter dans Forge.construire.
+- Le Palier 2 mène une première mission complète, /api/stats, du pipeline jusqu'au bandeau du tableau de bord, toute l'équipe ensemble : P2 à P6 ont la même forme. On a déjà des tests d'acceptation verts, la PR du socle est fusionnée et l'équipe se répartit la fin de P1, P2 et P3. Au Palier 3, la barre de recherche prend vie ; au Palier 4, P1 est terminé.
 -->
 
 ---
