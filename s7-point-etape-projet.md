@@ -41,9 +41,70 @@ Séance 7 · le projet · semaine du 14 décembre 2026
 <!--
 (15 s)
 
-Pas de point cours en S7 : un point d'étape de 5 à 10 minutes, une seule diapo. Le fond (écritures en Java, validateur, MCP, explain, statistiques) est dans les guides du projet (docs/guides/ du dépôt de chaque équipe).
+Pas de point cours en S7 : une démonstration en direct de 15 minutes (diapo 2), puis un point d'étape de 5 à 10 minutes (diapo 3). Le fond (écritures en Java, validateur, MCP, explain, statistiques) est dans les guides du projet (docs/guides/ du dépôt de chaque équipe).
 
 « L'Almanach est ouvert » quand les sept sceaux sont brisés : c'est le nom du jalon S7 (« S7 · L'Almanach ouvert », P4 à P7, échéance le mercredi 16/12 à 23 h 59, le même soir que l'arrêt de l'historique des questions individuelles).
+-->
+
+---
+
+<!-- header: Séance 7 · une mission de bout en bout -->
+
+<!-- _class: aere -->
+
+## Toutes les missions ont la même forme
+
+<style scoped>
+table { display: table; width: 100%; font-size: 0.66em; }
+td, th { padding: 0.3em 0.5em; }
+td code { white-space: nowrap; }
+td:first-child { white-space: nowrap; }
+</style>
+
+| Mission | 1 · Pipeline : à quelle question répond-il ? | 2 · Route (déjà écrite) | 3 · Ce qui s'affiche | 4 · Outil MCP |
+|---|---|---|---|---|
+| **P1** · la démo | Combien de prénoms dans les Actes ? | `/api/stats` | le bandeau | aucun |
+| **P1** · la recherche | Quels prénoms commencent par MAE ? | `/api/prenoms` | les suggestions | `chercher_prenoms` |
+| **P2** | Qui domine une période ? | `/api/podium` | le podium | `podium` |
+| **P3** | Quelle part des naissances, chaque année ? | `/api/prenoms/…/serie` | la courbe | `serie_prenom` |
+| **P4** | Quand est le sommet ? | `/api/prenoms/…/cycle` | le zénith sur la courbe | `cycle_prenom` |
+| **P5** | Où le prénom est-il donné ? | `/api/carte/…` | la carte | `carte_prenom` |
+| **P6** | Quels échos autour du prénom ? | `/api/prenoms/…/influences` | les échos sur la courbe | `influences_prenom` |
+
+<div class="g2" style="margin-top: 0.5rem; font-size: 0.68em; align-items: stretch;">
+<div class="box">
+
+🔁 **À chaque fois** : le pipeline dans un playground, puis dans le **service** Java&nbsp;; un `curl`&nbsp;; la **vue** dans `api.js` et `almanach.js` ; enfin l'**outil MCP**, qui appelle le même service.
+
+</div>
+<div class="warn">
+
+⚠️ **Le socle est à part** : `prenoms` et `totaux` sont construits une seule fois, par `seed`. Ils n'ont ni route ni vue : ils servent à toutes les missions.
+
+</div>
+</div>
+
+<!--
+(15 min, démonstration en direct ; garder la diapo affichée pendant que les équipes travaillent)
+
+But : montrer UNE mission minuscule, du pipeline jusqu'à l'écran, puis faire reconnaître la même forme dans P2 à P6.
+
+Départ : un dépôt où le socle est fini et où stats() répond encore 501. Déroulé répété le 13/12 sur le gabarit étudiant.
+
+1. (2 min) L'écran d'abord. Ouvrir le tableau de bord et passer par les onglets « Un prénom », « Podium » et « Carte » : chaque exemple factice dit quelle route il attend (« cette courbe attend la série de GET /api/prenoms/{sexe}/{cle}/serie (P3) »). Question à la salle : « Que faut-il pour que cet écran montre de vrais chiffres ? »
+   Puis : curl -si localhost:7070/api/stats → 501, « P1 : à faire ». La route existe, c'est le calcul qui manque.
+
+2. (4 min) Le pipeline, dans un playground : d'abord le premier $group seul, pour montrer un document par clé, puis le second. Résultat : 46 493 couples, 43 477 clés, de 1900 à 2025. Puis la somme de totaux : 87 686 660 naissances.
+
+3. (4 min) Le service : recopier les deux pipelines dans Forge.stats() et renvoyer le Document. Ne pas toucher à routes(...) : montrer seulement la ligne qui appelle stats(). Reconstruire, relancer, refaire le même curl : 200, avec les vrais chiffres.
+
+4. (3 min) La vue : stats() dans api.js, bandeauStats() dans almanach.js, l'appel au démarrage. Reconstruire, relancer, Ctrl+Maj+R : « 46 493 prénoms, de 1900 à 2025 ». Faire remarquer que le JavaScript n'a fait aucun calcul.
+
+5. (2 min) Revenir au tableau, cacher les colonnes de droite avec la main et demander pour P2 puis P4 : « Quelle question ? Quelle route ? Qu'est-ce qui s'affiche ? » C'est une équipe qui répond, pas l'enseignant.
+
+L'outil MCP ne fait pas partie de la démo : /api/stats n'en a pas. Dire seulement qu'il appelle le même service que la route, et que chercher_prenoms (§ 4.2 du guide) sera le premier. P7 réunit tous ces outils.
+
+Ensuite : chaque équipe qui a fini son socle refait cette tranche (§ 3.1 du guide), tous les membres devant le même écran, avant de se répartir P2 et P3. Réunir les équipes bloquées sur le socle et monter le pipeline de prenoms avec elles, une étape à la fois (§ 2.2 du guide).
 -->
 
 ---
