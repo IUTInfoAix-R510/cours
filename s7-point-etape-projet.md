@@ -114,7 +114,7 @@ Ensuite : chaque équipe qui a fini son socle refait cette tranche (§ 3.1 du gu
 
 <!-- _class: aere -->
 
-## P2 à P6 : un code de départ à compléter
+## P2 à P7 : un code de départ à compléter
 
 <style scoped>
 table { display: table; width: 100%; font-size: 0.95em; }
@@ -137,6 +137,7 @@ pre { font-size: 0.95em; margin: 0.4rem 0 0.8rem; }
 | **P4** · le zénith, après P3 | 2 étapes |
 | **P5** · la carte | 2 étapes, et le modèle à justifier |
 | **P6** · le Grimoire | 6 petites étapes |
+| **P7** · l'Oracle, après P4 | 4 étapes, et 3 conversations |
 
 </div>
 <div class="carte"><b class="t">Pour l'avoir</b>
@@ -165,7 +166,7 @@ Il est aussi sur la page « Énoncé », onglet « Guides ».
 <!--
 (2 min, juste après la démonstration)
 
-Le message : la démonstration vient de montrer les quatre morceaux d'une mission. Pour P2 à P6, trois sont donnés ; il reste le cœur du pipeline.
+Le message : la démonstration vient de montrer les quatre morceaux d'une mission. Pour P2 à P6, trois sont donnés ; il reste le cœur du pipeline. P7 n'a pas de route : il reste la somme, la part, les avertissements et la description de l'outil, puis les trois conversations d'ORACLE.md, que personne ne peut écrire à la place de l'équipe.
 
 Montrer le fichier docs/guides/exemples/depart/Courbe.java et un commentaire « À VOUS », puis le tableau du § 3 du guide : chaque étape a sa valeur à obtenir. On écrit une étape, on reconstruit, on compare, on passe à la suivante.
 
@@ -174,9 +175,9 @@ Montrer le fichier docs/guides/exemples/depart/Courbe.java et un commentaire « 
 - Le code fourni doit être compris : il peut être demandé aux questions individuelles.
 - Il est commun à toutes les équipes, et n'entre donc pas dans la comparaison entre équipes.
 - Ce code suppose que le socle de P1 est fini.
-- P4 et la dernière étape de P6 réutilisent la série de P3 : commencer par P3.
+- P4 et la dernière étape de P6 réutilisent la série de P3 : commencer par P3. P7 appelle le service de P4.
 
-Les fichiers sont dans le dépôt de chaque équipe depuis le 13/12. Les issues P2 à P6 y renvoient, dans leur encadré « En bref ».
+Les fichiers sont dans le dépôt de chaque équipe depuis le 13/12. Les issues P2 à P7 y renvoient, dans leur encadré « En bref ».
 -->
 
 ---
