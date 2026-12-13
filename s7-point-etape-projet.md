@@ -41,7 +41,7 @@ Séance 7 · le projet · semaine du 14 décembre 2026
 <!--
 (15 s)
 
-Pas de point cours en S7 : une démonstration en direct de 15 minutes (diapo 2), puis un point d'étape de 5 à 10 minutes (diapo 3). Le fond (écritures en Java, validateur, MCP, explain, statistiques) est dans les guides du projet (docs/guides/ du dépôt de chaque équipe).
+Pas de point cours en S7 : une démonstration en direct de 15 minutes (diapo 2), l'annonce du code de départ (diapo 3, 2 min), puis un point d'étape de 5 à 10 minutes (diapo 4). Le fond (écritures en Java, validateur, MCP, explain, statistiques) est dans les guides du projet (docs/guides/ du dépôt de chaque équipe).
 
 « L'Almanach est ouvert » quand les sept sceaux sont brisés : c'est le nom du jalon S7 (« S7 · L'Almanach ouvert », P4 à P7, échéance le mercredi 16/12 à 23 h 59, le même soir que l'arrêt de l'historique des questions individuelles).
 -->
@@ -106,6 +106,77 @@ Départ : un dépôt où le socle est fini et où stats() répond encore 501. D�
 L'outil MCP ne fait pas partie de la démo : /api/stats n'en a pas. Dire seulement qu'il appelle le même service que la route, et que chercher_prenoms (§ 4.2 du guide) sera le premier. P7 réunit tous ces outils.
 
 Ensuite : chaque équipe qui a fini son socle refait cette tranche (§ 3.1 du guide), tous les membres devant le même écran, avant de se répartir P2 et P3. Réunir les équipes bloquées sur le socle et monter le pipeline de prenoms avec elles, une étape à la fois (§ 2.2 du guide).
+-->
+
+---
+
+<!-- header: Séance 7 · le code de départ -->
+
+<!-- _class: aere -->
+
+## P2 à P6 : un code de départ à compléter
+
+<style scoped>
+table { display: table; width: 100%; font-size: 0.95em; }
+td, th { padding: 0.25em 0.5em; }
+td:first-child { white-space: nowrap; }
+pre { font-size: 0.95em; margin: 0.4rem 0 0.8rem; }
+</style>
+
+<div class="g2" style="font-size: 0.7em; align-items: stretch;">
+<div class="box" style="font-size: 1em;">
+
+**Déjà écrit, à copier** : les contrôles, la route, l'outil MCP et l'écran.
+
+**À vous** : les étapes marquées `À VOUS`. Le guide donne le résultat attendu de chacune.
+
+| Mission | Il vous reste |
+|---|---|
+| **P2** · le podium | 4 étapes |
+| **P3** · la courbe | 3 étapes |
+| **P4** · le zénith, après P3 | 2 étapes |
+| **P5** · la carte | 2 étapes, et le modèle à justifier |
+| **P6** · le Grimoire | 6 petites étapes |
+
+</div>
+<div class="carte"><b class="t">Pour l'avoir</b>
+
+Dans votre codespace, sur votre branche :
+
+```bash
+r510-sauver
+git fetch
+git merge origin/main
+```
+
+Puis suivez le guide `docs/guides/code-de-depart.md`.
+
+Il est aussi sur la page « Énoncé », onglet « Guides ».
+
+</div>
+</div>
+
+<div class="warn" style="margin-top: 0.6rem; font-size: 0.7em;">
+
+⚠️ **Mission déjà commencée ?** Gardez votre code : ce départ est facultatif, et le copier **écrase** votre fichier Java.
+
+</div>
+
+<!--
+(2 min, juste après la démonstration)
+
+Le message : la démonstration vient de montrer les quatre morceaux d'une mission. Pour P2 à P6, trois sont donnés ; il reste le cœur du pipeline.
+
+Montrer le fichier docs/guides/exemples/depart/Courbe.java et un commentaire « À VOUS », puis le tableau du § 3 du guide : chaque étape a sa valeur à obtenir. On écrit une étape, on reconstruit, on compare, on passe à la suivante.
+
+À dire :
+- Copier ne suffit pas : tant que les étapes sont vides, l'application répond, mais ses réponses sont fausses ou incomplètes.
+- Le code fourni doit être compris : il peut être demandé aux questions individuelles.
+- Il est commun à toutes les équipes, et n'entre donc pas dans la comparaison entre équipes.
+- Ce code suppose que le socle de P1 est fini.
+- P4 et la dernière étape de P6 réutilisent la série de P3 : commencer par P3.
+
+Les fichiers sont dans le dépôt de chaque équipe depuis le 13/12. Les issues P2 à P6 y renvoient, dans leur encadré « En bref ».
 -->
 
 ---
