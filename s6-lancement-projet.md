@@ -871,15 +871,15 @@ td, th { padding: 0.28em 0.45em; }
 td:first-child, td:nth-child(2), td code { white-space: nowrap; }
 </style>
 
-| Palier | Durée | Ce que vous faites | Vérification immédiate |
+| Palier | Durée | Ce que vous faites | C'est réussi quand… |
 |---|---:|---|---|
-| **0 · Prise en main** | 15 min | `package`, `seed`, `serve`, `quetes.yml`, branche `feat/p1-socle` | `/api/sante` 200 · `-Dgroups=gabarit` vert (57 tests) |
-| **1 · Socle P1** | 30 min | Le code est **donné** : l'exécuter étape par étape sur LEA, puis `Forge.construire` + `seed` | `mongosh` : `46 493` prénoms, `252` totaux |
-| **2 · 1<sup>re</sup> mission complète** | 30 min | `/api/stats`, du pipeline au bandeau ; puis `Forge.annee()`, retirer `@Disabled` | **46 493 prénoms** à l'écran · PR du socle relue → **P2 & P3 en parallèle** |
-| **3 · Recherche + MCP** | 30 min | `autocompletion()` + index `{cle, sexe}` + 1<sup>er</sup> outil `chercher_prenoms` | Barre de recherche vivante · `IXSCAN` |
-| **4 · Fiche + PR** | 30 min | `fiche()` (densifié) + `fiche_prenom` (`Oracle.parSexe`) + vue de la fiche | **`P1` 100 % vert** · PR relue, qui ferme l'issue P1 |
+| **0 · Prise en main** | 15 min | Chacun construit l'application, charge les données et lance le serveur | le tableau de bord s'ouvre |
+| **1 · Le socle** | 30 min | Réunir les lignes de l'INSEE : **un document par prénom et par sexe**. Le code est donné, à comprendre étape par étape | `seed` annonce `46493` prénoms et `252` totaux |
+| **2 · Une mission complète** | 30 min | Compter les prénoms : un **pipeline**, une **route**, un **écran** | « 46 493 prénoms » s'affiche en haut de la page |
+| **3 · La recherche** | 30 min | Trouver les prénoms qui commencent par `MAE`, à l'écran puis pour l'agent IA | les suggestions apparaissent quand on tape |
+| **4 · La fiche** | 30 min | Montrer la vie d'un prénom, année par année | un clic ouvre la fiche, et les tests de P1 sont verts |
 
-<p class="petit" style="margin-top: 0.3rem;">Avant de sortir : <code>r510-sauver "feat(p1): ..."</code> et renseignez <code>IA.md</code> dès aujourd'hui.</p>
+<div class="box" style="margin-top: 0.4rem; padding: 0.35rem 1rem; font-size: 0.68em;">👥 <b>Paliers 0 à 2 : toute l'équipe ensemble.</b> Ensuite, chacun prend sa part : la fin de P1, P2 ou P3. Avant de partir : <code>r510-sauver</code>.</div>
 
 <!--
 (1 min 15)
@@ -887,6 +887,7 @@ td:first-child, td:nth-child(2), td code { white-space: nowrap; }
 Insister sur l'approche progressive :
 - Ne pas essayer de tout lire ni de tout coder d'un coup.
 - Le Palier 0 prend 15 min et valide que tout marche.
+- Les détails techniques (méthodes, commandes, tests) sont dans le guide, pas sur la diapo. Au Palier 2, ne pas oublier annee() et l'activation du test d'acceptation (§ 3.2 et 3.3). Rappeler de renseigner IA.md dès le premier jour.
 - Le Palier 1 démarre dans un playground VS Code exactement comme aux TP1–TP3 : le code du socle est donné dans le guide (§ 2), à exécuter étape par étape et à savoir expliquer, avant de le porter dans Forge.construire.
 - Le Palier 2 mène une première mission complète, /api/stats, du pipeline jusqu'au bandeau du tableau de bord, toute l'équipe ensemble : P2 à P6 ont la même forme. On a déjà des tests d'acceptation verts, la PR du socle est fusionnée et l'équipe se répartit la fin de P1, P2 et P3. Au Palier 3, la barre de recherche prend vie ; au Palier 4, P1 est terminé.
 -->
