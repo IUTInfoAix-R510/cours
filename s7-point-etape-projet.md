@@ -95,6 +95,7 @@ Départ : un dépôt où le socle est fini et où stats() répond encore 501. D�
    Puis : curl -si localhost:7070/api/stats → 501, « P1 : à faire ». La route existe, c'est le calcul qui manque.
 
 2. (4 min) Le pipeline, dans un playground : d'abord le premier $group seul, pour montrer un document par clé, puis le second. Résultat : 46 493 couples, 43 477 clés, de 1900 à 2025. Puis la somme de totaux : 87 686 660 naissances.
+   Le code complet (pipelines, service, vue) est au § 3.1 du guide de démarrage : le copier de là pendant la démo.
 
 3. (4 min) Le service : recopier les deux pipelines dans Forge.stats() et renvoyer le Document. Ne pas toucher à routes(...) : montrer seulement la ligne qui appelle stats(). Reconstruire, relancer, refaire le même curl : 200, avec les vrais chiffres.
 
