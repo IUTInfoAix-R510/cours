@@ -2750,7 +2750,7 @@ Dans `essais.mongodb.js`, sur les films. **Jamais sous un <code style="white-spa
 
 Les skills propres au TP2, en plus de approfondir-une-notion et quiz-thematique (déjà au TP1). Elles se déclenchent sur une demande en langage naturel ; les invites sont celles de l'énoncé (section « Assistance IA »). Aucune n'écrit la requête ni le code Java d'un exercice ; sur un exercice, l'escalade du tuteur continue (explication, documentation, indice sur un autre exemple).
 
-interroge-moi prépare les questions individuelles de la dernière séance du projet : c'est l'étudiant qui explique sa réponse, étape par étape ; en mode « épreuve blanche », le tuteur demande aussi une modification.
+interroge-moi prépare les questions individuelles du projet : c'est l'étudiant qui explique sa réponse, étape par étape ; en mode « épreuve blanche », le tuteur demande aussi une modification.
 
 Les quiz de fin de partie restent dans l'énoncé (« Fais-moi un quiz sur… »).
 -->

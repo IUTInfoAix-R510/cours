@@ -541,7 +541,7 @@ Clarifier les deux notions clés :
 
 <!-- _class: aere z105 -->
 
-## Travail en équipe, rendus et questions individuelles (S8)
+## Travail en équipe, rendus et questions individuelles
 
 <style scoped>
 .g3 code { white-space: nowrap; }
@@ -564,14 +564,14 @@ Clarifier les deux notions clés :
 - `r510-sauver "msg"` : sauvegarde sur GitHub (**pas** un rendu)
 - `r510-rendre` (depuis `main`) : pose un tag `submit/…` → accusé de réception dans **Releases** (ce n'est pas une note)
 - **5 rendus au plus** (fin S7, fin S8, puis final)
-- Clôture : **dim. 3 janvier 2027, 23&nbsp;h&nbsp;59** (heure du push)
+- Clôture : **lun. 18 janvier 2027, 23&nbsp;h&nbsp;59** (heure du push)
 
 </div>
 <div class="carte violet">
 <b class="t">🎤 Questions individuelles</b>
 
-- **Séance S8** : **6 minutes**, dans votre codespace, **sans IA ni autre aide**
-- Expliquer puis **modifier** n'importe quelle fonctionnalité **écrite ou relue** (historique arrêté le **mer. 16/12 au soir**)
+- **25 et 26 janvier** : **6 minutes**, dans votre codespace, **sans IA ni autre aide**
+- Expliquer puis **modifier** n'importe quelle fonctionnalité **écrite ou relue** (historique arrêté **au rendu**)
 - **Note** = min(100, équipe × (0,6 + 0,5&nbsp;q))
 - `q` = 70 % questions + 30 % contributions (git/PR)
 
@@ -584,8 +584,8 @@ Clarifier les deux notions clés :
 (1 min 15)
 
 Points de vigilance à bien marteler :
-1. Relire une PR « LGTM » sans comprendre engage le relecteur : en S8, tout ce qu'on a écrit OU relu peut être demandé.
-2. L'historique pour les questions individuelles est arrêté mercredi 16/12 au soir, mais le travail livré après S8 et jusqu'au 3 janvier compte pleinement dans la note d'équipe.
+1. Relire une PR « LGTM » sans comprendre engage le relecteur : aux questions individuelles, tout ce qu'on a écrit OU relu peut être demandé.
+2. L'historique pour les questions individuelles est arrêté à la date de rendu, le lundi 18 janvier : le travail livré après S8 et avant cette date compte pleinement.
 3. Ne jamais fermer ni fusionner la PR « Feedback » ouverte par Classroom 50.
 -->
 
@@ -936,7 +936,7 @@ Insister sur l'approche progressive :
 </div>
 </div>
 
-<p class="petit" style="margin-top: 0.4rem;">Et pour préparer la séance S8 : <code>questions-individuelles.md</code>.</p>
+<p class="petit" style="margin-top: 0.4rem;">Et pour préparer les questions individuelles : <code>questions-individuelles.md</code>.</p>
 
 <!--
 (30 s)

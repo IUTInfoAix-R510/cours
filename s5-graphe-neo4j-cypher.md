@@ -1242,7 +1242,7 @@ Un exercice ✅ : c'est **vous** qui l'expliquez. L'entraînement aux **question
 <!--
 (35 s)
 
-Les skills du tuteur du TP4, dans .agents/skills/ : dessiner-mon-motif et lire-une-erreur sont propres au graphe ; interroge-moi prépare les questions individuelles de la dernière séance du projet, dont le module graphe se fait en équipe. Aucune n'écrit la requête d'un exercice ; sur un exercice, l'escalade du tuteur continue (explication, documentation, indice sur l'exemple d'essai).
+Les skills du tuteur du TP4, dans .agents/skills/ : dessiner-mon-motif et lire-une-erreur sont propres au graphe ; interroge-moi prépare les questions individuelles du projet, dont le module graphe se fait en équipe. Aucune n'écrit la requête d'un exercice ; sur un exercice, l'escalade du tuteur continue (explication, documentation, indice sur l'exemple d'essai).
 
 Les invites de quiz de l'énoncé, à la fin de chaque partie :
 - partie 1 : « Fais-moi un quiz sur le graphe de propriétés et la traduction d'un schéma relationnel. »

@@ -14,7 +14,7 @@
 
 ## Points cours
 
-Il n'y a pas de cours magistral séparé. Chacune des 5 séances de TP commence par un **point cours** : il présente les notions à connaître avant d'attaquer le TP. Les 3 séances de projet commencent plus brièvement : un point cours de lancement (S6, 15 à 20 min), une démonstration et un point d'étape (S7, 20 à 25 min), les consignes des questions individuelles (S8, 5 min) ; le reste est dans les guides du projet. Ce n'est pas un corrigé. Les exemples portent sur d'autres données que les exercices (films, recettes, capteurs...) et l'énoncé du TP reste la référence.
+Il n'y a pas de cours magistral séparé. Chacune des 5 séances de TP commence par un **point cours** : il présente les notions à connaître avant d'attaquer le TP. Les 3 séances de projet commencent plus brièvement : un point cours de lancement (S6, 15 à 20 min), une démonstration et un point d'étape (S7, 20 à 25 min), les consignes des questions individuelles des 25 et 26 janvier (S8, 5 min) ; le reste est dans les guides du projet. Ce n'est pas un corrigé. Les exemples portent sur d'autres données que les exercices (films, recettes, capteurs...) et l'énoncé du TP reste la référence.
 
 Les supports sont publiés sur https://iutinfoaix-r510.github.io/cours/.
 

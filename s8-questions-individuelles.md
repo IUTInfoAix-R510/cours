@@ -4,7 +4,7 @@ theme: r510
 paginate: true
 lang: fr
 title: "Séance 8 : questions individuelles"
-description: "R5.Real.10, consignes de la séance 8 (questions individuelles du projet)"
+description: "R5.Real.10, consignes données en séance 8 pour les questions individuelles du projet (25 et 26 janvier 2027)"
 ---
 
 
@@ -41,7 +41,7 @@ Séance 8 · le projet · semaine du 14 décembre 2026
 <!--
 (15 s)
 
-Pas de point cours en S8 : 5 minutes de consignes, une seule diapo. La préparation est dans le guide du projet docs/guides/questions-individuelles.md, qui propose une épreuve blanche entre membres de l'équipe.
+Pas de point cours en S8 : 5 minutes de consignes, une seule diapo, puis la finalisation du projet. Les questions individuelles ont lieu les lundi 25 et mardi 26 janvier 2027. La préparation est dans le guide du projet docs/guides/questions-individuelles.md, qui propose une épreuve blanche entre membres de l'équipe.
 -->
 
 ---
@@ -50,13 +50,13 @@ Pas de point cours en S8 : 5 minutes de consignes, une seule diapo. La préparat
 
 <!-- _class: aere -->
 
-## Questions individuelles : 6 minutes, sur votre code
+## Les 25 et 26 janvier : 6 minutes, sur votre code
 
 <div class="g2" style="font-size: 0.68em; align-items: stretch;">
 <div class="carte"><b class="t">Le déroulé</b>
 
 - **6 minutes**, dans votre codespace, avec vos seules connaissances : **ni assistant IA, ni autre aide**
-- Toute fonctionnalité que vous avez **écrite ou relue** peut vous être demandée (historique arrêté le mer. 16/12 au soir)
+- Toute fonctionnalité que vous avez **écrite ou relue** peut vous être demandée (historique arrêté au rendu)
 - D'abord **expliquer** (pipeline, service, route, outil), puis **modifier** votre code devant nous
 
 </div>
@@ -67,14 +67,14 @@ Pas de point cours en S8 : 5 minutes de consignes, une seule diapo. La préparat
 - Le détecteur d'IA peut mener à un **entretien**, jamais à une pénalité automatique
 
 </div>
-<div class="carte"><b class="t">Pendant ce temps</b>
+<div class="carte"><b class="t">D'ici là</b>
 
-L'équipe continue : quête secondaire, Veillées V1 à V5. Le travail livré après S8 compte pleinement dans la note d'équipe.
+L'équipe termine : quête secondaire, Veillées. Le travail livré après S8 et avant le rendu compte pleinement.
 
 </div>
 <div class="carte orange"><b class="t">📅 Rendu final</b>
 
-**Dimanche 3 janvier 2027, 23 h 59** : le dernier tag `submit/…` **poussé** avant cette heure est noté ; cinq rendus au plus.
+**Lundi 18 janvier 2027, 23 h 59** : le dernier tag `submit/…` **poussé** avant cette heure est noté ; cinq rendus au plus.
 
 </div>
 </div>
@@ -82,7 +82,7 @@ L'équipe continue : quête secondaire, Veillées V1 à V5. Le travail livré ap
 <!--
 (4 à 5 min, avec les questions)
 
-La règle, à dire telle quelle : pendant les questions individuelles, vous n'utilisez que vos connaissances, sans assistant IA ni autre aide. Vous devez pouvoir démontrer ou expliquer n'importe quelle fonctionnalité que vous avez écrite ou relue. Il n'y a pas de tirage d'une seule mission : l'enseignant choisit dans votre historique (commits et PR écrites ou relues jusqu'au mercredi 16/12 au soir).
+La règle, à dire telle quelle : pendant les questions individuelles, vous n'utilisez que vos connaissances, sans assistant IA ni autre aide. Vous devez pouvoir démontrer ou expliquer n'importe quelle fonctionnalité que vous avez écrite ou relue. Il n'y a pas de tirage d'une seule mission : l'enseignant choisit dans votre historique (commits et PR écrites ou relues jusqu'au rendu, le lundi 18 janvier à 23 h 59).
 
 Expliquer : ce que fait le pipeline étape par étape, pourquoi le service lève telle erreur, quel statut renvoie la route, ce que voit l'agent par l'outil MCP. Modifier : une petite évolution de ce même code (un champ, un filtre, un statut), lancée devant l'enseignant.
 
@@ -90,7 +90,7 @@ Note individuelle : c = 0,6 + 0,5 × q, entre 0,6 et 1,1 ; la note est plafonné
 
 Rendu : c'est l'heure du push enregistrée par GitHub qui compte, pas la date du commit ; seuls les cinq premiers tags submit/… sont pris en compte.
 
-Annoncer ici l'ordre de passage du groupe.
+Annoncer le jour de passage du groupe, s'il est connu.
 -->
 
 ---

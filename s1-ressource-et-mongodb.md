@@ -61,7 +61,7 @@ Avant de commencer : demander qui n'a pas reçu ou pas accepté l'invitation à 
 
 > Choisir le modèle de données adapté aux requêtes, puis l'intégrer dans une application.
 
-<img src="assets/schemas/s1-seances.svg" alt="Frise des huit séances : semaine du 23/11, S1 et S2 (TP1, documents et CRUD, puis documents imbriqués, tableaux, agrégation) ; semaine du 30/11, S3 (TP2, requêtes avancées, agrégation, index) et S4 (TP3, modélisation, patterns de conception) ; semaine du 7/12, S5 (TP4, Neo4j et Cypher) et S6 (projet : lancement, missions P1 à P3) ; semaine du 14/12, S7 (projet : missions P4 à P7, agent IA) et S8 (projet : finalisation, questions individuelles)" style="display: block; margin: 0.3rem auto 0; height: 392px;">
+<img src="assets/schemas/s1-seances.svg" alt="Frise des huit séances : semaine du 23/11, S1 et S2 (TP1, documents et CRUD, puis documents imbriqués, tableaux, agrégation) ; semaine du 30/11, S3 (TP2, requêtes avancées, agrégation, index) et S4 (TP3, modélisation, patterns de conception) ; semaine du 7/12, S5 (TP4, Neo4j et Cypher) et S6 (projet : lancement, missions P1 à P3) ; semaine du 14/12, S7 (projet : missions P4 à P7, agent IA) et S8 (projet : finalisation)" style="display: block; margin: 0.3rem auto 0; height: 392px;">
 
 <p class="note" style="margin-top: 0.5rem;">Chaque séance de TP commence par un point cours, la séance 6 par un lancement du projet. Jours et horaires : consultez ADE, ils changent d'une semaine et d'un groupe à l'autre. Dernière séance au plus tard le jeudi 17/12.</p>
 
@@ -91,7 +91,7 @@ Prérequis : SQL (R1.05, R2.06, R3.07, R4.03), Java, Git.
 </div>
 <div style="font-size: 0.78em; display: grid; gap: 0.7rem;">
 <div class="carte"><b class="t">TP : le correcteur automatique</b>À chaque rendu, il exécute vos requêtes et affiche le score dans la Release. La note retenue vient du dernier rendu dans les délais.</div>
-<div class="carte"><b class="t">Projet, en équipe, S6 à S8</b>Une note d'équipe, multipliée pour chacun par un coefficient tiré des questions individuelles de S8 et des contributions. Le détecteur d'IA peut mener à un entretien, jamais à une pénalité. Le détail en S6.</div>
+<div class="carte"><b class="t">Projet, en équipe, S6 à S8</b>Une note d'équipe, multipliée pour chacun par un coefficient tiré des questions individuelles (25 et 26 janvier) et des contributions. Le détecteur d'IA peut mener à un entretien, jamais à une pénalité. Le détail en S6.</div>
 </div>
 </div>
 
@@ -106,7 +106,7 @@ Le score s'affiche dans la Release du rendu et dans Classroom 50 : on voit quels
 
 Pour le TP1, la note définitive est recalculée après la clôture sur un second jeu de données, secret, aux valeurs différentes. On garde le plus petit des deux scores. Une requête qui calcule son résultat obtient les mêmes points sur les deux jeux ; une réponse recopiée, ou qui vise des identifiants, perd ses points.
 
-Projet, à ne pas détailler aujourd'hui : pile imposée (Java 25, Javalin, pilote Java MongoDB, front web léger, serveur MCP), squelette fourni, équipes constituées à l'intérieur de chaque groupe avant S6. Barème de l'issue 00 du projet (« Comment le projet est noté ») : les 7 sceaux de la quête principale, 40 points ; les quêtes secondaires, jusqu'à 25 points, multipliés par la cohérence de l'application ; la note technique et artistique, 35 points ; le trésor Neo4j, jusqu'à +10 ; note d'équipe plafonnée à 100. Note individuelle = min(100, note d'équipe × (0,6 + 0,5 × q)) : le score q (de 0 à 1) vient pour 70 % des questions individuelles (6 minutes en S8, sans assistant IA ni autre aide : expliquer, puis modifier son code ; tout ce qu'on a écrit ou relu peut être demandé, d'après l'historique arrêté le mercredi 16 décembre au soir) et pour 30 % des contributions (historique git, PR écrites et relues). Le détecteur d'IA ne modifie pas q : il peut déclencher un entretien, jamais une pénalité automatique.
+Projet, à ne pas détailler aujourd'hui : pile imposée (Java 25, Javalin, pilote Java MongoDB, front web léger, serveur MCP), squelette fourni, équipes constituées à l'intérieur de chaque groupe avant S6. Barème de l'issue 00 du projet (« Comment le projet est noté ») : les 7 sceaux de la quête principale, 40 points ; les quêtes secondaires, jusqu'à 25 points, multipliés par la cohérence de l'application ; la note technique et artistique, 35 points ; le trésor Neo4j, jusqu'à +10 ; note d'équipe plafonnée à 100. Note individuelle = min(100, note d'équipe × (0,6 + 0,5 × q)) : le score q (de 0 à 1) vient pour 70 % des questions individuelles (6 minutes, les 25 et 26 janvier 2027, sans assistant IA ni autre aide : expliquer, puis modifier son code ; tout ce qu'on a écrit ou relu peut être demandé, d'après l'historique arrêté à la date de rendu, le lundi 18 janvier 2027) et pour 30 % des contributions (historique git, PR écrites et relues). Le détecteur d'IA ne modifie pas q : il peut déclencher un entretien, jamais une pénalité automatique.
 -->
 
 ---

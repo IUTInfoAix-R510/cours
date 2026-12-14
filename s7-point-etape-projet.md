@@ -43,7 +43,7 @@ Séance 7 · le projet · semaine du 14 décembre 2026
 
 Pas de point cours en S7 : une démonstration en direct de 15 minutes (diapo 2), l'annonce du code de départ (diapo 3, 2 min), puis un point d'étape de 5 à 10 minutes (diapo 4). Le fond (écritures en Java, validateur, MCP, explain, statistiques) est dans les guides du projet (docs/guides/ du dépôt de chaque équipe).
 
-« L'Almanach est ouvert » quand les sept sceaux sont brisés : c'est le nom du jalon S7 (« S7 · L'Almanach ouvert », P4 à P7, échéance le mercredi 16/12 à 23 h 59, le même soir que l'arrêt de l'historique des questions individuelles).
+« L'Almanach est ouvert » quand les sept sceaux sont brisés : c'est le nom du jalon S7 (« S7 · L'Almanach ouvert », P4 à P7, échéance le mercredi 16/12 à 23 h 59).
 -->
 
 ---
@@ -211,6 +211,8 @@ Les fichiers sont dans le dépôt de chaque équipe depuis le 13/12. Les issues 
 <div class="carte orange"><b class="t">📅 Dates</b>
 
 - Un **premier rendu** ce soir : `r510-rendre` (cinq au plus)
+- **Rendu final** : lun. **18 janvier 2027**, 23 h 59
+- **Questions individuelles** : lun. 25 et mar. 26 janvier, et non plus en S8
 
 </div>
 </div>
@@ -231,8 +233,8 @@ Rappels, sans les détailler (ils sont dans les issues et les guides) :
 - P6 écrit dans la base : le validateur ($jsonSchema et $expr, validationAction "error") est déclaré dans MongoDB, pas seulement en Java ; écritures et getMatchedCount dans le guide mongodb-java.md.
 - P7 : tester les outils avec le client JUnit fourni ou l'inspecteur MCP, et ne solliciter Copilot en mode agent qu'une fois les outils justes (ORACLE.md demande trois conversations réelles).
 - Les deux lots de quêtes secondaires sont publiés depuis le lancement ; seules les quêtes déclarées dans quetes.yml sont évaluées.
-- Questions individuelles en S8 : tout ce que chacun a écrit ou relu, d'après l'historique arrêté le mercredi 16/12 au soir, peut lui être demandé, sans assistant IA. Une PR approuvée sans lecture se voit vite.
-- Rendu final le dimanche 3 janvier 2027 à 23 h 59 : dernier tag submit/… poussé avant cette heure, cinq rendus au plus.
+- Questions individuelles les lundi 25 et mardi 26 janvier 2027, et non plus en S8 : tout ce que chacun a écrit ou relu avant le rendu peut lui être demandé, sans assistant IA.
+- Rendu final le lundi 18 janvier 2027 à 23 h 59 : dernier tag submit/… poussé avant cette heure, cinq rendus au plus.
 -->
 
 ---
