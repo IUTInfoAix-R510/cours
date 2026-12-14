@@ -147,8 +147,10 @@ Dans votre codespace, sur votre branche :
 ```bash
 r510-sauver
 git fetch
-git merge origin/main
+git merge --no-edit origin/main
 ```
+
+Reconstruisez le jar et relancez `serve`. Si P1 n'est pas branchée, la page affiche « **Il manque ici : …** » à la place de son chiffre.
 
 Puis suivez le guide `docs/guides/code-de-depart.md`.
 
@@ -171,6 +173,7 @@ Le message : la démonstration vient de montrer les quatre morceaux d'une missio
 Montrer le fichier docs/guides/exemples/depart/Courbe.java et un commentaire « À VOUS », puis le tableau du § 3 du guide : chaque étape a sa valeur à obtenir. On écrit une étape, on reconstruit, on compare, on passe à la suivante.
 
 À dire :
+- La même fusion apporte le message « Il manque ici : « ? prénoms, de ? à ? » », envoyé à toutes les équipes le 14/12 : c'est le manque montré dans la démonstration. Il disparaît dès que le bandeau du § 3.1 du guide de démarrage est branché. Sans la fusion, une équipe qui travaille sur feat/p1-socle ne le voit pas.
 - Copier ne suffit pas : tant que les étapes sont vides, l'application répond, mais ses réponses sont fausses ou incomplètes.
 - Le code fourni doit être compris : il peut être demandé aux questions individuelles.
 - Il est commun à toutes les équipes, et n'entre donc pas dans la comparaison entre équipes.
