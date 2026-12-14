@@ -211,7 +211,6 @@ Les fichiers sont dans le dépôt de chaque équipe depuis le 13/12. Les issues 
 <div class="carte orange"><b class="t">📅 Dates</b>
 
 - Un **premier rendu** ce soir : `r510-rendre` (cinq au plus)
-- Historique des questions individuelles arrêté le **mer. 16/12 au soir** : chacun auteur ou relecteur, avec des PR **relues pour de vrai**
 
 </div>
 </div>
